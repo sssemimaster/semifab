@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "semifab"
+version = "0.0.1"
+description = "Physics-based semiconductor equipment simulator (vertical LPCVD furnace first)"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11"
+# 브라우저(Pyodide)에서도 돌아야 하므로 핵심 의존성은 Pyodide 기본 패키지로 한정한다.
+# docs/library-compat.md 참고.
+dependencies = [
+  "numpy>=1.26",
+  "scipy>=1.11",
+  "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+# 로컬 교차 검증 전용. 엔진 핵심은 이 패키지들 없이 돌아야 한다.
+crosscheck = ["chaospy", "SALib", "cantera"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

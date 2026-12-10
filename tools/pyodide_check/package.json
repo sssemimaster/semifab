@@ -1,0 +1,12 @@
+{
+  "name": "semifab-pyodide-check",
+  "private": true,
+  "type": "module",
+  "description": "semifab 핵심 코드와 후보 라이브러리가 Pyodide(브라우저 Python)에서 도는지 점검",
+  "scripts": {
+    "check": "node check.mjs"
+  },
+  "dependencies": {
+    "pyodide": "314.0.8"
+  }
+}

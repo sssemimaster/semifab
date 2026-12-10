@@ -1,0 +1,13 @@
+parameters:
+  - id: si_bulk_density
+    quantity: mass_density
+    value: 2.33
+    unit: g/cm^3
+    conditions:
+      temperature_degC: 25
+    source: chemkin_surface_example
+    locator: null
+    extraction: software_example
+    checked: false
+    use: model_input
+    note: 결정 실리콘 표준 밀도와 같은 값. 다결정 막 밀도로 쓸 때는 차이를 따로 확인해야 한다.

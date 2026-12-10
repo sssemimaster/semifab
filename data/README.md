@@ -1,0 +1,44 @@
+# data/ 규칙
+
+이 폴더의 값은 모두 출처가 있어야 하고, 어떻게 읽었는지와 원문 확인 여부가 적혀 있어야 합니다.
+규칙은 `src/semifab/data.py` 가 검사하고, `pytest` 가 매번 돌립니다.
+
+## 파일
+
+| 파일 | 내용 |
+|---|---|
+| `sources.yaml` | 출처 목록 (논문, 보고서, 사양서, 대학 장비 페이지) |
+| `parameters/*.yaml` | 출처가 붙은 값 |
+
+## 값 하나에 반드시 붙는 것
+
+| 항목 | 뜻 |
+|---|---|
+| `source` | `sources.yaml` 의 키 |
+| `extraction` | 어디서 읽었나: `abstract`, `full_text`, `digitized_figure`, `datasheet`, `web_page`, `software_example`, `handbook` |
+| `checked` | 원문과 직접 대조했는가. `true` 이면 `locator`(쪽·표·그림 번호)가 필수 |
+| `use` | 쓰임새 (아래) |
+| `conditions` | 값이 성립하는 조건 (온도, 압력 범위 등) |
+
+지수 표기는 부호를 붙여 `1.33e+5` 처럼 씁니다. YAML 은 `1.33e5` 를 문자열로 읽고, 검사기가 이를 오류로 막습니다.
+
+## 쓰임새 (`use`)
+
+- `model_input`: 엔진이 계산에 쓰는 물리 파라미터
+- `validation`: 보정에 쓰지 않고 남겨 두는 실측. 단계 통과 판정에만 쓴다
+- `scale_check`: 대학 클린룸 레시피 같은 대략값. 규모가 맞는지 보는 용도이고 보정·검증 어디에도 쓰지 않는다
+- `spec`: 하드웨어 사양
+
+**검증 데이터로 파라미터를 맞추지 않습니다.** 같은 측정이 `model_input` 과 `validation` 에 동시에 들어갈 수 없습니다.
+
+## 저작권
+
+- 논문 PDF, 유료 규격 문서(SEMI E95 등)는 저장소에 넣지 않습니다. `.gitignore` 가 `*.pdf` 를 막습니다.
+- 논문 표·그래프에서 읽은 **수치**만 출처와 위치를 붙여 저장합니다.
+- 그래프를 디지타이징했으면 `extraction: digitized_figure` 로 표시하고, 디지타이징 오차를 `note` 에 적습니다.
+
+## 현재 상태
+
+0단계 첫 정리입니다. 들어 있는 값은 모두 `checked: false` 입니다.
+조사 단계에서 초록·요약·사양서 페이지로 확인한 값이라, 원문을 열어 쪽·표 번호를 대조해야 `checked: true` 로 바꿀 수 있습니다.
+검증(`validation`) 데이터는 아직 하나도 들어 있지 않습니다. 후보 출처는 `sources.yaml` 의 `planned_use` 에 적어 두었습니다.

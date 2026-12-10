@@ -1,0 +1,41 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - run: pip install -e ".[dev]"
+      - run: pytest -v
+
+  pyodide:
+    name: Pyodide 호환성
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - working-directory: tools/pyodide_check
+        run: npm install --no-audit --no-fund
+      - working-directory: tools/pyodide_check
+        run: node check.mjs
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pyodide-check-result
+          path: tools/pyodide_check/result.json
