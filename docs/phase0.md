@@ -17,7 +17,7 @@
 - [x] 저장소 기본 구조, MIT 라이선스, CI (pytest, Python 3.11·3.13)
 - [x] 신뢰도 태그(`Confidence`)와 태그 붙은 결과(`Tagged`) 기본형
 - [x] 라이브러리 호환성 1차 점검 → [library-compat.md](library-compat.md)
-- [ ] Pyodide 실제 실행 결과 확인 (CI `Pyodide 호환성` 작업)
+- [x] Pyodide 실제 실행 결과 확인: 엔진 핵심(numpy, scipy, pyyaml, 데이터 로더)과 SALib 동작, chaospy·Cantera·Numba 불가
 - [ ] 사용자 노트북(Windows) 개발 환경 설치 확인
 
 ### 데이터
