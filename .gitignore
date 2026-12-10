@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Node (Pyodide 점검 도구)
+node_modules/
+
+# 편집기·OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# 비밀 정보는 절대 커밋하지 않는다
+.env
+.env.*
+*.pem
+*.key
+
+# 저작권 문서는 저장소에 넣지 않는다 (data/README.md 참고)
+*.pdf
+literature/
