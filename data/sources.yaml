@@ -1,61 +1,87 @@
 # 출처 목록.
-# citation_checked: 서지 정보(저자, 제목, 권호)를 원문으로 대조했는가. 0단계 첫 정리라 모두 false.
+# citation_checked: 서지 정보(저자, 제목, 권호)를 원문 또는 출판사·도서관 서지 페이지로 대조했는가.
+#   true 는 서지 정보만 확인했다는 뜻이고, 값은 parameters/ 의 checked 로 따로 관리한다.
 # planned_use: 아직 값을 뽑지 않았지만 쓸 예정인 용도.
-# identifier: DOI, 보고서 번호 등 확인된 식별자만 적는다. 모르는 것은 null 로 둔다.
+# identifier: DOI, 보고서 번호 등 확인된 식별자만 적는다. 모르는 것은 null.
+# reactor: 실험 장비 형태. 장비가 다르면 값을 옮겨 쓸 때 [문헌 외삽] 이하가 된다.
 
 sources:
   # ---------- 반응 속도 ----------
   jensen_graves_1983:
     kind: journal_article
     authors: [Jensen, Graves]
+    title: Modeling and Analysis of Low Pressure CVD Reactors
+    venue: Journal of the Electrochemical Society 130(9), 1950-1957
     year: 1983
     identifier: null
-    access: unknown
-    citation_checked: false
-    planned_use: [model_input, validation]
-    note: 다중 웨이퍼 LPCVD 반응기 모델링의 기본 논문. 횡형 튜브 실측 포함 여부 확인 필요.
+    access: paywalled
+    citation_checked: true
+    reactor: hot-wall multiwafer tube (model)
+    planned_use: [model_input]
+    note: 다중 웨이퍼 반응기 모델의 기본 논문. 공개 실측으로 속도 상수를 추정했다. 1단계 모델 결과 재현 대상.
 
   gieske_1977:
     kind: report
-    authors: [Gieske]
-    year: 1977
+    authors: [Gieske, McMullen, Donaghey]
+    title: Low Pressure Chemical Vapor Deposition of Polysilicon
     publisher: Lawrence Berkeley Laboratory
-    identifier: null
+    year: 1977
+    identifier: "LBL-6901"
+    url: https://escholarship.org/uc/item/3mc2f1sx
     access: open
-    citation_checked: false
-    note: SiH4 분해 1차 반응, 600–700 °C 활성화 에너지.
+    citation_checked: true
+    reactor: hot-wall LPCVD tube
+    note: 600-700 °C 에서 SiH4 1차 반응, 활성화 에너지 1.33e5 J/g-mol (초록).
 
   twente_osti_6154972:
-    kind: report
+    kind: journal_article
     authors: []
-    year: null
+    title: null
     publisher: University of Twente (OSTI 수록)
-    identifier: "OSTI 6154972"
-    access: open
-    citation_checked: false
-    planned_use: [model_input]
-    note: H2 흡착 억제를 넣은 Langmuir–Hinshelwood 속도식 형태. 수치 파라미터는 아직 뽑지 않음.
-
-  liao_kamins_mrs:
-    kind: proceedings
-    authors: [Liao, Kamins]
     year: null
-    publisher: MRS Proceedings
-    identifier: null
+    identifier: "OSTI 6154972"
+    url: https://www.osti.gov/biblio/6154972
     access: unknown
     citation_checked: false
-    note: 다결정 실리콘 증착 겉보기 활성화 에너지 약 1.5 eV.
+    planned_use: [model_input]
+    note: 흡착 등온선·H2 억제를 다룬 다결정 실리콘 증착 속도론. 제목·저자는 OSTI 페이지에서 확인 필요.
+
+  liao_crowley_kamins_1989:
+    kind: proceedings
+    authors: [Liao, Crowley, Kamins]
+    title: Chemical Vapor Deposition of Polycrystalline Silicon in a Rapid Thermal Processor
+    venue: MRS Proceedings
+    year: 1989
+    identifier: null
+    access: paywalled
+    citation_checked: true
+    reactor: cold-wall rapid thermal processor (furnace 아님)
+    note: 600-800 °C 겉보기 활성화 에너지 약 1.5 eV. 저자들은 LPCVD·APCVD 결과와 대체로 맞는다고 씀.
+
+  brown_kamins_1979:
+    kind: journal_article
+    authors: [Brown, Kamins]
+    title: An Analysis of LPCVD System Parameters for Polysilicon, Silicon Nitride and Silicon Dioxide Deposition
+    venue: Solid State Technology 22(7), 51-58
+    year: 1979
+    identifier: null
+    access: paywalled
+    citation_checked: false
+    reactor: hot-wall LPCVD tube
+    planned_use: [model_input]
 
   sandia_sand94_0033:
     kind: report
     authors: [Creighton, Coltrin]
-    year: 1994
+    title: Heterogeneous Reaction Mechanisms and Kinetics Relevant to the CVD of Semiconductor Materials
     publisher: Sandia National Laboratories
-    identifier: "SAND94-0033"
+    year: 1994
+    identifier: "SAND94-0033; OSTI 10146724"
+    url: https://www.osti.gov/biblio/10146724
     access: open
-    citation_checked: false
+    citation_checked: true
     planned_use: [model_input]
-    note: 실리콘 CVD 화학 정리. 표면 반응 파라미터 후보.
+    note: 표면 반응 메커니즘·속도 파라미터 정리.
 
   chemkin_surface_example:
     kind: software_documentation
@@ -68,57 +94,147 @@ sources:
     note: 실리콘 CVD 표면 반응 예제 입력. 측정값이 아니라 예제 설정값이다.
 
   # ---------- 실측 (검증 후보) ----------
+  badgwell_jes_1992:
+    kind: journal_article
+    authors: [Badgwell, Edgar, Trachtenberg, Elliott]
+    title: Experimental Verification of a Fundamental Model for Multiwafer Low-Pressure Chemical Vapor Deposition of Polysilicon
+    venue: Journal of the Electrochemical Society 139(2), 524-532
+    year: 1992
+    identifier: null
+    access: paywalled
+    citation_checked: true
+    reactor: industrial hot-wall multiwafer furnace (SEMATECH)
+    planned_use: [validation]
+    note: 가장 중요한 검증 후보. 축·반경 방향 두께 분포 실측.
+
   badgwell_edgar_trachtenberg_aiche:
     kind: journal_article
     authors: [Badgwell, Edgar, Trachtenberg]
-    year: 1992
+    title: Modeling and Scale-up of Multiwafer LPCVD Reactors
     venue: AIChE Journal
+    year: 1992
     identifier: "doi:10.1002/aic.690380613"
     access: paywalled
-    citation_checked: false
+    citation_checked: true
+    reactor: two industrial-scale polysilicon reactors (SEMATECH 등)
     planned_use: [validation]
-    note: 다중 웨이퍼 LPCVD 실측. 가장 중요한 검증 후보. 원문 접근 경로 확인 필요.
+    note: 웨이퍼 안 온도 실측과 결합한 축·반경 두께 예측.
+
+  badgwell_ieee_tsm_1993:
+    kind: journal_article
+    authors: [Badgwell, Edgar, Trachtenberg, Yetter, Elliott, Anderson]
+    title: In Situ Measurement of Wafer Temperatures in a Low-Pressure Chemical Vapor Deposition Furnace
+    venue: IEEE Transactions on Semiconductor Manufacturing 6(1), 65-
+    year: 1993
+    identifier: null
+    access: paywalled
+    citation_checked: true
+    reactor: multiwafer LPCVD furnace, 150-wafer load
+    planned_use: [validation]
+    note: 계측 웨이퍼로 잰 축·반경 온도 분포. 열 모델 검증용.
+
+  badgwell_jes_wafer_temperature:
+    kind: journal_article
+    authors: [Badgwell, Trachtenberg, Edgar]
+    title: Modeling the Wafer Temperature Profile in a Multiwafer LPCVD Furnace
+    venue: Journal of the Electrochemical Society
+    year: null
+    identifier: "doi:10.1149/1.2054678"
+    access: paywalled
+    citation_checked: false
+    planned_use: [model_input]
 
   berkeley_erl_90_44:
-    kind: report
+    kind: thesis
     authors: [Lin]
-    year: 1990
+    title: "Modeling and Characterization of Semiconductor Manufacturing Equipment: An Application to LPCVD Reactors"
     publisher: UC Berkeley ERL
-    identifier: "ERL-90-44"
+    year: 1990
+    identifier: "UCB/ERL M90/44"
+    url: https://www2.eecs.berkeley.edu/Pubs/TechRpts/1990/ERL-90-44.pdf
     access: open
-    citation_checked: false
+    citation_checked: true
+    reactor: production LPCVD furnace, undoped polysilicon
     planned_use: [validation]
-    note: 24회 D-최적 실험계획 런.
+    note: 2단계 D-최적 실험계획 24회. 같은 내용 학술지판은 Lin & Spanos, IEEE Trans. Semicond. Manuf. 3(4) 216-229 (1990).
 
   berkeley_erl_90_122:
     kind: thesis
-    authors: []
-    year: 1990
+    authors: [Galewski]
+    title: Hot-Wall Silicon Epitaxy
     publisher: UC Berkeley ERL
-    identifier: "ERL-90-122"
+    year: 1990
+    identifier: "UCB/ERL M90/122"
+    url: https://www2.eecs.berkeley.edu/Pubs/TechRpts/1990/ERL-90-122.pdf
     access: open
-    citation_checked: false
-    planned_use: [validation]
+    citation_checked: true
+    reactor: modified commercial LPCVD furnace tube (epitaxy)
+    planned_use: [model_input]
+    note: 다결정이 아니라 에피택시 연구. 검증 데이터가 아니라 반응관 구조·열 거동 참고용으로 낮춤.
 
   sandia_sand89_2090:
     kind: report
     authors: [Breiland, Coltrin]
-    year: 1989
+    title: Si Deposition Rates in a Two-Dimensional CVD Reactor and Comparisons With Model Calculations
     publisher: Sandia National Laboratories
-    identifier: "SAND89-2090"
+    year: 1989
+    identifier: "SAND89-2090; OSTI 5370171"
+    url: https://www.osti.gov/biblio/5370171
     access: open
-    citation_checked: false
+    citation_checked: true
+    reactor: 2D-flow tubular CVD reactor, silane in helium (furnace 아님)
+    planned_use: [validation]
+    note: 표면 반응(sticking coefficient) 식 검증용. 퍼니스 검증용은 아님.
+
+  shimizu_ecs_203_2042:
+    kind: proceedings
+    authors: [Shimizu, Ogino, Sugiyama, Shimogaki]
+    title: Predictive Model Extraction from Commercial Scale Poly-Silicon LPCVD Reactor
+    venue: ECS Meeting Abstracts, 203rd meeting, abstract 2042
+    year: null
+    identifier: null
+    url: https://www.electrochem.org/dl/ma/203/pdfs/2042.pdf
+    access: open
+    citation_checked: true
+    reactor: commercial LPCVD reactor, gas fed from bottom, 6-inch wafers
+    planned_use: [validation]
+    note: 550 °C, 100 Pa, 웨이퍼 간격 4.1 mm 조건의 축 방향·웨이퍼 안 분포. 짧은 초록이라 수치가 그림에만 있을 수 있음.
+
+  shimizu_mrs_2002:
+    kind: proceedings
+    authors: [Shimizu, Ogino, Sugiyama, Koshi, Shimogaki]
+    title: Phenomenological and Elementary Reaction Analysis of Poly-crystalline Silicon CVD Process
+    venue: MRS Proceedings
+    year: 2002
+    identifier: null
+    access: paywalled
+    citation_checked: true
+    reactor: commercial LPCVD reactor, 6-inch wafers
+    planned_use: [validation]
+    note: 전구체 부착 확률을 실측에 맞춰 최적화했다고 씀. 그 확률을 그대로 가져오면 보정·검증이 겹치므로, 이 논문의 분포는 검증에만 쓴다.
+
+  houf_grcar_breiland_1993:
+    kind: journal_article
+    authors: [Houf, Grcar, Breiland]
+    title: A Model for Low Pressure Chemical Vapor Deposition in a Hot-Wall Tubular Reactor
+    venue: Materials Science and Engineering B 17, 163-171
+    year: 1993
+    identifier: "doi:10.1016/0921-5107(93)90100-2"
+    access: paywalled
+    citation_checked: true
+    reactor: commercial multiwafer reactor
     planned_use: [validation]
 
-  shimizu_6inch:
+  weerts_decroon_marin:
     kind: journal_article
-    authors: [Shimizu]
+    authors: [Weerts, de Croon, Marin]
+    title: "Low-Pressure Chemical Vapor Deposition of Polycrystalline Silicon: Analysis of Nonuniform Growth in an Industrial-Scale Reactor"
     year: null
     identifier: null
     access: unknown
     citation_checked: false
+    reactor: industrial-scale LPCVD reactor, 25 Pa, 900 K
     planned_use: [validation]
-    note: 6인치(150 mm) 웨이퍼 실측. 웨이퍼 크기 검증 기준.
 
   # ---------- 물성 ----------
   nist_janaf_sih4:
@@ -133,13 +249,26 @@ sources:
 
   ravindra_2001_emissivity:
     kind: journal_article
-    authors: [Ravindra]
+    authors: [Ravindra, Sopori, Gokce, Cheng, Shenoy, Jin, Abedrabbo, Chen, Zhang]
+    title: "Emissivity Measurements and Modeling of Silicon-Related Materials: An Overview"
+    venue: International Journal of Thermophysics 22(5), 1593-1611
     year: 2001
-    identifier: null
-    access: unknown
-    citation_checked: false
+    identifier: "doi:10.1023/A:1012869710173"
+    access: paywalled
+    citation_checked: true
     planned_use: [model_input]
-    note: 실리콘 방사율의 온도 의존성.
+
+  ravindra_1998_emissivity:
+    kind: journal_article
+    authors: [Ravindra, Abedrabbo, Chen, Tong, Nanda, Speranza]
+    title: Temperature-Dependent Emissivity of Silicon-Related Materials and Structures
+    venue: IEEE Transactions on Semiconductor Manufacturing 11(1), 30-39
+    year: 1998
+    identifier: "doi:10.1109/66.661282"
+    access: open
+    citation_checked: true
+    planned_use: [model_input]
+    note: 저자 공개본이 ResearchGate 에 있음. 300-2000 K, 1-20 µm 측정.
 
   # ---------- 하드웨어 ----------
   edwards_ih_datasheet:

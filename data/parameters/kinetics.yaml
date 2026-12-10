@@ -19,12 +19,14 @@ parameters:
     quantity: apparent_activation_energy
     value: 1.5
     unit: eV
-    source: liao_kamins_mrs
+    conditions:
+      temperature_degC: [600, 800]
+    source: liao_crowley_kamins_1989
     locator: null
     extraction: abstract
     checked: false
     use: model_input
-    note: 출처 문장이 "약 1.5 eV". 온도·압력 조건은 원문 확인 필요.
+    note: 초록 표현은 "약 1.5 eV". 냉벽 급속 열처리 장치(RTP)에서 잰 값이라 퍼니스 계산의 주 입력이 아니라 교차 확인용.
 
   - id: si_surface_site_density_chemkin
     quantity: surface_site_density
