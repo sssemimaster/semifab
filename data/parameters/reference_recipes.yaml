@@ -1,0 +1,45 @@
+# 대학 클린룸의 공개 레시피. 규모 확인 전용(scale_check)이다.
+# 장비·튜브 형상·측정 방법이 공개되지 않아 보정이나 검증에는 쓰지 않는다.
+
+parameters:
+  - id: mit_mtl_poly_deposition_rate
+    quantity: deposition_rate
+    value: 100
+    unit: angstrom/min
+    conditions:
+      temperature_degC: 625
+      pressure_mTorr: 200
+      sih4_flow_sccm: 150
+    source: mit_mtl_poly_recipe
+    locator: null
+    extraction: web_page
+    checked: false
+    use: scale_check
+
+  - id: mit_mtl_poly_nonuniformity
+    quantity: thickness_nonuniformity_upper_bound
+    value: 1
+    unit: percent
+    conditions:
+      temperature_degC: 625
+      pressure_mTorr: 200
+      sih4_flow_sccm: 150
+    source: mit_mtl_poly_recipe
+    locator: null
+    extraction: web_page
+    checked: false
+    use: scale_check
+    note: 페이지 표현은 "1% 미만". 계산 기준(웨이퍼 안/웨이퍼 간)은 확인 필요.
+
+  - id: gatech_poly_deposition_rate
+    quantity: deposition_rate
+    value: [6, 9]
+    unit: nm/min
+    conditions:
+      temperature_degC: [580, 620]
+      pressure_mTorr: [250, 350]
+    source: gatech_poly_recipe
+    locator: null
+    extraction: web_page
+    checked: false
+    use: scale_check

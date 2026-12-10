@@ -1,0 +1,182 @@
+# 출처 목록.
+# citation_checked: 서지 정보(저자, 제목, 권호)를 원문으로 대조했는가. 0단계 첫 정리라 모두 false.
+# planned_use: 아직 값을 뽑지 않았지만 쓸 예정인 용도.
+# identifier: DOI, 보고서 번호 등 확인된 식별자만 적는다. 모르는 것은 null 로 둔다.
+
+sources:
+  # ---------- 반응 속도 ----------
+  jensen_graves_1983:
+    kind: journal_article
+    authors: [Jensen, Graves]
+    year: 1983
+    identifier: null
+    access: unknown
+    citation_checked: false
+    planned_use: [model_input, validation]
+    note: 다중 웨이퍼 LPCVD 반응기 모델링의 기본 논문. 횡형 튜브 실측 포함 여부 확인 필요.
+
+  gieske_1977:
+    kind: report
+    authors: [Gieske]
+    year: 1977
+    publisher: Lawrence Berkeley Laboratory
+    identifier: null
+    access: open
+    citation_checked: false
+    note: SiH4 분해 1차 반응, 600–700 °C 활성화 에너지.
+
+  twente_osti_6154972:
+    kind: report
+    authors: []
+    year: null
+    publisher: University of Twente (OSTI 수록)
+    identifier: "OSTI 6154972"
+    access: open
+    citation_checked: false
+    planned_use: [model_input]
+    note: H2 흡착 억제를 넣은 Langmuir–Hinshelwood 속도식 형태. 수치 파라미터는 아직 뽑지 않음.
+
+  liao_kamins_mrs:
+    kind: proceedings
+    authors: [Liao, Kamins]
+    year: null
+    publisher: MRS Proceedings
+    identifier: null
+    access: unknown
+    citation_checked: false
+    note: 다결정 실리콘 증착 겉보기 활성화 에너지 약 1.5 eV.
+
+  sandia_sand94_0033:
+    kind: report
+    authors: [Creighton, Coltrin]
+    year: 1994
+    publisher: Sandia National Laboratories
+    identifier: "SAND94-0033"
+    access: open
+    citation_checked: false
+    planned_use: [model_input]
+    note: 실리콘 CVD 화학 정리. 표면 반응 파라미터 후보.
+
+  chemkin_surface_example:
+    kind: software_documentation
+    authors: []
+    year: null
+    publisher: Ansys Chemkin
+    identifier: null
+    access: open
+    citation_checked: false
+    note: 실리콘 CVD 표면 반응 예제 입력. 측정값이 아니라 예제 설정값이다.
+
+  # ---------- 실측 (검증 후보) ----------
+  badgwell_edgar_trachtenberg_aiche:
+    kind: journal_article
+    authors: [Badgwell, Edgar, Trachtenberg]
+    year: 1992
+    venue: AIChE Journal
+    identifier: "doi:10.1002/aic.690380613"
+    access: paywalled
+    citation_checked: false
+    planned_use: [validation]
+    note: 다중 웨이퍼 LPCVD 실측. 가장 중요한 검증 후보. 원문 접근 경로 확인 필요.
+
+  berkeley_erl_90_44:
+    kind: report
+    authors: [Lin]
+    year: 1990
+    publisher: UC Berkeley ERL
+    identifier: "ERL-90-44"
+    access: open
+    citation_checked: false
+    planned_use: [validation]
+    note: 24회 D-최적 실험계획 런.
+
+  berkeley_erl_90_122:
+    kind: thesis
+    authors: []
+    year: 1990
+    publisher: UC Berkeley ERL
+    identifier: "ERL-90-122"
+    access: open
+    citation_checked: false
+    planned_use: [validation]
+
+  sandia_sand89_2090:
+    kind: report
+    authors: [Breiland, Coltrin]
+    year: 1989
+    publisher: Sandia National Laboratories
+    identifier: "SAND89-2090"
+    access: open
+    citation_checked: false
+    planned_use: [validation]
+
+  shimizu_6inch:
+    kind: journal_article
+    authors: [Shimizu]
+    year: null
+    identifier: null
+    access: unknown
+    citation_checked: false
+    planned_use: [validation]
+    note: 6인치(150 mm) 웨이퍼 실측. 웨이퍼 크기 검증 기준.
+
+  # ---------- 물성 ----------
+  nist_janaf_sih4:
+    kind: database
+    authors: []
+    year: null
+    publisher: NIST-JANAF Thermochemical Tables
+    identifier: "H-093"
+    access: open
+    citation_checked: false
+    planned_use: [model_input]
+
+  ravindra_2001_emissivity:
+    kind: journal_article
+    authors: [Ravindra]
+    year: 2001
+    identifier: null
+    access: unknown
+    citation_checked: false
+    planned_use: [model_input]
+    note: 실리콘 방사율의 온도 의존성.
+
+  # ---------- 하드웨어 ----------
+  edwards_ih_datasheet:
+    kind: datasheet
+    authors: []
+    year: null
+    publisher: Edwards
+    identifier: null
+    access: open
+    citation_checked: false
+    note: iH 시리즈 건식 펌프.
+
+  brooks_gf100_datasheet:
+    kind: datasheet
+    authors: []
+    year: null
+    publisher: Brooks Instrument
+    identifier: null
+    access: open
+    citation_checked: false
+    note: GF100 질량 유량 제어기(MFC).
+
+  # ---------- 대학 클린룸 레시피 (규모 확인 전용) ----------
+  mit_mtl_poly_recipe:
+    kind: web_page
+    authors: []
+    year: null
+    publisher: MIT Microsystems Technology Laboratories
+    identifier: null
+    access: open
+    citation_checked: false
+
+  gatech_poly_recipe:
+    kind: web_page
+    authors: []
+    year: null
+    publisher: Georgia Tech
+    identifier: null
+    access: open
+    citation_checked: false
