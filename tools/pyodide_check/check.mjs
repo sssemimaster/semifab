@@ -12,7 +12,8 @@ import { writeFileSync } from "node:fs";
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const results = {};
 const log = (k, ok, detail) => {
-  results[k] = { ok, detail: String(detail).slice(0, 400) };
+  // Python 오류는 마지막 줄에 원인이 있으므로 끝부분을 남긴다.
+  results[k] = { ok, detail: String(detail).trim().slice(-600) };
   console.log(`${ok ? "OK  " : "FAIL"} ${k}: ${results[k].detail}`);
 };
 
@@ -63,7 +64,8 @@ for (const [name, mod] of [["chaospy", "chaospy"], ["SALib", "SALib"], ["cantera
 import micropip
 await micropip.install("${name}")
 import ${mod}
-f"설치·import 성공, 버전 {${mod}.__version__}"
+from importlib.metadata import version
+f"설치·import 성공, 버전 {version("${name}")}"
 `
   );
 }
