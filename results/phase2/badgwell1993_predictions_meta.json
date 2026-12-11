@@ -1,0 +1,46 @@
+{
+ "generated_from_commit": "dc6ff86d5c916cb08ac7b881779cf0717b287d10",
+ "working_tree_dirty_src_or_data": false,
+ "n_samples": 64,
+ "seed": 20261212,
+ "model": "semifab.reactor_multi.simulate_multi (축 방향 온도 + 옆 주입), gas_kinetics.weerts_full() (gas4 판독 0)",
+ "grid_nominal": [
+  150,
+  16
+ ],
+ "grid_samples": [
+  30,
+  8
+ ],
+ "grid_note": "표본 격자는 계산 시간 때문에 사전 등록 2.4 의 75×8 대신 30×8 로 낮췄다 (등록 문서 7절 참조)",
+ "interior_grid_diff_max_wafers_6_145": 0.03996523361612292,
+ "edge_grid_diff_max_wafers_1_5_and_146_150": 0.4775178943325038,
+ "band": "2.5–97.5 백분위, 공칭값을 포함하도록 넓힘",
+ "sensitivity_mean_growth_rel": {
+  "temperature_shift": [
+   -0.154252484148091,
+   0.1739840372281749
+  ],
+  "upstream_consumption": [
+   -0.019270091880797313,
+   0.0
+  ],
+  "diffusivity": [
+   -8.447255465582337e-05,
+   0.0004847901778195496
+  ],
+  "wall_radius_tube_instead_of_liner": [
+   0.0006841462533373477
+  ],
+  "all_inputs_95_band_of_mean": [
+   -0.13337060867614203,
+   0.14804007330307312
+  ]
+ },
+ "temperature_nominal_K_min_max": [
+  843.461111111111,
+  870.8833333333333
+ ],
+ "numpy": "2.5.3",
+ "python": "3.13.18"
+}

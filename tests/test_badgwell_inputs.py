@@ -41,3 +41,29 @@ def test_prediction_code_does_not_read_growth_measurements():
                  ROOT / "tools" / "phase2_predict_badgwell1993.py"):
         text = path.read_text(encoding="utf-8")
         assert "fig12" not in text and "fig13" not in text, path.name
+
+
+# ------------------------------------------------------------ 고정 예측 (성장 속도 실측은 읽지 않음)
+import csv
+
+PRED = ROOT / "results" / "phase2" / "badgwell1993_predictions.csv"
+COARSE = ROOT / "results" / "phase2" / "badgwell1993_nominal_coarse.csv"
+
+
+def test_prediction_file_shape_and_band():
+    rows = list(csv.DictReader(open(PRED)))
+    assert [int(r["wafer"]) for r in rows] == list(range(1, 151))
+    nom = np.array([float(r["growth_nominal_nm_s"]) for r in rows])
+    lo = np.array([float(r["growth_lo95_nm_s"]) for r in rows])
+    hi = np.array([float(r["growth_hi95_nm_s"]) for r in rows])
+    assert np.all(lo <= nom) and np.all(nom <= hi) and np.all(lo > 0)
+    mid = slice(30, 120)
+    assert np.all((hi[mid] - lo[mid]) / nom[mid] > 0.1)  # 온도 불확도 ±6.5 K ≈ ±15 %
+
+
+def test_frozen_coarse_nominal_reproduces():
+    from semifab import uq_badgwell
+
+    frozen = np.array([float(r["growth_nominal_nm_s_grid30x8"]) for r in csv.DictReader(open(COARSE))])
+    res = uq_badgwell.run_case(grid=(30, 8))
+    assert np.allclose(res.wafer_growth_m_s * 1e9, frozen, rtol=1e-9, atol=0)

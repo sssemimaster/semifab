@@ -40,7 +40,7 @@
 | 5 | 3D 장비 장면 | |
 
 마감일은 두지 않고, 단계마다 통과 기준을 넘어야 다음으로 갑니다.
-현재 단계는 **2단계(준비)**입니다. 1단계는 2026-12-12 통과 기준을 모두 넘어 마감했습니다([docs/phase1.md](docs/phase1.md) 5절). 2단계 판정 절차는 실측을 열기 전에 [docs/phase2_preregistration.md](docs/phase2_preregistration.md)에 고정했고, Weerts TEMPRESS 첫 판정은 **실패**했습니다(같은 문서 3절). 0단계 기록은 [docs/phase0.md](docs/phase0.md)에 있습니다.
+현재 단계는 **2단계(준비)**입니다. 1단계는 2026-12-12 통과 기준을 모두 넘어 마감했습니다([docs/phase1.md](docs/phase1.md) 5절). 2단계 판정 절차는 실측을 열기 전에 [docs/phase2_preregistration.md](docs/phase2_preregistration.md)에 고정했고, Weerts TEMPRESS 첫 판정은 **실패**했습니다(같은 문서 3절). 두 번째 검증 데이터(Badgwell 1993 산업 퍼니스)는 [판정 절차](docs/phase2_preregistration_badgwell1993.md)와 예측을 실측 비교 전에 고정했습니다. 850 K 불일치 조사는 [docs/phase2_investigation_weerts1996.md](docs/phase2_investigation_weerts1996.md)입니다. 0단계 기록은 [docs/phase0.md](docs/phase0.md)에 있습니다.
 
 ## 개발 환경
 
