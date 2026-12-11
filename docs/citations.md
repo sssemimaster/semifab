@@ -4,8 +4,8 @@
 
 어느 출처에서 어떤 값을 가져왔고, 원문 어디에 있으며, 어디에 쓰는지 정리한 표입니다.
 
-- 출처 118개 중 값을 가져온 출처 65개
-- 파라미터 375개, 실측 표 37개 (원문 대조 완료 322개)
+- 출처 121개 중 값을 가져온 출처 67개
+- 파라미터 381개, 실측 표 37개 (원문 대조 완료 324개)
 - 2차 인용 74개 (다른 문헌이 인용한 값을 가져온 것. 원 출처를 따로 적음)
 
 쓰임새: `model_input` 엔진 입력, `validation` 검증, `scale_check` 규모 확인, `spec` 장치 사양, `literature_fit` 문헌 맞춤값(비교용), `reference` 참고(수치 없음)
@@ -582,6 +582,19 @@ McBride, Gordon, Reno (1993). Coefficients for Calculating Thermodynamic and Tra
 |---|---|---|---|---|---|---|
 | `mks_mfc_gas_correction` | 실측 표 (9행) | gas_code, cp, density_0C, correction_factor | 열별 | 엔진 입력 | MKS 'Gas Correction Factors for Thermal-based Mass Flow Controllers' 표 (Univ. Arizona 클린룸 사본 PDF) | 아니오 |
 
+### `mks_mass_flow_technote`
+
+저자 미상 (연도 미상). Mass Flow Technology. MKS Instruments.
+
+- 접근: 무료
+- 받는 방법: 무료 웹 페이지
+- 주소: https://www.mks.com/mass-flow-technology-technote
+
+| id | 종류 | 값 | 단위 | 쓰임새 | 원문 위치 | 원문 대조 |
+|---|---|---|---|---|---|---|
+| `stp_reference_mks_pressure` | standard_flow_reference_pressure | 100000 | Pa | 장치 사양 | Mass Flow Technology 본문 STP 정의 (0.9869 atm, 100 kPa) | 아니오 |
+| `stp_reference_mks_temperature` | standard_flow_reference_temperature | 273.15 | K | 장치 사양 | Mass Flow Technology 본문 STP 정의 | 아니오 |
+
 ### `momentive_quartz_properties`
 
 저자 미상 (연도 미상). Quartz Properties (fused quartz typical properties). Momentive Technologies.
@@ -647,6 +660,19 @@ Chase (1998). NIST-JANAF Thermochemical Tables, Silane (SiH4) ideal gas, table H
 | id | 종류 | 값 | 단위 | 쓰임새 | 원문 위치 | 원문 대조 |
 |---|---|---|---|---|---|---|
 | `sih4_janaf_h093` | 실측 표 (13행) | temperature, cp, S, H_minus_H298 | 열별 | 규모 확인 | janaf.nist.gov/tables/H-093.txt | 아니오 |
+
+### `nist_slowflows_page`
+
+저자 미상 (연도 미상). Gas Flow Standard for Calibrating and Modeling Meters Used to Measure Semiconductor Process Gases - SlowFlowS. NIST Fluid Metrology Group.
+
+- 접근: 무료
+- 받는 방법: 무료 웹 페이지
+- 주소: https://www.nist.gov/node/1818941
+
+| id | 종류 | 값 | 단위 | 쓰임새 | 원문 위치 | 원문 대조 |
+|---|---|---|---|---|---|---|
+| `sccm_reference_nist_slowflows` | standard_flow_reference_temperature | 274.15 | K | 장치 사양 | SlowFlowS 페이지 본문 'sccm (standard cm3/min at 274.15 K and 101.325 kPa)' | 아니오 |
+| `sccm_reference_nist_slowflows_pressure` | standard_flow_reference_pressure | 101325 | Pa | 장치 사양 | SlowFlowS 페이지 본문 | 아니오 |
 
 ### `park_choi_cho_ksme_2000`
 
@@ -1099,6 +1125,8 @@ Weerts (1995). Low pressure CVD of polycrystalline silicon: reaction kinetics an
 | `weerts1995_6step_range_temperature` | fit_range_temperature | 863–963 | K | 장치 사양 | Weerts 1995 박사논문 표 4.3 (p.106, PDF p107) | 예 |
 | `weerts1995_6step_z` | surface_coordination_number | 4 | 1 | 엔진 입력 | Weerts 1995 박사논문 4.3.3절 식 (4.13) 아래, p.109–110 | 예 |
 | `weerts1995_apparent_Ea` | apparent_activation_energy | 155.5 | kJ/mol | 문헌 맞춤값(비교용) | Weerts 1995 박사논문 요약 p.4 | 예 |
+| `weerts1995_boat_tube_area_ratio` | boat_to_tube_area_ratio | 0.1 | 1 | 엔진 입력 | 표 6.1, p.180 | 예 |
+| `weerts1995_eq69_constant` | inlet_velocity_conversion_constant | 5.66e-06 | m^3*Pa/(K*s*sccm) | 엔진 입력 | 6.3.1.2 식 (6.9), p.187 (쪽 이미지에서 판독) | 예 |
 | `weerts1995_gas1_A` | arrhenius_prefactor | 1.28e+10 | 1/s | 엔진 입력 | Weerts 1995 박사논문 표 6.3 (p.198, PDF p199) | 예 |
 | `weerts1995_gas1_A_ci95` | arrhenius_prefactor_uncertainty | 3e+08 | 1/s | 엔진 입력 | Weerts 1995 박사논문 표 5.6 (p.145, PDF p146) | 예 |
 | `weerts1995_gas1_Ea` | activation_energy | 215.8 | kJ/mol | 엔진 입력 | Weerts 1995 박사논문 표 6.3 (p.198, PDF p199) | 예 |
@@ -1188,6 +1216,7 @@ Wray, Connolly (1959). Thermal Conductivity of Clear Fused Silica at High Temper
 | `roenigk_jensen_1985` | Roenigk, Jensen (1985). Analysis of Multicomponent LPCVD Processes. Journal of the Electrochemical Society 132(2), 448-454. `doi:10.1149/1.2113863` — 서지 미확인 | 유료 | IOPscience(ECS) 유료. 건국대 도서관 → 전자저널에서 'Journal of the Electrochemical Society' 제공 연도에 출판 연도가 들어가는지 확인. 없으면 RISS 해외학술논문 → 원문복사 신청 또는 도서관 상호대차 | 엔진 입력 |
 | `sachs_prueger_guerrieri_1992` | Sachs, Prueger, Guerrieri (1992). An Equipment Model for Polysilicon LPCVD. IEEE Transactions on Semiconductor Manufacturing 5(1), 3-13. | 유료 | IEEE Xplore (건국대 IEL 구독으로 Badgwell 1993 과 같은 경로). 제목으로 검색 | 검증 |
 | `sandia_sand94_0033` | Creighton, Coltrin (1994). Heterogeneous Reaction Mechanisms and Kinetics Relevant to the CVD of Semiconductor Materials. Sandia National Laboratories. `SAND94-0033; OSTI 10146724` | 무료 | 무료: OSTI (받아서 원문 대조 완료) | 참고(수치 없음) |
+| `semi_e12` | 저자 미상 (연도 미상). SEMI E12 - Guide for Standardized Pressure, Temperature, Density, and Flow Units Used in Mass Flow Meters and Mass Flow Controllers. SEMI. `SEMI E12-0421` — 서지 미확인 | 유료 | 유료 표준 (SEMI 스토어). 원문 커밋 금지 | 장치 사양 |
 | `shimizu_mrs_2002` | Shimizu, Ogino, Sugiyama, Koshi, Shimogaki (2002). Phenomenological and Elementary Reaction Analysis of Poly-crystalline Silicon CVD Process. MRS Proceedings. | 유료 | Cambridge Core MRS Online Proceedings 유료 → 원문복사가 현실적 | 검증 |
 | `sik_jap_1998` | Šik, Hora, Humlíček (1998). Optical functions of silicon at high temperatures. J. Appl. Phys. 84, 6291-6298. `doi:10.1063/1.368951` | 유료 | 값은 refractiveindex.info 데이터베이스에서 무료 | — |
 | `snu_1996_sih4_decomposition` | 저자 미상 (1996). Si 및 BST 박막 제조를 위한 화학 증착 공정에서 반응물의 분해 특성에 관한 연구. 서울대학교 대학원 (박사, 지도교수 문상흡). `hdl:10371/59490` — 서지 미확인 | 확인 필요 | RISS 학위논문에서 제목 검색 → '원문보기' | 엔진 입력 |

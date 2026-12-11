@@ -18,6 +18,7 @@ ALLOWED_UNITS = {
     "g/mol",
     "atm*cm^2/(s*K^s)",
     "K^2",
+    "m^3*Pa/(K*s*sccm)",
     "1e-6 P",
     "1e-6 cal/(cm*s*K)",
     "1/cm",

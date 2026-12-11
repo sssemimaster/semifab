@@ -89,8 +89,46 @@ def rate_constants(T: float, prm: SixStepParams) -> tuple[float, float, float]:
     return float(k1), float(k5), float(kh)
 
 
-def vacant_fraction(T: float, c_sih4: float, c_h2: float, prm: SixStepParams) -> float:
-    """빈자리 비율 θ = L*/L_t. 식 (4.7), (4.10)."""
+def vacant_fraction(T: float, c_sih4, c_h2, prm: SixStepParams):
+    """빈자리 비율 θ = L*/L_t. 식 (4.7), (4.10). 배열 입력 가능.
+
+    f(θ) = 2 k1 C_S θ² − k5 (1 − θ) + k5 K_H C_H2 θ²/(1 − θ) 는 (0, 1) 에서 단조 증가이고 f(0) = −k5 < 0.
+    괄호 구간을 유지하는 뉴턴법(구간 밖으로 나가면 이분)으로 θ 의 절대 오차 1e-15 까지 푼다.
+    """
+    k1, k5, kh = rate_constants(T, prm)
+    cs = np.asarray(c_sih4, dtype=float)
+    ch = np.asarray(c_h2, dtype=float)
+    cs, ch = np.broadcast_arrays(cs, ch)
+    if np.any(cs < 0) or np.any(ch < 0):
+        raise ValueError("농도는 0 이상이어야 합니다")
+    a = 2.0 * k1 * cs
+    b = k5 * kh * ch
+    lo = np.zeros(cs.shape)
+    hi = np.ones(cs.shape)
+    # H2 가 없으면 θ → 1 근처 근이 있을 수 있으므로 (1 − θ) 를 직접 다루지 않고 구간 [0, 1] 에서 시작
+    th = np.full(cs.shape, 0.5)
+    for _ in range(200):
+        one_m = 1.0 - th
+        f = a * th**2 - k5 * one_m + b * th**2 / one_m
+        df = 2.0 * a * th + k5 + b * (2.0 * th * one_m + th**2) / one_m**2
+        lo = np.where(f < 0, th, lo)
+        hi = np.where(f >= 0, th, hi)
+        step = th - f / df
+        bad = (step <= lo) | (step >= hi) | ~np.isfinite(step)
+        new = np.where(bad, 0.5 * (lo + hi), step)
+        if np.all(np.abs(new - th) <= 1e-15):
+            th = new
+            break
+        th = new
+    else:
+        raise RuntimeError("θ 반복이 수렴하지 않았습니다")
+    # a = b = 0 (기체 없음) 이면 f = −k5(1−θ) 라 θ → 1
+    th = np.where((a == 0) & (b == 0), 1.0, th)
+    return float(th) if th.ndim == 0 else th
+
+
+def vacant_fraction_brentq(T: float, c_sih4: float, c_h2: float, prm: SixStepParams) -> float:
+    """검증용 스칼라 기준 구현 (scipy brentq)."""
     k1, k5, kh = rate_constants(T, prm)
     a = 2.0 * k1 * c_sih4
     b = k5 * kh * c_h2
@@ -99,20 +137,19 @@ def vacant_fraction(T: float, c_sih4: float, c_h2: float, prm: SixStepParams) ->
         return a * th**2 - k5 * (1.0 - th) + b * th**2 / (1.0 - th)
 
     hi = 1.0 - 1e-15
-    if f(hi) <= 0.0:  # H2 가 없고 SiH4 도 없으면 빈자리 1
+    if f(hi) <= 0.0:
         return 1.0
-    return float(brentq(f, 0.0, hi, xtol=1e-15, rtol=1e-14))
+    return float(brentq(f, 0.0, hi, xtol=1e-15, rtol=1e-15))
 
 
 def sih4_consumption_rate(T: float, c_sih4, c_h2, prm: SixStepParams | None = None):
     """표면 SiH4 소모 속도 [mol/(m² s)] = k1 C_SiH4 θ² L_t. 배열 입력 가능."""
     prm = prm or weerts_six_step()
     k1, _, _ = rate_constants(T, prm)
-    cs = np.atleast_1d(np.asarray(c_sih4, dtype=float))
-    ch = np.broadcast_to(np.asarray(c_h2, dtype=float), cs.shape)
-    th = np.array([vacant_fraction(T, a, b, prm) for a, b in zip(cs, ch)])
-    out = k1 * cs * th**2 * prm.site_density
-    return out if np.ndim(c_sih4) else float(out[0])
+    cs = np.asarray(c_sih4, dtype=float)
+    th = vacant_fraction(T, cs, c_h2, prm)
+    out = k1 * cs * np.asarray(th) ** 2 * prm.site_density
+    return float(out) if np.ndim(out) == 0 else out
 
 
 def in_fit_range(T: float, p_total_Pa: float) -> bool:
@@ -151,7 +188,9 @@ def growth_rate(
     return Tagged(float(g), "m/s", tag, ci95=ci, sources=(SOURCE,), note=note)
 
 
-def _sample_growth(T, c_s, c_h, prm: SixStepParams, n: int, seed: int) -> np.ndarray:
+def sample_six_step(n: int, seed: int = 0) -> list[SixStepParams]:
+    """표 4.4 구간에서 매개변수 표본 (상관 처리는 모듈 설명 참고)."""
+    prm = weerts_six_step()
     p = _params()
     half = {k: float(p[f"weerts1995_6step_{k}_ci95"].value) for k in ("dS1", "dS5", "dH5", "dSH", "dHH")}
     tm = float(p["weerts1995_6step_Tm"].value)
@@ -160,11 +199,11 @@ def _sample_growth(T, c_s, c_h, prm: SixStepParams, n: int, seed: int) -> np.nda
     def resid(s_half, h_half_kj):
         return np.sqrt(max(s_half**2 - (h_half_kj * 1e3 / tm) ** 2, 0.0)) / 1.96
 
-    out = np.empty(n)
-    for i in range(n):
+    out = []
+    for _ in range(n):
         d_h5 = rng.normal(0, half["dH5"] * 1e3 / 1.96)
         d_hh = rng.normal(0, half["dHH"] * 1e3 / 1.96)
-        q = SixStepParams(
+        out.append(SixStepParams(
             dS1=prm.dS1 + rng.normal(0, half["dS1"] / 1.96),
             dH1=prm.dH1,  # 원문에서 0 으로 고정
             dS5=prm.dS5 + d_h5 / tm + rng.normal(0, resid(half["dS5"], half["dH5"])),
@@ -172,17 +211,21 @@ def _sample_growth(T, c_s, c_h, prm: SixStepParams, n: int, seed: int) -> np.nda
             dSH=prm.dSH + d_hh / tm + rng.normal(0, resid(half["dSH"], half["dHH"])),
             dHH=prm.dHH + d_hh,
             site_density=prm.site_density, z=prm.z, m_si=prm.m_si, rho_si=prm.rho_si,
-        )
-        out[i] = sih4_consumption_rate(T, c_s, c_h, q) * q.m_si / q.rho_si
+        ))
     return out
 
 
-def interwafer_rate_function(T: float, p_total_Pa: float, inert_fraction: float = 0.0):
+def _sample_growth(T, c_s, c_h, prm: SixStepParams, n: int, seed: int) -> np.ndarray:
+    return np.array([sih4_consumption_rate(T, c_s, c_h, q) * q.m_si / q.rho_si for q in sample_six_step(n, seed)])
+
+
+def interwafer_rate_function(T: float, p_total_Pa: float, inert_fraction: float = 0.0,
+                              prm: SixStepParams | None = None):
     """웨이퍼 사이 모듈(semifab.interwafer)에 넣을 R_s(y) [mol/(m² s)].
 
     기체가 SiH4(몰분율 y), H2, 불활성(고정 몰분율) 셋이라고 보고 y_H2 = 1 - inert - y.
     """
-    prm = weerts_six_step()
+    prm = prm or weerts_six_step()
     c_tot = p_total_Pa / (R_GAS * T)
 
     def rate(y):
