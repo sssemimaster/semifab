@@ -68,3 +68,197 @@ parameters:
     checked: true
     use: model_input
     note: 보트 표면적 / 튜브 표면적 α. 식 (6.6) 에서 벽 반응 면적에 (1 + α) 로 들어간다.
+
+  # ---------------------------------------------------------------- Weerts 1995 6.6절 산업용 200 mm 반응기 기준 사례 (표 6.5)
+  # 조건(spec)과 원저자 1차원 모델 계산 결과(literature_fit). 결과는 비교용이며 엔진 입력이나 보정에 쓰지 않는다.
+  - id: weerts1995_case65_wafer_section_length
+    quantity: wafer_section_length
+    value: 0.75
+    unit: m
+    source: weerts_thesis_1995
+    locator: "표 6.5, p.204"
+    extraction: full_text
+    checked: true
+    use: spec
+    note: 우리 TubeGeometry 는 (웨이퍼 수 − 1) × 간격 = 0.7495 m 로 둔다. 원문 표면/부피 비 168.8 1/m 은 L = 0.75 m, 보트 없음(α = 0)으로 정확히 맞는다(테스트).
+
+  - id: weerts1995_case65_tube_radius
+    quantity: tube_radius
+    value: 0.16
+    unit: m
+    source: weerts_thesis_1995
+    locator: "표 6.5, p.204"
+    extraction: full_text
+    checked: true
+    use: spec
+
+  - id: weerts1995_case65_wafer_radius
+    quantity: wafer_radius
+    value: 0.10
+    unit: m
+    source: weerts_thesis_1995
+    locator: "표 6.5, p.204"
+    extraction: full_text
+    checked: true
+    use: spec
+
+  - id: weerts1995_case65_wafer_spacing
+    quantity: wafer_spacing
+    value: 0.00503
+    unit: m
+    source: weerts_thesis_1995
+    locator: "표 6.5, p.204"
+    extraction: full_text
+    checked: true
+    use: spec
+
+  - id: weerts1995_case65_surface_to_volume
+    quantity: surface_to_volume_ratio
+    value: 168.8
+    unit: 1/m
+    source: weerts_thesis_1995
+    locator: "표 6.5 와 각주, p.204"
+    extraction: full_text
+    checked: true
+    use: spec
+    note: 웨이퍼 구간 값(원문 각주).
+
+  - id: weerts1995_case65_n_wafers
+    quantity: wafer_count
+    value: 150
+    unit: "1"
+    source: weerts_thesis_1995
+    locator: "표 6.5, p.204"
+    extraction: full_text
+    checked: true
+    use: spec
+
+  - id: weerts1995_case65_pressure
+    quantity: pressure
+    value: 25
+    unit: Pa
+    source: weerts_thesis_1995
+    locator: "표 6.5, p.204"
+    extraction: full_text
+    checked: true
+    use: spec
+
+  - id: weerts1995_case65_temperature
+    quantity: temperature
+    value: 900
+    unit: K
+    source: weerts_thesis_1995
+    locator: "표 6.5, p.204"
+    extraction: full_text
+    checked: true
+    use: spec
+
+  - id: weerts1995_case65_sih4_flow
+    quantity: sih4_flow
+    value: 400
+    unit: sccm
+    source: weerts_thesis_1995
+    locator: "표 6.5, p.204"
+    extraction: full_text
+    checked: true
+    use: spec
+    note: 원문 단위 Nml/min. 기준 조건은 식 (6.9) 상수와 같은 것으로 본다(FlowReference.weerts_eq69).
+
+  - id: weerts1995_case65_growth_first_wafer
+    quantity: growth_rate
+    value: 0.20
+    unit: nm/s
+    source: weerts_thesis_1995
+    locator: "6.6절 본문, p.205 (그림 6.13 설명)"
+    extraction: full_text
+    checked: true
+    use: literature_fit
+    note: 원문 2.0e-10 m/s (유효 숫자 2개). 반경 평균, 첫 웨이퍼. 원저자 1차원 모델 계산값.
+
+  - id: weerts1995_case65_growth_last_wafer
+    quantity: growth_rate
+    value: 0.14
+    unit: nm/s
+    source: weerts_thesis_1995
+    locator: "6.6절 본문, p.205"
+    extraction: full_text
+    checked: true
+    use: literature_fit
+    note: 원문 1.4e-10 m/s (유효 숫자 2개). 반경 평균, 마지막 웨이퍼.
+
+  - id: weerts1995_case65_sih4_conversion_entrance
+    quantity: sih4_conversion
+    value: 47.8
+    unit: percent
+    source: weerts_thesis_1995
+    locator: "6.6절 본문, p.205"
+    extraction: full_text
+    checked: true
+    use: literature_fit
+    note: 웨이퍼 구간 입구. 정의는 아래 표 6.4 자료의 주석 참고(1 − y_SiH4 와 맞는다).
+
+  - id: weerts1995_case65_sih4_conversion_exit
+    quantity: sih4_conversion
+    value: 66.3
+    unit: percent
+    source: weerts_thesis_1995
+    locator: "6.6절 본문, p.205"
+    extraction: full_text
+    checked: true
+    use: literature_fit
+    note: 웨이퍼 구간 출구.
+
+  - id: weerts1995_case65_intermediate_growth_fraction
+    quantity: growth_fraction_from_gas_intermediates
+    value: 3
+    unit: percent
+    source: weerts_thesis_1995
+    locator: "6.6절 본문, p.205"
+    extraction: full_text
+    checked: true
+    use: literature_fit
+    note: 원문 "roughly 3%", 웨이퍼 구간 전체에서 거의 일정. 주로 SiH2 와 Si2H6 기여. 반올림 표현이라 비교는 2–4 % 로 한다.
+
+  - id: weerts1995_case65_isomer_growth_fraction_max
+    quantity: growth_fraction_from_si2h4_isomers
+    value: 1
+    unit: percent
+    source: weerts_thesis_1995
+    locator: "6.6절 본문, p.205"
+    extraction: full_text
+    checked: true
+    use: literature_fit
+    note: 원문 "typically less than 1%" — 상한으로만 쓴다. 문맥상 기체 중간체에 의한 성장 가운데 비율로도 읽힐 수 있어 어느 쪽인지 확정하지 않았다.
+
+  - id: weerts1995_case65_edge_nonuniformity_entrance
+    quantity: wafer_edge_nonuniformity
+    value: 7.5
+    unit: percent
+    source: weerts_thesis_1995
+    locator: "6.6절 본문, p.206 (식 6.43, 그림 6.14)"
+    extraction: full_text
+    checked: true
+    use: literature_fit
+    note: (R(Rw) − R(0)) / R(0). 웨이퍼 구간을 따라 7.5 → 5.7 % 로 조금 줄어든다고 적혀 있다.
+
+  - id: weerts1995_case65_edge_nonuniformity_exit
+    quantity: wafer_edge_nonuniformity
+    value: 5.7
+    unit: percent
+    source: weerts_thesis_1995
+    locator: "6.6절 본문, p.206"
+    extraction: full_text
+    checked: true
+    use: literature_fit
+    note: 페이지 이미지(PDF p.207)에서 "from 7.5 to 5.7%" 확인 (OCR 글자는 깨져 있었다).
+
+  - id: weerts1995_case65_edge_nonuniformity_at_535
+    quantity: wafer_edge_nonuniformity
+    value: 6.3
+    unit: percent
+    source: weerts_thesis_1995
+    locator: "6.6절 본문, p.205–206 (그림 6.14)"
+    extraction: full_text
+    checked: true
+    use: literature_fit
+    note: SiH4 전환율 53.5 % 인 웨이퍼 사이 공간의 가장자리 값(그 반경 분포의 최대).

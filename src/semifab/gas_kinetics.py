@@ -230,9 +230,11 @@ class SurfaceRates:
         return self.si_growth * prm.m_si / prm.rho_si
 
 
-def surface_rates(T: float, C, prm: FullParams) -> SurfaceRates:
+def surface_rates(T: float, C, prm: FullParams, theta=None) -> SurfaceRates:
+    """theta 를 주면 그 값을 쓴다(반응기 뉴턴 반복에서 음수로 잠깐 넘어간 농도에도 식을 매끄럽게 이어 쓰려는 용도).
+    속도는 θ 가 정해지면 각 농도에 1차라서 이렇게 해도 수렴한 해(농도 ≥ 0)에서는 원래 식과 같다."""
     C = np.asarray(C, dtype=float)
-    th = vacant_fraction(T, C, prm)
+    th = vacant_fraction(T, C, prm) if theta is None else np.asarray(theta, dtype=float)
     Lt = prm.site_density
     s4, s2, s26, s31, s22, h2 = C
     ra = prm.k5 * s4 * th**2 * Lt

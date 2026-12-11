@@ -4,8 +4,8 @@
 
 어느 출처에서 어떤 값을 가져왔고, 원문 어디에 있으며, 어디에 쓰는지 정리한 표입니다.
 
-- 출처 121개 중 값을 가져온 출처 67개
-- 파라미터 398개, 실측 표 37개 (원문 대조 완료 339개)
+- 출처 122개 중 값을 가져온 출처 68개
+- 파라미터 430개, 실측 표 39개 (원문 대조 완료 361개)
 - 2차 인용 74개 (다른 문헌이 인용한 값을 가져온 것. 원 출처를 따로 적음)
 
 쓰임새: `model_input` 엔진 입력, `validation` 검증, `scale_check` 규모 확인, `spec` 장치 사양, `literature_fit` 문헌 맞춤값(비교용), `reference` 참고(수치 없음)
@@ -53,6 +53,29 @@ Agarwal, Tata, Jain, Borle (1971). Total emissivity of silicon at high temperatu
 | `chemkin_sample_si_incorporation` | silicon_utilization | 16.395 | percent | 규모 확인 | Chemkin CVD Manual 6.2 Model Results | 아니오 |
 | `chemkin_sample_wafer_count` | wafer_count | 150 | 1 | 규모 확인 | Chemkin CVD Manual 6.1 Model Input | 아니오 |
 | `chemkin_sample_wafer_spacing` | wafer_spacing | 0.47919 | cm | 규모 확인 | Chemkin CVD Manual 6.1 Model Input | 아니오 |
+
+### `ansys_chemkin_tran_dat`
+
+저자 미상 (2025). Chemkin Input Manual, Table 5.1: Species in Transport Database (tran.dat). Ansys Help (Chemkin 2025 R1).
+
+- 접근: 무료
+- 받는 방법: 무료 공개 도움말 페이지
+- 주소: https://ansyshelp.ansys.com/public/Views/Secured/corp/v251/en/chemkin_in/marker-1084831.html
+
+| id | 종류 | 값 | 단위 | 쓰임새 | 원문 위치 | 원문 대조 |
+|---|---|---|---|---|---|---|
+| `h2_lj_epsilon_chemkin` | lj_well_depth | 38 | K | 규모 확인 | Chemkin Input Manual 표 5.1 | 아니오 |
+| `h2_lj_sigma_chemkin` | lj_collision_diameter | 2.92 | angstrom | 규모 확인 | Chemkin Input Manual 표 5.1 | 아니오 |
+| `h2sisih2_lj_epsilon_chemkin` | lj_well_depth | 312.6 | K | 엔진 입력 | Chemkin Input Manual 표 5.1 | 아니오 |
+| `h2sisih2_lj_sigma_chemkin` | lj_collision_diameter | 4.601 | angstrom | 엔진 입력 | Chemkin Input Manual 표 5.1 | 아니오 |
+| `h3sisih_lj_epsilon_chemkin` | lj_well_depth | 312.6 | K | 엔진 입력 | Chemkin Input Manual 표 5.1 | 아니오 |
+| `h3sisih_lj_sigma_chemkin` | lj_collision_diameter | 4.601 | angstrom | 엔진 입력 | Chemkin Input Manual 표 5.1 | 아니오 |
+| `si2h6_lj_epsilon_chemkin` | lj_well_depth | 301.3 | K | 엔진 입력 | Chemkin Input Manual 표 5.1 | 아니오 |
+| `si2h6_lj_sigma_chemkin` | lj_collision_diameter | 4.828 | angstrom | 엔진 입력 | Chemkin Input Manual 표 5.1 | 아니오 |
+| `sih2_lj_epsilon_chemkin` | lj_well_depth | 133.1 | K | 엔진 입력 | Chemkin Input Manual 표 5.1 | 아니오 |
+| `sih2_lj_sigma_chemkin` | lj_collision_diameter | 3.803 | angstrom | 엔진 입력 | Chemkin Input Manual 표 5.1 | 아니오 |
+| `sih4_lj_epsilon_chemkin` | lj_well_depth | 207.6 | K | 규모 확인 | Chemkin Input Manual 표 5.1 | 아니오 |
+| `sih4_lj_sigma_chemkin` | lj_collision_diameter | 4.084 | angstrom | 규모 확인 | Chemkin Input Manual 표 5.1 | 아니오 |
 
 ### `asm_sonora_product_page`
 
@@ -1126,10 +1149,29 @@ Weerts (1995). Low pressure CVD of polycrystalline silicon: reaction kinetics an
 | `weerts1995_6step_z` | surface_coordination_number | 4 | 1 | 엔진 입력 | Weerts 1995 박사논문 4.3.3절 식 (4.13) 아래, p.109–110 | 예 |
 | `weerts1995_apparent_Ea` | apparent_activation_energy | 155.5 | kJ/mol | 문헌 맞춤값(비교용) | Weerts 1995 박사논문 요약 p.4 | 예 |
 | `weerts1995_boat_tube_area_ratio` | boat_to_tube_area_ratio | 0.1 | 1 | 엔진 입력 | 표 6.1, p.180 | 예 |
+| `weerts1995_case65_edge_nonuniformity_at_535` | wafer_edge_nonuniformity | 6.3 | percent | 문헌 맞춤값(비교용) | 6.6절 본문, p.205–206 (그림 6.14) | 예 |
+| `weerts1995_case65_edge_nonuniformity_entrance` | wafer_edge_nonuniformity | 7.5 | percent | 문헌 맞춤값(비교용) | 6.6절 본문, p.206 (식 6.43, 그림 6.14) | 예 |
+| `weerts1995_case65_edge_nonuniformity_exit` | wafer_edge_nonuniformity | 5.7 | percent | 문헌 맞춤값(비교용) | 6.6절 본문, p.206 | 예 |
+| `weerts1995_case65_growth_first_wafer` | growth_rate | 0.2 | nm/s | 문헌 맞춤값(비교용) | 6.6절 본문, p.205 (그림 6.13 설명) | 예 |
+| `weerts1995_case65_growth_last_wafer` | growth_rate | 0.14 | nm/s | 문헌 맞춤값(비교용) | 6.6절 본문, p.205 | 예 |
+| `weerts1995_case65_intermediate_growth_fraction` | growth_fraction_from_gas_intermediates | 3 | percent | 문헌 맞춤값(비교용) | 6.6절 본문, p.205 | 예 |
+| `weerts1995_case65_isomer_growth_fraction_max` | growth_fraction_from_si2h4_isomers | 1 | percent | 문헌 맞춤값(비교용) | 6.6절 본문, p.205 | 예 |
+| `weerts1995_case65_n_wafers` | wafer_count | 150 | 1 | 장치 사양 | 표 6.5, p.204 | 예 |
+| `weerts1995_case65_pressure` | pressure | 25 | Pa | 장치 사양 | 표 6.5, p.204 | 예 |
+| `weerts1995_case65_sih4_conversion_entrance` | sih4_conversion | 47.8 | percent | 문헌 맞춤값(비교용) | 6.6절 본문, p.205 | 예 |
+| `weerts1995_case65_sih4_conversion_exit` | sih4_conversion | 66.3 | percent | 문헌 맞춤값(비교용) | 6.6절 본문, p.205 | 예 |
+| `weerts1995_case65_sih4_flow` | sih4_flow | 400 | sccm | 장치 사양 | 표 6.5, p.204 | 예 |
+| `weerts1995_case65_surface_to_volume` | surface_to_volume_ratio | 168.8 | 1/m | 장치 사양 | 표 6.5 와 각주, p.204 | 예 |
+| `weerts1995_case65_temperature` | temperature | 900 | K | 장치 사양 | 표 6.5, p.204 | 예 |
+| `weerts1995_case65_tube_radius` | tube_radius | 0.16 | m | 장치 사양 | 표 6.5, p.204 | 예 |
+| `weerts1995_case65_wafer_radius` | wafer_radius | 0.1 | m | 장치 사양 | 표 6.5, p.204 | 예 |
+| `weerts1995_case65_wafer_section_length` | wafer_section_length | 0.75 | m | 장치 사양 | 표 6.5, p.204 | 예 |
+| `weerts1995_case65_wafer_spacing` | wafer_spacing | 0.00503 | m | 장치 사양 | 표 6.5, p.204 | 예 |
 | `weerts1995_collision_efficiency_ar` | collision_deactivation_efficiency | 0.3 | 1 | 엔진 입력 | 5.4.3절 p.141 | 예 |
 | `weerts1995_collision_efficiency_h2` | collision_deactivation_efficiency | 0.3 | 1 | 엔진 입력 | 5.4.3절 p.141 (식 5.30 아래) | 예 |
 | `weerts1995_collision_efficiency_other` | collision_deactivation_efficiency | 1 | 1 | 엔진 입력 | 5.4.3절 p.141 | 예 |
 | `weerts1995_eq69_constant` | inlet_velocity_conversion_constant | 5.66e-06 | m^3*Pa/(K*s*sccm) | 엔진 입력 | 6.3.1.2 식 (6.9), p.187 (쪽 이미지에서 판독) | 예 |
+| `weerts1995_fig6_6_7_model` | 실측 표 (74행) | figure, temperature, pressure, z, growth_rate | 열별 | 문헌 맞춤값(비교용) | 그림 6.6·6.7, 인쇄 p.199 (PDF p.200); 조건은 그림 설명, 반응기 치수 표 6.1 (첫 웨이퍼 0.32 m, 간격 0.01 m, 30장) | 예 |
 | `weerts1995_gas1_A` | arrhenius_prefactor | 1.28e+10 | 1/s | 엔진 입력 | Weerts 1995 박사논문 표 6.3 (p.198, PDF p199) | 예 |
 | `weerts1995_gas1_A_ci95` | arrhenius_prefactor_uncertainty | 3e+08 | 1/s | 엔진 입력 | Weerts 1995 박사논문 표 5.6 (p.145, PDF p146) | 예 |
 | `weerts1995_gas1_Ea` | activation_energy | 215.8 | kJ/mol | 엔진 입력 | Weerts 1995 박사논문 표 6.3 (p.198, PDF p199) | 예 |
@@ -1141,6 +1183,8 @@ Weerts (1995). Low pressure CVD of polycrystalline silicon: reaction kinetics an
 | `weerts1995_gas4_Ea` | activation_energy | 4.2 | kJ/mol | 엔진 입력 | Weerts 1995 박사논문 표 6.3 (p.198, PDF p199) | 예 |
 | `weerts1995_k1_fit_100Pa_900K` | unimolecular_rate_constant | 0.38 | 1/s | 규모 확인 | 5.5절 p.146 | 예 |
 | `weerts1995_k1_rrkm_100Pa_900K` | unimolecular_rate_constant | 0.01 | 1/s | 규모 확인 | 5.5절 p.146 | 예 |
+| `weerts1995_rrkm_collision_diameter_h3sisih_sih4` | lj_collision_diameter | 4.343 | angstrom | 규모 확인 | 부록 5B 표 5B.2 (p.170) | 예 |
+| `weerts1995_rrkm_collision_diameter_si2h6_sih4` | lj_collision_diameter | 4.456 | angstrom | 규모 확인 | 부록 5B 표 5B.3, 5B.4 (p.171) | 예 |
 | `weerts1995_rrkm_gas1_A` | arrhenius_prefactor | 3.53e+08 | 1/s | 문헌 맞춤값(비교용) | Weerts 1995 박사논문 표 5.4 (p.136, PDF p137) | 예 |
 | `weerts1995_rrkm_gas1_B1` | pressure_exponent | 1.0013 | 1 | 엔진 입력 | Weerts 1995 박사논문 표 5.4 (p.136, PDF p137) | 예 |
 | `weerts1995_rrkm_gas1_B2` | activation_energy_pressure_coefficient | -35.5 | J/mol | 엔진 입력 | Weerts 1995 박사논문 표 5.4 (p.136, PDF p137) | 예 |
@@ -1175,6 +1219,7 @@ Weerts (1995). Low pressure CVD of polycrystalline silicon: reaction kinetics an
 | `weerts1995_tab56_Ea13` | activation_energy | 188 | kJ/mol | 엔진 입력 | 표 5.6 (p.145, PDF p146) | 예 |
 | `weerts1995_tab56_Ea13_ci95` | activation_energy_uncertainty | 10 | kJ/mol | 엔진 입력 | 표 5.6 (p.145, PDF p146) | 예 |
 | `weerts1995_tab56_dHH_ci95` | adsorption_enthalpy_uncertainty | 23 | kJ/mol | 엔진 입력 | 표 5.6 (p.145, PDF p146) | 예 |
+| `weerts1995_table6_4_model` | 실측 표 (3행) | temperature, conversion_entrance, conversion_exit | 열별 | 문헌 맞춤값(비교용) | 표 6.4, 인쇄 p.202 (PDF p.203) | 예 |
 
 ### `wray_connolly_jap_1959`
 
