@@ -740,10 +740,12 @@ sources:
     year: 1967
     identifier: null
     access: paywalled
-    how_to_get: "IOPscience(JJAP). 건국대 IOP 구독 범위에 1967년이 들어가는지 확인"
+    how_to_get: "IOPscience(JJAP). 2026-12 사용자가 PDF 를 받아 줌(스캔본, 글자 층 없음). PDF 는 저장소에 넣지 않는다"
     citation_checked: true
-    planned_use: [model_input]
-    note: Ravindra 1998 참고문헌 4. 실리콘 분광 방사율의 온도·파장 의존 고전 측정.
+    note: >-
+      Ravindra 1998 참고문헌 4. n형(P) 15 Ω·cm·7e-3 Ω·cm 단결정 원판(지름 23 mm, 두께 1.77·3.71 mm),
+      0.4–15 µm, 340–1070 K, 진공 1e-4 mmHg, 흑연 V홈 흑체(방사율 약 0.97) 기준 측정.
+      그림 9(자유 운반자 흡수 계수)는 Timans 1993 식 24 의 맞춤 대상이다.
 
   sachs_prueger_guerrieri_1992:
     kind: journal_article
@@ -783,12 +785,90 @@ sources:
     year: 1993
     identifier: "doi:10.1063/1.355159"
     access: paywalled
-    how_to_get: "AIP Publishing (J. Appl. Phys.). 건국대 도서관 전자저널에서 'Journal of Applied Physics' 제공 연도 확인"
+    how_to_get: "AIP Publishing (J. Appl. Phys.). 2026-12 사용자가 PDF 를 받아 줌. PDF 는 저장소에 넣지 않는다"
     citation_checked: true
+    cites: [sato_jjap_1967]
+    note: >-
+      (111) 양면 연마 390 µm 시편, P 도핑 78 Ω·cm 와 0.012 Ω·cm. 1.1–1.6 µm 흡수를 330–800 °C 에서 측정하고,
+      띠간격 흡수(포논 4가지) + 자유 운반자 흡수 모형(식 6–15)을 세워 전반구 방사율을 계산.
+      퍼니스 복사 계산에 필요한 실리콘 흡수 계수의 1차 모형.
+
+  vandenabeele_maex_jap_1992:
+    kind: journal_article
+    authors: [Vandenabeele, Maex]
+    title: null
+    venue: Journal of Applied Physics 72, 5867
+    year: 1992
+    identifier: null
+    url: null
+    access: paywalled
+    how_to_get: "AIP Publishing (J. Appl. Phys. 72, 5867). Timans 1993 참고문헌 12 로만 확인. 제목은 원문 확인 필요"
+    citation_checked: false
+    note: 1.5–5 µm 실리콘 자유 운반자 흡수 경험식(Timans 1993 식 25 로 재인용). RTP 웨이퍼 온도 측정 맥락.
+
+  morin_maita_physrev_1954:
+    kind: journal_article
+    authors: [Morin, Maita]
+    title: null
+    venue: Physical Review 96, 28
+    year: 1954
+    identifier: null
+    url: null
+    access: paywalled
+    how_to_get: "APS(Physical Review 96, 28). Timans 1993·Sato 1967 참고문헌으로만 확인. 제목은 원문 확인 필요"
+    citation_checked: false
     planned_use: [model_input]
     note: >-
-      실리콘의 분광·전반구 방사율 온도 의존 실측(초록). 퍼니스 복사 계산에 필요한 '전반구' 방사율의 1차 후보.
-      Ravindra 1998 은 분광값 위주라 이 논문이 엔진 입력에 더 맞다.
+      실리콘 고유 운반자 농도 식. Timans 1993 자유 운반자 흡수(식 12–15)와 Sato 1967 운반자 계산이 모두 이 식을 썼다.
+      이 식이 있어야 Timans 모형 전체(띠간격 + 자유 운반자)를 계산할 수 있다.
+
+  park_kjmr_1991:
+    kind: journal_article
+    authors: [박영진, 전하웅, 이승석, 이석희, 우상호, 김종철, 박헌섭, 천희곤, 오계환]
+    title: 반구형 LPCVD 다결정 실리콘 박막의 구조 및 특성 (Structure and Properties of Hemispherical Grain LPCVD Polycrystalline Silicon Films)
+    venue: 한국재료학회지 (Korean Journal of Materials Research) 1(2), 77-85
+    year: 1991
+    identifier: null
+    url: null
+    access: unknown
+    how_to_get: "2026-12 사용자가 국내 학술 DB 에서 받아 줌(스캔본). PDF 는 저장소에 넣지 않는다"
+    citation_checked: true
+    reactor: Anicon vertical LPCVD, 100% SiH4, 6 inch, 570-615 °C, <=1000 mTorr, <=300 sccm
+    note: >-
+      현대전자 반도체연구소. 산화막 1000 Å 위에 실리콘을 증착해 증착 속도(그림 3, 500·1000 mTorr, SiH4 100 sccm)와
+      반구형 결정립(HSG)이 생기는 온도를 압력·유량별로 보고. 두께는 Rudolph Auto EL IV, Nanospec, α-step, SEM 으로 측정.
+
+  lee_skku_thesis_2015:
+    kind: thesis
+    authors: [이승호]
+    title: LPCVD 공정 적용을 위한 복합 열전달 메커니즘에 대한 연구 (Study on Combined Heat Transfer Mechanism for LPCVD Process)
+    publisher: 성균관대학교 일반대학원 기계공학과 (석사학위논문, 지도교수 고한서)
+    year: 2015
+    identifier: null
+    url: null
+    access: open
+    how_to_get: "무료: 국내 학위논문 원문(저작자표시-비영리-변경금지 2.0). 2026-12 사용자가 받아 줌. PDF 는 저장소에 넣지 않는다"
+    citation_checked: true
+    reactor: industrial vertical LPCVD (SiC, SiO2, Si3N4 boats, CFD) and a 300 °C atmospheric mock-up with 4 inch wafers
+    note: >-
+      실제 종형 LPCVD 의 CFD(히터 구역 온도, 열전대 비교)와, 300 °C 대기압 목업에서 반사판 크기별로 잰 웨이퍼 가장자리·중심 온도.
+      목업은 대기압이라 기체 전도·대류가 LPCVD 와 다르다. 반사판은 알루미늄 호일(방사율 0.07), 흡수 영역은 검정 페인트(0.98).
+
+  kang_jksv_2016:
+    kind: journal_article
+    authors: [강승환, 김병훈, 공병환, 이재원, 고한서]
+    title: 두께 균일도 향상을 위한 LPCVD 챔버 내 웨이퍼 온도 분포 분석
+    venue: 한국가시화정보학회지 (Journal of the Korean Society of Visualization) 14(2), 25-30
+    year: 2016
+    identifier: "doi:10.5407/JKSV.2016.14.2.025"
+    url: http://dx.doi.org/10.5407/JKSV.2016.14.2.025
+    access: unknown
+    how_to_get: "2026-12 사용자가 받아 줌. PDF 는 저장소에 넣지 않는다"
+    citation_checked: true
+    cites: [badgwell_jes_wafer_temperature]
+    note: >-
+      성균관대·삼성전자 메모리. 웨이퍼 로드 윗부분과 열차단 캡의 복사·전도를 유한차분법(Matlab)으로 계산한 모델 연구. 실측은 없다.
+      불균일도 U = 웨이퍼 온도 표준편차/평균. 캡을 얇게 할수록 균일도가 나빠진다는 결론. 엔진 복사 모듈 구조 참고용.
 
   # ---------- 무료 공개 자료: 소프트웨어·데이터베이스·장비 운영 문서·특허 ----------
   sandia_silane_mechanism_pychemkin:
@@ -1223,17 +1303,70 @@ sources:
 
   ul_vertical_300mm_teos:
     kind: proceedings
-    authors: []
+    authors: [Schoof, Kleijn, Van den Akker, Oosterlaken, Terhorst, Huussen]
     title: Simulation of silicon dioxide deposition in a vertical 300 mm LPCVD furnace
-    publisher: University of Limerick research portal
-    year: null
-    identifier: null
+    venue: "Proc. ASME PVP2002 (Vol. 448-1, Computational Technologies for Fluid/Thermal/Structural/Chemical Systems), paper PVP2002-1541, pp.101-111"
+    publisher: ASME
+    year: 2002
+    identifier: "PVP2002-1541"
     url: https://pure.ul.ie/en/publications/simulation-of-silicon-dioxide-deposition-in-a-vertical-300-mm-lpc/
-    access: unknown
-    how_to_get: "초록 무료"
+    access: paywalled
+    how_to_get: "ASME Digital Collection. 2026-12 사용자가 PDF 를 받아 줌. PDF 는 저장소에 넣지 않는다"
     citation_checked: true
-    planned_use: [reference]
-    note: 300 mm 웨이퍼 120장 종형로 TEOS 산화막 모델과 실측 비교. 막 종류는 다르지만 종형로 유동·열 모델 구조 참고.
+    reactor: ASM A412 vertical hot-wall LPCVD, 300 mm x 120 wafers, TEOS SiO2
+    cites: [schoof_jp4_2002]
+    note: >-
+      Delft 대학과 ASM International 공동. 2차원·3차원 CFD-ACE+ 모델(Coltrin 2000 TEOS 반응식, S8 역반응 1/4 조정)과
+      웨이퍼 66 실측(압력 200–1500 mTorr, TEOS 50–300 sccm, 903–978 K) 비교. 막은 SiO2 라 폴리 검증에는 쓰지 않고,
+      300 mm 종형로 형상·조건 규모 확인용.
+
+  schoof_jp4_2002:
+    kind: journal_article
+    authors: [Schoof, Kleijn, Van den Akker, Oosterlaken, Terhorst, Huussen]
+    title: Simulation and validation of SiO2 LPCVD from TEOS in a vertical 300 mm multi-wafer reactor
+    venue: "J. Phys. IV France 12, Pr4-51 (EUROCVD 13)"
+    year: 2002
+    identifier: null
+    url: null
+    access: paywalled
+    how_to_get: "EDP Sciences(Journal de Physique IV). 2026-12 사용자가 PDF 를 받아 줌. PDF 는 저장소에 넣지 않는다"
+    citation_checked: true
+    reactor: ASM A412 vertical hot-wall LPCVD, 300 mm x 120 wafers, TEOS SiO2
+    note: >-
+      같은 연구진의 PVP2002-1541 와 같은 반응기·반응식. 웨이퍼 41·66·91 의 압력·유량·온도 변화 조건표(표 1)와
+      S8 역반응 조정이 깁스 에너지 11 kJ 변화에 해당한다는 서술이 있다.
+
+  shanks_physrev_1963:
+    kind: journal_article
+    authors: [Shanks, Maycock, Sidles, Danielson]
+    title: "Thermal Conductivity of Silicon from 300 to 1400 K"
+    venue: Physical Review 130(5), 1743-1748 (1 June 1963)
+    year: 1963
+    identifier: null
+    url: null
+    access: paywalled
+    how_to_get: "APS(Physical Review). 2026-12 사용자가 PDF 를 받아 줌. PDF 는 저장소에 넣지 않는다"
+    citation_checked: true
+    note: >-
+      단결정 3개(33·1010·107 Ω·cm)의 열확산율을 보호 원통 방식으로 재고, 같은 재료의 비열(Bunsen 열량계, ±0.5%)과
+      밀도 2.32902 g/cm³(25 °C)로 열전도도를 냈다. Ho 1972 추천값의 바탕 자료 중 하나.
+
+  weerts_thesis_1995:
+    kind: thesis
+    authors: [Weerts]
+    title: "Low pressure CVD of polycrystalline silicon: reaction kinetics and reactor modelling"
+    publisher: Technische Universiteit Eindhoven (PhD thesis)
+    year: 1995
+    identifier: "doi:10.6100/IR450953"
+    url: https://doi.org/10.6100/IR450953
+    access: open
+    how_to_get: "무료: TU/e 연구 포털 공개 PDF(Taverne). 2026-12 사용자가 받아 줌. PDF 는 저장소에 넣지 않는다"
+    citation_checked: true
+    reactor: jet-agitated laboratory reactor (kinetics) and TEMPRESS hot-wall LPCVD (validation)
+    note: >-
+      weerts_kinetics·weerts_ces_1996·weerts_decroon_marin 의 바탕 학위논문. 4장 6단계 표면 반응(150 실험),
+      5장 기상 4단계 + 표면 10단계(210 실험, RRKM 낙하), 6장 TEMPRESS 반응기 계산에 쓴 반응식·속도 상수 표 6.3.
+      반응 속도 상수는 실험실 반응기에서 얻었고 TEMPRESS 실측에는 맞추지 않았다(6장).
 
   us5561087_patent:
     kind: patent

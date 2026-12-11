@@ -15,6 +15,16 @@ DATA_DIR = Path(__file__).resolve().parents[2] / "data"
 
 ALLOWED_UNITS = {
     "1",
+    "1/cm",
+    "W/(m^2*K)",
+    "eV/K",
+    "eV^0.5/cm",
+    "1/(eV*cm)",
+    "cm^2/(um^2*K)",
+    "1/(cm*um^2*K^1.5)",
+    "m^3/(mol*s)",
+    "m^3/mol",
+    "mol/m^2",
     "J/mol",
     "eV",
     "mol/cm^2",

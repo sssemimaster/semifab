@@ -100,17 +100,19 @@ def test_swenson_table_self_consistent(d):
     T = np.array(ds.column("temperature"))
     a = np.array(ds.column("alpha"))
     dl = np.array(ds.column("dL_over_L20"))
+    keep = T >= 293.15  # 280 K 행은 test_uploads3 에서 따로 확인
+    T, a, dl = T[keep], a[keep], dl[keep]
     integ = np.concatenate([[0.0], np.cumsum(0.5 * (a[1:] + a[:-1]) * np.diff(T))])
     for x, y in zip(integ[1:], dl[1:]):
         assert abs(x - y) <= max(0.01 * y, 3.0)
 
 
 def test_si_conductivity_table_smooth(d):
-    """Ho 1972 Si 열전도: 온도에 따라 줄고, log k 가 log T 에 대해 매끄럽다(이웃 두 점 보간과 3% 안) — 옮김 오타 검출."""
+    """Ho 1972 Si 열전도: 온도에 따라 줄고(1673–1685 K 두 행은 같은 0.220), log k 가 log T 에 대해 매끄럽다(이웃 두 점 보간과 3% 안) — 옮김 오타 검출."""
     ds = d["si_k_ho1972"]
     T = np.log(ds.column("temperature"))
     k = np.log(ds.column("k"))
-    assert np.all(np.diff(k) < 0)
+    assert np.all(np.diff(k) <= 0)
     for i in range(1, len(T) - 1):
         guess = k[i - 1] + (k[i + 1] - k[i - 1]) * (T[i] - T[i - 1]) / (T[i + 1] - T[i - 1])
         assert abs(math.exp(k[i] - guess) - 1) < 0.03

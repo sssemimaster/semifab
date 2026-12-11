@@ -4,9 +4,9 @@
 
 어느 출처에서 어떤 값을 가져왔고, 원문 어디에 있으며, 어디에 쓰는지 정리한 표입니다.
 
-- 출처 107개 중 값을 가져온 출처 52개
-- 파라미터 207개, 실측 표 30개 (원문 대조 완료 155개)
-- 2차 인용 71개 (다른 문헌이 인용한 값을 가져온 것. 원 출처를 따로 적음)
+- 출처 115개 중 값을 가져온 출처 61개
+- 파라미터 308개, 실측 표 36개 (원문 대조 완료 256개)
+- 2차 인용 74개 (다른 문헌이 인용한 값을 가져온 것. 원 출처를 따로 적음)
 
 쓰임새: `model_input` 엔진 입력, `validation` 검증, `scale_check` 규모 확인, `spec` 장치 사양, `literature_fit` 문헌 맞춤값(비교용), `reference` 참고(수치 없음)
 
@@ -379,7 +379,7 @@ Ho, Powell, Liley (1972). Thermal Conductivity of the Elements. J. Phys. Chem. R
 
 | id | 종류 | 값 | 단위 | 쓰임새 | 원문 위치 | 원문 대조 |
 |---|---|---|---|---|---|---|
-| `si_k_ho1972` | 실측 표 (29행) | temperature, k | 열별 | 엔진 입력 | J. Phys. Chem. Ref. Data 1, 279 (1972), 'Thermal Conductivity of Silicon' 절 RECOMMENDED VALUES 표 | 아니오 |
+| `si_k_ho1972` | 실측 표 (31행) | temperature, k | 열별 | 엔진 입력 | J. Phys. Chem. Ref. Data 1, 279 (1972), 'Thermal Conductivity of Silicon' 절 RECOMMENDED VALUES 표 (p.394, PDF p117) | 예 |
 
 ### `hofer_li_heinz_1992`
 
@@ -392,6 +392,19 @@ Höfer, Li, Heinz (1992). Desorption of hydrogen from Si(100)2x1 at low coverage
 |---|---|---|---|---|---|---|
 | `h2_desorption_A_hofer` | arrhenius_prefactor | 2e+15 | 1/s | 엔진 입력 | 초록 (IBM Research 출판 목록) | 아니오 |
 | `h2_desorption_Ea_hofer` | activation_energy | 2.48 | eV | 엔진 입력 | 초록 (IBM Research 출판 목록), 2차 고조파 발생으로 잰 등온 탈착 | 아니오 |
+
+### `kang_jksv_2016`
+
+강승환, 김병훈, 공병환, 이재원, 고한서 (2016). 두께 균일도 향상을 위한 LPCVD 챔버 내 웨이퍼 온도 분포 분석. 한국가시화정보학회지 (Journal of the Korean Society of Visualization) 14(2), 25-30. `doi:10.5407/JKSV.2016.14.2.025`
+
+- 접근: 확인 필요
+- 받는 방법: 2026-12 사용자가 받아 줌. PDF 는 저장소에 넣지 않는다
+- 주소: http://dx.doi.org/10.5407/JKSV.2016.14.2.025
+- 이 출처가 가리키는 출처: `badgwell_jes_wafer_temperature`
+
+| id | 종류 | 값 | 단위 | 쓰임새 | 원문 위치 | 원문 대조 |
+|---|---|---|---|---|---|---|
+| `kang2016_cap_outer_convection_assumed` | convection_coefficient | 20 | W/(m^2*K) | 문헌 맞춤값(비교용) | 한국가시화정보학회지 14(2), 2.3절 p.28 | 예 |
 
 ### `kanthal_apm_datasheet`
 
@@ -435,6 +448,29 @@ Krulevitch, Nguyen, Johnson, Howe, Wenk, Gronsky (1990). LPCVD Polycrystalline S
 |---|---|---|---|---|---|---|
 | `poly_compressive_above_T_krulevitch` | deposition_temperature | 620 | degC | 검증 | MRS Proc. 202, 167 초록 | 아니오 |
 | `poly_tensile_amorphous_crystallize_T_krulevitch` | deposition_temperature | 605 | degC | 검증 | MRS Proc. 202, 167 초록 | 아니오 |
+
+### `lee_skku_thesis_2015`
+
+이승호 (2015). LPCVD 공정 적용을 위한 복합 열전달 메커니즘에 대한 연구 (Study on Combined Heat Transfer Mechanism for LPCVD Process). 성균관대학교 일반대학원 기계공학과 (석사학위논문, 지도교수 고한서).
+
+- 접근: 무료
+- 받는 방법: 무료: 국내 학위논문 원문(저작자표시-비영리-변경금지 2.0). 2026-12 사용자가 받아 줌. PDF 는 저장소에 넣지 않는다
+- 장치: industrial vertical LPCVD (SiC, SiO2, Si3N4 boats, CFD) and a 300 °C atmospheric mock-up with 4 inch wafers
+
+| id | 종류 | 값 | 단위 | 쓰임새 | 원문 위치 | 원문 대조 |
+|---|---|---|---|---|---|---|
+| `lee2015_mockup_edge_center` | 실측 표 (30행) | reflect_radius, wafer_index, dT_edge_center | 열별 | 검증 | 성균관대 석사논문 2015, 표 4.1 (p.69); 실험 조건 4.1절 (p.61) | 예 |
+| `lee2015_mockup_reflector_rise` | 실측 표 (85행) | reflect_radius, wafer_index, is_edge, dT_rise | 열별 | 검증 | 성균관대 석사논문 2015, 표 4.2·4.3 (p.69) | 예 |
+| `lee2015_si3n4_cfd_edge_center` | wafer_edge_to_center_temperature_difference | 4–5 | K | 규모 확인 | 성균관대 석사논문 2015, 표 3.4 (p.58) | 예 |
+| `lee2015_si3n4_measured_air` | measured_temperature | 690 | degC | 규모 확인 | 성균관대 석사논문 2015, 본문 p.52 | 예 |
+| `lee2015_si3n4_measured_n2` | measured_temperature | 710 | degC | 규모 확인 | 성균관대 석사논문 2015, 본문 p.52 | 예 |
+| `lee2015_sic_heater_zone_C` | heater_zone_temperature | 727 | degC | 규모 확인 | 성균관대 석사논문 2015, 표 3.3 (p.26) | 예 |
+| `lee2015_sic_heater_zone_CL` | heater_zone_temperature | 700 | degC | 규모 확인 | 성균관대 석사논문 2015, 표 3.3 (p.26) | 예 |
+| `lee2015_sic_heater_zone_CU` | heater_zone_temperature | 727 | degC | 규모 확인 | 성균관대 석사논문 2015, 표 3.3 (p.26) | 예 |
+| `lee2015_sic_heater_zone_L` | heater_zone_temperature | 827 | degC | 규모 확인 | 성균관대 석사논문 2015, 표 3.3 (p.26) | 예 |
+| `lee2015_sic_heater_zone_U` | heater_zone_temperature | 730 | degC | 규모 확인 | 성균관대 석사논문 2015, 표 3.3 (p.26) | 예 |
+| `lee2015_sic_tc_setpoint` | thermocouple_temperature | 710 | degC | 규모 확인 | 성균관대 석사논문 2015, 본문 p.28 | 예 |
+| `lee2015_sio2_ringboat_pressure` | process_pressure | 70 | Pa | 규모 확인 | 성균관대 석사논문 2015, 본문 p.38 | 예 |
 
 ### `liao_crowley_kamins_1989`
 
@@ -562,6 +598,26 @@ Park, Choi, Cho (2000). 저압 증기 화합물 증착 공정에서 복사열전
 | `sih4_surface_k3_badgwell` | sih4_inhibition_constant | 110000 | 1/atm | 문헌 맞춤값(비교용) | 대한기계학회논문집 B 24(1) 표 4, p.16 (PDF p8) (원 출처 `badgwell_jes_1992`) | 아니오 |
 | `sih4_surface_k3_roenigk_jensen` | sih4_inhibition_constant | 70000 | 1/atm | 문헌 맞춤값(비교용) | 대한기계학회논문집 B 24(1) 표 4, p.16 (PDF p8) (원 출처 `roenigk_jensen_1985`) | 예 |
 
+### `park_kjmr_1991`
+
+박영진, 전하웅, 이승석, 이석희, 우상호, 김종철, 박헌섭, 천희곤, 오계환 (1991). 반구형 LPCVD 다결정 실리콘 박막의 구조 및 특성 (Structure and Properties of Hemispherical Grain LPCVD Polycrystalline Silicon Films). 한국재료학회지 (Korean Journal of Materials Research) 1(2), 77-85.
+
+- 접근: 확인 필요
+- 받는 방법: 2026-12 사용자가 국내 학술 DB 에서 받아 줌(스캔본). PDF 는 저장소에 넣지 않는다
+- 장치: Anicon vertical LPCVD, 100% SiH4, 6 inch, 570-615 °C, <=1000 mTorr, <=300 sccm
+
+| id | 종류 | 값 | 단위 | 쓰임새 | 원문 위치 | 원문 대조 |
+|---|---|---|---|---|---|---|
+| `park1991_amorphous_crystalline_570C` | structure_observation_temperature | 570 | degC | 검증 | 한국재료학회지 1(2) 1991, 그림 7·8, 본문 p.82 | 예 |
+| `park1991_ea_1000mtorr` | apparent_activation_energy | 16.34 | kcal/mol | 문헌 맞춤값(비교용) | 한국재료학회지 1(2) 1991, 그림 3·본문 p.79 | 예 |
+| `park1991_ea_500mtorr` | apparent_activation_energy | 19.05 | kcal/mol | 문헌 맞춤값(비교용) | 한국재료학회지 1(2) 1991, 그림 3·본문 p.79 | 예 |
+| `park1991_fig3` | 실측 표 (18행) | pressure, temperature, growth_rate | 열별 | 검증 | 한국재료학회지 1(2), 그림 3 (p.79) | 아니오 |
+| `park1991_hsg_area_gain` | surface_area_ratio | 2 | 1 | 검증 | 한국재료학회지 1(2) 1991, 그림 6·본문 p.81 | 예 |
+| `park1991_hsg_temperature_1000mtorr` | hsg_transition_temperature | 610 | degC | 검증 | 한국재료학회지 1(2) 1991, 본문 p.79, 그림 4 (p.80) | 예 |
+| `park1991_hsg_temperature_100mtorr` | hsg_transition_temperature | 580 | degC | 검증 | 한국재료학회지 1(2) 1991, 본문 p.79, 그림 4 (p.80) | 예 |
+| `park1991_hsg_temperature_300mtorr` | hsg_transition_temperature | 595 | degC | 검증 | 한국재료학회지 1(2) 1991, 본문 p.79, 그림 4 (p.80) | 예 |
+| `park1991_hsg_temperature_500mtorr` | hsg_transition_temperature | 600 | degC | 검증 | 한국재료학회지 1(2) 1991, 본문 p.79, 그림 4 (p.80) | 예 |
+
 ### `ravindra_1998_emissivity`
 
 Ravindra, Abedrabbo, Chen, Tong, Nanda, Speranza (1998). Temperature-Dependent Emissivity of Silicon-Related Materials and Structures. IEEE Transactions on Semiconductor Manufacturing 11(1), 30-39. `doi:10.1109/66.661282`
@@ -649,6 +705,34 @@ Ho, Coltrin, Breiland (1994). Sandia silane CVD gas and surface mechanism (CHEMK
 | `sih4_dissociative_adsorption_Ea_sandia` | activation_energy | 37450 | cal/mol | 엔진 입력 | examples/data/SICH4_CVD/sih4_cvd_surf.inp 34행 (원 출처 `ho_1994_jpc`) | 예 |
 | `sihx_unsaturated_sticking_sandia` | sticking_coefficient | 1 | 1 | 엔진 입력 | examples/data/SICH4_CVD/sih4_cvd_surf.inp 37–45행 (STICK) (원 출처 `ho_1994_jpc`) | 예 |
 
+### `sato_jjap_1967`
+
+Sato (1967). Spectral Emissivity of Silicon. Japanese Journal of Applied Physics 6(3), 339-347.
+
+- 접근: 유료
+- 받는 방법: IOPscience(JJAP). 2026-12 사용자가 PDF 를 받아 줌(스캔본, 글자 층 없음). PDF 는 저장소에 넣지 않는다
+- 이 출처를 인용한 곳: `ravindra_1998_emissivity`, `ravindra_1998_emissivity (si_spectral_emissivity_3p5um_sato)`, `timans_jap_1993`
+
+| id | 종류 | 값 | 단위 | 쓰임새 | 원문 위치 | 원문 대조 |
+|---|---|---|---|---|---|---|
+| `si_fc_absorption_sato1967` | 실측 표 (15행) | wavelength, temperature, alpha | 열별 | 검증 | Jpn. J. Appl. Phys. 6, 339 (1967), 그림 9 (p.344, PDF p6) | 아니오 |
+| `si_intrinsic_onset_sato1967` | intrinsic_onset_temperature | 570 | K | 검증 | Jpn. J. Appl. Phys. 6, 339 (1967), 본문 p.343 | 예 |
+| `si_spectral_emissivity_065um_sato1967` | spectral_emissivity | 0.6 | 1 | 검증 | Jpn. J. Appl. Phys. 6, 339 (1967), 본문 p.342 | 예 |
+| `si_spectral_emissivity_flat_sato1967` | spectral_emissivity | 0.7 | 1 | 검증 | Jpn. J. Appl. Phys. 6, 339 (1967), 그림 3 (p.341) 과 본문 | 아니오 |
+
+### `schoof_jp4_2002`
+
+Schoof, Kleijn, Van den Akker, Oosterlaken, Terhorst, Huussen (2002). Simulation and validation of SiO2 LPCVD from TEOS in a vertical 300 mm multi-wafer reactor. J. Phys. IV France 12, Pr4-51 (EUROCVD 13).
+
+- 접근: 유료
+- 받는 방법: EDP Sciences(Journal de Physique IV). 2026-12 사용자가 PDF 를 받아 줌. PDF 는 저장소에 넣지 않는다
+- 장치: ASM A412 vertical hot-wall LPCVD, 300 mm x 120 wafers, TEOS SiO2
+- 이 출처를 인용한 곳: `ul_vertical_300mm_teos`
+
+| id | 종류 | 값 | 단위 | 쓰임새 | 원문 위치 | 원문 대조 |
+|---|---|---|---|---|---|---|
+| `a412_s8_reverse_dG` | gibbs_energy_adjustment | 11 | kJ/mol | 문헌 맞춤값(비교용) | J. Phys. IV 12, Pr4-51, 반응식 절 (Pr4-53) | 예 |
+
 ### `seo_jsts_2026`
 
 Seo, Lee, Baik, Lee (2026). Particle Reduction through Temperature Control in Furnace Equipment for LPCVD Process. Journal of Semiconductor Technology and Science 26(3), 203-211. `doi:10.5573/JSTS.2026.26.3.203`
@@ -668,6 +752,18 @@ Seo, Lee, Baik, Lee (2026). Particle Reduction through Temperature Control in Fu
 | `seo2026_edge_center_dT_center_wait0` | wafer_edge_to_center_temperature_difference | 13.72 | K | 규모 확인 | — | 아니오 |
 | `seo2026_edge_center_dT_top_wait0` | wafer_edge_to_center_temperature_difference | 15.55 | K | 규모 확인 | — | 아니오 |
 | `seo2026_edge_center_dT_top_wait30` | wafer_edge_to_center_temperature_difference | 11.08 | K | 규모 확인 | — | 아니오 |
+
+### `shanks_physrev_1963`
+
+Shanks, Maycock, Sidles, Danielson (1963). Thermal Conductivity of Silicon from 300 to 1400 K. Physical Review 130(5), 1743-1748 (1 June 1963).
+
+- 접근: 유료
+- 받는 방법: APS(Physical Review). 2026-12 사용자가 PDF 를 받아 줌. PDF 는 저장소에 넣지 않는다
+
+| id | 종류 | 값 | 단위 | 쓰임새 | 원문 위치 | 원문 대조 |
+|---|---|---|---|---|---|---|
+| `si_cp_shanks1963` | 실측 표 (12행) | temperature, cp | 열별 | 검증 | Phys. Rev. 130, 1743 (1963), 표 II (p.1745, PDF p3) | 예 |
+| `si_k_shanks1963` | 실측 표 (12행) | temperature, k | 열별 | 엔진 입력 | Phys. Rev. 130, 1743 (1963), 표 III (p.1745, PDF p3) | 예 |
 
 ### `shimizu_ecs_203_2042`
 
@@ -710,7 +806,71 @@ Swenson (1983). Recommended Values for the Thermal Expansivity of Silicon from 0
 
 | id | 종류 | 값 | 단위 | 쓰임새 | 원문 위치 | 원문 대조 |
 |---|---|---|---|---|---|---|
-| `si_thermal_expansion_swenson1983` | 실측 표 (18행) | temperature, alpha, dL_over_L20 | 열별 | 엔진 입력 | J. Phys. Chem. Ref. Data 12, 179 (1983), 표 2 (p.181) | 아니오 |
+| `si_thermal_expansion_swenson1983` | 실측 표 (19행) | temperature, alpha, dL_over_L20 | 열별 | 엔진 입력 | J. Phys. Chem. Ref. Data 12, 179 (1983), 표 2 (p.181) | 예 |
+
+### `timans_jap_1993`
+
+Timans (1993). Emissivity of Silicon at Elevated Temperatures. Journal of Applied Physics 74(10), 6353-6364. `doi:10.1063/1.355159`
+
+- 접근: 유료
+- 받는 방법: AIP Publishing (J. Appl. Phys.). 2026-12 사용자가 PDF 를 받아 줌. PDF 는 저장소에 넣지 않는다
+- 이 출처가 가리키는 출처: `sato_jjap_1967`
+
+| id | 종류 | 값 | 단위 | 쓰임새 | 원문 위치 | 원문 대조 |
+|---|---|---|---|---|---|---|
+| `si_bg_F1_quad_timans1993` | absorption_coefficient_factor | 392 | 1/(eV*cm) | 엔진 입력 | J. Appl. Phys. 74, 6353 (1993), 식 (7) p.6356 | 예 |
+| `si_bg_F1_sqrt_timans1993` | absorption_coefficient_factor | 0.504 | eV^0.5/cm | 엔진 입력 | J. Appl. Phys. 74, 6353 (1993), 식 (7) p.6356 | 예 |
+| `si_bg_F2_quad_timans1993` | absorption_coefficient_factor | 5760 | 1/(eV*cm) | 엔진 입력 | J. Appl. Phys. 74, 6353 (1993), 식 (8) p.6356 | 예 |
+| `si_bg_F2_sqrt_timans1993` | absorption_coefficient_factor | 18.08 | eV^0.5/cm | 엔진 입력 | J. Appl. Phys. 74, 6353 (1993), 식 (8) p.6356 | 예 |
+| `si_bg_alpha3_coef_timans1993` | absorption_coefficient_factor | 536 | 1/(eV*cm) | 엔진 입력 | J. Appl. Phys. 74, 6353 (1993), 식 (9) p.6357 | 예 |
+| `si_bg_alpha4_coef_timans1993` | absorption_coefficient_factor | 988 | 1/(eV*cm) | 엔진 입력 | J. Appl. Phys. 74, 6353 (1993), 식 (10) p.6357 | 예 |
+| `si_bg_x0_timans1993` | threshold_offset | 0.0055 | eV | 엔진 입력 | J. Appl. Phys. 74, 6353 (1993), 식 (7)·(8) p.6356 | 예 |
+| `si_eg0_timans1993` | band_gap_at_0K | 1.155 | eV | 엔진 입력 | J. Appl. Phys. 74, 6353 (1993), 식 (11) p.6357 | 예 |
+| `si_eg_varshni_A_timans1993` | varshni_alpha | 0.000473 | eV/K | 엔진 입력 | J. Appl. Phys. 74, 6353 (1993), 식 (11) p.6357 | 예 |
+| `si_eg_varshni_B_timans1993` | varshni_beta | 635 | K | 엔진 입력 | J. Appl. Phys. 74, 6353 (1993), 식 (11) p.6357 | 예 |
+| `si_fc_sato_fit_prefactor_timans1993` | free_carrier_absorption_prefactor | 0.175 | 1/(cm*um^2*K^1.5) | 문헌 맞춤값(비교용) | J. Appl. Phys. 74, 6353 (1993), 식 (24) p.6362 | 예 |
+| `si_fc_sato_fit_temperature_timans1993` | free_carrier_absorption_activation_temperature | 7000 | K | 문헌 맞춤값(비교용) | J. Appl. Phys. 74, 6353 (1993), 식 (24)·(25) p.6362 | 예 |
+| `si_fc_sigma_n_timans1993` | free_carrier_cross_section_coefficient | 1.01e-20 | cm^2/(um^2*K) | 엔진 입력 | J. Appl. Phys. 74, 6353 (1993), 식 (13) p.6357 | 예 |
+| `si_fc_sigma_p_timans1993` | free_carrier_cross_section_coefficient | 5.1e-21 | cm^2/(um^2*K) | 엔진 입력 | J. Appl. Phys. 74, 6353 (1993), 식 (14) p.6357 | 예 |
+| `si_fc_vm_prefactor_timans1993` | free_carrier_absorption_prefactor | 4.15e-05 | 1 | 문헌 맞춤값(비교용) | J. Appl. Phys. 74, 6353 (1993), 식 (25) p.6362 (원 출처 `vandenabeele_maex_jap_1992`) | 예 |
+| `si_fc_vm_temperature_exponent_timans1993` | power_law_exponent | 2.95 | 1 | 문헌 맞춤값(비교용) | J. Appl. Phys. 74, 6353 (1993), 식 (25) p.6362 (원 출처 `vandenabeele_maex_jap_1992`) | 예 |
+| `si_fc_vm_wavelength_exponent_timans1993` | power_law_exponent | 1.51 | 1 | 문헌 맞춤값(비교용) | J. Appl. Phys. 74, 6353 (1993), 식 (25) p.6362 (원 출처 `vandenabeele_maex_jap_1992`) | 예 |
+| `si_opaque_onset_timans1993` | opacity_onset_temperature | 780 | degC | 검증 | J. Appl. Phys. 74, 6353 (1993), 4절 결과 p.6360 | 예 |
+| `si_phonon_theta1_timans1993` | phonon_temperature | 212 | K | 엔진 입력 | J. Appl. Phys. 74, 6353 (1993), 식 (6) p.6356–6357 | 예 |
+| `si_phonon_theta2_timans1993` | phonon_temperature | 670 | K | 엔진 입력 | J. Appl. Phys. 74, 6353 (1993), 식 (6) p.6356–6357 | 예 |
+| `si_phonon_theta3_timans1993` | phonon_temperature | 1050 | K | 엔진 입력 | J. Appl. Phys. 74, 6353 (1993), 식 (9) p.6356–6357 | 예 |
+| `si_phonon_theta4_timans1993` | phonon_temperature | 1420 | K | 엔진 입력 | J. Appl. Phys. 74, 6353 (1993), 식 (10) p.6356–6357 | 예 |
+| `si_reflectance_timans1993` | normal_reflectance | 0.32 | 1 | 검증 | J. Appl. Phys. 74, 6353 (1993), p.6358 | 예 |
+| `si_total_emissivity_heavily_doped_timans1993` | total_hemispherical_emissivity | 0.7 | 1 | 검증 | J. Appl. Phys. 74, 6353 (1993), 결론 p.6363 | 예 |
+| `si_total_emissivity_light_280C_timans1993` | total_hemispherical_emissivity | 0.12 | 1 | 검증 | J. Appl. Phys. 74, 6353 (1993), 결론 p.6363 | 예 |
+| `si_total_emissivity_light_limit_timans1993` | total_hemispherical_emissivity | 0.7 | 1 | 검증 | J. Appl. Phys. 74, 6353 (1993), 결론 p.6363 | 예 |
+
+### `ul_vertical_300mm_teos`
+
+Schoof, Kleijn, Van den Akker, Oosterlaken, Terhorst, Huussen (2002). Simulation of silicon dioxide deposition in a vertical 300 mm LPCVD furnace. Proc. ASME PVP2002 (Vol. 448-1, Computational Technologies for Fluid/Thermal/Structural/Chemical Systems), paper PVP2002-1541, pp.101-111. `PVP2002-1541`
+
+- 접근: 유료
+- 받는 방법: ASME Digital Collection. 2026-12 사용자가 PDF 를 받아 줌. PDF 는 저장소에 넣지 않는다
+- 주소: https://pure.ul.ie/en/publications/simulation-of-silicon-dioxide-deposition-in-a-vertical-300-mm-lpc/
+- 장치: ASM A412 vertical hot-wall LPCVD, 300 mm x 120 wafers, TEOS SiO2
+- 이 출처가 가리키는 출처: `schoof_jp4_2002`
+
+| id | 종류 | 값 | 단위 | 쓰임새 | 원문 위치 | 원문 대조 |
+|---|---|---|---|---|---|---|
+| `a412_base_pressure` | process_pressure | 500 | mTorr | 규모 확인 | ASME PVP2002-1541 p.106 | 예 |
+| `a412_base_temperature` | process_temperature | 928 | K | 규모 확인 | ASME PVP2002-1541 p.106 | 예 |
+| `a412_base_teos_flow` | precursor_flow | 200 | sccm | 규모 확인 | ASME PVP2002-1541 p.106 | 예 |
+| `a412_heater_zone_count` | heater_zone_count | 5 | 1 | 규모 확인 | ASME PVP2002-1541 p.104 | 예 |
+| `a412_liner_diameter` | liner_inner_diameter | 372 | mm | 규모 확인 | ASME PVP2002-1541 p.104 | 예 |
+| `a412_model_domain_height` | model_domain_height | 1219 | mm | 규모 확인 | ASME PVP2002-1541 그림 2 (p.102) | 아니오 |
+| `a412_teos_apparent_Ea` | apparent_activation_energy | 146 | kJ/mol | 문헌 맞춤값(비교용) | ASME PVP2002-1541 p.108 | 예 |
+| `a412_thickness_sd_T903` | within_wafer_thickness_std | 2 | percent | 규모 확인 | ASME PVP2002-1541 p.107–109 | 예 |
+| `a412_thickness_sd_T978` | within_wafer_thickness_std | 4 | percent | 규모 확인 | ASME PVP2002-1541 p.107–109 | 예 |
+| `a412_thickness_sd_p1500` | within_wafer_thickness_std | 2.5 | percent | 규모 확인 | ASME PVP2002-1541 p.107–109 | 예 |
+| `a412_thickness_sd_p250` | within_wafer_thickness_std | 2 | percent | 규모 확인 | ASME PVP2002-1541 p.107–109 | 예 |
+| `a412_wafer_count` | wafer_count | 120 | 1 | 규모 확인 | ASME PVP2002-1541 p.101 초록·p.104 | 예 |
+| `a412_wafer_spacing` | wafer_spacing | 6.86 | mm | 규모 확인 | ASME PVP2002-1541 p.104 | 예 |
+| `a412_wafer_thickness` | wafer_thickness | 0.775 | mm | 규모 확인 | ASME PVP2002-1541 p.104 | 예 |
 
 ### `us11450542_patent`
 
@@ -809,6 +969,56 @@ Weerts, de Croon, Marin (1996). Low Pressure Chemical Vapour Deposition of Polyc
 | `weerts1996_tempress_wafer_section_length` | wafer_section_length | 0.29 | m | 장치 사양 | Chem. Eng. Sci. 51(10) 표 1, p.2110 (PDF p6) | 예 |
 | `weerts1996_tempress_wafer_spacing` | wafer_spacing | 0.01 | m | 장치 사양 | Chem. Eng. Sci. 51(10) 표 1, p.2110 (PDF p6) | 예 |
 
+### `weerts_thesis_1995`
+
+Weerts (1995). Low pressure CVD of polycrystalline silicon: reaction kinetics and reactor modelling. Technische Universiteit Eindhoven (PhD thesis). `doi:10.6100/IR450953`
+
+- 접근: 무료
+- 받는 방법: 무료: TU/e 연구 포털 공개 PDF(Taverne). 2026-12 사용자가 받아 줌. PDF 는 저장소에 넣지 않는다
+- 주소: https://doi.org/10.6100/IR450953
+- 장치: jet-agitated laboratory reactor (kinetics) and TEMPRESS hot-wall LPCVD (validation)
+
+| id | 종류 | 값 | 단위 | 쓰임새 | 원문 위치 | 원문 대조 |
+|---|---|---|---|---|---|---|
+| `weerts1995_6step_Tm` | reparameterization_temperature | 915.5 | K | 엔진 입력 | Weerts 1995 박사논문 4.3.3절 p.111 | 예 |
+| `weerts1995_6step_dH1` | activation_enthalpy | 0 | kJ/mol | 엔진 입력 | Weerts 1995 박사논문 표 4.4 (p.112, PDF p113) | 예 |
+| `weerts1995_6step_dH5` | activation_enthalpy | 186 | kJ/mol | 엔진 입력 | Weerts 1995 박사논문 표 4.4 (p.112, PDF p113) | 예 |
+| `weerts1995_6step_dHH` | adsorption_enthalpy | -369 | kJ/mol | 엔진 입력 | Weerts 1995 박사논문 표 4.4 (p.112, PDF p113) | 예 |
+| `weerts1995_6step_dS1` | activation_entropy | -172 | J/(mol*K) | 엔진 입력 | Weerts 1995 박사논문 표 4.4 (p.112, PDF p113) | 예 |
+| `weerts1995_6step_dS5` | activation_entropy | -33 | J/(mol*K) | 엔진 입력 | Weerts 1995 박사논문 표 4.4 (p.112, PDF p113) | 예 |
+| `weerts1995_6step_dSH` | adsorption_entropy | -336 | J/(mol*K) | 엔진 입력 | Weerts 1995 박사논문 표 4.4 (p.112, PDF p113) | 예 |
+| `weerts1995_6step_fit_error` | model_fit_deviation | 15 | percent | 검증 | Weerts 1995 박사논문 4.3.3절 p.111 | 예 |
+| `weerts1995_apparent_Ea` | apparent_activation_energy | 155.5 | kJ/mol | 문헌 맞춤값(비교용) | Weerts 1995 박사논문 요약 p.4 | 예 |
+| `weerts1995_gas1_A` | arrhenius_prefactor | 1.28e+10 | 1/s | 엔진 입력 | Weerts 1995 박사논문 표 6.3 (p.198, PDF p199) | 예 |
+| `weerts1995_gas1_A_ci95` | arrhenius_prefactor_uncertainty | 3e+08 | 1/s | 엔진 입력 | Weerts 1995 박사논문 표 5.6 (p.145, PDF p146) | 예 |
+| `weerts1995_gas1_Ea` | activation_energy | 215.8 | kJ/mol | 엔진 입력 | Weerts 1995 박사논문 표 6.3 (p.198, PDF p199) | 예 |
+| `weerts1995_gas2r_A` | arrhenius_prefactor | 3.53e+09 | 1/s | 엔진 입력 | Weerts 1995 박사논문 표 6.3 (p.198, PDF p199) | 예 |
+| `weerts1995_gas2r_Ea` | activation_energy | 163.3 | kJ/mol | 엔진 입력 | Weerts 1995 박사논문 표 6.3 (p.198, PDF p199) | 예 |
+| `weerts1995_gas3_A` | arrhenius_prefactor | 9.68e+09 | 1/s | 엔진 입력 | Weerts 1995 박사논문 표 6.3 (p.198, PDF p199) | 예 |
+| `weerts1995_gas3_Ea` | activation_energy | 180.6 | kJ/mol | 엔진 입력 | Weerts 1995 박사논문 표 6.3 (p.198, PDF p199) | 예 |
+| `weerts1995_gas4_A` | arrhenius_prefactor | 60200 | 1/s | 엔진 입력 | Weerts 1995 박사논문 표 6.3 (p.198, PDF p199) | 예 |
+| `weerts1995_gas4_Ea` | activation_energy | 4.2 | kJ/mol | 엔진 입력 | Weerts 1995 박사논문 표 6.3 (p.198, PDF p199) | 예 |
+| `weerts1995_rrkm_gas1_A` | arrhenius_prefactor | 3.53e+08 | 1/s | 문헌 맞춤값(비교용) | Weerts 1995 박사논문 표 5.4 (p.136, PDF p137) | 예 |
+| `weerts1995_rrkm_gas1_B1` | pressure_exponent | 1.0013 | 1 | 엔진 입력 | Weerts 1995 박사논문 표 5.4 (p.136, PDF p137) | 예 |
+| `weerts1995_rrkm_gas1_B2` | activation_energy_pressure_coefficient | -35.5 | J/mol | 엔진 입력 | Weerts 1995 박사논문 표 5.4 (p.136, PDF p137) | 예 |
+| `weerts1995_rrkm_gas1_B3` | activation_energy_pressure_coefficient | 12.3 | J/mol | 엔진 입력 | Weerts 1995 박사논문 표 5.4 (p.136, PDF p137) | 예 |
+| `weerts1995_rrkm_gas2r_B1` | pressure_exponent | 1.0953 | 1 | 엔진 입력 | Weerts 1995 박사논문 표 5.4 (p.136, PDF p137) | 예 |
+| `weerts1995_rrkm_gas2r_B2` | activation_energy_pressure_coefficient | 1210 | J/mol | 엔진 입력 | Weerts 1995 박사논문 표 5.4 (p.136, PDF p137) | 아니오 |
+| `weerts1995_rrkm_gas2r_B3` | activation_energy_pressure_coefficient | 180 | J/mol | 엔진 입력 | Weerts 1995 박사논문 표 5.4 (p.136, PDF p137) | 아니오 |
+| `weerts1995_rrkm_gas3_B1` | pressure_exponent | 1.1076 | 1 | 엔진 입력 | Weerts 1995 박사논문 표 5.4 (p.136, PDF p137) | 예 |
+| `weerts1995_rrkm_gas3_B2` | activation_energy_pressure_coefficient | 1970 | J/mol | 엔진 입력 | Weerts 1995 박사논문 표 5.4 (p.136, PDF p137) | 아니오 |
+| `weerts1995_rrkm_gas3_B3` | activation_energy_pressure_coefficient | 155 | J/mol | 엔진 입력 | Weerts 1995 박사논문 표 5.4 (p.136, PDF p137) | 아니오 |
+| `weerts1995_site_density` | surface_site_density | 1.13e-05 | mol/m^2 | 엔진 입력 | Weerts 1995 박사논문 4.3.2절 p.108 | 예 |
+| `weerts1995_surf13_A` | arrhenius_prefactor | 4.47e+11 | 1/s | 엔진 입력 | Weerts 1995 박사논문 표 6.3 (p.198, PDF p199) | 예 |
+| `weerts1995_surf13_Ea` | activation_energy | 188.4 | kJ/mol | 엔진 입력 | Weerts 1995 박사논문 표 6.3 (p.198, PDF p199) | 예 |
+| `weerts1995_surf14_KH_prefactor` | equilibrium_prefactor | 8.99e-18 | m^3/mol | 엔진 입력 | Weerts 1995 박사논문 표 6.3 (p.198, PDF p199) | 예 |
+| `weerts1995_surf14_dH` | adsorption_enthalpy | -360.6 | kJ/mol | 엔진 입력 | Weerts 1995 박사논문 표 6.3 (p.198, PDF p199) | 예 |
+| `weerts1995_surf5_A` | arrhenius_prefactor | 38900 | m^3/(mol*s) | 엔진 입력 | Weerts 1995 박사논문 표 6.3 (p.198, PDF p199) | 예 |
+| `weerts1995_surf6_A` | arrhenius_prefactor | 1.76e+07 | m^3/(mol*s) | 엔진 입력 | Weerts 1995 박사논문 표 6.3 (p.198, PDF p199) | 예 |
+| `weerts1995_surf7_A` | arrhenius_prefactor | 1.23e+06 | m^3/(mol*s) | 엔진 입력 | Weerts 1995 박사논문 표 6.3 (p.198, PDF p199) | 예 |
+| `weerts1995_surf8_A` | arrhenius_prefactor | 1.25e+07 | m^3/(mol*s) | 엔진 입력 | Weerts 1995 박사논문 표 6.3 (p.198, PDF p199) | 예 |
+| `weerts1995_surf9_A` | arrhenius_prefactor | 1.25e+07 | m^3/(mol*s) | 엔진 입력 | Weerts 1995 박사논문 표 6.3 (p.198, PDF p199) | 예 |
+
 ### `wray_connolly_jap_1959`
 
 Wray, Connolly (1959). Thermal Conductivity of Clear Fused Silica at High Temperatures. J. Appl. Phys. 30, 1702-1705. `doi:10.1063/1.1735040`
@@ -856,6 +1066,7 @@ Wray, Connolly (1959). Thermal Conductivity of Clear Fused Silica at High Temper
 | `li_jpcrd_1980` | Li (1980). Refractive index of silicon and germanium and its wavelength and temperature derivatives. J. Phys. Chem. Ref. Data 9, 561-658. `doi:10.1063/1.555624` — 서지 미확인 | 확인 필요 | 값은 refractiveindex.info 데이터베이스에서 무료. 원문은 NIST srd.nist.gov/jpcrdreprint 에 있을 수 있음 | — |
 | `malitson_josa_1965` | Malitson (1965). Interspecimen comparison of the refractive index of fused silica. J. Opt. Soc. Am. 55, 1205-1208. `doi:10.1364/JOSA.55.001205` | 유료 | 계수는 refractiveindex.info 데이터베이스에서 무료 | — |
 | `molflow_cern` | Kersevan, Ady (2019). MolFlow+ test-particle Monte Carlo vacuum simulator. CERN (GPL v3). `doi:10.18429/JACoW-IPAC2019-TUPMP037` | 무료 | 무료: CERN 배포 (GPL) | 참고(수치 없음) |
+| `morin_maita_physrev_1954` | Morin, Maita (1954). (제목 확인 필요). Physical Review 96, 28. — 서지 미확인 | 유료 | APS(Physical Review 96, 28). Timans 1993·Sato 1967 참고문헌으로만 확인. 제목은 원문 확인 필요 | 엔진 입력 |
 | `park_snu_phd_1997` | Park (1997). 실리콘계 박막제조 공정에서 열 및 물질전달과 입자역학에 관한 연구. 서울대학교 대학원 (박사, 지도교수 최만수). `hdl:10371/51868` | 확인 필요 | RISS 학위논문에서 제목 검색 → '원문보기'. S-Space 에는 파일이 없을 수 있음 | 문헌 맞춤값(비교용) |
 | `pierce_spicer_prb_1972` | Pierce, Spicer (1972). Electronic structure of amorphous Si from photoemission and optical studies. Phys. Rev. B 5, 3017-3029. `doi:10.1103/PhysRevB.5.3017` | 유료 | 값은 refractiveindex.info 데이터베이스에서 무료 | — |
 | `poling_properties_gases_liquids` | Poling, Prausnitz, O'Connell (2001). The Properties of Gases and Liquids, 5th ed. (Lennard-Jones parameters table). McGraw-Hill. — 서지 미확인 | 유료 | 책은 유료. 표 값은 chemicals 패키지 Viscosity/PolingLJ.tsv 에 무료 | — |
@@ -865,14 +1076,12 @@ Wray, Connolly (1959). Thermal Conductivity of Clear Fused Silica at High Temper
 | `roenigk_jensen_1985` | Roenigk, Jensen (1985). Analysis of Multicomponent LPCVD Processes. Journal of the Electrochemical Society 132(2), 448-454. `doi:10.1149/1.2113863` — 서지 미확인 | 유료 | IOPscience(ECS) 유료. 건국대 도서관 → 전자저널에서 'Journal of the Electrochemical Society' 제공 연도에 출판 연도가 들어가는지 확인. 없으면 RISS 해외학술논문 → 원문복사 신청 또는 도서관 상호대차 | 엔진 입력 |
 | `sachs_prueger_guerrieri_1992` | Sachs, Prueger, Guerrieri (1992). An Equipment Model for Polysilicon LPCVD. IEEE Transactions on Semiconductor Manufacturing 5(1), 3-13. | 유료 | IEEE Xplore (건국대 IEL 구독으로 Badgwell 1993 과 같은 경로). 제목으로 검색 | 검증 |
 | `sandia_sand94_0033` | Creighton, Coltrin (1994). Heterogeneous Reaction Mechanisms and Kinetics Relevant to the CVD of Semiconductor Materials. Sandia National Laboratories. `SAND94-0033; OSTI 10146724` | 무료 | 무료: OSTI (받아서 원문 대조 완료) | 참고(수치 없음) |
-| `sato_jjap_1967` | Sato (1967). Spectral Emissivity of Silicon. Japanese Journal of Applied Physics 6(3), 339-347. | 유료 | IOPscience(JJAP). 건국대 IOP 구독 범위에 1967년이 들어가는지 확인 | 엔진 입력 |
 | `shimizu_mrs_2002` | Shimizu, Ogino, Sugiyama, Koshi, Shimogaki (2002). Phenomenological and Elementary Reaction Analysis of Poly-crystalline Silicon CVD Process. MRS Proceedings. | 유료 | Cambridge Core MRS Online Proceedings 유료 → 원문복사가 현실적 | 검증 |
 | `sik_jap_1998` | Šik, Hora, Humlíček (1998). Optical functions of silicon at high temperatures. J. Appl. Phys. 84, 6291-6298. `doi:10.1063/1.368951` | 유료 | 값은 refractiveindex.info 데이터베이스에서 무료 | — |
 | `snu_1996_sih4_decomposition` | 저자 미상 (1996). Si 및 BST 박막 제조를 위한 화학 증착 공정에서 반응물의 분해 특성에 관한 연구. 서울대학교 대학원 (박사, 지도교수 문상흡). `hdl:10371/59490` — 서지 미확인 | 확인 필요 | RISS 학위논문에서 제목 검색 → '원문보기' | 엔진 입력 |
 | `svehla_nasa_tr_r132` | Svehla (1962). Estimated Viscosities and Thermal Conductivities of Gases at High Temperatures. NASA Technical Report R-132. | 무료 | 무료: NASA NTRS 19630012982 페이지의 PDF (미국 정부 저작물, 공개). 스캔본이라 표 I(a) 를 이미지로 확인해야 함 | 엔진 입력 |
-| `timans_jap_1993` | Timans (1993). Emissivity of Silicon at Elevated Temperatures. Journal of Applied Physics 74(10), 6353-6364. `doi:10.1063/1.355159` | 유료 | AIP Publishing (J. Appl. Phys.). 건국대 도서관 전자저널에서 'Journal of Applied Physics' 제공 연도 확인 | 엔진 입력 |
 | `twente_osti_6154972` | 저자 미상 (연도 미상). Extraction of Kinetic Parameters for the Chemical Vapor Deposition of Polycrystalline Silicon at Medium and Low Pressures. Journal of the Electrochemical Society. `OSTI 6154972` — 서지 미확인 | 확인 필요 | OSTI 서지 페이지만 공개. 본문은 JES 유료 → IOPscience(ECS) 유료. 건국대 도서관 → 전자저널에서 'Journal of the Electrochemical Society' 제공 연도에 출판 연도가 들어가는지 확인. 없으면 RISS 해외학술논문 → 원문복사 신청 또는 도서관 상호대차 | 엔진 입력 |
-| `ul_vertical_300mm_teos` | 저자 미상 (연도 미상). Simulation of silicon dioxide deposition in a vertical 300 mm LPCVD furnace. University of Limerick research portal. | 확인 필요 | 초록 무료 | 참고(수치 없음) |
+| `vandenabeele_maex_jap_1992` | Vandenabeele, Maex (1992). (제목 확인 필요). Journal of Applied Physics 72, 5867. — 서지 미확인 | 유료 | AIP Publishing (J. Appl. Phys. 72, 5867). Timans 1993 참고문헌 12 로만 확인. 제목은 원문 확인 필요 | — |
 | `vdi_heat_atlas_2010` | 저자 미상 (2010). VDI Heat Atlas, 2nd ed. (PPDS gas property polynomials). Springer. — 서지 미확인 | 유료 | 책은 유료. 다항식 계수는 chemicals 패키지에 무료로 실려 있음 | — |
 | `view3d_walton` | Walton (2002). View3D view factor program (adaptive integration, NISTIR 6925). NIST (public domain); maintained ports at NREL GitHub and SourceForge. `NISTIR 6925` | 무료 | 무료: GitHub NREL/View3D-3.2 | 참고(수치 없음) |
 | `vuye_tsf_1993` | Vuye, Fisson, Nguyen Van, Wang, Rivory, Abelès (1993). Temperature dependence of the dielectric function of silicon using in situ spectroscopic ellipsometry. Thin Solid Films 233, 166-170. `doi:10.1016/0040-6090(93)90082-Z` | 유료 | 값은 refractiveindex.info 데이터베이스에서 무료 | — |
@@ -908,6 +1117,9 @@ Wray, Connolly (1959). Thermal Conductivity of Clear Fused Silica at High Temper
 | `si2h6_to_sih4_sih2_kinf_Ea_ho` | `girshick_jes_2000` | `ho_1994_jpc` | 유료 |
 | `si2h6_to_sih4_sih2_kinf_Ea_sandia` | `sandia_silane_mechanism_pychemkin` | `ho_1994_jpc` | 유료 |
 | `si2h6_to_sih4_sih2_kinf_beta_sandia` | `sandia_silane_mechanism_pychemkin` | `ho_1994_jpc` | 유료 |
+| `si_fc_vm_prefactor_timans1993` | `timans_jap_1993` | `vandenabeele_maex_jap_1992` | 유료 |
+| `si_fc_vm_temperature_exponent_timans1993` | `timans_jap_1993` | `vandenabeele_maex_jap_1992` | 유료 |
+| `si_fc_vm_wavelength_exponent_timans1993` | `timans_jap_1993` | `vandenabeele_maex_jap_1992` | 유료 |
 | `si_n_ir_li` | `refractiveindex_info_database` | `li_jpcrd_1980` | 확인 필요 |
 | `si_nk_green2008` | `refractiveindex_info_database` | `green_semsc_2008` | 유료 |
 | `si_nk_sik1998` | `refractiveindex_info_database` | `sik_jap_1998` | 유료 |

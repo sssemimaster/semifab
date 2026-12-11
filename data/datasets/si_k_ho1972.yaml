@@ -2,13 +2,14 @@ dataset:
   id: si_k_ho1972
   description: 고순도 실리콘 열전도 추천값 300–1600 K (웨이퍼 안 온도 분포, 웨이퍼 가장자리-중심 온도차 계산).
   source: ho_powell_liley_jpcrd_1972
-  locator: "J. Phys. Chem. Ref. Data 1, 279 (1972), 'Thermal Conductivity of Silicon' 절 RECOMMENDED VALUES 표"
+  locator: "J. Phys. Chem. Ref. Data 1, 279 (1972), 'Thermal Conductivity of Silicon' 절 RECOMMENDED VALUES 표 (p.394, PDF p117)"
   extraction: full_text
-  checked: false
+  checked: true
   use: model_input
   note: >-
-    NIST 무료 PDF 를 WebFetch 요약으로 읽어 미확인으로 둔다. 원문 설명: 300–1000 K ±5%, 최고 온도 쪽 ±10%. 300 K 아래 값은 추천값이
-    아니라 경향만 보이는 곡선이라 넣지 않았다. 도핑이 큰 웨이퍼는 값이 다를 수 있다.
+    2026-12 사용자가 준 PDF 의 추천값 표를 직접 대조해 확인. 원문 설명: 고순도 실리콘, 300–1000 K ±5%, 최고 온도 쪽 ±10%.
+    300 K 아래 값(250 K 1.91, 273.2 K 1.68, 298.2 K 1.49)은 원문이 'typical' 로 구분해 넣지 않았다. 1685 K 는 녹는점.
+    도핑이 큰 웨이퍼는 값이 다를 수 있다. Shanks 1963(si_k_shanks1963)은 1000 K 이하에서 1–9% 낮고 1100 K 이상에서 4–22% 높다.
   columns:
     - {name: temperature, unit: K}
     - {name: k, unit: W/(cm*K)}
@@ -42,3 +43,5 @@ dataset:
     - [1500, 0.227]
     - [1573.2, 0.223]
     - [1600, 0.221]
+    - [1673.2, 0.220]
+    - [1685, 0.220]
