@@ -5,7 +5,7 @@
 어느 출처에서 어떤 값을 가져왔고, 원문 어디에 있으며, 어디에 쓰는지 정리한 표입니다.
 
 - 출처 121개 중 값을 가져온 출처 67개
-- 파라미터 381개, 실측 표 37개 (원문 대조 완료 324개)
+- 파라미터 398개, 실측 표 37개 (원문 대조 완료 339개)
 - 2차 인용 74개 (다른 문헌이 인용한 값을 가져온 것. 원 출처를 따로 적음)
 
 쓰임새: `model_input` 엔진 입력, `validation` 검증, `scale_check` 규모 확인, `spec` 장치 사양, `literature_fit` 문헌 맞춤값(비교용), `reference` 참고(수치 없음)
@@ -1126,6 +1126,9 @@ Weerts (1995). Low pressure CVD of polycrystalline silicon: reaction kinetics an
 | `weerts1995_6step_z` | surface_coordination_number | 4 | 1 | 엔진 입력 | Weerts 1995 박사논문 4.3.3절 식 (4.13) 아래, p.109–110 | 예 |
 | `weerts1995_apparent_Ea` | apparent_activation_energy | 155.5 | kJ/mol | 문헌 맞춤값(비교용) | Weerts 1995 박사논문 요약 p.4 | 예 |
 | `weerts1995_boat_tube_area_ratio` | boat_to_tube_area_ratio | 0.1 | 1 | 엔진 입력 | 표 6.1, p.180 | 예 |
+| `weerts1995_collision_efficiency_ar` | collision_deactivation_efficiency | 0.3 | 1 | 엔진 입력 | 5.4.3절 p.141 | 예 |
+| `weerts1995_collision_efficiency_h2` | collision_deactivation_efficiency | 0.3 | 1 | 엔진 입력 | 5.4.3절 p.141 (식 5.30 아래) | 예 |
+| `weerts1995_collision_efficiency_other` | collision_deactivation_efficiency | 1 | 1 | 엔진 입력 | 5.4.3절 p.141 | 예 |
 | `weerts1995_eq69_constant` | inlet_velocity_conversion_constant | 5.66e-06 | m^3*Pa/(K*s*sccm) | 엔진 입력 | 6.3.1.2 식 (6.9), p.187 (쪽 이미지에서 판독) | 예 |
 | `weerts1995_gas1_A` | arrhenius_prefactor | 1.28e+10 | 1/s | 엔진 입력 | Weerts 1995 박사논문 표 6.3 (p.198, PDF p199) | 예 |
 | `weerts1995_gas1_A_ci95` | arrhenius_prefactor_uncertainty | 3e+08 | 1/s | 엔진 입력 | Weerts 1995 박사논문 표 5.6 (p.145, PDF p146) | 예 |
@@ -1136,6 +1139,8 @@ Weerts (1995). Low pressure CVD of polycrystalline silicon: reaction kinetics an
 | `weerts1995_gas3_Ea` | activation_energy | 180.6 | kJ/mol | 엔진 입력 | Weerts 1995 박사논문 표 6.3 (p.198, PDF p199) | 예 |
 | `weerts1995_gas4_A` | arrhenius_prefactor | 60200 | 1/s | 엔진 입력 | Weerts 1995 박사논문 표 6.3 (p.198, PDF p199) | 예 |
 | `weerts1995_gas4_Ea` | activation_energy | 4.2 | kJ/mol | 엔진 입력 | Weerts 1995 박사논문 표 6.3 (p.198, PDF p199) | 예 |
+| `weerts1995_k1_fit_100Pa_900K` | unimolecular_rate_constant | 0.38 | 1/s | 규모 확인 | 5.5절 p.146 | 예 |
+| `weerts1995_k1_rrkm_100Pa_900K` | unimolecular_rate_constant | 0.01 | 1/s | 규모 확인 | 5.5절 p.146 | 예 |
 | `weerts1995_rrkm_gas1_A` | arrhenius_prefactor | 3.53e+08 | 1/s | 문헌 맞춤값(비교용) | Weerts 1995 박사논문 표 5.4 (p.136, PDF p137) | 예 |
 | `weerts1995_rrkm_gas1_B1` | pressure_exponent | 1.0013 | 1 | 엔진 입력 | Weerts 1995 박사논문 표 5.4 (p.136, PDF p137) | 예 |
 | `weerts1995_rrkm_gas1_B2` | activation_energy_pressure_coefficient | -35.5 | J/mol | 엔진 입력 | Weerts 1995 박사논문 표 5.4 (p.136, PDF p137) | 예 |
@@ -1146,9 +1151,14 @@ Weerts (1995). Low pressure CVD of polycrystalline silicon: reaction kinetics an
 | `weerts1995_rrkm_gas3_B1` | pressure_exponent | 1.1076 | 1 | 엔진 입력 | Weerts 1995 박사논문 표 5.4 (p.136, PDF p137) | 예 |
 | `weerts1995_rrkm_gas3_B2` | activation_energy_pressure_coefficient | 1970 | J/mol | 엔진 입력 | Weerts 1995 박사논문 표 5.4 (p.136, PDF p137) | 아니오 |
 | `weerts1995_rrkm_gas3_B3` | activation_energy_pressure_coefficient | 155 | J/mol | 엔진 입력 | Weerts 1995 박사논문 표 5.4 (p.136, PDF p137) | 아니오 |
+| `weerts1995_rrkm_gas4_B1` | rrkm_pressure_exponent | 1.0001 | 1 | 엔진 입력 | 표 5.4 (p.136, PDF p137) | 예 |
+| `weerts1995_rrkm_gas4_B2` | rrkm_activation_energy_pressure_coefficient | 0.0786–786 | J/mol | 엔진 입력 | 표 5.4 (p.136, PDF p137) | 아니오 |
+| `weerts1995_rrkm_gas4_B3` | rrkm_activation_energy_pressure_coefficient | 0.0837–837 | J/mol | 엔진 입력 | 표 5.4 (p.136, PDF p137) | 아니오 |
 | `weerts1995_si_density` | density | 2330 | kg/m^3 | 엔진 입력 | Weerts 1995 박사논문 식 (4.12) 아래, p.109 | 예 |
 | `weerts1995_si_molar_mass` | molar_mass | 28.086 | g/mol | 엔진 입력 | Weerts 1995 박사논문 식 (4.12) 아래, p.109 | 예 |
 | `weerts1995_site_density` | surface_site_density | 1.13e-05 | mol/m^2 | 엔진 입력 | Weerts 1995 박사논문 4.3.2절 p.108 | 예 |
+| `weerts1995_sticking_si2h6` | initial_sticking_probability | 0.1 | 1 | 엔진 입력 | 5.4.3절 p.142 (식 5.33 아래) | 예 |
+| `weerts1995_sticking_silylene_si2h4` | initial_sticking_probability | 1 | 1 | 엔진 입력 | 5.4.3절 p.142 | 예 |
 | `weerts1995_surf13_A` | arrhenius_prefactor | 4.47e+11 | 1/s | 엔진 입력 | Weerts 1995 박사논문 표 6.3 (p.198, PDF p199) | 예 |
 | `weerts1995_surf13_Ea` | activation_energy | 188.4 | kJ/mol | 엔진 입력 | Weerts 1995 박사논문 표 6.3 (p.198, PDF p199) | 예 |
 | `weerts1995_surf14_KH_prefactor` | equilibrium_prefactor | 8.99e-18 | m^3/mol | 엔진 입력 | Weerts 1995 박사논문 표 6.3 (p.198, PDF p199) | 예 |
@@ -1158,6 +1168,13 @@ Weerts (1995). Low pressure CVD of polycrystalline silicon: reaction kinetics an
 | `weerts1995_surf7_A` | arrhenius_prefactor | 1.23e+06 | m^3/(mol*s) | 엔진 입력 | Weerts 1995 박사논문 표 6.3 (p.198, PDF p199) | 예 |
 | `weerts1995_surf8_A` | arrhenius_prefactor | 1.25e+07 | m^3/(mol*s) | 엔진 입력 | Weerts 1995 박사논문 표 6.3 (p.198, PDF p199) | 예 |
 | `weerts1995_surf9_A` | arrhenius_prefactor | 1.25e+07 | m^3/(mol*s) | 엔진 입력 | Weerts 1995 박사논문 표 6.3 (p.198, PDF p199) | 예 |
+| `weerts1995_tab56_A13_reparam` | reparameterized_rate_constant | 7.8 | 1/s | 엔진 입력 | 표 5.6 (p.145, PDF p146) | 예 |
+| `weerts1995_tab56_A13_reparam_ci95` | reparameterized_rate_constant_uncertainty | 0.4 | 1/s | 엔진 입력 | 표 5.6 (p.145, PDF p146) | 예 |
+| `weerts1995_tab56_AH_reparam` | reparameterized_equilibrium_constant | 3500 | m^3/mol | 엔진 입력 | 표 5.6 (p.145, PDF p146) | 예 |
+| `weerts1995_tab56_AH_reparam_ci95` | reparameterized_equilibrium_constant_uncertainty | 500 | m^3/mol | 엔진 입력 | 표 5.6 (p.145, PDF p146) | 예 |
+| `weerts1995_tab56_Ea13` | activation_energy | 188 | kJ/mol | 엔진 입력 | 표 5.6 (p.145, PDF p146) | 예 |
+| `weerts1995_tab56_Ea13_ci95` | activation_energy_uncertainty | 10 | kJ/mol | 엔진 입력 | 표 5.6 (p.145, PDF p146) | 예 |
+| `weerts1995_tab56_dHH_ci95` | adsorption_enthalpy_uncertainty | 23 | kJ/mol | 엔진 입력 | 표 5.6 (p.145, PDF p146) | 예 |
 
 ### `wray_connolly_jap_1959`
 

@@ -1691,3 +1691,231 @@ parameters:
     checked: true
     use: spec
     note: 입구 H2/SiH4 몰비. 그 밖에 입구 SiH4/Ar 0.7–9, SiH4 전환율 0.4–64%, 공간 시간 22–91 m3 s/mol.
+
+  # ---------------------------------------------------------------- Weerts 1995 5장 전체 반응망 보조 값 (PR #13)
+
+  - id: weerts1995_rrkm_gas4_B1
+    quantity: rrkm_pressure_exponent
+    value: 1.0001
+    unit: "1"
+    conditions:
+      pressure_Pa: [1, 1000]
+      temperature_K: [800, 1000]
+    source: weerts_thesis_1995
+    locator: "표 5.4 (p.136, PDF p137)"
+    extraction: full_text
+    checked: true
+    use: model_input
+    note: >-
+      H3SiSiH -> H2SiSiH2. 600 dpi 이미지에서 확인.
+
+  - id: weerts1995_rrkm_gas4_B2
+    quantity: rrkm_activation_energy_pressure_coefficient
+    value: [7.86e-2, 7.86e+2]
+    unit: "J/mol"
+    conditions:
+      pressure_Pa: [1, 1000]
+      temperature_K: [800, 1000]
+    source: weerts_thesis_1995
+    locator: "표 5.4 (p.136, PDF p137)"
+    extraction: full_text
+    checked: false
+    use: model_input
+    note: >-
+      가수 7.86 은 읽히지만 위 첨자 지수가 600 dpi 이미지에서도 '2' 와 '-2' 중 무엇인지 구별되지 않아 두 읽기를 범위로 둔다. 결과가 이 범위에 둔감한지 tests/test_gas_kinetics.py 에서 확인.
+
+  - id: weerts1995_rrkm_gas4_B3
+    quantity: rrkm_activation_energy_pressure_coefficient
+    value: [8.37e-2, 8.37e+2]
+    unit: "J/mol"
+    conditions:
+      pressure_Pa: [1, 1000]
+      temperature_K: [800, 1000]
+    source: weerts_thesis_1995
+    locator: "표 5.4 (p.136, PDF p137)"
+    extraction: full_text
+    checked: false
+    use: model_input
+    note: >-
+      B2 와 같은 이유로 지수 미확인, 범위로 둔다.
+
+  - id: weerts1995_collision_efficiency_h2
+    quantity: collision_deactivation_efficiency
+    value: 0.3
+    unit: "1"
+    source: weerts_thesis_1995
+    locator: "5.4.3절 p.141 (식 5.30 아래)"
+    extraction: full_text
+    checked: true
+    use: model_input
+    note: >-
+      p_eff = Σ λ_i p_i (식 5.20). H2·Ar 은 0.3, 나머지 성분은 1.0 으로 두었다고 본문에 적혀 있다.
+
+  - id: weerts1995_collision_efficiency_ar
+    quantity: collision_deactivation_efficiency
+    value: 0.3
+    unit: "1"
+    source: weerts_thesis_1995
+    locator: "5.4.3절 p.141"
+    extraction: full_text
+    checked: true
+    use: model_input
+
+  - id: weerts1995_collision_efficiency_other
+    quantity: collision_deactivation_efficiency
+    value: 1.0
+    unit: "1"
+    source: weerts_thesis_1995
+    locator: "5.4.3절 p.141"
+    extraction: full_text
+    checked: true
+    use: model_input
+    note: >-
+      SiH4 를 비롯한 H2·Ar 이외 성분.
+
+  - id: weerts1995_sticking_si2h6
+    quantity: initial_sticking_probability
+    value: 0.1
+    unit: "1"
+    source: weerts_thesis_1995
+    locator: "5.4.3절 p.142 (식 5.33 아래)"
+    extraction: full_text
+    checked: true
+    use: model_input
+    note: >-
+      k7 = s0 (1/4) sqrt(8RT/(πM)) / L_t 를 900 K 에서 계산해 고정. 표 6.3 의 A7 = 1.23e6 과 맞는지 테스트에서 다시 계산.
+
+  - id: weerts1995_sticking_silylene_si2h4
+    quantity: initial_sticking_probability
+    value: 1.0
+    unit: "1"
+    source: weerts_thesis_1995
+    locator: "5.4.3절 p.142"
+    extraction: full_text
+    checked: true
+    use: model_input
+    note: >-
+      SiH2, H3SiSiH, H2SiSiH2.
+
+  - id: weerts1995_tab56_A13_reparam
+    quantity: reparameterized_rate_constant
+    value: 7.8
+    unit: "1/s"
+    conditions:
+      pressure_Pa: [25, 125]
+      temperature_K: [863, 963]
+    source: weerts_thesis_1995
+    locator: "표 5.6 (p.145, PDF p146)"
+    extraction: full_text
+    checked: true
+    use: model_input
+    note: >-
+      재매개변수화(T_m = 915.5 K) 값. 95% 구간 ±0.4.
+
+  - id: weerts1995_tab56_A13_reparam_ci95
+    quantity: reparameterized_rate_constant_uncertainty
+    value: 0.4
+    unit: "1/s"
+    conditions:
+      pressure_Pa: [25, 125]
+      temperature_K: [863, 963]
+    source: weerts_thesis_1995
+    locator: "표 5.6 (p.145, PDF p146)"
+    extraction: full_text
+    checked: true
+    use: model_input
+
+  - id: weerts1995_tab56_Ea13
+    quantity: activation_energy
+    value: 188
+    unit: "kJ/mol"
+    conditions:
+      pressure_Pa: [25, 125]
+      temperature_K: [863, 963]
+    source: weerts_thesis_1995
+    locator: "표 5.6 (p.145, PDF p146)"
+    extraction: full_text
+    checked: true
+    use: model_input
+    note: >-
+      95% 구간 ±10. 표 6.3 의 188.4 와 같은 값의 반올림.
+
+  - id: weerts1995_tab56_Ea13_ci95
+    quantity: activation_energy_uncertainty
+    value: 10
+    unit: "kJ/mol"
+    conditions:
+      pressure_Pa: [25, 125]
+      temperature_K: [863, 963]
+    source: weerts_thesis_1995
+    locator: "표 5.6 (p.145, PDF p146)"
+    extraction: full_text
+    checked: true
+    use: model_input
+
+  - id: weerts1995_tab56_AH_reparam
+    quantity: reparameterized_equilibrium_constant
+    value: 3500.0
+    unit: "m^3/mol"
+    conditions:
+      pressure_Pa: [25, 125]
+      temperature_K: [863, 963]
+    source: weerts_thesis_1995
+    locator: "표 5.6 (p.145, PDF p146)"
+    extraction: full_text
+    checked: true
+    use: model_input
+    note: >-
+      재매개변수화 값. 95% 구간 ±0.5e3.
+
+  - id: weerts1995_tab56_AH_reparam_ci95
+    quantity: reparameterized_equilibrium_constant_uncertainty
+    value: 500.0
+    unit: "m^3/mol"
+    conditions:
+      pressure_Pa: [25, 125]
+      temperature_K: [863, 963]
+    source: weerts_thesis_1995
+    locator: "표 5.6 (p.145, PDF p146)"
+    extraction: full_text
+    checked: true
+    use: model_input
+
+  - id: weerts1995_tab56_dHH_ci95
+    quantity: adsorption_enthalpy_uncertainty
+    value: 23
+    unit: "kJ/mol"
+    conditions:
+      pressure_Pa: [25, 125]
+      temperature_K: [863, 963]
+    source: weerts_thesis_1995
+    locator: "표 5.6 (p.145, PDF p146)"
+    extraction: full_text
+    checked: true
+    use: model_input
+    note: >-
+      ΔH_H = -361 ± 23 kJ/mol.
+
+  - id: weerts1995_k1_rrkm_100Pa_900K
+    quantity: unimolecular_rate_constant
+    value: 0.01
+    unit: "1/s"
+    source: weerts_thesis_1995
+    locator: "5.5절 p.146"
+    extraction: full_text
+    checked: true
+    use: scale_check
+    note: >-
+      표 5.4 값과 식 (5.19)로 p_eff = 100 Pa, 900 K 에서 계산한 k1 (저자 계산값).
+
+  - id: weerts1995_k1_fit_100Pa_900K
+    quantity: unimolecular_rate_constant
+    value: 0.38
+    unit: "1/s"
+    source: weerts_thesis_1995
+    locator: "5.5절 p.146"
+    extraction: full_text
+    checked: true
+    use: scale_check
+    note: >-
+      같은 조건에서 표 5.6 회귀 앞 인자로 계산한 k1 (저자 계산값).
