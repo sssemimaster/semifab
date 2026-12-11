@@ -52,7 +52,12 @@ SiH4(A) → Si(s) + ν H2(B) 이고 1차원 정상 상태이므로 N_B = -ν N_A
 
 ### 2.3 확산 계수
 
-Chapman–Enskog 2성분 확산 계수. 필요한 값: SiH4·H2 Lennard-Jones σ, ε/k (박경순 등 2000 표, 이미 저장, literature_fit), 충돌 적분 상관식(Neufeld 1972 계열, 출처 아직 미입력 → 원문 확인 후 입력).
+Chapman–Enskog 2성분 확산 계수, 1차 근사 (구현됨: `semifab.transport`).
+- 충돌 적분: Neufeld 1972 표 I (원문 대조). 고전 산란 이론으로 직접 수치 적분한 값과 Ω(1,1)* 0.07%, Ω(2,2)* 0.09% 안으로 일치
+- LJ σ, ε/k: 박경순 등 2000 표 3 (SiH4 값은 Svehla 1962 원표와 아직 미대조)
+- 원자량: CIAAW 다섯 자리 표 (검색 요약으로 읽어 `checked: false`)
+- 결과: 900 K·50 Pa 에서 D(SiH4–H2) = 0.80 m²/s. 이 값으로 Weerts 조건 환형 축 방향 Pe ≈ 0.6 (원문 '대략 1'), SiH4 평균 자유 행로 25 Pa·950 K 에서 7.1e-4 m (원문 '최대 7e-4 m')
+- 남은 불확도: 1차 근사의 고차 보정, Lorentz–Berthelot 혼합 규칙, 순수 SiH4 에서는 SiH4 자기 확산 필요, 실측 확산 계수와 비교 없음 → `[문헌 외삽]`
 
 ### 2.4 반응 속도
 
@@ -72,7 +77,8 @@ Chapman–Enskog 2성분 확산 계수. 필요한 값: SiH4·H2 Lennard-Jones σ
 
 - [x] 1단계 계획 문서 (이 파일)
 - [x] 웨이퍼 사이 반경 방향 반응-확산 (`semifab.interwafer`): 베셀 해 4가지 φ, 비선형 속도식 질량 보존, scipy `solve_bvp` 독립 해 비교(ν = 2), 2차 격자 수렴, 신뢰도 태그 전파
-- [ ] Chapman–Enskog 확산 계수 (충돌 적분 출처 확보 후)
+- [x] Chapman–Enskog 확산 계수 (`semifab.transport`): Neufeld 계수 원문 대조 + 제1원리 수치 적분 교차 확인, cgs 별도 계산으로 단위 점검, Weerts 무차원 수 진술과 규모 일치
+- [ ] SiH4 LJ 매개변수를 Svehla 1962 원표와 대조
 - [ ] 반응 속도 모듈 (Weerts 표 4.4, 표 6.3)
 - [ ] 환형 구역 축 방향 대류-확산과 두 구역 결합
 - [ ] Weerts 그림 6.6·6.7 모델 실선 디지타이징 (`use: literature_fit` 성격의 모델 결과로 저장, 실측과 구분)

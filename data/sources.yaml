@@ -1612,3 +1612,31 @@ sources:
     access: open
     how_to_get: "무료 웹 페이지"
     citation_checked: true
+
+  # ---------- 기체 수송 이론 ----------
+  neufeld_jcp_1972:
+    kind: journal_article
+    authors: [Neufeld, Janzen, Aziz]
+    title: "Empirical Equations to Calculate 16 of the Transport Collision Integrals Omega(l,s)* for the Lennard-Jones (12-6) Potential"
+    venue: Journal of Chemical Physics 57(3), 1100-1102
+    year: 1972
+    identifier: "doi:10.1063/1.1678363"
+    access: paywalled
+    how_to_get: "AIP Publishing(pubs.aip.org) 유료. 사용자가 PDF 를 받아 줌(저장소에는 넣지 않음)"
+    citation_checked: true
+    note: >-
+      레너드-존스(12-6) 충돌 적분 16개의 경험식. 표 I 계수, 표 II 표 대비 편차. 적용 범위 0.3 <= T* <= 100.
+      원문 PDF 받아 표 I 을 400 dpi 이미지로 대조. 우리 수치 적분(semifab.transport.collision_integral_quadrature)과도 교차 확인.
+
+  ciaaw_abridged_atomic_weights:
+    kind: web_page
+    authors: []
+    title: Abridged Standard Atomic Weights
+    publisher: IUPAC Commission on Isotopic Abundances and Atomic Weights (CIAAW)
+    year: null
+    identifier: null
+    url: https://ciaaw.org/abridged-atomic-weights.htm
+    access: open
+    how_to_get: "무료 웹 페이지"
+    citation_checked: true
+    note: 다섯 자리 표준 원자량. 검색 결과 요약으로 읽어 값은 checked false.
