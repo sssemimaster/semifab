@@ -1,0 +1,173 @@
+# 검증 데이터가 나온 실험 반응기의 기하·운전 조건.
+# 검증 계산을 할 때 이 조건을 그대로 넣어야 비교가 의미 있다.
+
+parameters:
+  # ---------------------------------------------------------------- Gieske 1977 (수평 튜브)
+  - id: gieske1977_tube_length
+    quantity: tube_length
+    value: 183
+    unit: cm
+    source: gieske_1977
+    locator: "LBL-6901 p.-4- (PDF p7), 실험 장치"
+    extraction: full_text
+    checked: true
+    use: spec
+    note: 석영 반응관.
+
+  - id: gieske1977_tube_inner_diameter
+    quantity: tube_inner_diameter
+    value: 101
+    unit: mm
+    source: gieske_1977
+    locator: "LBL-6901 p.-4- (PDF p7), 실험 장치"
+    extraction: full_text
+    checked: true
+    use: spec
+    note: >-
+      같은 쪽 이론 설명의 예시는 반지름 6.55 cm 관(지름 131 mm)을 쓴다. 실험 장치 값(101 mm)과 다르므로
+      검증 계산에는 실험 장치 값을 쓴다.
+
+  - id: gieske1977_boat_length
+    quantity: boat_length
+    value: 61
+    unit: cm
+    source: gieske_1977
+    locator: "LBL-6901 p.-4- (PDF p7)"
+    extraction: full_text
+    checked: true
+    use: spec
+
+  - id: gieske1977_wafer_capacity
+    quantity: wafer_count
+    value: 150
+    unit: "1"
+    source: gieske_1977
+    locator: "LBL-6901 p.-4- (PDF p7)"
+    extraction: full_text
+    checked: true
+    use: spec
+    note: 웨이퍼를 세워서 싣는다(stand up position).
+
+  - id: gieske1977_wafer_spacing_nominal
+    quantity: wafer_spacing
+    value: 0.25
+    unit: cm
+    source: gieske_1977
+    locator: "LBL-6901 p.-4- (PDF p7)"
+    extraction: full_text
+    checked: true
+    use: spec
+    note: 원문 '명목상(nominally)'. 이론 예시는 0.273 cm.
+
+  - id: gieske1977_wafer_diameter
+    quantity: wafer_diameter
+    value: 7.62
+    unit: cm
+    source: gieske_1977
+    locator: "LBL-6901 p.-4- (PDF p7); p.-6- (PDF p9)"
+    extraction: full_text
+    checked: true
+    use: spec
+    note: 3인치.
+
+  - id: gieske1977_within_wafer_rate_variation
+    quantity: within_wafer_rate_variation_mean
+    value: 0.42
+    unit: percent
+    source: gieske_1977
+    locator: "LBL-6901 p.-6- (PDF p9)"
+    extraction: full_text
+    checked: true
+    use: validation
+    note: 웨이퍼 안 5점(간격 2.79 cm) 평균 변동, 표준편차 0.11%. 웨이퍼 안 분포가 거의 평평하다는 검증 기준.
+
+  - id: gieske1977_temperature_gradient_example
+    quantity: axial_temperature_gradient
+    value: 0.328
+    unit: degC/cm
+    conditions:
+      temperature_degC: 620
+    source: gieske_1977
+    locator: "LBL-6901 p.-6- (PDF p9)"
+    extraction: full_text
+    checked: true
+    use: spec
+    note: 평균 620 °C 에서 축 방향 증착 속도를 고르게 맞추려고 건 온도 기울기의 예.
+
+  # ---------------------------------------------------------------- Lin 1990 (수평 3구역 퍼니스)
+  - id: lin1990_wafer_pitch
+    quantity: wafer_spacing
+    value: 1.2
+    unit: cm
+    source: berkeley_erl_90_44
+    locator: "ERL M90/44 식 (5.6) 아래, 인쇄 p.58 (PDF p68)"
+    extraction: full_text
+    checked: true
+    use: spec
+
+  - id: lin1990_boat_length
+    quantity: boat_length
+    value: 30.0
+    unit: cm
+    source: berkeley_erl_90_44
+    locator: "ERL M90/44 인쇄 p.58 (PDF p68)"
+    extraction: full_text
+    checked: true
+    use: spec
+
+  - id: lin1990_effective_deposition_area
+    quantity: effective_deposition_area
+    value: 4777.8
+    unit: cm^2
+    conditions:
+      temperature_degC: [605, 650]
+    source: berkeley_erl_90_44
+    locator: "ERL M90/44 인쇄 p.58 (PDF p68)"
+    extraction: full_text
+    checked: true
+    use: literature_fit
+    note: Lin 이 고갈 모델에 쓴 '유효' 면적. 실측 기하가 아니라 모델 상수일 수 있어 spec 이 아닌 literature_fit 으로 둔다.
+
+  - id: lin1990_gas_solid_conversion
+    quantity: gas_solid_conversion_factor
+    value: 1.85e-5
+    unit: cm/angstrom
+    source: berkeley_erl_90_44
+    locator: "ERL M90/44 인쇄 p.58 (PDF p68)"
+    extraction: full_text
+    checked: true
+    use: literature_fit
+    note: 원문 표기 Cgs. 정의는 원문에 짧게만 있다.
+
+  # ---------------------------------------------------------------- Shimizu 등 (종형, 6인치)
+  - id: shimizu_wafer_spacing
+    quantity: wafer_spacing
+    value: 4.1
+    unit: mm
+    source: shimizu_ecs_203_2042
+    locator: "ECS 203 abstract 2042, 본문 2단락"
+    extraction: full_text
+    checked: true
+    use: spec
+    note: 종형 반응기, 웨이퍼를 눕혀서(horizontal manner) 적재, 가스는 아래에서 넣는다.
+
+  - id: shimizu_sih4_flow
+    quantity: gas_flow
+    value: 1000
+    unit: sccm
+    source: shimizu_ecs_203_2042
+    locator: "ECS 203 abstract 2042, 그림 3·4 안 표기"
+    extraction: full_text
+    checked: true
+    use: spec
+    note: 100% SiH4. N2 운반 가스 200 sccm. PH3 0.8% 가 함께 들어가지만 그 유량은 초록에 없다.
+
+  - id: shimizu_n2_flow
+    quantity: gas_flow
+    value: 200
+    unit: sccm
+    source: shimizu_ecs_203_2042
+    locator: "ECS 203 abstract 2042, 그림 3·4 안 표기"
+    extraction: full_text
+    checked: true
+    use: spec

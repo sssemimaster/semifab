@@ -9,6 +9,7 @@
 |---|---|
 | `sources.yaml` | 출처 목록 (논문, 보고서, 사양서, 대학 장비 페이지) |
 | `parameters/*.yaml` | 출처가 붙은 값 |
+| `datasets/*.yaml` | 출처가 붙은 실측 표 (열마다 단위) |
 
 ## 값 하나에 반드시 붙는 것
 
@@ -27,7 +28,8 @@
 - `model_input`: 엔진이 계산에 쓰는 물리 파라미터
 - `validation`: 보정에 쓰지 않고 남겨 두는 실측. 단계 통과 판정에만 쓴다
 - `scale_check`: 대학 클린룸 레시피 같은 대략값. 규모가 맞는지 보는 용도이고 보정·검증 어디에도 쓰지 않는다
-- `spec`: 하드웨어 사양
+- `spec`: 하드웨어·실험 장치 사양
+- `literature_fit`: 다른 연구자가 자기 실측에 맞춘 값. 비교만 하고 엔진 입력으로 쓰지 않는다. 그 실측이 우리 검증 데이터면 더더욱 쓰지 않는다
 
 **검증 데이터로 파라미터를 맞추지 않습니다.** 같은 측정이 `model_input` 과 `validation` 에 동시에 들어갈 수 없습니다.
 
@@ -37,8 +39,12 @@
 - 논문 표·그래프에서 읽은 **수치**만 출처와 위치를 붙여 저장합니다.
 - 그래프를 디지타이징했으면 `extraction: digitized_figure` 로 표시하고, 디지타이징 오차를 `note` 에 적습니다.
 
+## 실측 표 (`datasets/`)
+
+파일 하나에 `dataset` 하나. `source`, `locator`, `extraction`, `checked`, `use`, `columns`(이름·단위), `rows` 가 필수입니다.
+원문 표에 서로 맞지 않는 값이 있으면 고치지 않고 그대로 옮긴 뒤 `note` 에 적고, 테스트로 그 목록을 고정합니다.
+
 ## 현재 상태
 
-0단계 첫 정리입니다. 들어 있는 값은 모두 `checked: false` 입니다.
-조사 단계에서 초록·요약·사양서 페이지로 확인한 값이라, 원문을 열어 쪽·표 번호를 대조해야 `checked: true` 로 바꿀 수 있습니다.
-검증(`validation`) 데이터는 아직 하나도 들어 있지 않습니다. 후보 출처는 `sources.yaml` 의 `planned_use` 에 적어 두었습니다.
+무료 원문 5편과 대조를 마쳐 해당 값은 `checked: true` 입니다. 검증 데이터는 Lin 1990, Gieske 1977 그림 7, Shimizu 그림 1 이 들어 있습니다.
+유료 원문(Badgwell, Houf, Jensen & Graves)은 아직이며 [docs/literature-to-find.md](../docs/literature-to-find.md) 에 정리되어 있습니다.
