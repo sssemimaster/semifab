@@ -4,8 +4,8 @@
 
 어느 출처에서 어떤 값을 가져왔고, 원문 어디에 있으며, 어디에 쓰는지 정리한 표입니다.
 
-- 출처 115개 중 값을 가져온 출처 61개
-- 파라미터 308개, 실측 표 36개 (원문 대조 완료 256개)
+- 출처 118개 중 값을 가져온 출처 65개
+- 파라미터 364개, 실측 표 37개 (원문 대조 완료 311개)
 - 2차 인용 74개 (다른 문헌이 인용한 값을 가져온 것. 원 출처를 따로 적음)
 
 쓰임새: `model_input` 엔진 입력, `validation` 검증, `scale_check` 규모 확인, `spec` 장치 사양, `literature_fit` 문헌 맞춤값(비교용), `reference` 참고(수치 없음)
@@ -205,6 +205,19 @@ Bell (2024). chemicals (Python package) 1.5.2 data files. PyPI / GitHub CalebBel
 |---|---|---|---|---|---|---|
 | `si_bulk_density` | mass_density | 2.33 | g/cm^3 | 엔진 입력 | — | 아니오 |
 | `si_surface_site_density_chemkin` | surface_site_density | 1.66e-09 | mol/cm^2 | 엔진 입력 | — | 아니오 |
+
+### `ciaaw_abridged_atomic_weights`
+
+저자 미상 (연도 미상). Abridged Standard Atomic Weights. IUPAC Commission on Isotopic Abundances and Atomic Weights (CIAAW).
+
+- 접근: 무료
+- 받는 방법: 무료 웹 페이지
+- 주소: https://ciaaw.org/abridged-atomic-weights.htm
+
+| id | 종류 | 값 | 단위 | 쓰임새 | 원문 위치 | 원문 대조 |
+|---|---|---|---|---|---|---|
+| `h_atomic_weight_ciaaw` | standard_atomic_weight | 1.008 | g/mol | 엔진 입력 | CIAAW abridged table, Z=1 | 아니오 |
+| `si_atomic_weight_ciaaw` | standard_atomic_weight | 28.085 | g/mol | 엔진 입력 | CIAAW abridged table, Z=14 | 아니오 |
 
 ### `desai_jpcrd_1986`
 
@@ -484,6 +497,42 @@ Liao, Crowley, Kamins (1989). Chemical Vapor Deposition of Polycrystalline Silic
 |---|---|---|---|---|---|---|
 | `sih4_poly_ea_liao_kamins` | apparent_activation_energy | 1.5 | eV | 엔진 입력 | — | 아니오 |
 
+### `marrero_mason_jpcrd_1972`
+
+Marrero, Mason (1972). Gaseous Diffusion Coefficients. Journal of Physical and Chemical Reference Data 1(1), 3-118. `doi:10.1063/1.3253094`
+
+- 접근: 무료
+- 받는 방법: 무료: NIST SRD 재인쇄 PDF. 사용자가 받아 줌(스캔본, 글자층 없음 → 쪽 이미지로 대조)
+- 주소: https://srd.nist.gov/jpcrdreprint/1.3253094.pdf
+
+| id | 종류 | 값 | 단위 | 쓰임새 | 원문 위치 | 원문 대조 |
+|---|---|---|---|---|---|---|
+| `mm1972_ar_h2_A` | diffusion_correlation_A | 0.0235 | atm*cm^2/(s*K^s) | 검증 | J. Phys. Chem. Ref. Data 1, 표 12 p.35 (PDF p34), Ar-H2 행 | 예 |
+| `mm1972_ar_h2_S` | diffusion_correlation_S | 39.8 | K | 검증 | J. Phys. Chem. Ref. Data 1, 표 12 p.35 (PDF p34), Ar-H2 행 | 예 |
+| `mm1972_ar_h2_Sprime` | diffusion_correlation_Sprime | 0 | K^2 | 검증 | J. Phys. Chem. Ref. Data 1, 표 12 p.35 (PDF p34), Ar-H2 행 | 예 |
+| `mm1972_ar_h2_phi0_over_k` | diffusion_correlation_phi0_over_k | 4.88e+07 | K | 검증 | J. Phys. Chem. Ref. Data 1, 표 12 p.35 (PDF p34), Ar-H2 행 | 예 |
+| `mm1972_ar_h2_s` | diffusion_correlation_s | 1.519 | 1 | 검증 | J. Phys. Chem. Ref. Data 1, 표 12 p.35 (PDF p34), Ar-H2 행 | 예 |
+| `mm1972_h2_n2_A` | diffusion_correlation_A | 0.01539 | atm*cm^2/(s*K^s) | 검증 | J. Phys. Chem. Ref. Data 1, 표 12 p.35 (PDF p34), H2-N2 행 | 예 |
+| `mm1972_h2_n2_S` | diffusion_correlation_S | -2.8 | K | 검증 | J. Phys. Chem. Ref. Data 1, 표 12 p.35 (PDF p34), H2-N2 행 | 예 |
+| `mm1972_h2_n2_Sprime` | diffusion_correlation_Sprime | 1067 | K^2 | 검증 | J. Phys. Chem. Ref. Data 1, 표 12 p.35 (PDF p34), H2-N2 행 | 예 |
+| `mm1972_h2_n2_phi0_over_k` | diffusion_correlation_phi0_over_k | 3.16e+07 | K | 검증 | J. Phys. Chem. Ref. Data 1, 표 12 p.35 (PDF p34), H2-N2 행 | 예 |
+| `mm1972_h2_n2_s` | diffusion_correlation_s | 1.548 | 1 | 검증 | J. Phys. Chem. Ref. Data 1, 표 12 p.35 (PDF p34), H2-N2 행 | 예 |
+| `mm1972_he_ar_A` | diffusion_correlation_A | 0.01521 | atm*cm^2/(s*K^s) | 검증 | J. Phys. Chem. Ref. Data 1, 표 12 p.35 (PDF p34), He-Ar 행 | 예 |
+| `mm1972_he_ar_S` | diffusion_correlation_S | 1.71 | K | 검증 | J. Phys. Chem. Ref. Data 1, 표 12 p.35 (PDF p34), He-Ar 행 | 예 |
+| `mm1972_he_ar_Sprime` | diffusion_correlation_Sprime | 0 | K^2 | 검증 | J. Phys. Chem. Ref. Data 1, 표 12 p.35 (PDF p34), He-Ar 행 | 예 |
+| `mm1972_he_ar_phi0_over_k` | diffusion_correlation_phi0_over_k | 4.1e+07 | K | 검증 | J. Phys. Chem. Ref. Data 1, 표 12 p.35 (PDF p34), He-Ar 행 | 예 |
+| `mm1972_he_ar_s` | diffusion_correlation_s | 1.552 | 1 | 검증 | J. Phys. Chem. Ref. Data 1, 표 12 p.35 (PDF p34), He-Ar 행 | 예 |
+| `mm1972_he_h2_A` | diffusion_correlation_A | 0.027 | atm*cm^2/(s*K^s) | 검증 | J. Phys. Chem. Ref. Data 1, 표 12 p.35 (PDF p34), He-H2 행 | 예 |
+| `mm1972_he_h2_S` | diffusion_correlation_S | 0 | K | 검증 | J. Phys. Chem. Ref. Data 1, 표 12 p.35 (PDF p34), He-H2 행 | 예 |
+| `mm1972_he_h2_Sprime` | diffusion_correlation_Sprime | 0 | K^2 | 검증 | J. Phys. Chem. Ref. Data 1, 표 12 p.35 (PDF p34), He-H2 행 | 예 |
+| `mm1972_he_h2_phi0_over_k` | diffusion_correlation_phi0_over_k | 5.34e+06 | K | 검증 | J. Phys. Chem. Ref. Data 1, 표 12 p.35 (PDF p34), He-H2 행 | 예 |
+| `mm1972_he_h2_s` | diffusion_correlation_s | 1.51 | 1 | 검증 | J. Phys. Chem. Ref. Data 1, 표 12 p.35 (PDF p34), He-H2 행 | 예 |
+| `mm1972_he_n2_A` | diffusion_correlation_A | 0.0158 | atm*cm^2/(s*K^s) | 검증 | J. Phys. Chem. Ref. Data 1, 표 12 p.35 (PDF p34), He-N2 행 | 예 |
+| `mm1972_he_n2_S` | diffusion_correlation_S | 0 | K | 검증 | J. Phys. Chem. Ref. Data 1, 표 12 p.35 (PDF p34), He-N2 행 | 예 |
+| `mm1972_he_n2_Sprime` | diffusion_correlation_Sprime | 0 | K^2 | 검증 | J. Phys. Chem. Ref. Data 1, 표 12 p.35 (PDF p34), He-N2 행 | 예 |
+| `mm1972_he_n2_phi0_over_k` | diffusion_correlation_phi0_over_k | 2.65e+07 | K | 검증 | J. Phys. Chem. Ref. Data 1, 표 12 p.35 (PDF p34), He-N2 행 | 예 |
+| `mm1972_he_n2_s` | diffusion_correlation_s | 1.524 | 1 | 검증 | J. Phys. Chem. Ref. Data 1, 표 12 p.35 (PDF p34), He-N2 행 | 예 |
+
 ### `mcbride_nasa_tm4513`
 
 McBride, Gordon, Reno (1993). Coefficients for Calculating Thermodynamic and Transport Properties of Individual Species. NASA TM-4513. `NASA TM-4513 (NTRS 19940013151)`
@@ -545,6 +594,34 @@ McBride, Gordon, Reno (1993). Coefficients for Calculating Thermodynamic and Tra
 |---|---|---|---|---|---|---|
 | `fused_quartz_cp_20c_momentive` | specific_heat | 670 | J/(kg*K) | 규모 확인 | Momentive Technologies 'Quartz Properties' 페이지, Mechanical/Thermal 표 | 아니오 |
 | `fused_quartz_design_tensile_strength_momentive` | tensile_strength | 48 | MPa | 장치 사양 | Momentive Technologies 'Quartz Properties' 페이지, Mechanical Properties (4.8e7 Pa, 7000 psi) | 아니오 |
+
+### `neufeld_jcp_1972`
+
+Neufeld, Janzen, Aziz (1972). Empirical Equations to Calculate 16 of the Transport Collision Integrals Omega(l,s)* for the Lennard-Jones (12-6) Potential. Journal of Chemical Physics 57(3), 1100-1102. `doi:10.1063/1.1678363`
+
+- 접근: 유료
+- 받는 방법: AIP Publishing(pubs.aip.org) 유료. 사용자가 PDF 를 받아 줌(저장소에는 넣지 않음)
+
+| id | 종류 | 값 | 단위 | 쓰임새 | 원문 위치 | 원문 대조 |
+|---|---|---|---|---|---|---|
+| `neufeld1972_omega11_A` | lj_collision_integral_coefficient_A | 1.06036 | 1 | 엔진 입력 | J. Chem. Phys. 57, p.1101 표 I, (1,1) 행 | 예 |
+| `neufeld1972_omega11_B` | lj_collision_integral_coefficient_B | 0.1561 | 1 | 엔진 입력 | J. Chem. Phys. 57, p.1101 표 I, (1,1) 행 | 예 |
+| `neufeld1972_omega11_C` | lj_collision_integral_coefficient_C | 0.193 | 1 | 엔진 입력 | J. Chem. Phys. 57, p.1101 표 I, (1,1) 행 | 예 |
+| `neufeld1972_omega11_D` | lj_collision_integral_coefficient_D | 0.47635 | 1 | 엔진 입력 | J. Chem. Phys. 57, p.1101 표 I, (1,1) 행 | 예 |
+| `neufeld1972_omega11_E` | lj_collision_integral_coefficient_E | 1.03587 | 1 | 엔진 입력 | J. Chem. Phys. 57, p.1101 표 I, (1,1) 행 | 예 |
+| `neufeld1972_omega11_F` | lj_collision_integral_coefficient_F | 1.52996 | 1 | 엔진 입력 | J. Chem. Phys. 57, p.1101 표 I, (1,1) 행 | 예 |
+| `neufeld1972_omega11_G` | lj_collision_integral_coefficient_G | 1.76474 | 1 | 엔진 입력 | J. Chem. Phys. 57, p.1101 표 I, (1,1) 행 | 예 |
+| `neufeld1972_omega11_H` | lj_collision_integral_coefficient_H | 3.89411 | 1 | 엔진 입력 | J. Chem. Phys. 57, p.1101 표 I, (1,1) 행 | 예 |
+| `neufeld1972_omega22_A` | lj_collision_integral_coefficient_A | 1.16145 | 1 | 엔진 입력 | J. Chem. Phys. 57, p.1101 표 I, (2,2) 행 | 예 |
+| `neufeld1972_omega22_B` | lj_collision_integral_coefficient_B | 0.14874 | 1 | 엔진 입력 | J. Chem. Phys. 57, p.1101 표 I, (2,2) 행 | 예 |
+| `neufeld1972_omega22_C` | lj_collision_integral_coefficient_C | 0.52487 | 1 | 엔진 입력 | J. Chem. Phys. 57, p.1101 표 I, (2,2) 행 | 예 |
+| `neufeld1972_omega22_D` | lj_collision_integral_coefficient_D | 0.7732 | 1 | 엔진 입력 | J. Chem. Phys. 57, p.1101 표 I, (2,2) 행 | 예 |
+| `neufeld1972_omega22_E` | lj_collision_integral_coefficient_E | 2.16178 | 1 | 엔진 입력 | J. Chem. Phys. 57, p.1101 표 I, (2,2) 행 | 예 |
+| `neufeld1972_omega22_F` | lj_collision_integral_coefficient_F | 2.43787 | 1 | 엔진 입력 | J. Chem. Phys. 57, p.1101 표 I, (2,2) 행 | 예 |
+| `neufeld1972_omega22_P` | lj_collision_integral_coefficient_P | 7.27371 | 1 | 엔진 입력 | J. Chem. Phys. 57, p.1101 표 I, (2,2) 행 | 예 |
+| `neufeld1972_omega22_R` | lj_collision_integral_coefficient_R | -0.0006435 | 1 | 엔진 입력 | J. Chem. Phys. 57, p.1101 표 I, (2,2) 행 | 예 |
+| `neufeld1972_omega22_S` | lj_collision_integral_coefficient_S | 18.0323 | 1 | 엔진 입력 | J. Chem. Phys. 57, p.1101 표 I, (2,2) 행 | 예 |
+| `neufeld1972_omega22_W` | lj_collision_integral_coefficient_W | -0.7683 | 1 | 엔진 입력 | J. Chem. Phys. 57, p.1101 표 I, (2,2) 행 | 예 |
 
 ### `nist_janaf_si`
 
@@ -795,6 +872,30 @@ Sinniah, Sherman, Lewis, Weinberg, Yates, Janda (1989). Hydrogen desorption from
 | id | 종류 | 값 | 단위 | 쓰임새 | 원문 위치 | 원문 대조 |
 |---|---|---|---|---|---|---|
 | `h2_desorption_Ea_sinniah` | activation_energy | 45 | kcal/mol | 엔진 입력 | 초록 (scilit), 레이저 유도 열탈착, 덮임 0.006–1.0 단층 | 아니오 |
+
+### `svehla_nasa_tr_r132`
+
+Svehla (1962). Estimated Viscosities and Thermal Conductivities of Gases at High Temperatures. NASA Technical Report R-132.
+
+- 접근: 무료
+- 받는 방법: 무료: NASA NTRS 19630012982 페이지의 PDF (미국 정부 저작물, 공개). 사용자가 받아 줌, 표 I(a)·III 를 이미지로 대조
+- 주소: https://ntrs.nasa.gov/citations/19630012982
+- 이 출처를 인용한 곳: `badgwell_ieee_tsm_1993`, `badgwell_ieee_tsm_1993 (h2_thermal_conductivity_badgwell)`, `badgwell_ieee_tsm_1993 (n2_thermal_conductivity_badgwell)`, `badgwell_ieee_tsm_1993 (sih4_thermal_conductivity_badgwell)`, `poling_properties_gases_liquids`
+
+| id | 종류 | 값 | 단위 | 쓰임새 | 원문 위치 | 원문 대조 |
+|---|---|---|---|---|---|---|
+| `ar_lj_epsilon_svehla` | lennard_jones_epsilon_over_k | 93.3 | K | 엔진 입력 | NASA TR R-132 표 I(a), p.20 (PDF p22) | 예 |
+| `ar_lj_sigma_svehla` | lennard_jones_sigma | 3.542 | angstrom | 엔진 입력 | NASA TR R-132 표 I(a), p.20 (PDF p22) | 예 |
+| `h2_lj_epsilon_svehla` | lennard_jones_epsilon_over_k | 59.7 | K | 엔진 입력 | NASA TR R-132 표 I(a), p.22 (PDF p24) | 예 |
+| `h2_lj_sigma_svehla` | lennard_jones_sigma | 2.827 | angstrom | 엔진 입력 | NASA TR R-132 표 I(a), p.22 (PDF p24) | 예 |
+| `he_lj_epsilon_svehla` | lennard_jones_epsilon_over_k | 10.22 | K | 엔진 입력 | NASA TR R-132 표 I(a), p.22 (PDF p24) | 예 |
+| `he_lj_sigma_svehla` | lennard_jones_sigma | 2.551 | angstrom | 엔진 입력 | NASA TR R-132 표 I(a), p.22 (PDF p24) | 예 |
+| `n2_lj_epsilon_svehla` | lennard_jones_epsilon_over_k | 71.4 | K | 엔진 입력 | NASA TR R-132 표 I(a), p.23 (PDF p25) | 예 |
+| `n2_lj_sigma_svehla` | lennard_jones_sigma | 3.798 | angstrom | 엔진 입력 | NASA TR R-132 표 I(a), p.23 (PDF p25) | 예 |
+| `sih4_lj_epsilon_svehla` | lennard_jones_epsilon_over_k | 207.6 | K | 엔진 입력 | NASA TR R-132 표 I(a), p.24 (PDF p26) | 예 |
+| `sih4_lj_sigma_svehla` | lennard_jones_sigma | 4.084 | angstrom | 엔진 입력 | NASA TR R-132 표 I(a), p.24 (PDF p26); 표 III p.109 머리말에 같은 값 | 예 |
+| `sih4_molar_mass_svehla` | molar_mass | 32.12 | g/mol | 규모 확인 | NASA TR R-132 표 III p.109 (PDF p111) SiH4 머리말 | 예 |
+| `svehla1962_sih4_transport` | 실측 표 (15행) | temperature, cp_over_R, viscosity, thermal_conductivity_translational, thermal_conductivity_internal, thermal_conductivity_total | 열별 | 규모 확인 | NASA TR R-132 표 III, p.109 (PDF p111) 오른쪽 SiH4 칸 | 예 |
 
 ### `swenson_jpcrd_1983`
 
@@ -1079,7 +1180,6 @@ Wray, Connolly (1959). Thermal Conductivity of Clear Fused Silica at High Temper
 | `shimizu_mrs_2002` | Shimizu, Ogino, Sugiyama, Koshi, Shimogaki (2002). Phenomenological and Elementary Reaction Analysis of Poly-crystalline Silicon CVD Process. MRS Proceedings. | 유료 | Cambridge Core MRS Online Proceedings 유료 → 원문복사가 현실적 | 검증 |
 | `sik_jap_1998` | Šik, Hora, Humlíček (1998). Optical functions of silicon at high temperatures. J. Appl. Phys. 84, 6291-6298. `doi:10.1063/1.368951` | 유료 | 값은 refractiveindex.info 데이터베이스에서 무료 | — |
 | `snu_1996_sih4_decomposition` | 저자 미상 (1996). Si 및 BST 박막 제조를 위한 화학 증착 공정에서 반응물의 분해 특성에 관한 연구. 서울대학교 대학원 (박사, 지도교수 문상흡). `hdl:10371/59490` — 서지 미확인 | 확인 필요 | RISS 학위논문에서 제목 검색 → '원문보기' | 엔진 입력 |
-| `svehla_nasa_tr_r132` | Svehla (1962). Estimated Viscosities and Thermal Conductivities of Gases at High Temperatures. NASA Technical Report R-132. | 무료 | 무료: NASA NTRS 19630012982 페이지의 PDF (미국 정부 저작물, 공개). 스캔본이라 표 I(a) 를 이미지로 확인해야 함 | 엔진 입력 |
 | `twente_osti_6154972` | 저자 미상 (연도 미상). Extraction of Kinetic Parameters for the Chemical Vapor Deposition of Polycrystalline Silicon at Medium and Low Pressures. Journal of the Electrochemical Society. `OSTI 6154972` — 서지 미확인 | 확인 필요 | OSTI 서지 페이지만 공개. 본문은 JES 유료 → IOPscience(ECS) 유료. 건국대 도서관 → 전자저널에서 'Journal of the Electrochemical Society' 제공 연도에 출판 연도가 들어가는지 확인. 없으면 RISS 해외학술논문 → 원문복사 신청 또는 도서관 상호대차 | 엔진 입력 |
 | `vandenabeele_maex_jap_1992` | Vandenabeele, Maex (1992). (제목 확인 필요). Journal of Applied Physics 72, 5867. — 서지 미확인 | 유료 | AIP Publishing (J. Appl. Phys. 72, 5867). Timans 1993 참고문헌 12 로만 확인. 제목은 원문 확인 필요 | — |
 | `vdi_heat_atlas_2010` | 저자 미상 (2010). VDI Heat Atlas, 2nd ed. (PPDS gas property polynomials). Springer. — 서지 미확인 | 유료 | 책은 유료. 다항식 계수는 chemicals 패키지에 무료로 실려 있음 | — |

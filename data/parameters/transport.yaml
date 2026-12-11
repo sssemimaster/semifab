@@ -1,0 +1,701 @@
+# 기체 수송 물성 이론 (충돌 적분, 원자량)
+parameters:
+  - id: neufeld1972_omega11_A
+    quantity: lj_collision_integral_coefficient_A
+    value: 1.06036
+    unit: "1"
+    conditions:
+      reduced_temperature: [0.3, 100]
+    source: neufeld_jcp_1972
+    locator: "J. Chem. Phys. 57, p.1101 표 I, (1,1) 행"
+    extraction: full_text
+    checked: true
+    use: model_input
+    note: >-
+      Omega(1,1)* = A/T*^B + C exp(-D T*) + E exp(-F T*) + G exp(-H T*). 확산 계수용. 사인 항 없음. 표 II 표 대비 평균 편차 0.036%, 최대 0.11% (T*=0.75).
+
+  - id: neufeld1972_omega11_B
+    quantity: lj_collision_integral_coefficient_B
+    value: 0.1561
+    unit: "1"
+    conditions:
+      reduced_temperature: [0.3, 100]
+    source: neufeld_jcp_1972
+    locator: "J. Chem. Phys. 57, p.1101 표 I, (1,1) 행"
+    extraction: full_text
+    checked: true
+    use: model_input
+
+  - id: neufeld1972_omega11_C
+    quantity: lj_collision_integral_coefficient_C
+    value: 0.193
+    unit: "1"
+    conditions:
+      reduced_temperature: [0.3, 100]
+    source: neufeld_jcp_1972
+    locator: "J. Chem. Phys. 57, p.1101 표 I, (1,1) 행"
+    extraction: full_text
+    checked: true
+    use: model_input
+
+  - id: neufeld1972_omega11_D
+    quantity: lj_collision_integral_coefficient_D
+    value: 0.47635
+    unit: "1"
+    conditions:
+      reduced_temperature: [0.3, 100]
+    source: neufeld_jcp_1972
+    locator: "J. Chem. Phys. 57, p.1101 표 I, (1,1) 행"
+    extraction: full_text
+    checked: true
+    use: model_input
+
+  - id: neufeld1972_omega11_E
+    quantity: lj_collision_integral_coefficient_E
+    value: 1.03587
+    unit: "1"
+    conditions:
+      reduced_temperature: [0.3, 100]
+    source: neufeld_jcp_1972
+    locator: "J. Chem. Phys. 57, p.1101 표 I, (1,1) 행"
+    extraction: full_text
+    checked: true
+    use: model_input
+
+  - id: neufeld1972_omega11_F
+    quantity: lj_collision_integral_coefficient_F
+    value: 1.52996
+    unit: "1"
+    conditions:
+      reduced_temperature: [0.3, 100]
+    source: neufeld_jcp_1972
+    locator: "J. Chem. Phys. 57, p.1101 표 I, (1,1) 행"
+    extraction: full_text
+    checked: true
+    use: model_input
+
+  - id: neufeld1972_omega11_G
+    quantity: lj_collision_integral_coefficient_G
+    value: 1.76474
+    unit: "1"
+    conditions:
+      reduced_temperature: [0.3, 100]
+    source: neufeld_jcp_1972
+    locator: "J. Chem. Phys. 57, p.1101 표 I, (1,1) 행"
+    extraction: full_text
+    checked: true
+    use: model_input
+
+  - id: neufeld1972_omega11_H
+    quantity: lj_collision_integral_coefficient_H
+    value: 3.89411
+    unit: "1"
+    conditions:
+      reduced_temperature: [0.3, 100]
+    source: neufeld_jcp_1972
+    locator: "J. Chem. Phys. 57, p.1101 표 I, (1,1) 행"
+    extraction: full_text
+    checked: true
+    use: model_input
+
+  - id: neufeld1972_omega22_A
+    quantity: lj_collision_integral_coefficient_A
+    value: 1.16145
+    unit: "1"
+    conditions:
+      reduced_temperature: [0.3, 100]
+    source: neufeld_jcp_1972
+    locator: "J. Chem. Phys. 57, p.1101 표 I, (2,2) 행"
+    extraction: full_text
+    checked: true
+    use: model_input
+    note: >-
+      Omega(2,2)* = A/T*^B + C exp(-D T*) + E exp(-F T*) + R T*^B sin(S T*^W - P). 점성·열전도용. 표 I 의 R 열 머리는 "R x 10^4" 이고 인쇄값 -6.435 → R = -6.435e-4. 사인 항 포함 시 표 대비 평균 0.041%, 최대 0.15% (T*=100).
+
+  - id: neufeld1972_omega22_B
+    quantity: lj_collision_integral_coefficient_B
+    value: 0.14874
+    unit: "1"
+    conditions:
+      reduced_temperature: [0.3, 100]
+    source: neufeld_jcp_1972
+    locator: "J. Chem. Phys. 57, p.1101 표 I, (2,2) 행"
+    extraction: full_text
+    checked: true
+    use: model_input
+
+  - id: neufeld1972_omega22_C
+    quantity: lj_collision_integral_coefficient_C
+    value: 0.52487
+    unit: "1"
+    conditions:
+      reduced_temperature: [0.3, 100]
+    source: neufeld_jcp_1972
+    locator: "J. Chem. Phys. 57, p.1101 표 I, (2,2) 행"
+    extraction: full_text
+    checked: true
+    use: model_input
+
+  - id: neufeld1972_omega22_D
+    quantity: lj_collision_integral_coefficient_D
+    value: 0.7732
+    unit: "1"
+    conditions:
+      reduced_temperature: [0.3, 100]
+    source: neufeld_jcp_1972
+    locator: "J. Chem. Phys. 57, p.1101 표 I, (2,2) 행"
+    extraction: full_text
+    checked: true
+    use: model_input
+
+  - id: neufeld1972_omega22_E
+    quantity: lj_collision_integral_coefficient_E
+    value: 2.16178
+    unit: "1"
+    conditions:
+      reduced_temperature: [0.3, 100]
+    source: neufeld_jcp_1972
+    locator: "J. Chem. Phys. 57, p.1101 표 I, (2,2) 행"
+    extraction: full_text
+    checked: true
+    use: model_input
+
+  - id: neufeld1972_omega22_F
+    quantity: lj_collision_integral_coefficient_F
+    value: 2.43787
+    unit: "1"
+    conditions:
+      reduced_temperature: [0.3, 100]
+    source: neufeld_jcp_1972
+    locator: "J. Chem. Phys. 57, p.1101 표 I, (2,2) 행"
+    extraction: full_text
+    checked: true
+    use: model_input
+
+  - id: neufeld1972_omega22_R
+    quantity: lj_collision_integral_coefficient_R
+    value: -0.0006435
+    unit: "1"
+    conditions:
+      reduced_temperature: [0.3, 100]
+    source: neufeld_jcp_1972
+    locator: "J. Chem. Phys. 57, p.1101 표 I, (2,2) 행"
+    extraction: full_text
+    checked: true
+    use: model_input
+
+  - id: neufeld1972_omega22_S
+    quantity: lj_collision_integral_coefficient_S
+    value: 18.0323
+    unit: "1"
+    conditions:
+      reduced_temperature: [0.3, 100]
+    source: neufeld_jcp_1972
+    locator: "J. Chem. Phys. 57, p.1101 표 I, (2,2) 행"
+    extraction: full_text
+    checked: true
+    use: model_input
+
+  - id: neufeld1972_omega22_W
+    quantity: lj_collision_integral_coefficient_W
+    value: -0.7683
+    unit: "1"
+    conditions:
+      reduced_temperature: [0.3, 100]
+    source: neufeld_jcp_1972
+    locator: "J. Chem. Phys. 57, p.1101 표 I, (2,2) 행"
+    extraction: full_text
+    checked: true
+    use: model_input
+
+  - id: neufeld1972_omega22_P
+    quantity: lj_collision_integral_coefficient_P
+    value: 7.27371
+    unit: "1"
+    conditions:
+      reduced_temperature: [0.3, 100]
+    source: neufeld_jcp_1972
+    locator: "J. Chem. Phys. 57, p.1101 표 I, (2,2) 행"
+    extraction: full_text
+    checked: true
+    use: model_input
+
+  - id: si_atomic_weight_ciaaw
+    quantity: standard_atomic_weight
+    value: 28.085
+    unit: "g/mol"
+    source: ciaaw_abridged_atomic_weights
+    locator: "CIAAW abridged table, Z=14"
+    extraction: web_page
+    checked: false
+    use: model_input
+    note: >-
+      28.085 ± 0.001. 검색 결과 요약으로 읽음.
+
+  - id: h_atomic_weight_ciaaw
+    quantity: standard_atomic_weight
+    value: 1.008
+    unit: "g/mol"
+    source: ciaaw_abridged_atomic_weights
+    locator: "CIAAW abridged table, Z=1"
+    extraction: web_page
+    checked: false
+    use: model_input
+    note: >-
+      1.0080 ± 0.0002 (주석 m). 검색 결과 요약으로 읽음.
+
+  # ---------------------------------------------------------------- Svehla 1962 원표 직접 대조 (NASA TR R-132)
+  - id: sih4_lj_sigma_svehla
+    quantity: lennard_jones_sigma
+    value: 4.084
+    unit: angstrom
+    source: svehla_nasa_tr_r132
+    locator: "NASA TR R-132 표 I(a), p.24 (PDF p26); 표 III p.109 머리말에 같은 값"
+    extraction: full_text
+    checked: true
+    use: model_input
+    note: >-
+      결정 방법 1(점성 실측 최소제곱, 표 I(b)), 점성 실측 참고문헌 116. 박경순 등 2000 표 3 값과 같다.
+      점성에서 얻은 LJ 값을 확산 계수에 쓰는 것은 같은 퍼텐셜 가정에 기댄 외삽이다.
+
+  - id: sih4_lj_epsilon_svehla
+    quantity: lennard_jones_epsilon_over_k
+    value: 207.6
+    unit: K
+    source: svehla_nasa_tr_r132
+    locator: "NASA TR R-132 표 I(a), p.24 (PDF p26)"
+    extraction: full_text
+    checked: true
+    use: model_input
+    note: 결정 방법 1(점성 실측 최소제곱).
+
+  - id: h2_lj_sigma_svehla
+    quantity: lennard_jones_sigma
+    value: 2.827
+    unit: angstrom
+    source: svehla_nasa_tr_r132
+    locator: "NASA TR R-132 표 I(a), p.22 (PDF p24)"
+    extraction: full_text
+    checked: true
+    use: model_input
+    note: 결정 방법 1(점성 실측 최소제곱). 스캔 글자층과 표 배치로 대조.
+
+  - id: h2_lj_epsilon_svehla
+    quantity: lennard_jones_epsilon_over_k
+    value: 59.7
+    unit: K
+    source: svehla_nasa_tr_r132
+    locator: "NASA TR R-132 표 I(a), p.22 (PDF p24)"
+    extraction: full_text
+    checked: true
+    use: model_input
+
+  - id: sih4_molar_mass_svehla
+    quantity: molar_mass
+    value: 32.12
+    unit: g/mol
+    source: svehla_nasa_tr_r132
+    locator: "NASA TR R-132 표 III p.109 (PDF p111) SiH4 머리말"
+    extraction: full_text
+    checked: true
+    use: scale_check
+    note: CIAAW 원자량으로 계산하면 32.117. 엔진은 CIAAW 값으로 계산한다.
+
+  # ---------------------------------------------------------------- Marrero & Mason 1972 표 12 (식 4.3-1 추천 상관식, 실측 평가값)
+  - id: mm1972_h2_n2_A
+    quantity: diffusion_correlation_A
+    value: 0.01539
+    unit: "atm*cm^2/(s*K^s)"
+    conditions:
+      temperature_K: [65, 10000]
+      pressure_atm: 1
+    source: marrero_mason_jpcrd_1972
+    locator: "J. Phys. Chem. Ref. Data 1, 표 12 p.35 (PDF p34), H2-N2 행"
+    extraction: full_text
+    checked: true
+    use: validation
+    note: >-
+      ln(p D12) = ln A + s ln T - ln[ln(phi0/kT)]^2 - S/T - S'/T^2 (식 4.3-1, p.32), p 는 atm, D 는 cm^2/s. 표의 "10^3 A" 열 15.39 이므로 A = 0.01539, "10^-8 phi0/k" 열 0.316 이므로 phi0/k = 3.16e+07 K. 빈 칸은 0. 불확도 그룹 I (경계, 표 10 에 H2-N2? 로 표시).
+
+  - id: mm1972_h2_n2_s
+    quantity: diffusion_correlation_s
+    value: 1.548
+    unit: "1"
+    conditions:
+      temperature_K: [65, 10000]
+      pressure_atm: 1
+    source: marrero_mason_jpcrd_1972
+    locator: "J. Phys. Chem. Ref. Data 1, 표 12 p.35 (PDF p34), H2-N2 행"
+    extraction: full_text
+    checked: true
+    use: validation
+
+  - id: mm1972_h2_n2_phi0_over_k
+    quantity: diffusion_correlation_phi0_over_k
+    value: 3.16e+07
+    unit: "K"
+    conditions:
+      temperature_K: [65, 10000]
+      pressure_atm: 1
+    source: marrero_mason_jpcrd_1972
+    locator: "J. Phys. Chem. Ref. Data 1, 표 12 p.35 (PDF p34), H2-N2 행"
+    extraction: full_text
+    checked: true
+    use: validation
+
+  - id: mm1972_h2_n2_S
+    quantity: diffusion_correlation_S
+    value: -2.8
+    unit: "K"
+    conditions:
+      temperature_K: [65, 10000]
+      pressure_atm: 1
+    source: marrero_mason_jpcrd_1972
+    locator: "J. Phys. Chem. Ref. Data 1, 표 12 p.35 (PDF p34), H2-N2 행"
+    extraction: full_text
+    checked: true
+    use: validation
+
+  - id: mm1972_h2_n2_Sprime
+    quantity: diffusion_correlation_Sprime
+    value: 1067
+    unit: "K^2"
+    conditions:
+      temperature_K: [65, 10000]
+      pressure_atm: 1
+    source: marrero_mason_jpcrd_1972
+    locator: "J. Phys. Chem. Ref. Data 1, 표 12 p.35 (PDF p34), H2-N2 행"
+    extraction: full_text
+    checked: true
+    use: validation
+
+  - id: mm1972_ar_h2_A
+    quantity: diffusion_correlation_A
+    value: 0.0235
+    unit: "atm*cm^2/(s*K^s)"
+    conditions:
+      temperature_K: [242, 10000]
+      pressure_atm: 1
+    source: marrero_mason_jpcrd_1972
+    locator: "J. Phys. Chem. Ref. Data 1, 표 12 p.35 (PDF p34), Ar-H2 행"
+    extraction: full_text
+    checked: true
+    use: validation
+    note: >-
+      ln(p D12) = ln A + s ln T - ln[ln(phi0/kT)]^2 - S/T - S'/T^2 (식 4.3-1, p.32), p 는 atm, D 는 cm^2/s. 표의 "10^3 A" 열 23.5 이므로 A = 0.0235, "10^-8 phi0/k" 열 0.488 이므로 phi0/k = 4.88e+07 K. 빈 칸은 0. 불확도 그룹 II.
+
+  - id: mm1972_ar_h2_s
+    quantity: diffusion_correlation_s
+    value: 1.519
+    unit: "1"
+    conditions:
+      temperature_K: [242, 10000]
+      pressure_atm: 1
+    source: marrero_mason_jpcrd_1972
+    locator: "J. Phys. Chem. Ref. Data 1, 표 12 p.35 (PDF p34), Ar-H2 행"
+    extraction: full_text
+    checked: true
+    use: validation
+
+  - id: mm1972_ar_h2_phi0_over_k
+    quantity: diffusion_correlation_phi0_over_k
+    value: 4.88e+07
+    unit: "K"
+    conditions:
+      temperature_K: [242, 10000]
+      pressure_atm: 1
+    source: marrero_mason_jpcrd_1972
+    locator: "J. Phys. Chem. Ref. Data 1, 표 12 p.35 (PDF p34), Ar-H2 행"
+    extraction: full_text
+    checked: true
+    use: validation
+
+  - id: mm1972_ar_h2_S
+    quantity: diffusion_correlation_S
+    value: 39.8
+    unit: "K"
+    conditions:
+      temperature_K: [242, 10000]
+      pressure_atm: 1
+    source: marrero_mason_jpcrd_1972
+    locator: "J. Phys. Chem. Ref. Data 1, 표 12 p.35 (PDF p34), Ar-H2 행"
+    extraction: full_text
+    checked: true
+    use: validation
+
+  - id: mm1972_ar_h2_Sprime
+    quantity: diffusion_correlation_Sprime
+    value: 0
+    unit: "K^2"
+    conditions:
+      temperature_K: [242, 10000]
+      pressure_atm: 1
+    source: marrero_mason_jpcrd_1972
+    locator: "J. Phys. Chem. Ref. Data 1, 표 12 p.35 (PDF p34), Ar-H2 행"
+    extraction: full_text
+    checked: true
+    use: validation
+
+  - id: mm1972_he_h2_A
+    quantity: diffusion_correlation_A
+    value: 0.027
+    unit: "atm*cm^2/(s*K^s)"
+    conditions:
+      temperature_K: [90, 10000]
+      pressure_atm: 1
+    source: marrero_mason_jpcrd_1972
+    locator: "J. Phys. Chem. Ref. Data 1, 표 12 p.35 (PDF p34), He-H2 행"
+    extraction: full_text
+    checked: true
+    use: validation
+    note: >-
+      ln(p D12) = ln A + s ln T - ln[ln(phi0/kT)]^2 - S/T - S'/T^2 (식 4.3-1, p.32), p 는 atm, D 는 cm^2/s. 표의 "10^3 A" 열 27 이므로 A = 0.027, "10^-8 phi0/k" 열 0.0534 이므로 phi0/k = 5.34e+06 K. 빈 칸은 0. 불확도 그룹 II.
+
+  - id: mm1972_he_h2_s
+    quantity: diffusion_correlation_s
+    value: 1.51
+    unit: "1"
+    conditions:
+      temperature_K: [90, 10000]
+      pressure_atm: 1
+    source: marrero_mason_jpcrd_1972
+    locator: "J. Phys. Chem. Ref. Data 1, 표 12 p.35 (PDF p34), He-H2 행"
+    extraction: full_text
+    checked: true
+    use: validation
+
+  - id: mm1972_he_h2_phi0_over_k
+    quantity: diffusion_correlation_phi0_over_k
+    value: 5.34e+06
+    unit: "K"
+    conditions:
+      temperature_K: [90, 10000]
+      pressure_atm: 1
+    source: marrero_mason_jpcrd_1972
+    locator: "J. Phys. Chem. Ref. Data 1, 표 12 p.35 (PDF p34), He-H2 행"
+    extraction: full_text
+    checked: true
+    use: validation
+
+  - id: mm1972_he_h2_S
+    quantity: diffusion_correlation_S
+    value: 0
+    unit: "K"
+    conditions:
+      temperature_K: [90, 10000]
+      pressure_atm: 1
+    source: marrero_mason_jpcrd_1972
+    locator: "J. Phys. Chem. Ref. Data 1, 표 12 p.35 (PDF p34), He-H2 행"
+    extraction: full_text
+    checked: true
+    use: validation
+
+  - id: mm1972_he_h2_Sprime
+    quantity: diffusion_correlation_Sprime
+    value: 0
+    unit: "K^2"
+    conditions:
+      temperature_K: [90, 10000]
+      pressure_atm: 1
+    source: marrero_mason_jpcrd_1972
+    locator: "J. Phys. Chem. Ref. Data 1, 표 12 p.35 (PDF p34), He-H2 행"
+    extraction: full_text
+    checked: true
+    use: validation
+
+  - id: mm1972_he_ar_A
+    quantity: diffusion_correlation_A
+    value: 0.01521
+    unit: "atm*cm^2/(s*K^s)"
+    conditions:
+      temperature_K: [77, 10000]
+      pressure_atm: 1
+    source: marrero_mason_jpcrd_1972
+    locator: "J. Phys. Chem. Ref. Data 1, 표 12 p.35 (PDF p34), He-Ar 행"
+    extraction: full_text
+    checked: true
+    use: validation
+    note: >-
+      ln(p D12) = ln A + s ln T - ln[ln(phi0/kT)]^2 - S/T - S'/T^2 (식 4.3-1, p.32), p 는 atm, D 는 cm^2/s. 표의 "10^3 A" 열 15.21 이므로 A = 0.01521, "10^-8 phi0/k" 열 0.41 이므로 phi0/k = 4.1e+07 K. 빈 칸은 0. 불확도 그룹 I.
+
+  - id: mm1972_he_ar_s
+    quantity: diffusion_correlation_s
+    value: 1.552
+    unit: "1"
+    conditions:
+      temperature_K: [77, 10000]
+      pressure_atm: 1
+    source: marrero_mason_jpcrd_1972
+    locator: "J. Phys. Chem. Ref. Data 1, 표 12 p.35 (PDF p34), He-Ar 행"
+    extraction: full_text
+    checked: true
+    use: validation
+
+  - id: mm1972_he_ar_phi0_over_k
+    quantity: diffusion_correlation_phi0_over_k
+    value: 4.1e+07
+    unit: "K"
+    conditions:
+      temperature_K: [77, 10000]
+      pressure_atm: 1
+    source: marrero_mason_jpcrd_1972
+    locator: "J. Phys. Chem. Ref. Data 1, 표 12 p.35 (PDF p34), He-Ar 행"
+    extraction: full_text
+    checked: true
+    use: validation
+
+  - id: mm1972_he_ar_S
+    quantity: diffusion_correlation_S
+    value: 1.71
+    unit: "K"
+    conditions:
+      temperature_K: [77, 10000]
+      pressure_atm: 1
+    source: marrero_mason_jpcrd_1972
+    locator: "J. Phys. Chem. Ref. Data 1, 표 12 p.35 (PDF p34), He-Ar 행"
+    extraction: full_text
+    checked: true
+    use: validation
+
+  - id: mm1972_he_ar_Sprime
+    quantity: diffusion_correlation_Sprime
+    value: 0
+    unit: "K^2"
+    conditions:
+      temperature_K: [77, 10000]
+      pressure_atm: 1
+    source: marrero_mason_jpcrd_1972
+    locator: "J. Phys. Chem. Ref. Data 1, 표 12 p.35 (PDF p34), He-Ar 행"
+    extraction: full_text
+    checked: true
+    use: validation
+
+  - id: mm1972_he_n2_A
+    quantity: diffusion_correlation_A
+    value: 0.0158
+    unit: "atm*cm^2/(s*K^s)"
+    conditions:
+      temperature_K: [77, 10000]
+      pressure_atm: 1
+    source: marrero_mason_jpcrd_1972
+    locator: "J. Phys. Chem. Ref. Data 1, 표 12 p.35 (PDF p34), He-N2 행"
+    extraction: full_text
+    checked: true
+    use: validation
+    note: >-
+      ln(p D12) = ln A + s ln T - ln[ln(phi0/kT)]^2 - S/T - S'/T^2 (식 4.3-1, p.32), p 는 atm, D 는 cm^2/s. 표의 "10^3 A" 열 15.8 이므로 A = 0.0158, "10^-8 phi0/k" 열 0.265 이므로 phi0/k = 2.65e+07 K. 빈 칸은 0. 불확도 그룹 II.
+
+  - id: mm1972_he_n2_s
+    quantity: diffusion_correlation_s
+    value: 1.524
+    unit: "1"
+    conditions:
+      temperature_K: [77, 10000]
+      pressure_atm: 1
+    source: marrero_mason_jpcrd_1972
+    locator: "J. Phys. Chem. Ref. Data 1, 표 12 p.35 (PDF p34), He-N2 행"
+    extraction: full_text
+    checked: true
+    use: validation
+
+  - id: mm1972_he_n2_phi0_over_k
+    quantity: diffusion_correlation_phi0_over_k
+    value: 2.65e+07
+    unit: "K"
+    conditions:
+      temperature_K: [77, 10000]
+      pressure_atm: 1
+    source: marrero_mason_jpcrd_1972
+    locator: "J. Phys. Chem. Ref. Data 1, 표 12 p.35 (PDF p34), He-N2 행"
+    extraction: full_text
+    checked: true
+    use: validation
+
+  - id: mm1972_he_n2_S
+    quantity: diffusion_correlation_S
+    value: 0
+    unit: "K"
+    conditions:
+      temperature_K: [77, 10000]
+      pressure_atm: 1
+    source: marrero_mason_jpcrd_1972
+    locator: "J. Phys. Chem. Ref. Data 1, 표 12 p.35 (PDF p34), He-N2 행"
+    extraction: full_text
+    checked: true
+    use: validation
+
+  - id: mm1972_he_n2_Sprime
+    quantity: diffusion_correlation_Sprime
+    value: 0
+    unit: "K^2"
+    conditions:
+      temperature_K: [77, 10000]
+      pressure_atm: 1
+    source: marrero_mason_jpcrd_1972
+    locator: "J. Phys. Chem. Ref. Data 1, 표 12 p.35 (PDF p34), He-N2 행"
+    extraction: full_text
+    checked: true
+    use: validation
+
+  - id: n2_lj_sigma_svehla
+    quantity: lennard_jones_sigma
+    value: 3.798
+    unit: angstrom
+    source: svehla_nasa_tr_r132
+    locator: "NASA TR R-132 표 I(a), p.23 (PDF p25)"
+    extraction: full_text
+    checked: true
+    use: model_input
+    note: 결정 방법 1(점성 실측 최소제곱). 확산 계수 계산을 실측(Marrero & Mason)과 비교하는 데 쓴다.
+
+  - id: n2_lj_epsilon_svehla
+    quantity: lennard_jones_epsilon_over_k
+    value: 71.4
+    unit: K
+    source: svehla_nasa_tr_r132
+    locator: "NASA TR R-132 표 I(a), p.23 (PDF p25)"
+    extraction: full_text
+    checked: true
+    use: model_input
+
+  - id: ar_lj_sigma_svehla
+    quantity: lennard_jones_sigma
+    value: 3.542
+    unit: angstrom
+    source: svehla_nasa_tr_r132
+    locator: "NASA TR R-132 표 I(a), p.20 (PDF p22)"
+    extraction: full_text
+    checked: true
+    use: model_input
+    note: 결정 방법 1(점성 실측 최소제곱). 같은 표 끝의 Ar 3.408 Å, 119.9 K 는 열전도로 정한 별도 값(방법 3).
+
+  - id: ar_lj_epsilon_svehla
+    quantity: lennard_jones_epsilon_over_k
+    value: 93.3
+    unit: K
+    source: svehla_nasa_tr_r132
+    locator: "NASA TR R-132 표 I(a), p.20 (PDF p22)"
+    extraction: full_text
+    checked: true
+    use: model_input
+
+  - id: he_lj_sigma_svehla
+    quantity: lennard_jones_sigma
+    value: 2.551
+    unit: angstrom
+    source: svehla_nasa_tr_r132
+    locator: "NASA TR R-132 표 I(a), p.22 (PDF p24)"
+    extraction: full_text
+    checked: true
+    use: model_input
+    note: σ 는 방법 2(점성 그래프), ε/k 는 방법 22(양자역학 계산). 같은 표 끝의 He 2.608 Å 는 열전도로 정한 값.
+
+  - id: he_lj_epsilon_svehla
+    quantity: lennard_jones_epsilon_over_k
+    value: 10.22
+    unit: K
+    source: svehla_nasa_tr_r132
+    locator: "NASA TR R-132 표 I(a), p.22 (PDF p24)"
+    extraction: full_text
+    checked: true
+    use: model_input

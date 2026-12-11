@@ -727,10 +727,11 @@ sources:
     identifier: null
     access: open
     url: https://ntrs.nasa.gov/citations/19630012982
-    how_to_get: "무료: NASA NTRS 19630012982 페이지의 PDF (미국 정부 저작물, 공개). 스캔본이라 표 I(a) 를 이미지로 확인해야 함"
+    how_to_get: "무료: NASA NTRS 19630012982 페이지의 PDF (미국 정부 저작물, 공개). 사용자가 받아 줌, 표 I(a)·III 를 이미지로 대조"
     citation_checked: true
-    planned_use: [model_input]
-    note: Badgwell 1993 참고문헌 14. 기체 점성·열전도·레너드-존스 매개변수 표. 엔진의 기체 수송 물성 출처 후보.
+    note: >-
+      Badgwell 1993 참고문헌 14. 기체 점성·열전도·레너드-존스 매개변수 표. 표 I(b) 결정 방법 목록(1: 점성 실측 최소제곱,
+      15·16: ε_AB = sqrt(ε_A ε_B), σ_AB = (σ_A+σ_B)/2 혼합 규칙).
 
   sato_jjap_1967:
     kind: journal_article
@@ -1612,3 +1613,46 @@ sources:
     access: open
     how_to_get: "무료 웹 페이지"
     citation_checked: true
+
+  # ---------- 기체 수송 이론 ----------
+  neufeld_jcp_1972:
+    kind: journal_article
+    authors: [Neufeld, Janzen, Aziz]
+    title: "Empirical Equations to Calculate 16 of the Transport Collision Integrals Omega(l,s)* for the Lennard-Jones (12-6) Potential"
+    venue: Journal of Chemical Physics 57(3), 1100-1102
+    year: 1972
+    identifier: "doi:10.1063/1.1678363"
+    access: paywalled
+    how_to_get: "AIP Publishing(pubs.aip.org) 유료. 사용자가 PDF 를 받아 줌(저장소에는 넣지 않음)"
+    citation_checked: true
+    note: >-
+      레너드-존스(12-6) 충돌 적분 16개의 경험식. 표 I 계수, 표 II 표 대비 편차. 적용 범위 0.3 <= T* <= 100.
+      원문 PDF 받아 표 I 을 400 dpi 이미지로 대조. 우리 수치 적분(semifab.transport.collision_integral_quadrature)과도 교차 확인.
+
+  ciaaw_abridged_atomic_weights:
+    kind: web_page
+    authors: []
+    title: Abridged Standard Atomic Weights
+    publisher: IUPAC Commission on Isotopic Abundances and Atomic Weights (CIAAW)
+    year: null
+    identifier: null
+    url: https://ciaaw.org/abridged-atomic-weights.htm
+    access: open
+    how_to_get: "무료 웹 페이지"
+    citation_checked: true
+    note: 다섯 자리 표준 원자량. 검색 결과 요약으로 읽어 값은 checked false.
+
+  marrero_mason_jpcrd_1972:
+    kind: journal_article
+    authors: [Marrero, Mason]
+    title: Gaseous Diffusion Coefficients
+    venue: Journal of Physical and Chemical Reference Data 1(1), 3-118
+    year: 1972
+    identifier: "doi:10.1063/1.3253094"
+    url: https://srd.nist.gov/jpcrdreprint/1.3253094.pdf
+    access: open
+    how_to_get: "무료: NIST SRD 재인쇄 PDF. 사용자가 받아 줌(스캔본, 글자층 없음 → 쪽 이미지로 대조)"
+    citation_checked: true
+    note: >-
+      2성분 기체 확산 계수 실측을 평가해 모은 추천 상관식. 식 (4.3-1) p.32, 표 12 p.35, 불확도 그림 4·표 10 p.34
+      (Group I 300 K ±1%, 500 K ±2%, 1000 K ±5%; Group II ±2, ±3, ±7%). 등몰 조성, 1 atm 기준.
