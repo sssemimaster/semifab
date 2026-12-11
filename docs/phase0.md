@@ -54,6 +54,7 @@
   3. **문헌 모델 재현:** Jensen & Graves (1983)의 모델 결과 그래프를 같은 파라미터로 재현 (디지타이징 오차 안)
   - 물리가 맞는지는 2단계에서 실측으로만 판정한다
 - [x] 원문 검색 목록 정리 → [literature-to-find.md](literature-to-find.md)
+- [x] 무료 공개 자료(전자 메커니즘 파일, NASA·JANAF 열역학, 클린룸 레시피, 특허, 제조사 데이터시트, 계산 도구) 목록 → [free-resources.md](free-resources.md)
 
 ## 0단계 통과 기준
 

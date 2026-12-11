@@ -43,3 +43,109 @@ parameters:
     extraction: web_page
     checked: false
     use: scale_check
+
+  # ---------------------------------------------------------------- 2026-12-11 추가: 무료 공개 자료
+  - id: mit_mtl_tubeb4_deposition_rate
+    quantity: deposition_rate
+    value: 100
+    unit: angstrom/min
+    conditions:
+      pressure_mTorr: 250
+      temperature_degC: [560, 630]
+    source: mit_mtl_tubeb4_fom
+    locator: "MV.B4-Poly 장비 페이지, Characteristics/FOM 칸"
+    extraction: web_page
+    checked: false
+    use: scale_check
+    note: >-
+      MRL 718 수평 튜브, 6인치. 장비 성능 칸에 온도 없이 속도와 압력만 적혀 있다. 온도는 장비 사용 범위(560–630 °C)뿐이라
+      특정 온도의 값으로 비교하면 안 된다. 검색 결과 발췌로 읽어 checked: false.
+
+  - id: berkeley_tystar15_target_thickness
+    quantity: target_thickness
+    value: 3300
+    unit: angstrom
+    conditions:
+      temperature_degC: 620
+      pressure_mTorr: 250
+      sih4_flow_sccm: 100
+      deposition_time_s: 1800
+    source: berkeley_nanolab_process_specs
+    locator: "5.15.1 15POLY.002 사양 시트"
+    extraction: web_page
+    checked: false
+    use: scale_check
+    note: >-
+      200 mm 수평 Tystar15 표준 레시피의 목표 두께(타원계 측정). 측정 슬롯 L=2, C=8, S=14. 목표값이지 측정 결과가 아니다.
+      나누면 110 A/min. WebFetch 요약으로 읽어 checked: false.
+
+  - id: berkeley_tystar10_target_thickness
+    quantity: target_thickness
+    value: 3300
+    unit: angstrom
+    conditions:
+      temperature_degC: 615
+      pressure_mTorr: 375
+      sih4_flow_sccm: 120
+      deposition_time_s: 1800
+    source: berkeley_nanolab_process_specs
+    locator: "5.9 10SUPLYB 사양 시트"
+    extraction: web_page
+    checked: false
+    use: scale_check
+    note: >-
+      Tystar10 (MOS 청정 폴리) 표준 레시피 목표 두께. 슬롯 L=2, C=8, S=14 (1번 슬롯이 문 쪽). 2024-11-05 부터 배치당 웨이퍼 3장
+      (load, center, source). WebFetch 요약으로 읽어 checked: false.
+
+  - id: berkeley_poly_nonuniformity_limit
+    quantity: thickness_nonuniformity_upper_bound
+    value: 10
+    unit: percent
+    source: berkeley_nanolab_process_specs
+    locator: "5.9, 5.15.1 사양 시트"
+    extraction: web_page
+    checked: false
+    use: spec
+    note: >-
+      불균일도 정의가 (MAX-MIN)/(MAX+MIN) 이다. Badgwell 1993 그림 13 처럼 표준편차/평균으로 정의한 값과 직접 비교하면 안 된다.
+      관리 한계(USL/LSL)는 평균의 ±4%.
+
+  - id: us6498082_vertical_poly_deposition_rate
+    quantity: deposition_rate
+    value: 100
+    unit: angstrom/min
+    conditions:
+      temperature_degC: 625
+      pressure_Pa: 50.5
+    source: us6498082_patent
+    locator: "US6498082 명세서 본문"
+    extraction: web_page
+    checked: false
+    use: scale_check
+    note: >-
+      종형 LPCVD 반응기 조건. 실레인 유량·희석 조건을 원문에서 아직 확인하지 않아 속도식 비교에는 압력이 SiH4 분압인지
+      전압인지부터 확인해야 한다.
+
+  - id: us4897360_leak_check_limit
+    quantity: leak_rate_upper_bound
+    value: 10
+    unit: mTorr/min
+    source: us4897360_patent
+    locator: "US4897360 명세서 본문 (운전 절차)"
+    extraction: web_page
+    checked: false
+    use: spec
+    note: 증착 전 누설 점검 합격 기준으로 적힌 값. 장비 운용 시퀀스(펌프다운 → 누설 점검 → 증착) 재현에 쓴다.
+
+  - id: us4897360_silane_mfc_correction_factor
+    quantity: mfc_gas_correction_factor
+    value: 0.6
+    unit: "1"
+    source: us4897360_patent
+    locator: "US4897360 명세서 본문"
+    extraction: web_page
+    checked: false
+    use: spec
+    note: >-
+      N2 로 교정한 열식 유량계를 SiH4 에 쓸 때의 보정 계수. 이 값은 이론 계수라서 실제 유량과 비선형 차이가 있을 수 있다고
+      유량계 제조사(MKS) 표가 적고 있다. NIST 도 반도체 공정 가스에서는 이런 단순 계수가 크게 부족할 수 있다고 쓴다.

@@ -4,9 +4,9 @@
 
 어느 출처에서 어떤 값을 가져왔고, 원문 어디에 있으며, 어디에 쓰는지 정리한 표입니다.
 
-- 출처 54개 중 값을 가져온 출처 16개
-- 파라미터 120개, 실측 표 7개 (원문 대조 완료 106개)
-- 2차 인용 23개 (다른 문헌이 인용한 값을 가져온 것. 원 출처를 따로 적음)
+- 출처 66개 중 값을 가져온 출처 25개
+- 파라미터 156개, 실측 표 8개 (원문 대조 완료 131개)
+- 2차 인용 47개 (다른 문헌이 인용한 값을 가져온 것. 원 출처를 따로 적음)
 
 쓰임새: `model_input` 엔진 입력, `validation` 검증, `scale_check` 규모 확인, `spec` 장치 사양, `literature_fit` 문헌 맞춤값(비교용), `reference` 참고(수치 없음)
 
@@ -73,6 +73,20 @@ Lin (1990). Modeling and Characterization of Semiconductor Manufacturing Equipme
 | `lin1990_table5_1` | 실측 표 (24행) | run, pressure, temperature, sih4_flow, deposition_time, r0, ln_r0, rate_uniformity, stress, stress_uniformity | 열별 | 검증 | ERL M90/44 표 5.1, 인쇄 p.54 (PDF p64) | 예 |
 | `lin1990_wafer_pitch` | wafer_spacing | 1.2 | cm | 장치 사양 | ERL M90/44 식 (5.6) 아래, 인쇄 p.58 (PDF p68) | 예 |
 
+### `berkeley_nanolab_process_specs`
+
+저자 미상 (연도 미상). Process specifications 5.9 10SUPLYB (Tystar10) and 5.15.1 15POLY.002 (Tystar15), undoped polysilicon. UC Berkeley Marvell NanoLab (Google Sheets linked from process_specifications page).
+
+- 접근: 무료
+- 받는 방법: 무료: 페이지에서 5.9 와 5.15.1 링크(구글 시트)를 연다
+- 주소: https://nanolab.berkeley.edu/public/manuals/process_specifications.shtml
+
+| id | 종류 | 값 | 단위 | 쓰임새 | 원문 위치 | 원문 대조 |
+|---|---|---|---|---|---|---|
+| `berkeley_poly_nonuniformity_limit` | thickness_nonuniformity_upper_bound | 10 | percent | 장치 사양 | 5.9, 5.15.1 사양 시트 | 아니오 |
+| `berkeley_tystar10_target_thickness` | target_thickness | 3300 | angstrom | 규모 확인 | 5.9 10SUPLYB 사양 시트 | 아니오 |
+| `berkeley_tystar15_target_thickness` | target_thickness | 3300 | angstrom | 규모 확인 | 5.15.1 15POLY.002 사양 시트 | 아니오 |
+
 ### `brooks_gf100_datasheet`
 
 저자 미상 (연도 미상). (제목 확인 필요). Brooks Instrument. — 서지 미확인
@@ -112,10 +126,11 @@ Lin (1990). Modeling and Characterization of Semiconductor Manufacturing Equipme
 
 ### `gatech_poly_recipe`
 
-저자 미상 (연도 미상). (제목 확인 필요). Georgia Tech. — 서지 미확인
+저자 미상 (연도 미상). Tystar Poly 4 - PolySilicon (recipe page). Georgia Tech Institute for Electronics and Nanotechnology cleanroom.
 
 - 접근: 무료
-- 받는 방법: Georgia Tech 클린룸 웹 페이지
+- 받는 방법: 무료: Georgia Tech 클린룸 레시피 페이지
+- 주소: https://cleanroom.gatech.edu/articles/210
 
 | id | 종류 | 값 | 단위 | 쓰임새 | 원문 위치 | 원문 대조 |
 |---|---|---|---|---|---|---|
@@ -170,6 +185,31 @@ Girshick, Swihart, Suh, Mahajan, Nijhawan (2000). Numerical Modeling of Gas-Phas
 | `sih4_decomp_troe_T3_ho` | troe_temperature | 888.3 | K | 엔진 입력 | JES 147(6) 표 I 1번, p.2305 (PDF p3) (원 출처 `ho_1994_jpc`) | 예 |
 | `sih4_decomp_troe_a_ho` | troe_alpha | -0.4984 | 1 | 엔진 입력 | JES 147(6) 표 I 1번, p.2305 (PDF p3) (원 출처 `ho_1994_jpc`) | 예 |
 
+### `goodfellow_fused_quartz_tube`
+
+저자 미상 (연도 미상). Fused Quartz Tube technical data. Goodfellow.
+
+- 접근: 무료
+- 받는 방법: 무료: Goodfellow 제품 페이지 (Heraeus 반도체용 석영 HSQ 시리즈 데이터시트도 heraeus-conamic.com 에서 무료)
+- 주소: https://www.goodfellow.com/usa/fused-quartz-tube-group
+
+| id | 종류 | 값 | 단위 | 쓰임새 | 원문 위치 | 원문 대조 |
+|---|---|---|---|---|---|---|
+| `fused_quartz_thermal_conductivity_20c` | thermal_conductivity | 1.46 | W/(m*K) | 엔진 입력 | Goodfellow fused quartz tube, Thermal Properties | 아니오 |
+
+### `kanthal_apm_datasheet`
+
+저자 미상 (연도 미상). Kanthal APM resistance heating wire datasheet. Kanthal (Sandvik).
+
+- 접근: 무료
+- 받는 방법: 무료: kanthal.com 재료 데이터시트 (확산로 히터 대표 재질)
+- 주소: https://kanthal.com/en/products/material-datasheets/strip/kanthal-apm
+
+| id | 종류 | 값 | 단위 | 쓰임새 | 원문 위치 | 원문 대조 |
+|---|---|---|---|---|---|---|
+| `kanthal_apm_max_operating_temperature` | max_operating_temperature | 1425 | degC | 장치 사양 | Kanthal APM wire 데이터시트, Physical properties | 아니오 |
+| `kanthal_apm_resistivity_20c` | electrical_resistivity | 1.45 | ohm*mm^2/m | 장치 사양 | Kanthal APM strip 데이터시트, Physical properties | 아니오 |
+
 ### `liao_crowley_kamins_1989`
 
 Liao, Crowley, Kamins (1989). Chemical Vapor Deposition of Polycrystalline Silicon in a Rapid Thermal Processor. MRS Proceedings.
@@ -182,17 +222,55 @@ Liao, Crowley, Kamins (1989). Chemical Vapor Deposition of Polycrystalline Silic
 |---|---|---|---|---|---|---|
 | `sih4_poly_ea_liao_kamins` | apparent_activation_energy | 1.5 | eV | 엔진 입력 | — | 아니오 |
 
-### `mit_mtl_poly_recipe`
+### `mcbride_nasa_tm4513`
 
-저자 미상 (연도 미상). (제목 확인 필요). MIT Microsystems Technology Laboratories. — 서지 미확인
+McBride, Gordon, Reno (1993). Coefficients for Calculating Thermodynamic and Transport Properties of Individual Species. NASA TM-4513. `NASA TM-4513 (NTRS 19940013151)`
 
 - 접근: 무료
-- 받는 방법: MIT MTL 웹 페이지
+- 받는 방법: 무료: NASA NTRS 에서 TM-4513 검색. 같은 계수가 Cantera 의 cantera/data/nasa_gas.yaml 에 들어 있음 (pip install cantera)
+- 주소: https://ntrs.nasa.gov/citations/19940013151
+
+| id | 종류 | 값 | 단위 | 쓰임새 | 원문 위치 | 원문 대조 |
+|---|---|---|---|---|---|---|
+| `nasa7_sih4_mcbride` | 실측 표 (2행) | T_min, T_max, a1, a2, a3, a4, a5, a6, a7 | 열별 | 엔진 입력 | Cantera 3.2.0 휠 cantera/data/nasa_gas.yaml, species SiH4 (note 'J 6/76') | 예 |
+
+### `mit_mtl_poly_recipe`
+
+저자 미상 (연도 미상). tube6B-thickpoly - Standard Operating Procedure (Thermco LPCVD polysilicon reactor). MIT Microsystems Technology Laboratories.
+
+- 접근: 무료
+- 받는 방법: 무료: MIT MTL SOP 페이지 (더 이상 갱신하지 않는다고 적혀 있음)
+- 주소: https://mtlsites.mit.edu/fabrication/sops/tube6b-thickpoly.html
 
 | id | 종류 | 값 | 단위 | 쓰임새 | 원문 위치 | 원문 대조 |
 |---|---|---|---|---|---|---|
 | `mit_mtl_poly_deposition_rate` | deposition_rate | 100 | angstrom/min | 규모 확인 | — | 아니오 |
 | `mit_mtl_poly_nonuniformity` | thickness_nonuniformity_upper_bound | 1 | percent | 규모 확인 | — | 아니오 |
+
+### `mit_mtl_tubeb4_fom`
+
+저자 미상 (연도 미상). MV.B4-Poly equipment page (MRL 718) and TubeB4-Poly SOP. MIT (scholvin equipment export; MTL SOP).
+
+- 접근: 무료
+- 받는 방법: 무료: MIT 장비 페이지와 mtlsites.mit.edu/fabrication/sops/tubeb4-poly.html
+- 주소: https://web.mit.edu/scholvin/www/mq753/Export/MV.B4-Poly.html
+
+| id | 종류 | 값 | 단위 | 쓰임새 | 원문 위치 | 원문 대조 |
+|---|---|---|---|---|---|---|
+| `mit_mtl_tubeb4_deposition_rate` | deposition_rate | 100 | angstrom/min | 규모 확인 | MV.B4-Poly 장비 페이지, Characteristics/FOM 칸 | 아니오 |
+
+### `nist_janaf_sih4`
+
+Chase (1998). NIST-JANAF Thermochemical Tables, Silane (SiH4) ideal gas, table H-093. NIST. `JANAF H-093`
+
+- 접근: 무료
+- 받는 방법: 무료: janaf.nist.gov 에서 'H-093' (탭 구분 텍스트 다운로드 가능)
+- 주소: https://janaf.nist.gov/tables/H-093.txt
+
+| id | 종류 | 값 | 단위 | 쓰임새 | 원문 위치 | 원문 대조 |
+|---|---|---|---|---|---|---|
+| `sih4_cp_298_janaf` | heat_capacity_molar | 42.827 | J/(mol*K) | 규모 확인 | JANAF 표 H-093, 298.15 K 행 | 아니오 |
+| `sih4_dHf_298_janaf` | enthalpy_of_formation | 34.309 | kJ/mol | 규모 확인 | JANAF 표 H-093, 298.15 K 행 | 아니오 |
 
 ### `park_choi_cho_ksme_2000`
 
@@ -253,6 +331,42 @@ Breiland, Coltrin (1989). Si Deposition Rates in a Two-Dimensional CVD Reactor a
 | `sih4_rsc_prefactor_sand89_eq1` | reactive_sticking_coefficient_prefactor | 0.0537 | 1 | 문헌 맞춤값(비교용) | SAND89-2090 식 (1), 인쇄 p.13 | 예 |
 | `sih4_rsc_prefactor_sand89_eq3` | reactive_sticking_coefficient_prefactor | 272000 | 1 | 문헌 맞춤값(비교용) | SAND89-2090 식 (3), 인쇄 p.15 (PDF p14) | 예 |
 
+### `sandia_silane_mechanism_pychemkin`
+
+Ho, Coltrin, Breiland (1994). Sandia silane CVD gas and surface mechanism (CHEMKIN format), as shipped in ansys/pychemkin examples/data/SICH4_CVD. GitHub ansys/pychemkin (MIT License), commit 5e7d8c8240015c6256353ce16813765d559d83c2.
+
+- 접근: 무료
+- 받는 방법: 무료: GitHub 에서 저장소를 받거나 폴더의 sih4_cvd_chem.inp, sih4_cvd_surf.inp 두 파일을 받음 (MIT 라이선스)
+- 주소: https://github.com/ansys/pychemkin/tree/main/examples/data/SICH4_CVD
+- 이 출처가 가리키는 출처: `ho_1994_jpc`
+
+| id | 종류 | 값 | 단위 | 쓰임새 | 원문 위치 | 원문 대조 |
+|---|---|---|---|---|---|---|
+| `h2_desorption_A_sandia` | arrhenius_prefactor | 1.754e+20 | cm^2/(mol*s) | 엔진 입력 | examples/data/SICH4_CVD/sih4_cvd_surf.inp 35–36행 (원 출처 `ho_1994_jpc`) | 예 |
+| `h2_desorption_Ea_sandia` | activation_energy | 47000 | cal/mol | 엔진 입력 | examples/data/SICH4_CVD/sih4_cvd_surf.inp 35행 (원 출처 `ho_1994_jpc`) | 예 |
+| `si2h6_dissociative_adsorption_A_sandia` | arrhenius_prefactor | 8.39e+27 | cm^5/(mol^2*s) | 엔진 입력 | examples/data/SICH4_CVD/sih4_cvd_surf.inp 41행 (원 출처 `ho_1994_jpc`) | 예 |
+| `si2h6_to_sih4_sih2_k0_A_sandia` | arrhenius_prefactor | 5.09e+53 | cm^3/(mol*s) | 엔진 입력 | examples/data/SICH4_CVD/sih4_cvd_chem.inp 96행 (LOW) (원 출처 `ho_1994_jpc`) | 예 |
+| `si2h6_to_sih4_sih2_k0_Ea_sandia` | activation_energy | 56034 | cal/mol | 엔진 입력 | examples/data/SICH4_CVD/sih4_cvd_chem.inp 96행 (LOW) (원 출처 `ho_1994_jpc`) | 예 |
+| `si2h6_to_sih4_sih2_k0_beta_sandia` | temperature_exponent | -10.37 | 1 | 엔진 입력 | examples/data/SICH4_CVD/sih4_cvd_chem.inp 96행 (LOW) (원 출처 `ho_1994_jpc`) | 예 |
+| `si2h6_to_sih4_sih2_kinf_A_sandia` | arrhenius_prefactor | 1.81e+10 | 1/s | 엔진 입력 | examples/data/SICH4_CVD/sih4_cvd_chem.inp 95행 (주석 A3) (원 출처 `ho_1994_jpc`) | 예 |
+| `si2h6_to_sih4_sih2_kinf_Ea_sandia` | activation_energy | 50203 | cal/mol | 엔진 입력 | examples/data/SICH4_CVD/sih4_cvd_chem.inp 95행 (원 출처 `ho_1994_jpc`) | 예 |
+| `si2h6_to_sih4_sih2_kinf_beta_sandia` | temperature_exponent | 1.747 | 1 | 엔진 입력 | examples/data/SICH4_CVD/sih4_cvd_chem.inp 95행 (원 출처 `ho_1994_jpc`) | 예 |
+| `si_surface_site_density_sandia` | surface_site_density | 2.2524e-09 | mol/cm^2 | 엔진 입력 | examples/data/SICH4_CVD/sih4_cvd_surf.inp 11행 (SDEN) (원 출처 `ho_1994_jpc`) | 예 |
+| `sih4_decomp_eff_sih4_sandia` | third_body_efficiency | 4 | 1 | 엔진 입력 | examples/data/SICH4_CVD/sih4_cvd_chem.inp 72행 (원 출처 `ho_1994_jpc`) | 예 |
+| `sih4_decomp_k0_A_sandia` | arrhenius_prefactor | 5.214e+29 | cm^3/(mol*s) | 엔진 입력 | examples/data/SICH4_CVD/sih4_cvd_chem.inp 70행 (LOW) (원 출처 `ho_1994_jpc`) | 예 |
+| `sih4_decomp_k0_Ea_sandia` | activation_energy | 57550 | cal/mol | 엔진 입력 | examples/data/SICH4_CVD/sih4_cvd_chem.inp 70행 (LOW) (원 출처 `ho_1994_jpc`) | 예 |
+| `sih4_decomp_k0_beta_sandia` | temperature_exponent | -3.545 | 1 | 엔진 입력 | examples/data/SICH4_CVD/sih4_cvd_chem.inp 70행 (LOW) (원 출처 `ho_1994_jpc`) | 예 |
+| `sih4_decomp_kinf_A_sandia` | arrhenius_prefactor | 3.119e+09 | 1/s | 엔진 입력 | examples/data/SICH4_CVD/sih4_cvd_chem.inp 69행 (원 출처 `ho_1994_jpc`) | 예 |
+| `sih4_decomp_kinf_Ea_sandia` | activation_energy | 54710 | cal/mol | 엔진 입력 | examples/data/SICH4_CVD/sih4_cvd_chem.inp 69행 (원 출처 `ho_1994_jpc`) | 예 |
+| `sih4_decomp_kinf_beta_sandia` | temperature_exponent | 1.669 | 1 | 엔진 입력 | examples/data/SICH4_CVD/sih4_cvd_chem.inp 69행 (원 출처 `ho_1994_jpc`) | 예 |
+| `sih4_decomp_troe_T1_sandia` | troe_parameter | 209.4 | K | 엔진 입력 | examples/data/SICH4_CVD/sih4_cvd_chem.inp 71행 (TROE) (원 출처 `ho_1994_jpc`) | 예 |
+| `sih4_decomp_troe_T2_sandia` | troe_parameter | 2760 | K | 엔진 입력 | examples/data/SICH4_CVD/sih4_cvd_chem.inp 71행 (TROE) (원 출처 `ho_1994_jpc`) | 예 |
+| `sih4_decomp_troe_T3_sandia` | troe_parameter | 888.3 | K | 엔진 입력 | examples/data/SICH4_CVD/sih4_cvd_chem.inp 71행 (TROE) (원 출처 `ho_1994_jpc`) | 예 |
+| `sih4_decomp_troe_a_sandia` | troe_parameter | -0.4984 | 1 | 엔진 입력 | examples/data/SICH4_CVD/sih4_cvd_chem.inp 71행 (TROE) (원 출처 `ho_1994_jpc`) | 예 |
+| `sih4_dissociative_adsorption_A_sandia` | arrhenius_prefactor | 8.39e+26 | cm^5/(mol^2*s) | 엔진 입력 | examples/data/SICH4_CVD/sih4_cvd_surf.inp 34행 (원 출처 `ho_1994_jpc`) | 예 |
+| `sih4_dissociative_adsorption_Ea_sandia` | activation_energy | 37450 | cal/mol | 엔진 입력 | examples/data/SICH4_CVD/sih4_cvd_surf.inp 34행 (원 출처 `ho_1994_jpc`) | 예 |
+| `sihx_unsaturated_sticking_sandia` | sticking_coefficient | 1 | 1 | 엔진 입력 | examples/data/SICH4_CVD/sih4_cvd_surf.inp 37–45행 (STICK) (원 출처 `ho_1994_jpc`) | 예 |
+
 ### `seo_jsts_2026`
 
 Seo, Lee, Baik, Lee (2026). Particle Reduction through Temperature Control in Furnace Equipment for LPCVD Process. Journal of Semiconductor Technology and Science 26(3), 203-211. `doi:10.5573/JSTS.2026.26.3.203`
@@ -292,6 +406,29 @@ Shimizu, Ogino, Sugiyama, Shimogaki (연도 미상). Predictive Model Extraction
 | `si2h6_sticking_shimizu_fit` | sticking_probability | 0.0007 | 1 | 문헌 맞춤값(비교용) | ECS 203 abstract 2042, 본문 3·5단락 | 예 |
 | `sih2_sticking_shimizu_fit` | sticking_probability | 0.05 | 1 | 문헌 맞춤값(비교용) | ECS 203 abstract 2042, 본문 3·5단락 | 예 |
 | `sih4_sticking_shimizu_fit` | sticking_probability | 1e-06 | 1 | 문헌 맞춤값(비교용) | ECS 203 abstract 2042, 본문 3단락 | 예 |
+
+### `us4897360_patent`
+
+저자 미상 (연도 미상). Polysilicon thin film process (US 4,897,360). USPTO. `US4897360`
+
+- 접근: 무료
+- 받는 방법: 무료: Google Patents 또는 USPTO 에서 US4897360
+
+| id | 종류 | 값 | 단위 | 쓰임새 | 원문 위치 | 원문 대조 |
+|---|---|---|---|---|---|---|
+| `us4897360_leak_check_limit` | leak_rate_upper_bound | 10 | mTorr/min | 장치 사양 | US4897360 명세서 본문 (운전 절차) | 아니오 |
+| `us4897360_silane_mfc_correction_factor` | mfc_gas_correction_factor | 0.6 | 1 | 장치 사양 | US4897360 명세서 본문 | 아니오 |
+
+### `us6498082_patent`
+
+저자 미상 (연도 미상). Method of forming a polysilicon layer (US 6,498,082). USPTO. `US6498082`
+
+- 접근: 무료
+- 받는 방법: 무료: Google Patents 또는 USPTO 에서 US6498082
+
+| id | 종류 | 값 | 단위 | 쓰임새 | 원문 위치 | 원문 대조 |
+|---|---|---|---|---|---|---|
+| `us6498082_vertical_poly_deposition_rate` | deposition_rate | 100 | angstrom/min | 규모 확인 | US6498082 명세서 본문 | 아니오 |
 
 ### `weerts_ces_1996`
 
@@ -333,9 +470,12 @@ Weerts, de Croon, Marin (1996). Low Pressure Chemical Vapour Deposition of Polyc
 | `badgwell_jes_wafer_temperature` | Badgwell, Trachtenberg, Edgar (1994). Modeling the Wafer Temperature Profile in a Multiwafer LPCVD Furnace. Journal of the Electrochemical Society 141(1), 161-172. `doi:10.1149/1.2054678` | 유료 | IOPscience(ECS) 유료. 건국대 도서관 → 전자저널에서 'Journal of the Electrochemical Society' 제공 연도에 출판 연도가 들어가는지 확인. 없으면 RISS 해외학술논문 → 원문복사 신청 또는 도서관 상호대차 | 엔진 입력 |
 | `badgwell_phd_1992` | Badgwell (1992). (제목 확인 필요). University of Texas at Austin (PhD). — 서지 미확인 | 유료 | ProQuest Dissertations. RISS → 해외학위논문(해외박사) 메뉴에서 'Badgwell' 검색 (KERIS 공동 구매분이면 회원 기관 무료). 없으면 건국대 ProQuest 구독 확인 | 검증 |
 | `berkeley_erl_90_122` | Galewski (1990). Hot-Wall Silicon Epitaxy. UC Berkeley ERL. `UCB/ERL M90/122` | 무료 | 무료: UC Berkeley EECS 기술보고서 | 엔진 입력 |
+| `berkeley_tystar15_manual` | 저자 미상 (연도 미상). Chapter 5.15 Tystar15 non-MOS 200mm Poly-Si LPCVD Furnace (equipment manual). UC Berkeley Marvell NanoLab. | 무료 | 무료: Berkeley NanoLab 장비 매뉴얼 목록 → 5.15 Tystar15 (Google 문서 PDF 내보내기) | 장치 사양 |
 | `brown_kamins_1979` | Brown, Kamins (1979). An Analysis of LPCVD System Parameters for Polysilicon, Silicon Nitride and Silicon Dioxide Deposition. Solid State Technology 22(7), 51-58. — 서지 미확인 | 유료 | 잡지(Solid State Technology) 1979. 국내 소장 드묾 → RISS 해외 원문복사 또는 KISTI ScienceON 원문복사 신청 | 엔진 입력 |
+| `burcat_thermo_database` | Burcat, Ruscic, Goos (2023). Third Millennium Ideal Gas and Condensed Phase Thermochemical Database (incl. silicon compounds, Burcat & Goos 2018). Technion / Argonne ANL-05/20; mirror at respecth.elte.hu/burcat.php. `ANL-05/20` | 무료 | 무료: respecth.elte.hu/burcat.php 의 BURCAT.THR (2023-07 판). 규소 화합물 논문은 elib.dlr.de 저자본 | 엔진 입력 |
 | `buss_jap_1988` | Buss, Ho, Breiland, Coltrin (1988). Reactive Sticking Coefficients for Silane and Disilane on Polycrystalline Silicon. Journal of Applied Physics 63(8), 2808-2819. | 유료 | AIP Publishing (J. Appl. Phys.). 건국대 AIP 구독과 1988년 백파일 포함 여부 확인. 안 되면 원문복사 | 엔진 입력 |
 | `buss_osti_6014713` | Buss, Ho, Breiland, Coltrin (연도 미상). Reactive Sticking Coefficients of Silane on Silicon. Sandia National Laboratories (학회 발표 원고). `OSTI 6014713` | 무료 | 무료: OSTI 서지 페이지의 'Full Text' 버튼 (스캔본일 수 있음) | 엔진 입력 |
+| `cantera_silane_yaml` | Goodwin (연도 미상). silane.yaml in early Cantera data directory. Cantera (copies on GitHub, e.g. DENG-MIT/reactorch data/silane.yaml). | 무료 | 무료: GitHub 검색 'silane.yaml' | 참고(수치 없음) |
 | `coltrin_kee_evans_1989` | Coltrin, Kee, Evans (1989). A Mathematical Model of the Fluid Mechanics and Gas-Phase Chemistry in a Rotating Disk Chemical Vapor Deposition Reactor. Journal of the Electrochemical Society 136, 819-829. — 서지 미확인 | 유료 | IOPscience(ECS) 유료. 건국대 도서관 → 전자저널에서 'Journal of the Electrochemical Society' 제공 연도에 출판 연도가 들어가는지 확인. 없으면 RISS 해외학술논문 → 원문복사 신청 또는 도서관 상호대차 | 엔진 입력 |
 | `coltrin_kee_miller_1984` | Coltrin, Kee, Miller (1984). (제목 확인 필요). Journal of the Electrochemical Society 131, 425. — 서지 미확인 | 유료 | IOPscience(ECS) 유료. 건국대 도서관 → 전자저널에서 'Journal of the Electrochemical Society' 제공 연도에 출판 연도가 들어가는지 확인. 없으면 RISS 해외학술논문 → 원문복사 신청 또는 도서관 상호대차 | 엔진 입력 |
 | `coltrin_kee_miller_1986` | Coltrin, Kee, Miller (1986). (제목 확인 필요). Journal of the Electrochemical Society 133, 1206. — 서지 미확인 | 유료 | IOPscience(ECS) 유료. 건국대 도서관 → 전자저널에서 'Journal of the Electrochemical Society' 제공 연도에 출판 연도가 들어가는지 확인. 없으면 RISS 해외학술논문 → 원문복사 신청 또는 도서관 상호대차 | 엔진 입력 |
@@ -346,10 +486,10 @@ Weerts, de Croon, Marin (1996). Low Pressure Chemical Vapour Deposition of Polyc
 | `heo_snu_ms_lpcvd` | Heo (연도 미상). Multiwafer LPCVD에 대한 박막 증착 모델링. 서울대학교 대학원 기계공학과 (석사, 지도교수 최만수). `hdl:10371/51755` — 서지 미확인 | 확인 필요 | RISS 학위논문에서 제목 검색 → '원문보기' | 문헌 맞춤값(비교용) |
 | `ho_1994_jpc` | Ho, Coltrin, Breiland (1994). (제목 확인 필요). Journal of Physical Chemistry 98, 10138. | 유료 | ACS Publications. 건국대 ACS 구독(화학 분야라 구독 가능성 높음)과 1994년 백파일 포함 여부 확인 | 엔진 입력 |
 | `houf_grcar_breiland_1993` | Houf, Grcar, Breiland (1993). A Model for Low Pressure Chemical Vapor Deposition in a Hot-Wall Tubular Reactor. Materials Science and Engineering B 17, 163-171. `doi:10.1016/0921-5107(93)90100-2` | 유료 | ScienceDirect (Materials Science and Engineering B 1993). 국내 대학 ScienceDirect 구독은 보통 1995년 이후라 1993년은 백파일 구매 여부에 달림. 안 되면 RISS·ScienceON 원문복사 | 검증 |
+| `howell_view_factor_catalog` | Howell (연도 미상). A Catalog of Radiation Heat Transfer Configuration Factors (web edition). University of Texas at Austin. | 무료 | 무료: thermalradiation.net | 엔진 입력 |
 | `jensen_graves_1983` | Jensen, Graves (1983). Modeling and Analysis of Low Pressure CVD Reactors. Journal of the Electrochemical Society 130(9), 1950-1957. | 유료 | IOPscience(ECS) 유료. 건국대 도서관 → 전자저널에서 'Journal of the Electrochemical Society' 제공 연도에 출판 연도가 들어가는지 확인. 없으면 RISS 해외학술논문 → 원문복사 신청 또는 도서관 상호대차 | 엔진 입력 |
 | `kaist_poly_growth_mechanism` | 저자 미상 (연도 미상). Growth Mechanism of Polycrystalline Silicon Using Silane Gases by LPCVD (사일렌 가스를 사용하여 저압화학증착법으로 증착한 다결정 실리콘의 성장에 관한 연구). KAIST. `hdl:10203/47223` — 서지 미확인 | 확인 필요 | RISS 학위논문에서 제목 검색. KAIST DSpace 에는 파일이 없음 | 검증 |
 | `kleijn_thesis_1991` | Kleijn (1991). Transport Phenomena in Chemical Vapor Deposition Reactors. Delft University of Technology (PhD). | 확인 필요 | TU Delft repository 에서 제목 검색 (오래된 학위논문은 스캔본이 공개된 경우가 많음) | 참고(수치 없음) |
-| `nist_janaf_sih4` | 저자 미상 (연도 미상). (제목 확인 필요). NIST-JANAF Thermochemical Tables. `H-093` — 서지 미확인 | 무료 | 무료: NIST-JANAF 웹 표 | 엔진 입력 |
 | `park_snu_phd_1997` | Park (1997). 실리콘계 박막제조 공정에서 열 및 물질전달과 입자역학에 관한 연구. 서울대학교 대학원 (박사, 지도교수 최만수). `hdl:10371/51868` | 확인 필요 | RISS 학위논문에서 제목 검색 → '원문보기'. S-Space 에는 파일이 없을 수 있음 | 문헌 맞춤값(비교용) |
 | `praturi_lutwack_hsu_jpl_1977` | Praturi, Lutwack, Hsu (1977). Chemical Vapor Deposition of Silicon from Silane Pyrolysis. Jet Propulsion Laboratory, JPL Publication 77-38. `NTRS 19770025321` | 무료 | 무료: NASA NTRS 직접 PDF | 참고(수치 없음) |
 | `ravindra_2001_emissivity` | Ravindra, Sopori, Gokce, Cheng, Shenoy, Jin, Abedrabbo, Chen, Zhang (2001). Emissivity Measurements and Modeling of Silicon-Related Materials: An Overview. International Journal of Thermophysics 22(5), 1593-1611. `doi:10.1023/A:1012869710173` | 유료 | Springer (Int. J. Thermophysics). 건국대 SpringerLink 구독 확인 | 엔진 입력 |
@@ -370,21 +510,44 @@ Weerts, de Croon, Marin (1996). Low Pressure Chemical Vapour Deposition of Polyc
 
 | id | 가져온 곳 | 원 출처 | 원 출처 접근 |
 |---|---|---|---|
+| `h2_desorption_A_sandia` | `sandia_silane_mechanism_pychemkin` | `ho_1994_jpc` | 유료 |
+| `h2_desorption_Ea_sandia` | `sandia_silane_mechanism_pychemkin` | `ho_1994_jpc` | 유료 |
 | `h2_thermal_conductivity_badgwell` | `badgwell_ieee_tsm_1993` | `svehla_nasa_tr_r132` | 무료 |
 | `n2_thermal_conductivity_badgwell` | `badgwell_ieee_tsm_1993` | `svehla_nasa_tr_r132` | 무료 |
+| `si2h6_dissociative_adsorption_A_sandia` | `sandia_silane_mechanism_pychemkin` | `ho_1994_jpc` | 유료 |
+| `si2h6_to_sih4_sih2_k0_A_sandia` | `sandia_silane_mechanism_pychemkin` | `ho_1994_jpc` | 유료 |
+| `si2h6_to_sih4_sih2_k0_Ea_sandia` | `sandia_silane_mechanism_pychemkin` | `ho_1994_jpc` | 유료 |
+| `si2h6_to_sih4_sih2_k0_beta_sandia` | `sandia_silane_mechanism_pychemkin` | `ho_1994_jpc` | 유료 |
 | `si2h6_to_sih4_sih2_kinf_A_ho` | `girshick_jes_2000` | `ho_1994_jpc` | 유료 |
+| `si2h6_to_sih4_sih2_kinf_A_sandia` | `sandia_silane_mechanism_pychemkin` | `ho_1994_jpc` | 유료 |
 | `si2h6_to_sih4_sih2_kinf_Ea_ho` | `girshick_jes_2000` | `ho_1994_jpc` | 유료 |
+| `si2h6_to_sih4_sih2_kinf_Ea_sandia` | `sandia_silane_mechanism_pychemkin` | `ho_1994_jpc` | 유료 |
+| `si2h6_to_sih4_sih2_kinf_beta_sandia` | `sandia_silane_mechanism_pychemkin` | `ho_1994_jpc` | 유료 |
 | `si_spectral_emissivity_3p5um_sato` | `ravindra_1998_emissivity` | `sato_jjap_1967` | 유료 |
+| `si_surface_site_density_sandia` | `sandia_silane_mechanism_pychemkin` | `ho_1994_jpc` | 유료 |
+| `sih4_decomp_eff_sih4_sandia` | `sandia_silane_mechanism_pychemkin` | `ho_1994_jpc` | 유료 |
 | `sih4_decomp_k0_A_ho` | `girshick_jes_2000` | `ho_1994_jpc` | 유료 |
+| `sih4_decomp_k0_A_sandia` | `sandia_silane_mechanism_pychemkin` | `ho_1994_jpc` | 유료 |
 | `sih4_decomp_k0_Ea_ho` | `girshick_jes_2000` | `ho_1994_jpc` | 유료 |
+| `sih4_decomp_k0_Ea_sandia` | `sandia_silane_mechanism_pychemkin` | `ho_1994_jpc` | 유료 |
 | `sih4_decomp_k0_beta_ho` | `girshick_jes_2000` | `ho_1994_jpc` | 유료 |
+| `sih4_decomp_k0_beta_sandia` | `sandia_silane_mechanism_pychemkin` | `ho_1994_jpc` | 유료 |
 | `sih4_decomp_kinf_A_ho` | `girshick_jes_2000` | `ho_1994_jpc` | 유료 |
+| `sih4_decomp_kinf_A_sandia` | `sandia_silane_mechanism_pychemkin` | `ho_1994_jpc` | 유료 |
 | `sih4_decomp_kinf_Ea_ho` | `girshick_jes_2000` | `ho_1994_jpc` | 유료 |
+| `sih4_decomp_kinf_Ea_sandia` | `sandia_silane_mechanism_pychemkin` | `ho_1994_jpc` | 유료 |
 | `sih4_decomp_kinf_beta_ho` | `girshick_jes_2000` | `ho_1994_jpc` | 유료 |
+| `sih4_decomp_kinf_beta_sandia` | `sandia_silane_mechanism_pychemkin` | `ho_1994_jpc` | 유료 |
 | `sih4_decomp_troe_T1_ho` | `girshick_jes_2000` | `ho_1994_jpc` | 유료 |
+| `sih4_decomp_troe_T1_sandia` | `sandia_silane_mechanism_pychemkin` | `ho_1994_jpc` | 유료 |
 | `sih4_decomp_troe_T2_ho` | `girshick_jes_2000` | `ho_1994_jpc` | 유료 |
+| `sih4_decomp_troe_T2_sandia` | `sandia_silane_mechanism_pychemkin` | `ho_1994_jpc` | 유료 |
 | `sih4_decomp_troe_T3_ho` | `girshick_jes_2000` | `ho_1994_jpc` | 유료 |
+| `sih4_decomp_troe_T3_sandia` | `sandia_silane_mechanism_pychemkin` | `ho_1994_jpc` | 유료 |
 | `sih4_decomp_troe_a_ho` | `girshick_jes_2000` | `ho_1994_jpc` | 유료 |
+| `sih4_decomp_troe_a_sandia` | `sandia_silane_mechanism_pychemkin` | `ho_1994_jpc` | 유료 |
+| `sih4_dissociative_adsorption_A_sandia` | `sandia_silane_mechanism_pychemkin` | `ho_1994_jpc` | 유료 |
+| `sih4_dissociative_adsorption_Ea_sandia` | `sandia_silane_mechanism_pychemkin` | `ho_1994_jpc` | 유료 |
 | `sih4_rsc_625c_lpcvd_buss_via_sand89` | `sandia_sand89_2090` | `buss_jap_1988` | 유료 |
 | `sih4_surface_k1_badgwell` | `park_choi_cho_ksme_2000` | `badgwell_jes_1992` | 유료 |
 | `sih4_surface_k1_roenigk_jensen` | `park_choi_cho_ksme_2000` | `roenigk_jensen_1985` | 유료 |
@@ -393,3 +556,4 @@ Weerts, de Croon, Marin (1996). Low Pressure Chemical Vapour Deposition of Polyc
 | `sih4_surface_k3_badgwell` | `park_choi_cho_ksme_2000` | `badgwell_jes_1992` | 유료 |
 | `sih4_surface_k3_roenigk_jensen` | `park_choi_cho_ksme_2000` | `roenigk_jensen_1985` | 유료 |
 | `sih4_thermal_conductivity_badgwell` | `badgwell_ieee_tsm_1993` | `svehla_nasa_tr_r132` | 무료 |
+| `sihx_unsaturated_sticking_sandia` | `sandia_silane_mechanism_pychemkin` | `ho_1994_jpc` | 유료 |

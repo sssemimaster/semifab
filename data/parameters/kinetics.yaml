@@ -364,8 +364,9 @@ parameters:
     checked: false
     use: model_input
     note: >-
-      원문에 '521E + 29' 로 소수점 없이 인쇄되어 있다(다른 행은 모두 x.xxE 형식). 5.21E+29 로 읽었지만 짐작이므로
-      Ho·Coltrin·Breiland 1994 원문과 대조하기 전에는 checked: false. 저압 극한. T^-3.54 와 함께 쓴다.
+      원문에 '521E + 29' 로 소수점 없이 인쇄되어 있다(다른 행은 모두 x.xxE 형식). 5.21E+29 라는 읽기는 Sandia 메커니즘
+      전자 파일의 LOW 값 0.5214E30 (sih4_decomp_k0_A_sandia) 과 맞는다. 다만 이 항목의 원문 인쇄 자체는 모호하므로
+      checked 는 false 로 두고, 계산에는 sih4_decomp_k0_A_sandia 를 쓴다.
 
   - id: sih4_decomp_k0_beta_ho
     quantity: temperature_exponent
@@ -642,3 +643,318 @@ parameters:
     checked: true
     use: scale_check
     note: H2·N2 를 서로 바꿔도(열전도 6배 차이) 웨이퍼 온도가 통계적으로 변하지 않았다 → 이 조건에서 기체 전도는 중요하지 않고 복사가 지배(p.69).
+
+  # ---------------------------------------------------------------- Sandia 실레인 메커니즘 파일 (ansys/pychemkin, MIT)
+  # 숫자를 전자 파일에서 그대로 옮겼다. locator 의 줄 번호는 커밋 5e7d8c8 기준.
+
+  - id: sih4_decomp_kinf_A_sandia
+    quantity: arrhenius_prefactor
+    value: 3.119e+9
+    unit: 1/s
+    source: sandia_silane_mechanism_pychemkin
+    original_source: ho_1994_jpc
+    locator: "examples/data/SICH4_CVD/sih4_cvd_chem.inp 69행"
+    extraction: data_file
+    checked: true
+    use: model_input
+    note: >-
+      SIH4(+M)=SIH2+H2(+M) 고압 극한 A. k = A T^beta exp(-Ea/RT). Girshick 2000 표 I 의 3.12E+9 는 이 값을 반올림한 것.
+
+  - id: sih4_decomp_kinf_beta_sandia
+    quantity: temperature_exponent
+    value: 1.669
+    unit: "1"
+    source: sandia_silane_mechanism_pychemkin
+    original_source: ho_1994_jpc
+    locator: "examples/data/SICH4_CVD/sih4_cvd_chem.inp 69행"
+    extraction: data_file
+    checked: true
+    use: model_input
+    note: >-
+      Girshick 2000 표 I 은 1.7 로 반올림해 인쇄했다. 계산에는 이 값을 쓴다.
+
+  - id: sih4_decomp_kinf_Ea_sandia
+    quantity: activation_energy
+    value: 54710
+    unit: cal/mol
+    source: sandia_silane_mechanism_pychemkin
+    original_source: ho_1994_jpc
+    locator: "examples/data/SICH4_CVD/sih4_cvd_chem.inp 69행"
+    extraction: data_file
+    checked: true
+    use: model_input
+    note: >-
+      고압 극한 활성화 에너지.
+
+  - id: sih4_decomp_k0_A_sandia
+    quantity: arrhenius_prefactor
+    value: 5.214e+29
+    unit: cm^3/(mol*s)
+    source: sandia_silane_mechanism_pychemkin
+    original_source: ho_1994_jpc
+    locator: "examples/data/SICH4_CVD/sih4_cvd_chem.inp 70행 (LOW)"
+    extraction: data_file
+    checked: true
+    use: model_input
+    note: >-
+      저압 극한 A. Girshick 2000 표 I 에 '521E + 29' 로 인쇄된 값이 5.21E+29 라는 것을 이 파일이 확인해 준다.
+
+  - id: sih4_decomp_k0_beta_sandia
+    quantity: temperature_exponent
+    value: -3.545
+    unit: "1"
+    source: sandia_silane_mechanism_pychemkin
+    original_source: ho_1994_jpc
+    locator: "examples/data/SICH4_CVD/sih4_cvd_chem.inp 70행 (LOW)"
+    extraction: data_file
+    checked: true
+    use: model_input
+    note: >-
+      Girshick 표 I 은 -3.54.
+
+  - id: sih4_decomp_k0_Ea_sandia
+    quantity: activation_energy
+    value: 57550
+    unit: cal/mol
+    source: sandia_silane_mechanism_pychemkin
+    original_source: ho_1994_jpc
+    locator: "examples/data/SICH4_CVD/sih4_cvd_chem.inp 70행 (LOW)"
+    extraction: data_file
+    checked: true
+    use: model_input
+    note: >-
+      저압 극한 활성화 에너지.
+
+  - id: sih4_decomp_troe_a_sandia
+    quantity: troe_parameter
+    value: -0.4984
+    unit: "1"
+    source: sandia_silane_mechanism_pychemkin
+    original_source: ho_1994_jpc
+    locator: "examples/data/SICH4_CVD/sih4_cvd_chem.inp 71행 (TROE)"
+    extraction: data_file
+    checked: true
+    use: model_input
+    note: >-
+      TROE 네 값: a, T***, T*, T** 순서 (CHEMKIN 규약).
+
+  - id: sih4_decomp_troe_T3_sandia
+    quantity: troe_parameter
+    value: 888.3
+    unit: K
+    source: sandia_silane_mechanism_pychemkin
+    original_source: ho_1994_jpc
+    locator: "examples/data/SICH4_CVD/sih4_cvd_chem.inp 71행 (TROE)"
+    extraction: data_file
+    checked: true
+    use: model_input
+    note: >-
+      T*** .
+
+  - id: sih4_decomp_troe_T1_sandia
+    quantity: troe_parameter
+    value: 209.4
+    unit: K
+    source: sandia_silane_mechanism_pychemkin
+    original_source: ho_1994_jpc
+    locator: "examples/data/SICH4_CVD/sih4_cvd_chem.inp 71행 (TROE)"
+    extraction: data_file
+    checked: true
+    use: model_input
+    note: >-
+      T* .
+
+  - id: sih4_decomp_troe_T2_sandia
+    quantity: troe_parameter
+    value: 2760
+    unit: K
+    source: sandia_silane_mechanism_pychemkin
+    original_source: ho_1994_jpc
+    locator: "examples/data/SICH4_CVD/sih4_cvd_chem.inp 71행 (TROE)"
+    extraction: data_file
+    checked: true
+    use: model_input
+    note: >-
+      T** .
+
+  - id: sih4_decomp_eff_sih4_sandia
+    quantity: third_body_efficiency
+    value: 4.0
+    unit: "1"
+    source: sandia_silane_mechanism_pychemkin
+    original_source: ho_1994_jpc
+    locator: "examples/data/SICH4_CVD/sih4_cvd_chem.inp 72행"
+    extraction: data_file
+    checked: true
+    use: model_input
+    note: >-
+      제3체 효율. 파일에 SIH4/4./ SI2H6/4./ 만 적혀 있어 나머지 종(H2, He, N2 등)은 기본값 1 이다. N2 희석이나 H2 의 실제 효율은 따로 근거가 필요하다.
+
+  - id: si2h6_to_sih4_sih2_kinf_A_sandia
+    quantity: arrhenius_prefactor
+    value: 1.81e+10
+    unit: 1/s
+    source: sandia_silane_mechanism_pychemkin
+    original_source: ho_1994_jpc
+    locator: "examples/data/SICH4_CVD/sih4_cvd_chem.inp 95행 (주석 A3)"
+    extraction: data_file
+    checked: true
+    use: model_input
+    note: >-
+      SI2H6(+M)=SIH4+SIH2(+M) 고압 극한.
+
+  - id: si2h6_to_sih4_sih2_kinf_beta_sandia
+    quantity: temperature_exponent
+    value: 1.747
+    unit: "1"
+    source: sandia_silane_mechanism_pychemkin
+    original_source: ho_1994_jpc
+    locator: "examples/data/SICH4_CVD/sih4_cvd_chem.inp 95행"
+    extraction: data_file
+    checked: true
+    use: model_input
+    note: >-
+      Girshick 2000 표 I 은 이 반응의 지수를 1.7 로 인쇄했다. 파일 값 1.747.
+
+  - id: si2h6_to_sih4_sih2_kinf_Ea_sandia
+    quantity: activation_energy
+    value: 50203
+    unit: cal/mol
+    source: sandia_silane_mechanism_pychemkin
+    original_source: ho_1994_jpc
+    locator: "examples/data/SICH4_CVD/sih4_cvd_chem.inp 95행"
+    extraction: data_file
+    checked: true
+    use: model_input
+    note: >-
+      
+
+  - id: si2h6_to_sih4_sih2_k0_A_sandia
+    quantity: arrhenius_prefactor
+    value: 5.09e+53
+    unit: cm^3/(mol*s)
+    source: sandia_silane_mechanism_pychemkin
+    original_source: ho_1994_jpc
+    locator: "examples/data/SICH4_CVD/sih4_cvd_chem.inp 96행 (LOW)"
+    extraction: data_file
+    checked: true
+    use: model_input
+    note: >-
+      저압 극한.
+
+  - id: si2h6_to_sih4_sih2_k0_beta_sandia
+    quantity: temperature_exponent
+    value: -10.37
+    unit: "1"
+    source: sandia_silane_mechanism_pychemkin
+    original_source: ho_1994_jpc
+    locator: "examples/data/SICH4_CVD/sih4_cvd_chem.inp 96행 (LOW)"
+    extraction: data_file
+    checked: true
+    use: model_input
+    note: >-
+      
+
+  - id: si2h6_to_sih4_sih2_k0_Ea_sandia
+    quantity: activation_energy
+    value: 56034
+    unit: cal/mol
+    source: sandia_silane_mechanism_pychemkin
+    original_source: ho_1994_jpc
+    locator: "examples/data/SICH4_CVD/sih4_cvd_chem.inp 96행 (LOW)"
+    extraction: data_file
+    checked: true
+    use: model_input
+    note: >-
+      
+
+  - id: si_surface_site_density_sandia
+    quantity: surface_site_density
+    value: 2.2524e-9
+    unit: mol/cm^2
+    source: sandia_silane_mechanism_pychemkin
+    original_source: ho_1994_jpc
+    locator: "examples/data/SICH4_CVD/sih4_cvd_surf.inp 11행 (SDEN)"
+    extraction: data_file
+    checked: true
+    use: model_input
+    note: >-
+      Sandia 표면 메커니즘의 자리 밀도. 같은 파일 주석상 이 메커니즘은 Sandia 의 RSC 실측에 맞춘 것이다(7행). 기존 si_surface_site_density_chemkin(1.66e-9, Chemkin 예제)과 다르므로 어느 메커니즘을 쓰는지에 맞춰 짝을 지어 써야 한다.
+
+  - id: sih4_dissociative_adsorption_A_sandia
+    quantity: arrhenius_prefactor
+    value: 8.39e+26
+    unit: cm^5/(mol^2*s)
+    source: sandia_silane_mechanism_pychemkin
+    original_source: ho_1994_jpc
+    locator: "examples/data/SICH4_CVD/sih4_cvd_surf.inp 34행"
+    extraction: data_file
+    checked: true
+    use: model_input
+    note: >-
+      SIH4 + 2SI(S) => 2SIH(S) + SI(D) + H2. 빈 자리 두 개에 대해 2차. 주석(7행): Sandia 반응 흡착 확률(RSC) 실측에 맞춘 값(1991).
+
+  - id: sih4_dissociative_adsorption_Ea_sandia
+    quantity: activation_energy
+    value: 37450
+    unit: cal/mol
+    source: sandia_silane_mechanism_pychemkin
+    original_source: ho_1994_jpc
+    locator: "examples/data/SICH4_CVD/sih4_cvd_surf.inp 34행"
+    extraction: data_file
+    checked: true
+    use: model_input
+    note: >-
+      
+
+  - id: h2_desorption_A_sandia
+    quantity: arrhenius_prefactor
+    value: 1.754e+20
+    unit: cm^2/(mol*s)
+    source: sandia_silane_mechanism_pychemkin
+    original_source: ho_1994_jpc
+    locator: "examples/data/SICH4_CVD/sih4_cvd_surf.inp 35–36행"
+    extraction: data_file
+    checked: true
+    use: model_input
+    note: >-
+      2SIH(S) => 2SI(S) + H2, COV/SIH(S) 0 -1 0/ 로 1차 반응을 흉내 낸다(9행 주석). 10행 주석: 1.754E20 = 7.9e11/(2*SDEN), 즉 1차 탈착 빈도 7.9e11 1/s 에 해당. 출처 주석(8행)은 PRL 62 (1989) 567 이지만 그 논문은 아직 확인하지 않았다.
+
+  - id: h2_desorption_Ea_sandia
+    quantity: activation_energy
+    value: 47000
+    unit: cal/mol
+    source: sandia_silane_mechanism_pychemkin
+    original_source: ho_1994_jpc
+    locator: "examples/data/SICH4_CVD/sih4_cvd_surf.inp 35행"
+    extraction: data_file
+    checked: true
+    use: model_input
+    note: >-
+      
+
+  - id: si2h6_dissociative_adsorption_A_sandia
+    quantity: arrhenius_prefactor
+    value: 8.39e+27
+    unit: cm^5/(mol^2*s)
+    source: sandia_silane_mechanism_pychemkin
+    original_source: ho_1994_jpc
+    locator: "examples/data/SICH4_CVD/sih4_cvd_surf.inp 41행"
+    extraction: data_file
+    checked: true
+    use: model_input
+    note: >-
+      SI2H6 + 2SI(S). SIH4 의 10배로 놓았다. 활성화 에너지는 SIH4 와 같은 37450 cal/mol (같은 행).
+
+  - id: sihx_unsaturated_sticking_sandia
+    quantity: sticking_coefficient
+    value: 1.0
+    unit: "1"
+    source: sandia_silane_mechanism_pychemkin
+    original_source: ho_1994_jpc
+    locator: "examples/data/SICH4_CVD/sih4_cvd_surf.inp 37–45행 (STICK)"
+    extraction: data_file
+    checked: true
+    use: model_input
+    note: >-
+      SIH2, SI, H2SISIH2, H3SISIH 의 표면 부착 확률을 모두 1.0 으로 놓았다. 측정값이 아니라 메커니즘의 가정이다.

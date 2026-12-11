@@ -342,22 +342,29 @@ sources:
   mit_mtl_poly_recipe:
     kind: web_page
     authors: []
+    title: "tube6B-thickpoly - Standard Operating Procedure (Thermco LPCVD polysilicon reactor)"
     year: null
     publisher: MIT Microsystems Technology Laboratories
     identifier: null
+    url: https://mtlsites.mit.edu/fabrication/sops/tube6b-thickpoly.html
     access: open
-    how_to_get: "MIT MTL 웹 페이지"
-    citation_checked: false
+    how_to_get: "무료: MIT MTL SOP 페이지 (더 이상 갱신하지 않는다고 적혀 있음)"
+    citation_checked: true
+    note: >-
+      수평 튜브(Intel 기증 Thermco). 실레인은 load 영역에서 넣고 진공 포트는 source 쪽 끝. 온도 분포를 source 쪽이 높게 기울여
+      고갈을 보상한다고 적혀 있으나 영역별 값은 없다.
 
   gatech_poly_recipe:
     kind: web_page
     authors: []
+    title: "Tystar Poly 4 - PolySilicon (recipe page)"
     year: null
-    publisher: Georgia Tech
+    publisher: Georgia Tech Institute for Electronics and Nanotechnology cleanroom
     identifier: null
+    url: https://cleanroom.gatech.edu/articles/210
     access: open
-    how_to_get: "Georgia Tech 클린룸 웹 페이지"
-    citation_checked: false
+    how_to_get: "무료: Georgia Tech 클린룸 레시피 페이지"
+    citation_checked: true
 
   # ---------- 2026-12-11 추가: 원문 대조·인용 추적으로 찾은 출처 ----------
   # how_to_get: 건국대 학생 기준으로 받는 방법. 구독 범위는 학교가 해마다 바꾸므로 도서관 전자저널 목록에서 연도를 꼭 확인.
@@ -782,3 +789,189 @@ sources:
     note: >-
       실리콘의 분광·전반구 방사율 온도 의존 실측(초록). 퍼니스 복사 계산에 필요한 '전반구' 방사율의 1차 후보.
       Ravindra 1998 은 분광값 위주라 이 논문이 엔진 입력에 더 맞다.
+
+  # ---------- 무료 공개 자료: 소프트웨어·데이터베이스·장비 운영 문서·특허 ----------
+  sandia_silane_mechanism_pychemkin:
+    kind: software_data
+    authors: [Ho, Coltrin, Breiland]
+    title: Sandia silane CVD gas and surface mechanism (CHEMKIN format), as shipped in ansys/pychemkin examples/data/SICH4_CVD
+    publisher: GitHub ansys/pychemkin (MIT License), commit 5e7d8c8240015c6256353ce16813765d559d83c2
+    year: 1994
+    identifier: null
+    url: https://github.com/ansys/pychemkin/tree/main/examples/data/SICH4_CVD
+    access: open
+    how_to_get: "무료: GitHub 에서 저장소를 받거나 폴더의 sih4_cvd_chem.inp, sih4_cvd_surf.inp 두 파일을 받음 (MIT 라이선스)"
+    citation_checked: true
+    cites: [ho_1994_jpc]
+    note: >-
+      파일 머리말이 Ho·Coltrin·Breiland 1994 J. Phys. Chem. 98, 10138 을 출처로 적는다. 기상 반응 13개(Troe 낙하 포함)와
+      표면 반응 8개. 표면 메커니즘 주석: '수소 탈착은 PRL 62(89)567', '우리 RSC 실측에 맞춤(1991)'. 논문 원문을 대신하지는 않지만
+      전자 파일이라 숫자를 옮겨 적는 실수가 없다. pychemkin 자체는 Ansys Chemkin 라이선스가 있어야 돌지만 입력 파일은 그냥 읽을 수 있다.
+
+  cantera_silane_yaml:
+    kind: software_data
+    authors: [Goodwin]
+    title: silane.yaml in early Cantera data directory
+    publisher: Cantera (copies on GitHub, e.g. DENG-MIT/reactorch data/silane.yaml)
+    year: null
+    identifier: null
+    access: open
+    how_to_get: "무료: GitHub 검색 'silane.yaml'"
+    citation_checked: true
+    planned_use: [reference]
+    note: >-
+      파일 설명이 스스로 'Source unknown' 이라 적는다. 출처를 댈 수 없으므로 이 프로젝트에서는 값을 쓰지 않는다. 같은 이름의 파일을
+      다시 찾았을 때 헷갈리지 않도록 기록만 남긴다.
+
+  mcbride_nasa_tm4513:
+    kind: report
+    authors: [McBride, Gordon, Reno]
+    title: Coefficients for Calculating Thermodynamic and Transport Properties of Individual Species
+    publisher: NASA TM-4513
+    year: 1993
+    identifier: "NASA TM-4513 (NTRS 19940013151)"
+    url: https://ntrs.nasa.gov/citations/19940013151
+    access: open
+    how_to_get: "무료: NASA NTRS 에서 TM-4513 검색. 같은 계수가 Cantera 의 cantera/data/nasa_gas.yaml 에 들어 있음 (pip install cantera)"
+    citation_checked: true
+    note: >-
+      NASA 7계수 다항식. SiH4 항목의 note 는 'J 6/76'. Cantera 3.2.0 휠의 cantera/data/nasa_gas.yaml 에서 읽었고, 그 파일 머리말이
+      원 출처를 이 보고서(NTRS 주소 포함)로, 내려받은 곳을 Caltech Shepherd 그룹 SDT 열역학 페이지로 적는다.
+
+  nist_janaf_sih4:
+    kind: database
+    authors: [Chase]
+    title: NIST-JANAF Thermochemical Tables, Silane (SiH4) ideal gas, table H-093
+    publisher: NIST
+    year: 1998
+    identifier: "JANAF H-093"
+    url: https://janaf.nist.gov/tables/H-093.txt
+    access: open
+    how_to_get: "무료: janaf.nist.gov 에서 'H-093' (탭 구분 텍스트 다운로드 가능)"
+    citation_checked: true
+    note: "4판(1998) 표. 이 작업 공간에서는 검색 결과 발췌로만 읽었으므로 여기서 뽑은 값은 checked false."
+
+  burcat_thermo_database:
+    kind: database
+    authors: [Burcat, Ruscic, Goos]
+    title: Third Millennium Ideal Gas and Condensed Phase Thermochemical Database (incl. silicon compounds, Burcat & Goos 2018)
+    publisher: Technion / Argonne ANL-05/20; mirror at respecth.elte.hu/burcat.php
+    year: 2023
+    identifier: "ANL-05/20"
+    access: open
+    how_to_get: "무료: respecth.elte.hu/burcat.php 의 BURCAT.THR (2023-07 판). 규소 화합물 논문은 elib.dlr.de 저자본"
+    citation_checked: true
+    planned_use: [model_input]
+    note: SiH2, Si2H6, H2SiSiH2, H3SiSiH 등 실레인 중간체 NASA 다항식. NASA McBride 에 없는 종을 채우는 1차 후보.
+
+
+
+  berkeley_tystar15_manual:
+    kind: web_page
+    authors: []
+    title: "Chapter 5.15 Tystar15 non-MOS 200mm Poly-Si LPCVD Furnace (equipment manual)"
+    publisher: UC Berkeley Marvell NanoLab
+    year: null
+    identifier: null
+    url: https://nanolab.berkeley.edu/public/capabilities/thermal.shtml
+    access: open
+    how_to_get: "무료: Berkeley NanoLab 장비 매뉴얼 목록 → 5.15 Tystar15 (Google 문서 PDF 내보내기)"
+    citation_checked: true
+    planned_use: [spec]
+    note: 200 mm 수평 폴리 퍼니스 운용 절차. 같은 목록에 Tystar10(MOS 폴리) 등 18대 매뉴얼이 있다.
+
+  berkeley_nanolab_process_specs:
+    kind: web_page
+    authors: []
+    title: "Process specifications 5.9 10SUPLYB (Tystar10) and 5.15.1 15POLY.002 (Tystar15), undoped polysilicon"
+    publisher: UC Berkeley Marvell NanoLab (Google Sheets linked from process_specifications page)
+    year: null
+    identifier: null
+    url: https://nanolab.berkeley.edu/public/manuals/process_specifications.shtml
+    access: open
+    how_to_get: "무료: 페이지에서 5.9 와 5.15.1 링크(구글 시트)를 연다"
+    citation_checked: true
+    note: >-
+      장비별 표준 레시피 사양(목표 두께·시간·온도·압력·유량, 측정 슬롯 L/C/S, 불균일도 정의). 성능 칸은 비어 있다.
+      두께를 시간으로 나눈 값은 목표에서 나온 숫자라 측정값이 아니다.
+
+  mit_mtl_tubeb4_fom:
+    kind: web_page
+    authors: []
+    title: "MV.B4-Poly equipment page (MRL 718) and TubeB4-Poly SOP"
+    publisher: MIT (scholvin equipment export; MTL SOP)
+    year: null
+    identifier: null
+    url: https://web.mit.edu/scholvin/www/mq753/Export/MV.B4-Poly.html
+    access: open
+    how_to_get: "무료: MIT 장비 페이지와 mtlsites.mit.edu/fabrication/sops/tubeb4-poly.html"
+    citation_checked: true
+    note: 장비 성능 칸에 '증착 속도 100 A/min, 증착 압력 250 mTorr'. 온도는 560–630 °C 범위만 적혀 있다.
+
+  us4897360_patent:
+    kind: patent
+    authors: []
+    title: Polysilicon thin film process (US 4,897,360)
+    publisher: USPTO
+    year: null
+    identifier: "US4897360"
+    url: null
+    access: open
+    how_to_get: "무료: Google Patents 또는 USPTO 에서 US4897360"
+    citation_checked: true
+    note: 수평 퍼니스 단계별 운전 절차(누설 점검, 실레인 저유량·고유량 단계, 유량계 보정 계수, 압력 기록)가 그대로 적혀 있다.
+
+  us6498082_patent:
+    kind: patent
+    authors: []
+    title: Method of forming a polysilicon layer (US 6,498,082)
+    publisher: USPTO
+    year: null
+    identifier: "US6498082"
+    url: null
+    access: open
+    how_to_get: "무료: Google Patents 또는 USPTO 에서 US6498082"
+    citation_checked: true
+    note: 종형 LPCVD 반응기(내관·보트·노즐 분기) 폴리 증착 조건.
+
+  kanthal_apm_datasheet:
+    kind: datasheet
+    authors: []
+    title: Kanthal APM resistance heating wire datasheet
+    publisher: Kanthal (Sandvik)
+    year: null
+    identifier: null
+    url: https://kanthal.com/en/products/material-datasheets/strip/kanthal-apm
+    access: open
+    how_to_get: "무료: kanthal.com 재료 데이터시트 (확산로 히터 대표 재질)"
+    citation_checked: true
+    note: 확산로·전자산업 퍼니스 히터 재질. 저항률, 온도에 따른 저항률 계수, 비열, 열전도, 최고 사용 온도.
+
+  goodfellow_fused_quartz_tube:
+    kind: datasheet
+    authors: []
+    title: Fused Quartz Tube technical data
+    publisher: Goodfellow
+    year: null
+    identifier: null
+    url: https://www.goodfellow.com/usa/fused-quartz-tube-group
+    access: open
+    how_to_get: "무료: Goodfellow 제품 페이지 (Heraeus 반도체용 석영 HSQ 시리즈 데이터시트도 heraeus-conamic.com 에서 무료)"
+    citation_checked: true
+    note: 석영관 물성(열전도, 비열, 열팽창, 사용 온도).
+
+  howell_view_factor_catalog:
+    kind: database
+    authors: [Howell]
+    title: A Catalog of Radiation Heat Transfer Configuration Factors (web edition)
+    publisher: University of Texas at Austin
+    year: null
+    identifier: null
+    url: https://thermalradiation.net/indexCat.html
+    access: open
+    how_to_get: "무료: thermalradiation.net"
+    citation_checked: true
+    planned_use: [model_input]
+    note: >-
+      웨이퍼 적층의 복사 해석에 필요한 형태계수(평행 동축 원판, 원판-원통 내벽, 동축 원통 사이) 해석식. 엔진 복사 계산의
+      해석해 검증 기준으로 쓴다.
