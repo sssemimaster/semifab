@@ -24,6 +24,7 @@
 | `data/` | 출처가 붙은 파라미터·검증 데이터 ([규칙](data/README.md)) |
 | `docs/` | 단계별 기록과 조사 결과 |
 | `tools/pyodide_check/` | 브라우저(Pyodide)에서 라이브러리가 도는지 점검 |
+| `tools/check_env.py` | 내 컴퓨터 개발 환경 점검 (`python tools/check_env.py`) |
 
 화면은 웹(Three.js 3D 장면 + HTML/CSS 조작 화면)으로 만들 예정입니다.
 
@@ -32,21 +33,21 @@
 | 단계 | 내용 | 통과 기준 |
 |---|---|---|
 | 0 | 자료 조사, 개발 환경 | 출처 데이터 정리, 라이브러리 호환성 확인 |
-| 1 | 1차원 반응기 물리 | 해석해 극한 일치, MATLAB 독립 구현과 일치, Jensen & Graves (1983) 모델 결과 재현 |
+| 1 | 1차원 반응기 물리 | 해석해 극한 일치, MATLAB 독립 구현과 일치, 문헌 모델 결과 재현 (Weerts 1995 6장, Jensen & Graves 1983 은 원문 확보 시) |
 | 2 | 물리 정교화 | 보정에 쓰지 않은 실측 대비 축 방향 증착 속도 ±15%, 웨이퍼 안 분포 경향 일치 |
 | 3 | 하드웨어·제어기 (화면 없이) | 상태 기계와 하드웨어 동특성 시험 |
 | 4 | 2D 조작 화면, 첫 데모 | |
 | 5 | 3D 장비 장면 | |
 
 마감일은 두지 않고, 단계마다 통과 기준을 넘어야 다음으로 갑니다.
-현재 단계는 **0단계**입니다. 진행 상황은 [docs/phase0.md](docs/phase0.md)에 있습니다.
+현재 단계는 **1단계**입니다. 진행 상황은 [docs/phase1.md](docs/phase1.md)에 있고, 0단계 기록은 [docs/phase0.md](docs/phase0.md)에 있습니다.
 
 ## 개발 환경
 
 ```bash
 python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
 pip install -e ".[dev]"
-pytest
+python tools/check_env.py   # 환경 점검 + 테스트 전체
 ```
 
 ## 라이선스

@@ -18,7 +18,8 @@
 - [x] 신뢰도 태그(`Confidence`)와 태그 붙은 결과(`Tagged`) 기본형
 - [x] 라이브러리 호환성 1차 점검 → [library-compat.md](library-compat.md)
 - [x] Pyodide 실제 실행 결과 확인: 엔진 핵심(numpy, scipy, pyyaml, 데이터 로더)과 SALib 동작, chaospy·Cantera·Numba 불가
-- [ ] 사용자 노트북(Windows) 개발 환경 설치 확인
+- [x] 환경 점검 스크립트 `tools/check_env.py` (Python 버전, 필수 패키지, 데이터 규칙 검사, 테스트 전체). 클라우드 Linux 에서 통과
+- [ ] 사용자 노트북(Windows)에서 `python tools/check_env.py` 실행해 통과 확인 (사용자 작업)
 
 ### 데이터
 - [x] 출처·파라미터 데이터 규칙과 자동 검사기 → [data/README.md](../data/README.md)
@@ -30,8 +31,9 @@
 - [x] 인용 기록 자동 생성(`docs/citations.md`), 2차 인용 원 출처 연결, 출처별 받는 방법(`how_to_get`) 기록
 - [x] 인용 추적으로 출처 24개 추가 (Weerts 속도론·산업 반응기, Buss 반응 부착 계수 원 자료, 국내 학위논문, 300 mm 종형 퍼니스 JSTS 2026 등)
 - [x] 두 번째 업로드 6편 대조: Badgwell 1993 (웨이퍼 온도 표, 600 °C 증착 축 분포·불균일, SEMATECH 반응기 치수), Weerts 1996 (100 mm 30장 축 분포 4조건), Girshick 2000 (Ho 등 기상 반응 상수), 박경순 등 2000 (H₂ 억제 랭뮤어 식 상수 두 벌, LJ 상수), Ravindra 1998
-- [ ] H₂ 억제 항 파라미터 (일부 확보): 박경순 등 표 4 로 Roenigk·Jensen 값과 Badgwell 값을 확보(literature_fit). Badgwell k₃ 지수와 Weerts 기초 반응망은 원문 대조 필요
-- [ ] 남은 원문 확인: Liao·Kamins 1.5 eV, Chemkin 예제 값, 하드웨어 사양서 쪽 번호
+- [x] H₂ 억제 항 파라미터: Weerts 1995 박사논문 표 4.4(6단계 표면 반응), 표 6.3(기상·표면 반응망), 표 5.4(RRKM 압력 의존) 원문 대조 완료. 박경순 등 표 4 값은 literature_fit 로 비교용. Badgwell k₃ 지수만 인쇄가 흐려 `checked: false`
+- [x] 세 번째 업로드(PR #8): Timans 1993 실리콘 흡수·방사율, Sato 1967, Shanks 1963 열전도·비열, 박영진 등 1991(종형 HSG), 이승호 2015(종형 목업 열 측정), 강 2016, 300 mm 종형 TEOS 해석(ASME PVP2002)
+- [ ] 남은 원문 확인: Liao·Kamins 1.5 eV, Chemkin 예제 값, 하드웨어 사양서 쪽 번호 (1단계 진행에 필요 없음, 2단계 전까지)
 
 #### 원문 대조에서 나온 문제 (해석하지 않고 기록만)
 - **Gieske Ea 불일치:** 초록·결론·식 (4)는 1.33e5 J/mol, 그림 3 설명은 1.55e5 J/mol. 두 값 모두 저장하고 UQ 폭에 반영
@@ -43,15 +45,15 @@
 - **Badgwell 1993 그림 12:** 600 °C·180 mTorr 가운데 웨이퍼 0.091 nm/s, Gieske 식 (4) 0.081 nm/s (0.89배)
 - **Badgwell 1993 표 III:** 148번 TC3 695.9 °C 인쇄(오식 추정, 원문대로 저장). 웨이퍼 평균 축 방향 차이 약 27 °C 로 초록의 '최대 25 °C' 와 다름
 - **원문 인쇄가 흐린 값 2개:** Girshick 표 I SiH4 저압 극한 A '521E + 29', 박경순 등 표 4 Badgwell k₃ 지수 → 둘 다 `checked: false`
-- [ ] Badgwell–Edgar–Trachtenberg (AIChE J., doi:10.1002/aic.690380613) 원문 접근 경로 확인 (학교 도서관)
-- [ ] 보정용과 검증용 데이터 나누기를 실제 런 단위로 확정
-- [ ] SiH₄ 열역학 물성: NIST-JANAF와 Cantera 값 교차 확인
+- [ ] Badgwell–Edgar–Trachtenberg (AIChE J., doi:10.1002/aic.690380613) 원문 접근 경로 확인 (학교 도서관, 1단계 진행에 필요 없음)
+- [x] 보정용과 검증용 데이터 나누기를 런 단위로 확정 → [data/splits.yaml](../data/splits.yaml). 반응 속도 상수는 어떤 반응기 실측에도 맞추지 않음. Lin 1~12회는 열전대–웨이퍼 온도 차이만 보정 허용, 13~24회와 나머지 반응기 실측은 판정 전용. `semifab.splits` 가 규칙 검사
+- [x] SiH₄ 열역학 물성: NIST-JANAF와 Cantera 값 교차 확인 (tests/test_free_resources3.py)
 
 ### 1단계 준비
 - [x] 1단계 통과 기준의 비교 대상 정하기. 학교 라이선스는 MATLAB만 있어서 Chemkin·COMSOL 비교를 아래 세 가지로 바꿈
   1. **해석해 극한:** 반응이 없을 때 질량 보존, 웨이퍼 사이 1차 반응-확산의 베셀 함수 해 c(r)/c(R) = I₀(φr/R)/I₀(φ) 등 손으로 풀리는 경우와 일치
   2. **MATLAB 독립 구현:** 같은 1차원 방정식을 MATLAB(`ode15s`, `bvp5c`)으로 따로 짜서 Python 엔진과 수치 허용 오차 안에서 일치. 코드 실수를 잡는 용도이고 물리 검증은 아님
-  3. **문헌 모델 재현:** Jensen & Graves (1983)의 모델 결과 그래프를 같은 파라미터로 재현 (디지타이징 오차 안)
+  3. **문헌 모델 재현:** Jensen & Graves (1983)의 모델 결과 그래프를 같은 파라미터로 재현 (디지타이징 오차 안). Jensen & Graves 원문은 유료라 아직 없음 → 무료로 받은 Weerts 1995 박사논문 6장의 1차원 두 구역 모델 결과를 먼저 재현 대상으로 삼고, Jensen & Graves 는 원문을 구하면 추가
   - 물리가 맞는지는 2단계에서 실측으로만 판정한다
 - [x] 원문 검색 목록 정리 → [literature-to-find.md](literature-to-find.md)
 - [x] 무료 공개 자료(전자 메커니즘 파일, NASA·JANAF 열역학, 클린룸 레시피, 특허, 제조사 데이터시트, 계산 도구) 목록 → [free-resources.md](free-resources.md)
@@ -61,3 +63,9 @@
 - 검증용 실측 데이터셋이 최소 하나 `checked: true`로 들어와 있다
 - 1단계에 필요한 반응 속도 파라미터가 모두 출처와 함께 들어와 있다
 - 엔진 핵심 의존성이 Pyodide에서 도는 것이 CI로 확인됐다
+
+## 0단계 결과 (2026-12-11)
+
+세 가지 통과 기준을 모두 충족해 0단계를 닫고 1단계로 넘어간다([phase1.md](phase1.md)).
+남은 항목(Windows 노트북 확인, 남은 원문 쪽 번호, Badgwell AIChE 원문)은 1단계 진행을 막지 않으며, 2단계 실측 비교 전까지 처리한다.
+누적 자료 양은 [citations.md](citations.md) 맨 위 요약을 본다.

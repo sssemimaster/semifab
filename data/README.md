@@ -33,6 +33,15 @@
 
 **검증 데이터로 파라미터를 맞추지 않습니다.** 같은 측정이 `model_input` 과 `validation` 에 동시에 들어갈 수 없습니다.
 
+## 보정용·검증용 나누기 (`splits.yaml`)
+
+`use: validation` 인 데이터셋은 모두 `splits.yaml` 에서 역할이 정해져 있어야 합니다(`src/semifab/splits.py` 가 검사).
+
+- 반응 속도 상수는 어떤 반응기 실측에도 맞추지 않습니다. 반응식은 반응기와 독립인 실험실 측정(Weerts 1995)에서만 옵니다.
+- 맞춰도 되는 값은 `allowed_calibration_parameters`(지금은 열전대–웨이퍼 온도 차이 하나)뿐이고, `calibration_allowed` 로 지정한 런에서만 맞춥니다.
+- Lin 1990 은 1~12회가 보정 허용, 13~24회가 판정 전용입니다. 나머지 반응기 실측은 모두 판정 전용입니다.
+- 판정 코드는 `semifab.splits.rows_for(데이터셋, "validation_holdout")` 로만 행을 받습니다.
+
 ## 저작권
 
 - 논문 PDF, 유료 규격 문서(SEMI E95 등)는 저장소에 넣지 않습니다. `.gitignore` 가 `*.pdf` 를 막습니다.
@@ -53,5 +62,5 @@
 
 ## 현재 상태
 
-무료 원문 5편과 대조를 마쳐 해당 값은 `checked: true` 입니다. 검증 데이터는 Lin 1990, Gieske 1977 그림 7, Shimizu 그림 1 이 들어 있습니다.
-유료 원문(Badgwell, Houf, Jensen & Graves)은 아직이며 [docs/literature-to-find.md](../docs/literature-to-find.md) 에 정리되어 있습니다.
+출처·매개변수·데이터셋 수와 원문 확인 여부는 [docs/citations.md](../docs/citations.md) 에 자동으로 정리됩니다.
+아직 구하지 못한 원문은 [docs/literature-to-find.md](../docs/literature-to-find.md) 에 있습니다.
