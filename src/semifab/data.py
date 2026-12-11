@@ -46,6 +46,16 @@ ALLOWED_UNITS = {
     "cm/angstrom",
     "angstrom/(min*mTorr^alpha)",
     "mm/min",
+    "m",
+    "um",
+    "angstrom",
+    "1/s",
+    "cal/mol",
+    "cm^3/(mol*s)",
+    "mol/(m^2*s*atm)",
+    "atm^-0.5",
+    "1/atm",
+    "cal/(cm*s*K)",
 }
 
 # 쓰임새. 엔진 입력과 검증 데이터는 절대 겹치지 않는다.

@@ -316,3 +316,329 @@ parameters:
     note: >-
       같은 런을 반복했을 때 장비 응답이 흩어지는 정도(약 6%). 장비 자체의 재현성이라 모델이 줄일 수 없는 하한이다.
       2단계 판정(±15%)을 해석할 때 측정 쪽 불확실성으로 쓴다.
+
+  # ---------------------------------------------------------------- 기상 반응: Girshick 등 2000 표 I (Ho·Coltrin·Breiland 1994 권장값)
+  # 형식 k = A T^beta exp(-Ea/RT). 1번 반응 SiH4 (+M) = SiH2 + H2 (+M), Troe 낙하 형식, 제3체 효율 SiH4 = 4, Si2H6 = 4.
+  - id: sih4_decomp_kinf_A_ho
+    quantity: arrhenius_prefactor
+    value: 3.12e+9
+    unit: 1/s
+    source: girshick_jes_2000
+    original_source: ho_1994_jpc
+    locator: "JES 147(6) 표 I 1번, p.2305 (PDF p3)"
+    extraction: full_text
+    checked: true
+    use: model_input
+    note: 고압 극한. 단분자 반응이라 단위는 1/s (표 머리의 'A (cm3 mol, s)' 는 표 전체 공통 표기). T^1.7 과 함께 쓴다.
+
+  - id: sih4_decomp_kinf_beta_ho
+    quantity: temperature_exponent
+    value: 1.7
+    unit: "1"
+    source: girshick_jes_2000
+    original_source: ho_1994_jpc
+    locator: "JES 147(6) 표 I 1번, p.2305 (PDF p3)"
+    extraction: full_text
+    checked: true
+    use: model_input
+
+  - id: sih4_decomp_kinf_Ea_ho
+    quantity: activation_energy
+    value: 54710
+    unit: cal/mol
+    source: girshick_jes_2000
+    original_source: ho_1994_jpc
+    locator: "JES 147(6) 표 I 1번, p.2305 (PDF p3)"
+    extraction: full_text
+    checked: true
+    use: model_input
+
+  - id: sih4_decomp_k0_A_ho
+    quantity: arrhenius_prefactor
+    value: 5.21e+29
+    unit: cm^3/(mol*s)
+    source: girshick_jes_2000
+    original_source: ho_1994_jpc
+    locator: "JES 147(6) 표 I 1번, p.2305 (PDF p3)"
+    extraction: full_text
+    checked: false
+    use: model_input
+    note: >-
+      원문에 '521E + 29' 로 소수점 없이 인쇄되어 있다(다른 행은 모두 x.xxE 형식). 5.21E+29 로 읽었지만 짐작이므로
+      Ho·Coltrin·Breiland 1994 원문과 대조하기 전에는 checked: false. 저압 극한. T^-3.54 와 함께 쓴다.
+
+  - id: sih4_decomp_k0_beta_ho
+    quantity: temperature_exponent
+    value: -3.54
+    unit: "1"
+    source: girshick_jes_2000
+    original_source: ho_1994_jpc
+    locator: "JES 147(6) 표 I 1번, p.2305 (PDF p3)"
+    extraction: full_text
+    checked: true
+    use: model_input
+
+  - id: sih4_decomp_k0_Ea_ho
+    quantity: activation_energy
+    value: 57550
+    unit: cal/mol
+    source: girshick_jes_2000
+    original_source: ho_1994_jpc
+    locator: "JES 147(6) 표 I 1번, p.2305 (PDF p3)"
+    extraction: full_text
+    checked: true
+    use: model_input
+
+  - id: sih4_decomp_troe_a_ho
+    quantity: troe_alpha
+    value: -0.4984
+    unit: "1"
+    source: girshick_jes_2000
+    original_source: ho_1994_jpc
+    locator: "JES 147(6) 표 I 1번, p.2305 (PDF p3)"
+    extraction: full_text
+    checked: true
+    use: model_input
+    note: Troe 매개변수 a = -0.4984, T*** = 888.3 K, T* = 209.4 K, T** = 2760.0 K (표기는 원문 그대로).
+
+  - id: sih4_decomp_troe_T3_ho
+    quantity: troe_temperature
+    value: 888.3
+    unit: K
+    source: girshick_jes_2000
+    original_source: ho_1994_jpc
+    locator: "JES 147(6) 표 I 1번, p.2305 (PDF p3)"
+    extraction: full_text
+    checked: true
+    use: model_input
+    note: T***.
+
+  - id: sih4_decomp_troe_T1_ho
+    quantity: troe_temperature
+    value: 209.4
+    unit: K
+    source: girshick_jes_2000
+    original_source: ho_1994_jpc
+    locator: "JES 147(6) 표 I 1번, p.2305 (PDF p3)"
+    extraction: full_text
+    checked: true
+    use: model_input
+    note: T*.
+
+  - id: sih4_decomp_troe_T2_ho
+    quantity: troe_temperature
+    value: 2760.0
+    unit: K
+    source: girshick_jes_2000
+    original_source: ho_1994_jpc
+    locator: "JES 147(6) 표 I 1번, p.2305 (PDF p3)"
+    extraction: full_text
+    checked: true
+    use: model_input
+    note: T**.
+
+  - id: si2h6_to_sih4_sih2_kinf_A_ho
+    quantity: arrhenius_prefactor
+    value: 1.81e+10
+    unit: 1/s
+    source: girshick_jes_2000
+    original_source: ho_1994_jpc
+    locator: "JES 147(6) 표 I 2번, p.2305 (PDF p3)"
+    extraction: full_text
+    checked: true
+    use: model_input
+    note: >-
+      2번 반응 Si2H6 (+M) = SiH4 + SiH2 (+M), 고압 극한 A = 1.81E+10, beta = 1.7, Ea = 50203 cal/mol.
+      저압 극한 5.09E+53, -10.37, 56034. Troe a = 4.375E-5, T*** = 438.5, T* = 2726.0, T** = 438.2.
+      나머지 매개변수는 엔진에 기상 반응을 넣을 때 같은 표에서 한꺼번에 옮긴다.
+
+  - id: si2h6_to_sih4_sih2_kinf_Ea_ho
+    quantity: activation_energy
+    value: 50203
+    unit: cal/mol
+    source: girshick_jes_2000
+    original_source: ho_1994_jpc
+    locator: "JES 147(6) 표 I 2번, p.2305 (PDF p3)"
+    extraction: full_text
+    checked: true
+    use: model_input
+
+  # ---------------------------------------------------------------- H2 억제 랭뮤어형 표면 반응식 (박경순·최만수·조형주 2000 식 28, 표 4)
+  # R_s(SiH4) = k1 exp(-18500/T) p_SiH4 / (1 + k2 p_H2^0.5 + k3 p_SiH4)   [mol Si / m^2 s], 압력은 atm.
+  # 표 4 는 (하한 ≤ 중앙 ≤ 상한) 형식. value 는 중앙값, 범위는 note 에 둔다. 두 벌 모두 반응기 실측에 맞춘 값이라 literature_fit.
+  - id: sih4_surface_activation_temperature_park
+    quantity: activation_temperature
+    value: 18500
+    unit: K
+    source: park_choi_cho_ksme_2000
+    locator: "대한기계학회논문집 B 24(1) 식 (28), p.16 (PDF p8)"
+    extraction: full_text
+    checked: true
+    use: literature_fit
+    note: >-
+      exp(-18500/T). Ea = 18500 K × R = 153.8 kJ/mol 에 해당한다. Roenigk·Jensen 값과 Badgwell 값 모두에 같은 지수를 쓴다고 읽힌다
+      (표 4 에 활성화 온도 열이 없다). 원 논문 두 편에서 각자 같은 값을 썼는지는 원문 대조 필요.
+
+  - id: sih4_surface_k1_roenigk_jensen
+    quantity: arrhenius_prefactor
+    value: 1.6e+9
+    unit: mol/(m^2*s*atm)
+    source: park_choi_cho_ksme_2000
+    original_source: roenigk_jensen_1985
+    locator: "대한기계학회논문집 B 24(1) 표 4, p.16 (PDF p8)"
+    extraction: full_text
+    checked: true
+    use: literature_fit
+    note: 범위 1.2e9 ~ 2.0e9. 스캔본을 300 dpi 로 렌더링해 읽었다.
+
+  - id: sih4_surface_k2_roenigk_jensen
+    quantity: h2_inhibition_constant
+    value: 6.0e+1
+    unit: atm^-0.5
+    source: park_choi_cho_ksme_2000
+    original_source: roenigk_jensen_1985
+    locator: "대한기계학회논문집 B 24(1) 표 4, p.16 (PDF p8)"
+    extraction: full_text
+    checked: true
+    use: literature_fit
+    note: 범위 3.0e1 ~ 9.0e1. p_H2^0.5 에 곱한다.
+
+  - id: sih4_surface_k3_roenigk_jensen
+    quantity: sih4_inhibition_constant
+    value: 7.0e+4
+    unit: 1/atm
+    source: park_choi_cho_ksme_2000
+    original_source: roenigk_jensen_1985
+    locator: "대한기계학회논문집 B 24(1) 표 4, p.16 (PDF p8)"
+    extraction: full_text
+    checked: true
+    use: literature_fit
+    note: 범위 6.0e4 ~ 8.0e4.
+
+  - id: sih4_surface_k1_badgwell
+    quantity: arrhenius_prefactor
+    value: 2.0e+9
+    unit: mol/(m^2*s*atm)
+    source: park_choi_cho_ksme_2000
+    original_source: badgwell_jes_1992
+    locator: "대한기계학회논문집 B 24(1) 표 4, p.16 (PDF p8)"
+    extraction: full_text
+    checked: true
+    use: literature_fit
+    note: 범위 0.4e9 ~ 10.e9. 표의 참고문헌 [5] 는 Badgwell 등 1992 JES 139(2) 524-532.
+
+  - id: sih4_surface_k2_badgwell
+    quantity: h2_inhibition_constant
+    value: 3.7e+2
+    unit: atm^-0.5
+    source: park_choi_cho_ksme_2000
+    original_source: badgwell_jes_1992
+    locator: "대한기계학회논문집 B 24(1) 표 4, p.16 (PDF p8)"
+    extraction: full_text
+    checked: true
+    use: literature_fit
+    note: 범위 0.6e2 ~ 24.e2.
+
+  - id: sih4_surface_k3_badgwell
+    quantity: sih4_inhibition_constant
+    value: 1.1e+5
+    unit: 1/atm
+    source: park_choi_cho_ksme_2000
+    original_source: badgwell_jes_1992
+    locator: "대한기계학회논문집 B 24(1) 표 4, p.16 (PDF p8)"
+    extraction: full_text
+    checked: false
+    use: literature_fit
+    note: >-
+      범위 0.2 ~ 5.9 × 10^n. 스캔 품질 때문에 지수 n 이 5 인지 3 인지 300 dpi 에서도 구별되지 않는다. 5 로 읽었지만
+      Badgwell 1992 JES 원문과 대조하기 전에는 쓰지 않는다. 600 °C·0.1 Torr SiH4 에서 k3·p 가 약 14(n=5) 와 0.14(n=3) 로
+      100배 차이 나므로 증착 속도의 압력 의존이 완전히 달라진다.
+
+  # ---------------------------------------------------------------- 수송 물성 (박경순 등 2000 표 3; Badgwell 1993 본문)
+  - id: sih4_lj_sigma_park
+    quantity: lennard_jones_sigma
+    value: 4.084
+    unit: angstrom
+    source: park_choi_cho_ksme_2000
+    locator: "대한기계학회논문집 B 24(1) 표 3, p.16 (PDF p8)"
+    extraction: full_text
+    checked: true
+    use: model_input
+    note: >-
+      채프먼-엔스코그 확산계수·점성 계산용. 표에 원 출처 표기는 없다(참고문헌 12 Curtiss·Hirschfelder 1949 를 식에 인용).
+      H2 값(2.827 Å, 59.7 K)은 Svehla 1962 표 I(a) 와 같다(요약 도구로 읽음, 미대조). SiH4 의 Svehla 값은 스캔 글자가
+      깨져(σ '·084', ε/k '20Z 6') 4.084 Å·207.6 K 와 같은지 확인하지 못했다. 엔진 입력으로 쓰기 전에 Svehla PDF(무료)로 대조.
+
+  - id: sih4_lj_epsilon_park
+    quantity: lennard_jones_epsilon_over_k
+    value: 207.6
+    unit: K
+    source: park_choi_cho_ksme_2000
+    locator: "대한기계학회논문집 B 24(1) 표 3, p.16 (PDF p8)"
+    extraction: full_text
+    checked: true
+    use: model_input
+
+  - id: h2_lj_sigma_park
+    quantity: lennard_jones_sigma
+    value: 2.827
+    unit: angstrom
+    source: park_choi_cho_ksme_2000
+    locator: "대한기계학회논문집 B 24(1) 표 3, p.16 (PDF p8)"
+    extraction: full_text
+    checked: true
+    use: model_input
+
+  - id: h2_lj_epsilon_park
+    quantity: lennard_jones_epsilon_over_k
+    value: 59.7
+    unit: K
+    source: park_choi_cho_ksme_2000
+    locator: "대한기계학회논문집 B 24(1) 표 3, p.16 (PDF p8)"
+    extraction: full_text
+    checked: true
+    use: model_input
+
+  - id: h2_thermal_conductivity_badgwell
+    quantity: thermal_conductivity
+    value: 9.4e-4
+    unit: cal/(cm*s*K)
+    conditions:
+      temperature_degC: 615
+      pressure_mTorr: 325
+    source: badgwell_ieee_tsm_1993
+    original_source: svehla_nasa_tr_r132
+    locator: "IEEE TSM 6(1) p.69 본문 (PDF p5)"
+    extraction: full_text
+    checked: true
+    use: scale_check
+    note: 저자 '추정값(estimated)'. 압력 0.3 Torr 에서는 기체 열전도가 연속체 값보다 작아질 수 있다(희박 효과). 엔진 입력은 원 출처에서 직접 가져온다.
+
+  - id: n2_thermal_conductivity_badgwell
+    quantity: thermal_conductivity
+    value: 1.5e-4
+    unit: cal/(cm*s*K)
+    conditions:
+      temperature_degC: 615
+      pressure_mTorr: 325
+    source: badgwell_ieee_tsm_1993
+    original_source: svehla_nasa_tr_r132
+    locator: "IEEE TSM 6(1) p.69 본문 (PDF p5)"
+    extraction: full_text
+    checked: true
+    use: scale_check
+
+  - id: sih4_thermal_conductivity_badgwell
+    quantity: thermal_conductivity
+    value: 2.0e-4
+    unit: cal/(cm*s*K)
+    conditions:
+      temperature_degC: 615
+      pressure_mTorr: 325
+    source: badgwell_ieee_tsm_1993
+    original_source: svehla_nasa_tr_r132
+    locator: "IEEE TSM 6(1) p.69 본문 (PDF p5)"
+    extraction: full_text
+    checked: true
+    use: scale_check
+    note: H2·N2 를 서로 바꿔도(열전도 6배 차이) 웨이퍼 온도가 통계적으로 변하지 않았다 → 이 조건에서 기체 전도는 중요하지 않고 복사가 지배(p.69).

@@ -29,7 +29,8 @@
 - [x] 1차 속도식 앞 인자: Gieske 식 (4) G ≈ 4.3e7 exp(-133.4 kJ/mol / RT) p_SiH4 [nm/s, Torr]
 - [x] 인용 기록 자동 생성(`docs/citations.md`), 2차 인용 원 출처 연결, 출처별 받는 방법(`how_to_get`) 기록
 - [x] 인용 추적으로 출처 24개 추가 (Weerts 속도론·산업 반응기, Buss 반응 부착 계수 원 자료, 국내 학위논문, 300 mm 종형 퍼니스 JSTS 2026 등)
-- [ ] H₂ 억제 항 파라미터 추출 (Houf 1993, Twente OSTI 6154972, Jensen & Graves 1983 — 모두 유료)
+- [x] 두 번째 업로드 6편 대조: Badgwell 1993 (웨이퍼 온도 표, 600 °C 증착 축 분포·불균일, SEMATECH 반응기 치수), Weerts 1996 (100 mm 30장 축 분포 4조건), Girshick 2000 (Ho 등 기상 반응 상수), 박경순 등 2000 (H₂ 억제 랭뮤어 식 상수 두 벌, LJ 상수), Ravindra 1998
+- [ ] H₂ 억제 항 파라미터 (일부 확보): 박경순 등 표 4 로 Roenigk·Jensen 값과 Badgwell 값을 확보(literature_fit). Badgwell k₃ 지수와 Weerts 기초 반응망은 원문 대조 필요
 - [ ] 남은 원문 확인: Liao·Kamins 1.5 eV, Chemkin 예제 값, 하드웨어 사양서 쪽 번호
 
 #### 원문 대조에서 나온 문제 (해석하지 않고 기록만)
@@ -38,6 +39,10 @@
 - **Gieske 그림 7:** SiH4 유량이 원문에 없어 고갈 크기의 정량 검증 불가. 모양 검증용
 - **Shimizu:** 인 도핑 조건이고, 부착 확률은 저자가 같은 분포에 맞춘 값 → 검증 전용, 부착 확률은 `literature_fit`
 - **교차 확인:** Lin 조건에 Gieske 식 (4)를 넣으면 실측 대비 0.93~1.59배. 약 300 mTorr 에서는 1배 근처, 약 550 mTorr 에서는 약 1.5배로 과대예측 → 고압에서 1차식이 깨짐. H₂ 억제 또는 Langmuir 형 항이 필요하다는 신호이며, 이 데이터로 맞추지는 않음
+- **Weerts 1996 으로 다시 확인:** 900 K 에서 25 Pa / 50 Pa 성장 속도 비 0.85 (겉보기 차수 약 0.23). 1차식은 0.5 를 준다. 50 Pa 세 온도에서는 Gieske 식 (4) 가 0.85~0.96배로 맞지만 25 Pa 에서는 0.56배 → 1차식은 압력 의존을 과장한다. Lin 고압 쪽 과대예측과 같은 방향의 신호
+- **Badgwell 1993 그림 12:** 600 °C·180 mTorr 가운데 웨이퍼 0.091 nm/s, Gieske 식 (4) 0.081 nm/s (0.89배)
+- **Badgwell 1993 표 III:** 148번 TC3 695.9 °C 인쇄(오식 추정, 원문대로 저장). 웨이퍼 평균 축 방향 차이 약 27 °C 로 초록의 '최대 25 °C' 와 다름
+- **원문 인쇄가 흐린 값 2개:** Girshick 표 I SiH4 저압 극한 A '521E + 29', 박경순 등 표 4 Badgwell k₃ 지수 → 둘 다 `checked: false`
 - [ ] Badgwell–Edgar–Trachtenberg (AIChE J., doi:10.1002/aic.690380613) 원문 접근 경로 확인 (학교 도서관)
 - [ ] 보정용과 검증용 데이터 나누기를 실제 런 단위로 확정
 - [ ] SiH₄ 열역학 물성: NIST-JANAF와 Cantera 값 교차 확인

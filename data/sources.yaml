@@ -146,11 +146,13 @@ sources:
     identifier: "doi:10.1109/66.210659"
     access: paywalled
     how_to_get: "IEEE Xplore. 국내 대학 대부분 IEL(1988년 이후 원문) 구독 → 건국대 도서관 → 학술DB → IEEE Xplore 에서 DOI 로 검색. 가장 받기 쉬운 유료 논문"
-    cites: [badgwell_jes_1992, jensen_graves_1983]
+    cites: [badgwell_jes_1992, jensen_graves_1983, roenigk_jensen_1985, badgwell_acc_1991, svehla_nasa_tr_r132]
     citation_checked: true
     reactor: multiwafer LPCVD furnace, 150-wafer load
     planned_use: [validation]
-    note: 계측 웨이퍼로 잰 축·반경 온도 분포. 열 모델 검증용.
+    note: >-
+      계측 웨이퍼로 잰 축·반경 온도 분포(표 III)와 600 °C 증착 성장 속도·불균일(그림 12·13). SEMATECH BTU/Bruce 150 mm 수평 퍼니스 치수(표 I).
+      건국대 IEEE Xplore 로 받은 PDF 에 'Authorized licensed use limited to: Konkuk Univ.' 표기가 있어 이 경로가 실제로 되는 것을 확인.
 
   badgwell_jes_wafer_temperature:
     kind: journal_article
@@ -310,7 +312,7 @@ sources:
     access: open
     how_to_get: "IEEE Xplore (건국대 IEL) 또는 ResearchGate 저자 공개본"
     citation_checked: true
-    planned_use: [model_input]
+    cites: [sato_jjap_1967]
     note: 저자 공개본이 ResearchGate 에 있음. 300-2000 K, 1-20 µm 측정.
 
   # ---------- 하드웨어 ----------
@@ -434,33 +436,32 @@ sources:
 
   ho_1994_jpc:
     kind: journal_article
-    authors: [Ho]
+    authors: [Ho, Coltrin, Breiland]
     title: null
     venue: Journal of Physical Chemistry 98, 10138
     year: 1994
     identifier: null
     access: paywalled
     how_to_get: "ACS Publications. 건국대 ACS 구독(화학 분야라 구독 가능성 높음)과 1994년 백파일 포함 여부 확인"
-    citation_checked: false
+    citation_checked: true
     planned_use: [model_input]
-    note: Shimizu 초록 참고문헌 1. Shimizu 가 CHEMKIN 기상 반응 계산에 쓴 실레인 분해 반응 속도의 출처. 공저자 목록은 원문 확인 필요.
+    note: Shimizu 초록 참고문헌 1. Shimizu 가 CHEMKIN 기상 반응 계산에 쓴 실레인 분해 반응 속도의 출처. 저자·권·쪽은 Girshick 등 2000 표 I 주석 a 로 확인(P. Ho, M. E. Coltrin, W. G. Breiland, J. Phys. Chem. 98, 10138). 제목은 아직 미확인.
 
-  girshick_jes_1999:
+  girshick_jes_2000:
     kind: journal_article
-    authors: [Girshick, Swihart]
-    title: null
-    venue: Journal of the Electrochemical Society
-    year: 1999
+    authors: [Girshick, Swihart, Suh, Mahajan, Nijhawan]
+    title: Numerical Modeling of Gas-Phase Nucleation and Particle Growth during Chemical Vapor Deposition of Silicon
+    venue: Journal of the Electrochemical Society 147(6), 2303-2311
+    year: 2000
     identifier: null
     url: https://www.eng.buffalo.edu/~swihart/Reprints/Girshick_JElectrochemSoc_1999.pdf
     access: open
-    how_to_get: "무료: 공저자(Swihart, 버펄로대) 홈페이지 공개 재인쇄본"
-    citation_checked: false
-    planned_use: [model_input]
+    how_to_get: "무료: 공저자(Swihart, 버펄로대) 홈페이지 공개 재인쇄본. 파일 이름은 1999 지만 실제 출판은 2000년 147권 6호"
+    citation_checked: true
     cites: [ho_1994_jpc]
     note: >-
-      실레인 열분해 중 입자 생성 모델. 표 I 에 반응과 속도 상수가 있고, 규소 1~2개 화학종 반응(1~11번)은 Ho 등의 권장값을 쓴다고 적음.
-      LPCVD 기상 반응(SiH4 → SiH2 + H2 등) 속도 상수를 무료로 확인할 수 있는 경로. 공저자 전체와 권호는 원문 확인 필요.
+      실레인 열분해 중 입자 생성 모델. 표 I 1~11번(규소 1~2개 화학종) 반응은 Ho·Coltrin·Breiland 1994 권장값(표 주석 a).
+      LPCVD 기상 반응(SiH4 → SiH2 + H2 등) 속도 상수를 무료로 확인할 수 있는 경로. 이전 기록(1999년, 저자 2명)은 파일 이름만 보고 적은 것이라 원문으로 고쳤다.
 
   roenigk_jensen_1985:
     kind: journal_article
@@ -563,11 +564,15 @@ sources:
     venue: Chemical Engineering Science 51(10), 2109-2118
     year: 1996
     identifier: "doi:10.1016/0009-2509(96)00068-1"
-    access: paywalled
-    how_to_get: "ScienceDirect (Chem. Eng. Sci. 1996). 국내 대학 ScienceDirect 구독 범위(보통 1995년 이후)에 들어갈 가능성이 높음"
+    access: open
+    how_to_get: "무료: TU/e 연구 포털(research.tue.nl)의 출판사 PDF(Taverne). 포털에서 제목으로 검색"
     citation_checked: true
-    planned_use: [validation]
-    note: 반응기 모델 검증·평가. 산업 반응기 실측이 들어 있을 가능성.
+    reactor: TEMPRESS Junior hot-wall horizontal LPCVD, 100 mm wafers x 30, 25-50 Pa, 850-950 K
+    cites: [jensen_graves_1983, roenigk_jensen_1985, duverneuil_couderc_1992, badgwell_jes_1992, coronell_jensen_1992, kleijn_thesis_1991, weerts_kinetics]
+    note: >-
+      100 mm 웨이퍼 30장 수평 반응기에서 잰 축 방향 성장 속도(그림 2)를 1차원 2구역 모델과 2차원 모델로 반응식 조정 없이 재현.
+      반응식은 저자들의 마이크로저울 실험(Weerts 1995 박사논문)에서 따로 얻었다. 산업 규모(200 mm, 150장) 계산에서는 웨이퍼 가장자리
+      성장 불균일이 SiH2·Si2H6 기여 때문에 생긴다고 결론. SiH4 반응 차수 0.28~0.44(900 K, p.2115).
 
   weerts_kinetics:
     kind: journal_article
@@ -612,11 +617,13 @@ sources:
     how_to_get: "무료: 코리아사이언스 논문 페이지의 PDF 버튼 (이 작업 공간에서는 사이트가 막혀 직접 못 받음)"
     citation_checked: true
     reactor: horizontal multiwafer LPCVD, 150 wafers (2차원 모델)
-    planned_use: [literature_fit]
     cites: [duverneuil_couderc_1992, jensen_graves_1983, roenigk_jensen_1985, houf_grcar_breiland_1993, badgwell_jes_1992, badgwell_jes_wafer_temperature, coronell_jensen_1994]
     note: >-
       웨이퍼·히터·석영관·측판 사이 정반사 복사로 150장 온도 분포를 구하고 두 가지 표면 반응 모델로 증착 속도를 계산해 이전 실측과 비교(초록).
-      한국어 논문이라 읽기 쉽고, 복사 열전달 설정(방사율 등)을 확인하기 좋음.
+      스캔본(텍스트 층 없음)이라 300 dpi 로 렌더링해 읽었다. 표 4 에 H2 억제 랭뮤어형 표면 반응식 상수 두 벌(Roenigk·Jensen, Badgwell 등)이 있다.
+      표 2 계산 조건은 SEMATECH 반응기(Badgwell 1993)와 거의 같지만 웨이퍼 간격 5 mm(Badgwell 4.79 mm), 첫 웨이퍼 74.5 cm(0.744 m),
+      반응관 2.285 m(2.286 m) 로 반올림돼 있고, 입구 가스를 SiH4:H2 = 6:4, 615 °C, 0.325 Torr, 230 sccm 로 둔다.
+      Badgwell 1993 의 615 °C·325 mTorr·230 sccm 열 측정은 N2 또는 H2 만 흘렸으므로 두 조건은 같지 않다.
 
   park_snu_phd_1997:
     kind: thesis
@@ -703,3 +710,75 @@ sources:
     citation_checked: true
     planned_use: [reference]
     note: CVD 반응기 수송 현상 박사논문. 실레인 화학과 수송을 함께 다룸.
+
+  svehla_nasa_tr_r132:
+    kind: report
+    authors: [Svehla]
+    title: Estimated Viscosities and Thermal Conductivities of Gases at High Temperatures
+    publisher: NASA Technical Report R-132
+    year: 1962
+    identifier: null
+    access: open
+    url: https://ntrs.nasa.gov/citations/19630012982
+    how_to_get: "무료: NASA NTRS 19630012982 페이지의 PDF (미국 정부 저작물, 공개). 스캔본이라 표 I(a) 를 이미지로 확인해야 함"
+    citation_checked: true
+    planned_use: [model_input]
+    note: Badgwell 1993 참고문헌 14. 기체 점성·열전도·레너드-존스 매개변수 표. 엔진의 기체 수송 물성 출처 후보.
+
+  sato_jjap_1967:
+    kind: journal_article
+    authors: [Sato]
+    title: Spectral Emissivity of Silicon
+    venue: Japanese Journal of Applied Physics 6(3), 339-347
+    year: 1967
+    identifier: null
+    access: paywalled
+    how_to_get: "IOPscience(JJAP). 건국대 IOP 구독 범위에 1967년이 들어가는지 확인"
+    citation_checked: true
+    planned_use: [model_input]
+    note: Ravindra 1998 참고문헌 4. 실리콘 분광 방사율의 온도·파장 의존 고전 측정.
+
+  sachs_prueger_guerrieri_1992:
+    kind: journal_article
+    authors: [Sachs, Prueger, Guerrieri]
+    title: An Equipment Model for Polysilicon LPCVD
+    venue: IEEE Transactions on Semiconductor Manufacturing 5(1), 3-13
+    year: 1992
+    identifier: null
+    access: paywalled
+    how_to_get: "IEEE Xplore (건국대 IEL 구독으로 Badgwell 1993 과 같은 경로). 제목으로 검색"
+    citation_checked: true
+    reactor: horizontal tube furnace, polysilicon (MIT)
+    planned_use: [validation]
+    note: >-
+      초록(서지 사이트): 물리 모델과 통계적 실험 설계를 합친 장비 모델. 튜브 길이 방향 웨이퍼별 증착 속도 예측.
+      반응·주입 매개변수를 9개 설계 실험으로 보정. 보정에 쓴 실험과 따로 남긴 실험을 구분해 받아야 검증에 쓸 수 있다.
+
+  praturi_lutwack_hsu_jpl_1977:
+    kind: report
+    authors: [Praturi, Lutwack, Hsu]
+    title: Chemical Vapor Deposition of Silicon from Silane Pyrolysis
+    publisher: Jet Propulsion Laboratory, JPL Publication 77-38
+    year: 1977
+    identifier: "NTRS 19770025321"
+    url: https://ntrs.nasa.gov/api/citations/19770025321/downloads/19770025321.pdf
+    access: open
+    how_to_get: "무료: NASA NTRS 직접 PDF"
+    citation_checked: true
+    planned_use: [reference]
+    note: 실레인 열분해 열역학·실리콘 CVD 반응 속도 문헌 정리(목차 확인). 1977년 이전 속도식 비교용.
+
+  timans_jap_1993:
+    kind: journal_article
+    authors: [Timans]
+    title: Emissivity of Silicon at Elevated Temperatures
+    venue: Journal of Applied Physics 74(10), 6353-6364
+    year: 1993
+    identifier: "doi:10.1063/1.355159"
+    access: paywalled
+    how_to_get: "AIP Publishing (J. Appl. Phys.). 건국대 도서관 전자저널에서 'Journal of Applied Physics' 제공 연도 확인"
+    citation_checked: true
+    planned_use: [model_input]
+    note: >-
+      실리콘의 분광·전반구 방사율 온도 의존 실측(초록). 퍼니스 복사 계산에 필요한 '전반구' 방사율의 1차 후보.
+      Ravindra 1998 은 분광값 위주라 이 논문이 엔진 입력에 더 맞다.
