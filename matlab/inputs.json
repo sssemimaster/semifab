@@ -1,0 +1,90 @@
+{
+ "_readme": "semifab MATLAB 교차 확인 입력. 원시 상수만 있다. 단위는 키 이름 끝에 적었다. tools/export_matlab_inputs.py 가 만든다.",
+ "constants": {
+  "R_J_molK": 8.314462618,
+  "kB_J_K": 1.380649e-23,
+  "h_Js": 6.62607015e-34,
+  "NA_1_mol": 6.02214076e+23
+ },
+ "neufeld_omega11": {
+  "A": 1.06036,
+  "B": 0.1561,
+  "C": 0.193,
+  "D": 0.47635,
+  "E": 1.03587,
+  "F": 1.52996,
+  "G": 1.76474,
+  "H": 3.89411
+ },
+ "lj": {
+  "sih4_sigma_A": 4.084,
+  "sih4_eps_K": 207.6,
+  "h2_sigma_A": 2.827,
+  "h2_eps_K": 59.7
+ },
+ "atomic_weight_g_mol": {
+  "Si": 28.085,
+  "H": 1.008
+ },
+ "six_step": {
+  "dS1_J_molK": -172.0,
+  "dH1_kJ_mol": 0.0,
+  "dS5_J_molK": -33.0,
+  "dH5_kJ_mol": 186.0,
+  "dSH_J_molK": -336.0,
+  "dHH_kJ_mol": -369.0,
+  "z": 4.0,
+  "site_density_mol_m2": 1.13e-05,
+  "m_si_g_mol": 28.086,
+  "rho_si_kg_m3": 2330.0
+ },
+ "geometry": {
+  "tube_radius_m": 0.067,
+  "wafer_radius_m": 0.05,
+  "wafer_pitch_m": 0.01,
+  "n_wafers": 30,
+  "boat_area_ratio": 0.1
+ },
+ "flow": {
+  "weerts_eq69_constant_m3Pa_KsSccm": 5.66e-06,
+  "note": "몰 유량 [mol/s] = 상수 / R × sccm (Weerts 식 6.9)"
+ },
+ "nu_sih4": 2.0,
+ "cases": [
+  {
+   "name": "T850_P50",
+   "T_K": 850.0,
+   "p_Pa": 50.0,
+   "sih4_sccm": 90.0,
+   "h2_sccm": 0.0
+  },
+  {
+   "name": "T900_P50",
+   "T_K": 900.0,
+   "p_Pa": 50.0,
+   "sih4_sccm": 90.0,
+   "h2_sccm": 0.0
+  },
+  {
+   "name": "T950_P50",
+   "T_K": 950.0,
+   "p_Pa": 50.0,
+   "sih4_sccm": 90.0,
+   "h2_sccm": 0.0
+  },
+  {
+   "name": "T900_P25",
+   "T_K": 900.0,
+   "p_Pa": 25.0,
+   "sih4_sccm": 90.0,
+   "h2_sccm": 0.0
+  },
+  {
+   "name": "T900_P40_H2",
+   "T_K": 900.0,
+   "p_Pa": 40.0,
+   "sih4_sccm": 90.0,
+   "h2_sccm": 60.0
+  }
+ ]
+}

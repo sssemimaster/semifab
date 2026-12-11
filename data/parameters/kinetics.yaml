@@ -1919,3 +1919,49 @@ parameters:
     use: scale_check
     note: >-
       같은 조건에서 표 5.6 회귀 앞 인자로 계산한 k1 (저자 계산값).
+
+  # ---------------------------------------------------------------- Weerts 2장 미세 혼합 분석의 정·역 속도 상수 (900 K, 100 Pa)
+  # 역방향은 원저자가 Coltrin 1986·1989 열역학 자료로 계산한 값 → 원저자가 쓴 평형 상수를 거꾸로 구할 수 있다.
+  - id: weerts1995_ch2_k1_900K_100Pa
+    quantity: rate_constant_sih4_decomposition
+    value: 8.7e-3
+    unit: 1/s
+    source: weerts_thesis_1995
+    locator: "2장 미세 혼합 분석, 식 (2.12)–(2.13) 아래 본문, 인쇄 p.44 (PDF p.45)"
+    extraction: full_text
+    checked: true
+    use: scale_check
+    note: SiH4 → SiH2 + H2. 원저자는 Kleijn 1991 에서 가져왔다고 적음.
+
+  - id: weerts1995_ch2_km2_900K_100Pa
+    quantity: rate_constant_si2h6_decomposition
+    value: 15.7
+    unit: 1/s
+    source: weerts_thesis_1995
+    locator: "2장 미세 혼합 분석, 인쇄 p.44 (PDF p.45)"
+    extraction: full_text
+    checked: true
+    use: scale_check
+    note: Si2H6 → SiH4 + SiH2 (k−2). Kleijn 1991 값.
+
+  - id: weerts1995_ch2_km1_900K_100Pa
+    quantity: rate_constant_sih2_h2_insertion
+    value: 1523
+    unit: m^3/(mol*s)
+    source: weerts_thesis_1995
+    locator: "2장 미세 혼합 분석, 인쇄 p.44 (PDF p.45)"
+    extraction: full_text
+    checked: true
+    use: scale_check
+    note: SiH2 + H2 → SiH4. 원문 "calculated from the chemical reaction equilibrium constants", 열역학 자료는 Coltrin 1986·1989.
+
+  - id: weerts1995_ch2_k2_900K_100Pa
+    quantity: rate_constant_sih2_sih4_insertion
+    value: 1.05e+6
+    unit: m^3/(mol*s)
+    source: weerts_thesis_1995
+    locator: "2장 미세 혼합 분석, 인쇄 p.44 (PDF p.45)"
+    extraction: full_text
+    checked: true
+    use: scale_check
+    note: SiH4 + SiH2 → Si2H6. 위와 같이 평형 상수로 계산한 값.
