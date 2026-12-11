@@ -78,3 +78,192 @@ parameters:
     checked: false
     use: model_input
     note: 완전히 산화된 히터 선의 복사율. 온도 의존성은 적혀 있지 않다.
+
+  # ---------------------------------------------------------------- 실리콘 비열 기준 (Desai 1986)
+  - id: si_cp_298_desai
+    quantity: molar_heat_capacity
+    value: 20.007
+    unit: J/(mol*K)
+    conditions:
+      temperature_K: 298.15
+    source: desai_jpcrd_1986
+    locator: "J. Phys. Chem. Ref. Data 15, 967, 표 5 (p.981) 298.15 K 행"
+    extraction: full_text
+    checked: false
+    use: scale_check
+    note: WebFetch 요약으로 읽음. 원문 불확도 298.15 K–녹는점 ±3%. 표의 나머지 행은 스캔이 깨져 옮기지 않았다.
+
+  - id: si_cp_uncertainty_desai
+    quantity: relative_uncertainty
+    value: 3
+    unit: percent
+    conditions:
+      temperature_K: [298.15, 1687]
+    source: desai_jpcrd_1986
+    locator: "J. Phys. Chem. Ref. Data 15, 967, 본문 불확도 설명"
+    extraction: full_text
+    checked: false
+    use: model_input
+    note: 실리콘 비열 UQ 폭. JANAF·EMIS 차이(3% 안)와 같은 크기.
+
+  # ---------------------------------------------------------------- 석영 유리 (Heraeus 광학 등급 데이터시트, Momentive)
+  - id: fused_silica_mean_cp_0_500C_heraeus
+    quantity: mean_specific_heat
+    value: 964
+    unit: J/(kg*K)
+    conditions:
+      temperature_degC: [0, 500]
+    source: heraeus_quartz_optics_2007
+    locator: "Quartz Glass for Optics – Data and Properties, Thermal data, Mean specific heat"
+    extraction: datasheet
+    checked: false
+    use: scale_check
+    note: 0–100 °C 평균 772, 0–900 °C 평균 1052 J/(kg K). 구간 평균값이라 온도별 값으로 바로 쓰지 않는다.
+
+  - id: fused_silica_mean_cp_0_900C_heraeus
+    quantity: mean_specific_heat
+    value: 1052
+    unit: J/(kg*K)
+    conditions:
+      temperature_degC: [0, 900]
+    source: heraeus_quartz_optics_2007
+    locator: "Quartz Glass for Optics – Data and Properties, Thermal data, Mean specific heat"
+    extraction: datasheet
+    checked: false
+    use: scale_check
+
+  - id: fused_silica_mean_cte_0_600C_heraeus
+    quantity: mean_thermal_expansion_coefficient
+    value: 0.54
+    unit: 1e-6/K
+    conditions:
+      temperature_degC: [0, 600]
+    source: heraeus_quartz_optics_2007
+    locator: "Quartz Glass for Optics – Data and Properties, Thermal data, Mean expansion coefficient (5.4e-7 /K)"
+    extraction: datasheet
+    checked: false
+    use: model_input
+    note: 0–100 °C 0.51, 0–300 °C 0.59, 0–900 °C 0.48 (×1e-6 /K). 실리콘(약 4e-6 /K)의 약 1/8 이라 석영 보트 슬롯과 웨이퍼 사이 열팽창 차이가 생긴다.
+
+  - id: fused_silica_strain_point_heraeus
+    quantity: strain_temperature
+    value: [1025, 1075]
+    unit: degC
+    source: heraeus_quartz_optics_2007
+    locator: "Quartz Glass for Optics – Data and Properties, Thermal data (합성 Suprasil 1025, 천연 Herasil/HOQ 1075)"
+    extraction: datasheet
+    checked: false
+    use: spec
+    note: 연화점 1600 / 1730 °C, 서냉점 1120 / 1180 °C. 같은 순서로 합성 / 천연 석영.
+
+  - id: fused_silica_max_working_temperature_heraeus
+    quantity: max_service_temperature
+    value: [950, 1150]
+    unit: degC
+    source: heraeus_quartz_optics_2007
+    locator: "Quartz Glass for Optics – Data and Properties, Max. working temperature continuous"
+    extraction: datasheet
+    checked: false
+    use: spec
+    note: 연속 사용 기준(합성 950, 천연 1150). 단기 1200 / 1300 °C. LPCVD 폴리 공정 온도(약 600 °C)는 충분히 아래.
+
+  - id: fused_silica_density_heraeus
+    quantity: mass_density
+    value: 2.20
+    unit: g/cm^3
+    source: heraeus_quartz_optics_2007
+    locator: "Quartz Glass for Optics – Data and Properties, density"
+    extraction: datasheet
+    checked: false
+    use: model_input
+
+  - id: fused_quartz_cp_20c_momentive
+    quantity: specific_heat
+    value: 670
+    unit: J/(kg*K)
+    conditions:
+      temperature_degC: 20
+    source: momentive_quartz_properties
+    locator: "Momentive Technologies 'Quartz Properties' 페이지, Mechanical/Thermal 표"
+    extraction: web_page
+    checked: false
+    use: scale_check
+    note: 같은 표에 20 °C 열전도 1.4 W/(m K), 열팽창 5.5e-7 /K (20–320 °C), 푸아송비 0.17, 설계 인장 강도 4.8e7 Pa 이상(표면 상태 좋은 경우).
+
+  - id: fused_quartz_design_tensile_strength_momentive
+    quantity: tensile_strength
+    value: 48
+    unit: MPa
+    source: momentive_quartz_properties
+    locator: "Momentive Technologies 'Quartz Properties' 페이지, Mechanical Properties (4.8e7 Pa, 7000 psi)"
+    extraction: web_page
+    checked: false
+    use: spec
+    note: 표면 결함에 크게 좌우된다는 설명이 붙어 있다. 석영관 진공 하중·열응력 확인용.
+
+  # ---------------------------------------------------------------- 히터 단열재 (Kanthal Fibrothal)
+  - id: fibrothal_fiber_density
+    quantity: mass_density
+    value: 200
+    unit: kg/m^3
+    source: kanthal_fibrothal_brochure
+    locator: "Fibrothal heating modules and insulation systems, Technical data (F-3/LS, F-17/LS, F-19)"
+    extraction: datasheet
+    checked: false
+    use: model_input
+    note: F-14 는 250, F-BIO 는 180–200 kg/m3. 비열과 복사율은 브로셔에 없다.
+
+  - id: fibrothal_embedded_element_max_temperature
+    quantity: max_service_temperature
+    value: 1150
+    unit: degC
+    source: kanthal_fibrothal_brochure
+    locator: "Fibrothal 브로셔, 내장형 히터 모듈 (Kanthal A-1 선, 섬유 F-3)"
+    extraction: datasheet
+    checked: false
+    use: spec
+    note: 자유 복사형(RAC 관, 사행형) 1300 °C. 경험칙으로 230 V 에 자유 복사형 약 1 m2, 내장형 약 0.25 m2 가 필요.
+
+  # ---------------------------------------------------------------- 폴리 막 구조 (초록, 막 구조 모델 검증용)
+  - id: poly_tensile_amorphous_crystallize_T_krulevitch
+    quantity: deposition_temperature
+    value: 605
+    unit: degC
+    conditions:
+      pressure_mTorr: 400
+    source: krulevitch_mrs_1990
+    locator: "MRS Proc. 202, 167 초록"
+    extraction: abstract
+    checked: false
+    use: validation
+    note: >-
+      605 °C 근처·약 400 mTorr 에서는 비정질로 쌓인 뒤 증착 중 결정화: 등축정, 인장 잔류 응력, {110}·{11l} 조직. 620–650 °C 는
+      SiO2 계면에서 핵생성한 {110} 주상정, 700 °C 는 {100} 주상정. 620 °C 위는 압축 응력. 전체 범위 605–700 °C, 300–550 mTorr.
+      응력 크기는 초록에 없다.
+
+  - id: poly_compressive_above_T_krulevitch
+    quantity: deposition_temperature
+    value: 620
+    unit: degC
+    source: krulevitch_mrs_1990
+    locator: "MRS Proc. 202, 167 초록"
+    extraction: abstract
+    checked: false
+    use: validation
+    note: 이 온도 위에서 막이 압축 응력을 보이고 일부는 육방정 실리콘 영역을 가진다.
+
+  - id: poly_tensile_window_T_hangas
+    quantity: deposition_temperature
+    value: 600
+    unit: degC
+    conditions:
+      pressure_mTorr: 320
+    source: hangas_mrs_1991
+    locator: "MRS Proc. 239, 93 초록"
+    extraction: abstract
+    checked: false
+    use: validation
+    note: >-
+      580 °C(220 mTorr)·620 °C(320 mTorr) 는 압축, 600 °C 근처 좁은 구간만 인장. 580 °C 는 일부 비정질이고 성장 속도가 가장 느림,
+      600 °C 는 무작위 방향 등축정(결정립 약 40–250 nm), 620 °C 는 강한 방향성 주상정. 두 연구실(Berkeley, Ford)이 비슷한 전이
+      온도를 보고했다.

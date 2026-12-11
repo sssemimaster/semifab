@@ -11,7 +11,8 @@ dataset:
   use: model_input
   note: >-
     파일의 CONDITIONS temperature 는 K 정수(298, 773 …)로 적혀 있고 주석은 °C 로 적혀 있다. 여기서는 °C + 273.15 로 적었다.
-    열복사 계산에 중요한 2–10 um 대역은 이 표에 없다.
+    열복사 계산에 중요한 2–10 um 대역은 이 표에 없다. 실온 0.6 um 의 k 는 Green 2008 (Kramers–Kronig 종합 표)의 약 4배라
+    k < 0.1 구간 값은 흡수 계산에 쓰지 않는다(tests/test_free_resources3.py).
   columns:
     - {name: temperature, unit: "K"}
     - {name: wavelength, unit: "um"}

@@ -1,0 +1,28 @@
+dataset:
+  id: mks_mfc_gas_correction
+  description: >-
+    열식 질량 유량계 기체 보정 계수(N2 기준)와 계산에 쓰인 비열·밀도. 기체 번호 1 SiH4, 2 H2, 3 N2, 4 He, 5 Ar, 6 PH3, 7 B2H6,
+    8 NH3, 9 SiH2Cl2. N2 로 교정한 유량계가 SiH4 를 흘릴 때 실제 유량 = 표시값 × 계수.
+  source: mks_gas_correction_factors
+  locator: "MKS 'Gas Correction Factors for Thermal-based Mass Flow Controllers' 표 (Univ. Arizona 클린룸 사본 PDF)"
+  extraction: web_page
+  checked: false
+  use: model_input
+  note: >-
+    WebFetch 요약으로 읽어 미확인. 표 머리말: 이론 계수이며 N2 교정과 실제 공정 기체 유량 사이에 비선형성이 있을 수 있다.
+    표준 상태 0 °C, 760 mmHg. Si2H6 행은 없다.
+  columns:
+    - {name: gas_code, unit: "1"}
+    - {name: cp, unit: cal/(g*K)}
+    - {name: density_0C, unit: g/L}
+    - {name: correction_factor, unit: "1"}
+  rows:
+    - [1, 0.3189, 1.433, 0.6]
+    - [2, 3.419, 0.0899, 1.01]
+    - [3, 0.2485, 1.25, 1]
+    - [4, 1.241, 0.1786, 1.45]
+    - [5, 0.1244, 1.782, 1.39]
+    - [6, 0.2374, 1.517, 0.76]
+    - [7, 0.508, 1.235, 0.44]
+    - [8, 0.492, 0.76, 0.73]
+    - [9, 0.15, 4.506, 0.4]
