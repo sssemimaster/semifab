@@ -5,7 +5,7 @@
 어느 출처에서 어떤 값을 가져왔고, 원문 어디에 있으며, 어디에 쓰는지 정리한 표입니다.
 
 - 출처 118개 중 값을 가져온 출처 65개
-- 파라미터 364개, 실측 표 37개 (원문 대조 완료 311개)
+- 파라미터 375개, 실측 표 37개 (원문 대조 완료 322개)
 - 2차 인용 74개 (다른 문헌이 인용한 값을 가져온 것. 원 출처를 따로 적음)
 
 쓰임새: `model_input` 엔진 입력, `validation` 검증, `scale_check` 규모 확인, `spec` 장치 사양, `literature_fit` 문헌 맞춤값(비교용), `reference` 참고(수치 없음)
@@ -1084,11 +1084,20 @@ Weerts (1995). Low pressure CVD of polycrystalline silicon: reaction kinetics an
 | `weerts1995_6step_Tm` | reparameterization_temperature | 915.5 | K | 엔진 입력 | Weerts 1995 박사논문 4.3.3절 p.111 | 예 |
 | `weerts1995_6step_dH1` | activation_enthalpy | 0 | kJ/mol | 엔진 입력 | Weerts 1995 박사논문 표 4.4 (p.112, PDF p113) | 예 |
 | `weerts1995_6step_dH5` | activation_enthalpy | 186 | kJ/mol | 엔진 입력 | Weerts 1995 박사논문 표 4.4 (p.112, PDF p113) | 예 |
+| `weerts1995_6step_dH5_ci95` | activation_enthalpy_ci95_halfwidth | 14 | kJ/mol | 엔진 입력 | Weerts 1995 박사논문 표 4.4 (p.112, PDF p113) | 예 |
 | `weerts1995_6step_dHH` | adsorption_enthalpy | -369 | kJ/mol | 엔진 입력 | Weerts 1995 박사논문 표 4.4 (p.112, PDF p113) | 예 |
+| `weerts1995_6step_dHH_ci95` | adsorption_enthalpy_ci95_halfwidth | 50 | kJ/mol | 엔진 입력 | Weerts 1995 박사논문 표 4.4 (p.112, PDF p113) | 예 |
 | `weerts1995_6step_dS1` | activation_entropy | -172 | J/(mol*K) | 엔진 입력 | Weerts 1995 박사논문 표 4.4 (p.112, PDF p113) | 예 |
+| `weerts1995_6step_dS1_ci95` | activation_entropy_ci95_halfwidth | 3 | J/(mol*K) | 엔진 입력 | Weerts 1995 박사논문 표 4.4 (p.112, PDF p113) | 예 |
 | `weerts1995_6step_dS5` | activation_entropy | -33 | J/(mol*K) | 엔진 입력 | Weerts 1995 박사논문 표 4.4 (p.112, PDF p113) | 예 |
+| `weerts1995_6step_dS5_ci95` | activation_entropy_ci95_halfwidth | 16 | J/(mol*K) | 엔진 입력 | Weerts 1995 박사논문 표 4.4 (p.112, PDF p113) | 예 |
 | `weerts1995_6step_dSH` | adsorption_entropy | -336 | J/(mol*K) | 엔진 입력 | Weerts 1995 박사논문 표 4.4 (p.112, PDF p113) | 예 |
+| `weerts1995_6step_dSH_ci95` | adsorption_entropy_ci95_halfwidth | 55 | J/(mol*K) | 엔진 입력 | Weerts 1995 박사논문 표 4.4 (p.112, PDF p113) | 예 |
 | `weerts1995_6step_fit_error` | model_fit_deviation | 15 | percent | 검증 | Weerts 1995 박사논문 4.3.3절 p.111 | 예 |
+| `weerts1995_6step_range_h2_sih4_inlet` | fit_range_inlet_h2_to_sih4_ratio | 0–2 | 1 | 장치 사양 | Weerts 1995 박사논문 표 4.3 (p.106, PDF p107) | 예 |
+| `weerts1995_6step_range_pressure` | fit_range_total_pressure | 25–50 | Pa | 장치 사양 | Weerts 1995 박사논문 표 4.3 (p.106, PDF p107) | 예 |
+| `weerts1995_6step_range_temperature` | fit_range_temperature | 863–963 | K | 장치 사양 | Weerts 1995 박사논문 표 4.3 (p.106, PDF p107) | 예 |
+| `weerts1995_6step_z` | surface_coordination_number | 4 | 1 | 엔진 입력 | Weerts 1995 박사논문 4.3.3절 식 (4.13) 아래, p.109–110 | 예 |
 | `weerts1995_apparent_Ea` | apparent_activation_energy | 155.5 | kJ/mol | 문헌 맞춤값(비교용) | Weerts 1995 박사논문 요약 p.4 | 예 |
 | `weerts1995_gas1_A` | arrhenius_prefactor | 1.28e+10 | 1/s | 엔진 입력 | Weerts 1995 박사논문 표 6.3 (p.198, PDF p199) | 예 |
 | `weerts1995_gas1_A_ci95` | arrhenius_prefactor_uncertainty | 3e+08 | 1/s | 엔진 입력 | Weerts 1995 박사논문 표 5.6 (p.145, PDF p146) | 예 |
@@ -1109,6 +1118,8 @@ Weerts (1995). Low pressure CVD of polycrystalline silicon: reaction kinetics an
 | `weerts1995_rrkm_gas3_B1` | pressure_exponent | 1.1076 | 1 | 엔진 입력 | Weerts 1995 박사논문 표 5.4 (p.136, PDF p137) | 예 |
 | `weerts1995_rrkm_gas3_B2` | activation_energy_pressure_coefficient | 1970 | J/mol | 엔진 입력 | Weerts 1995 박사논문 표 5.4 (p.136, PDF p137) | 아니오 |
 | `weerts1995_rrkm_gas3_B3` | activation_energy_pressure_coefficient | 155 | J/mol | 엔진 입력 | Weerts 1995 박사논문 표 5.4 (p.136, PDF p137) | 아니오 |
+| `weerts1995_si_density` | density | 2330 | kg/m^3 | 엔진 입력 | Weerts 1995 박사논문 식 (4.12) 아래, p.109 | 예 |
+| `weerts1995_si_molar_mass` | molar_mass | 28.086 | g/mol | 엔진 입력 | Weerts 1995 박사논문 식 (4.12) 아래, p.109 | 예 |
 | `weerts1995_site_density` | surface_site_density | 1.13e-05 | mol/m^2 | 엔진 입력 | Weerts 1995 박사논문 4.3.2절 p.108 | 예 |
 | `weerts1995_surf13_A` | arrhenius_prefactor | 4.47e+11 | 1/s | 엔진 입력 | Weerts 1995 박사논문 표 6.3 (p.198, PDF p199) | 예 |
 | `weerts1995_surf13_Ea` | activation_energy | 188.4 | kJ/mol | 엔진 입력 | Weerts 1995 박사논문 표 6.3 (p.198, PDF p199) | 예 |
