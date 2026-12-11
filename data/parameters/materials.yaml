@@ -11,3 +11,19 @@ parameters:
     checked: false
     use: model_input
     note: 결정 실리콘 표준 밀도와 같은 값. 다결정 막 밀도로 쓸 때는 차이를 따로 확인해야 한다.
+
+  - id: si_spectral_emissivity_3p5um_sato
+    quantity: spectral_emissivity
+    value: 0.7
+    unit: "1"
+    conditions:
+      wavelength_um: 3.5
+      temperature_degC_min: 650
+    source: ravindra_1998_emissivity
+    original_source: sato_jjap_1967
+    locator: "IEEE TSM 11(1) p.30 서론 끝 (PDF p1)"
+    extraction: full_text
+    checked: true
+    use: scale_check
+    note: >-
+      광택 연마한 실리콘, 650 °C 이상, 파장 3.5 µm 에서 '약 0.7'. 분광(단일 파장) 방사율이라 퍼니스 복사 계산에 필요한

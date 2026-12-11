@@ -171,3 +171,423 @@ parameters:
     extraction: full_text
     checked: true
     use: spec
+
+  # ---------------------------------------------------------------- Badgwell 1993 SEMATECH 수평 퍼니스 (150 mm)
+
+  - id: badgwell1993_reactor_length
+    quantity: reactor_length
+    value: 2.286
+    unit: m
+    source: badgwell_ieee_tsm_1993
+    locator: "IEEE TSM 6(1) 표 I, p.66 (PDF p2)"
+    extraction: full_text
+    checked: true
+    use: spec
+
+  - id: badgwell1993_profile_tc1_position
+    quantity: thermocouple_position
+    value: 0.572
+    unit: m
+    source: badgwell_ieee_tsm_1993
+    locator: "IEEE TSM 6(1) 표 I, p.66 (PDF p2)"
+    extraction: full_text
+    checked: true
+    use: spec
+    note: >-
+      반응관 입구 기준 축 위치. 아래 위치값도 모두 같은 기준.
+
+  - id: badgwell1993_profile_tc2_position
+    quantity: thermocouple_position
+    value: 0.793
+    unit: m
+    source: badgwell_ieee_tsm_1993
+    locator: "IEEE TSM 6(1) 표 I, p.66 (PDF p2)"
+    extraction: full_text
+    checked: true
+    use: spec
+
+  - id: badgwell1993_profile_tc3_position
+    quantity: thermocouple_position
+    value: 1.13
+    unit: m
+    source: badgwell_ieee_tsm_1993
+    locator: "IEEE TSM 6(1) 표 I, p.66 (PDF p2)"
+    extraction: full_text
+    checked: true
+    use: spec
+
+  - id: badgwell1993_profile_tc4_position
+    quantity: thermocouple_position
+    value: 1.51
+    unit: m
+    source: badgwell_ieee_tsm_1993
+    locator: "IEEE TSM 6(1) 표 I, p.66 (PDF p2)"
+    extraction: full_text
+    checked: true
+    use: spec
+
+  - id: badgwell1993_profile_tc5_position
+    quantity: thermocouple_position
+    value: 1.61
+    unit: m
+    source: badgwell_ieee_tsm_1993
+    locator: "IEEE TSM 6(1) 표 I, p.66 (PDF p2)"
+    extraction: full_text
+    checked: true
+    use: spec
+
+  - id: badgwell1993_injector1_position
+    quantity: injector_position
+    value: 1.14
+    unit: m
+    source: badgwell_ieee_tsm_1993
+    locator: "IEEE TSM 6(1) 표 I, p.66 (PDF p2)"
+    extraction: full_text
+    checked: true
+    use: spec
+
+  - id: badgwell1993_injector2_position
+    quantity: injector_position
+    value: 1.36
+    unit: m
+    source: badgwell_ieee_tsm_1993
+    locator: "IEEE TSM 6(1) 표 I, p.66 (PDF p2)"
+    extraction: full_text
+    checked: true
+    use: spec
+
+  - id: badgwell1993_first_wafer_position
+    quantity: wafer_position
+    value: 0.744
+    unit: m
+    source: badgwell_ieee_tsm_1993
+    locator: "IEEE TSM 6(1) 표 I, p.66 (PDF p2)"
+    extraction: full_text
+    checked: true
+    use: spec
+
+  - id: badgwell1993_last_wafer_position
+    quantity: wafer_position
+    value: 1.47
+    unit: m
+    source: badgwell_ieee_tsm_1993
+    locator: "IEEE TSM 6(1) 표 I, p.66 (PDF p2)"
+    extraction: full_text
+    checked: true
+    use: spec
+    note: >-
+      원문 표기 'Laser Wafer Location' 은 'Last' 의 오식으로 읽힌다(첫 웨이퍼 바로 다음 행).
+
+  - id: badgwell1993_wafer_spacing
+    quantity: wafer_spacing
+    value: 0.00479
+    unit: m
+    source: badgwell_ieee_tsm_1993
+    locator: "IEEE TSM 6(1) 표 I, p.66 (PDF p2)"
+    extraction: full_text
+    checked: true
+    use: spec
+    note: >-
+      (1.47-0.744)/0.00479 = 151.6 이라 150장 적재와 거의 맞는다.
+
+  - id: badgwell1993_tube_inner_radius
+    quantity: tube_inner_radius
+    value: 0.16
+    unit: m
+    source: badgwell_ieee_tsm_1993
+    locator: "IEEE TSM 6(1) 표 I, p.66 (PDF p2)"
+    extraction: full_text
+    checked: true
+    use: spec
+
+  - id: badgwell1993_liner_inner_radius
+    quantity: liner_inner_radius
+    value: 0.145
+    unit: m
+    source: badgwell_ieee_tsm_1993
+    locator: "IEEE TSM 6(1) 표 I, p.66 (PDF p2)"
+    extraction: full_text
+    checked: true
+    use: spec
+    note: >-
+      라이너(중간 석영관)가 보트 지지대를 통한 전도를 막는다(p.69).
+
+  - id: badgwell1993_wafer_radius
+    quantity: wafer_radius
+    value: 0.075
+    unit: m
+    source: badgwell_ieee_tsm_1993
+    locator: "IEEE TSM 6(1) 표 I, p.66 (PDF p2)"
+    extraction: full_text
+    checked: true
+    use: spec
+
+  - id: badgwell1993_boat_to_tube_area_ratio
+    quantity: area_ratio
+    value: 0.0732
+    unit: "1"
+    source: badgwell_ieee_tsm_1993
+    locator: "IEEE TSM 6(1) 표 I, p.66 (PDF p2)"
+    extraction: full_text
+    checked: true
+    use: spec
+    note: >-
+      보트 단면적 / 관 단면적.
+
+  - id: badgwell1993_wafer_tc_absolute_accuracy
+    quantity: temperature_accuracy
+    value: 1.5
+    unit: degC
+    source: badgwell_ieee_tsm_1993
+    locator: "IEEE TSM 6(1) p.68 본문 (PDF p4)"
+    extraction: full_text
+    checked: true
+    use: spec
+    note: >-
+      계측 웨이퍼 열전대 절대 정확도 ±1.5 °C. 중심 열전대 대비 상대값은 ±0.2 °C.
+
+  - id: badgwell1993_wafer_tc_relative_accuracy
+    quantity: temperature_accuracy
+    value: 0.2
+    unit: degC
+    source: badgwell_ieee_tsm_1993
+    locator: "IEEE TSM 6(1) p.68 본문 (PDF p4)"
+    extraction: full_text
+    checked: true
+    use: spec
+    note: >-
+      같은 웨이퍼 안 상대 온도(중심 대비) 정확도 ±0.2 °C. 반경 방향 온도차 비교에 쓰는 정확도.
+
+  # ---------------------------------------------------------------- Weerts 1996 TEMPRESS Junior (100 mm) 와 산업 규모 계산 조건
+
+  - id: weerts1996_tempress_reactor_length
+    quantity: reactor_length
+    value: 0.94
+    unit: m
+    source: weerts_ces_1996
+    locator: "Chem. Eng. Sci. 51(10) 표 1, p.2110 (PDF p6)"
+    extraction: full_text
+    checked: true
+    use: spec
+    note: >-
+      예열·웨이퍼·하류 구간 합. 예혼합 구간은 빠짐.
+
+  - id: weerts1996_tempress_wafer_section_length
+    quantity: wafer_section_length
+    value: 0.29
+    unit: m
+    source: weerts_ces_1996
+    locator: "Chem. Eng. Sci. 51(10) 표 1, p.2110 (PDF p6)"
+    extraction: full_text
+    checked: true
+    use: spec
+
+  - id: weerts1996_tempress_tube_radius
+    quantity: tube_inner_radius
+    value: 0.067
+    unit: m
+    source: weerts_ces_1996
+    locator: "Chem. Eng. Sci. 51(10) 표 1, p.2110 (PDF p6)"
+    extraction: full_text
+    checked: true
+    use: spec
+
+  - id: weerts1996_tempress_wafer_radius
+    quantity: wafer_radius
+    value: 0.05
+    unit: m
+    source: weerts_ces_1996
+    locator: "Chem. Eng. Sci. 51(10) 표 1, p.2110 (PDF p6)"
+    extraction: full_text
+    checked: true
+    use: spec
+
+  - id: weerts1996_tempress_wafer_spacing
+    quantity: wafer_spacing
+    value: 0.01
+    unit: m
+    source: weerts_ces_1996
+    locator: "Chem. Eng. Sci. 51(10) 표 1, p.2110 (PDF p6)"
+    extraction: full_text
+    checked: true
+    use: spec
+    note: >-
+      표에는 0.0l 로 인쇄(숫자 1 이 l 처럼 보임). 본문 p.2111 의 0.01 m 와 같다.
+
+  - id: weerts1996_tempress_first_wafer
+    quantity: wafer_position
+    value: 0.32
+    unit: m
+    source: weerts_ces_1996
+    locator: "Chem. Eng. Sci. 51(10) 표 1, p.2110 (PDF p6)"
+    extraction: full_text
+    checked: true
+    use: spec
+
+  - id: weerts1996_tempress_last_wafer
+    quantity: wafer_position
+    value: 0.61
+    unit: m
+    source: weerts_ces_1996
+    locator: "Chem. Eng. Sci. 51(10) 표 1, p.2110 (PDF p6)"
+    extraction: full_text
+    checked: true
+    use: spec
+
+  - id: weerts1996_tempress_wafer_count
+    quantity: wafer_count
+    value: 30
+    unit: "1"
+    source: weerts_ces_1996
+    locator: "Chem. Eng. Sci. 51(10) 표 1, p.2110 (PDF p6)"
+    extraction: full_text
+    checked: true
+    use: spec
+    note: >-
+      본문 p.2111: 보트에는 38장(앞뒤 더미 4장씩, 간격 0.005 m)이 있고 증착 웨이퍼가 30장.
+
+  - id: weerts1996_tempress_sih4_flow
+    quantity: gas_flow
+    value: 90
+    unit: sccm
+    source: weerts_ces_1996
+    locator: "Chem. Eng. Sci. 51(10) 표 1, p.2110 (PDF p6)"
+    extraction: full_text
+    checked: true
+    use: spec
+    note: >-
+      원문 단위 Nml/min (= sccm). 100 % SiH4.
+
+  - id: weerts1996_industrial_wafer_section_length
+    quantity: wafer_section_length
+    value: 0.75
+    unit: m
+    source: weerts_ces_1996
+    locator: "Chem. Eng. Sci. 51(10) 표 1, p.2110 (PDF p6)"
+    extraction: full_text
+    checked: true
+    use: scale_check
+    note: >-
+      실측이 아니라 저자들이 계산에 쓴 산업 규모 반응기 조건. 
+
+  - id: weerts1996_industrial_tube_radius
+    quantity: tube_inner_radius
+    value: 0.16
+    unit: m
+    source: weerts_ces_1996
+    locator: "Chem. Eng. Sci. 51(10) 표 1, p.2110 (PDF p6)"
+    extraction: full_text
+    checked: true
+    use: scale_check
+    note: >-
+      실측이 아니라 저자들이 계산에 쓴 산업 규모 반응기 조건. 
+
+  - id: weerts1996_industrial_wafer_radius
+    quantity: wafer_radius
+    value: 0.1
+    unit: m
+    source: weerts_ces_1996
+    locator: "Chem. Eng. Sci. 51(10) 표 1, p.2110 (PDF p6)"
+    extraction: full_text
+    checked: true
+    use: scale_check
+    note: >-
+      실측이 아니라 저자들이 계산에 쓴 산업 규모 반응기 조건. 200 mm 웨이퍼.
+
+  - id: weerts1996_industrial_wafer_spacing
+    quantity: wafer_spacing
+    value: 0.00503
+    unit: m
+    source: weerts_ces_1996
+    locator: "Chem. Eng. Sci. 51(10) 표 1, p.2110 (PDF p6)"
+    extraction: full_text
+    checked: true
+    use: scale_check
+    note: >-
+      실측이 아니라 저자들이 계산에 쓴 산업 규모 반응기 조건. 
+
+  - id: weerts1996_industrial_wafer_count
+    quantity: wafer_count
+    value: 150
+    unit: "1"
+    source: weerts_ces_1996
+    locator: "Chem. Eng. Sci. 51(10) 표 1, p.2110 (PDF p6)"
+    extraction: full_text
+    checked: true
+    use: scale_check
+    note: >-
+      실측이 아니라 저자들이 계산에 쓴 산업 규모 반응기 조건. 
+
+  - id: weerts1996_industrial_pressure
+    quantity: pressure
+    value: 25
+    unit: Pa
+    source: weerts_ces_1996
+    locator: "Chem. Eng. Sci. 51(10) 표 1, p.2110 (PDF p6)"
+    extraction: full_text
+    checked: true
+    use: scale_check
+    note: >-
+      실측이 아니라 저자들이 계산에 쓴 산업 규모 반응기 조건. 
+
+  - id: weerts1996_industrial_temperature
+    quantity: temperature
+    value: 900
+    unit: K
+    source: weerts_ces_1996
+    locator: "Chem. Eng. Sci. 51(10) 표 1, p.2110 (PDF p6)"
+    extraction: full_text
+    checked: true
+    use: scale_check
+    note: >-
+      실측이 아니라 저자들이 계산에 쓴 산업 규모 반응기 조건. 
+
+  - id: weerts1996_industrial_sih4_flow
+    quantity: gas_flow
+    value: 400
+    unit: sccm
+    source: weerts_ces_1996
+    locator: "Chem. Eng. Sci. 51(10) 표 1, p.2110 (PDF p6)"
+    extraction: full_text
+    checked: true
+    use: scale_check
+    note: >-
+      실측이 아니라 저자들이 계산에 쓴 산업 규모 반응기 조건. 원문 단위 Nml/min.
+
+  # ---------------------------------------------------------------- 박경순·최만수·조형주 2000 (SEMATECH 반응기 계산 설정)
+
+  - id: park2000_quartz_tube_thickness
+    quantity: tube_wall_thickness
+    value: 5
+    unit: mm
+    source: park_choi_cho_ksme_2000
+    locator: "대한기계학회논문집 B 24(1) 표 2, p.15 (PDF p7)"
+    extraction: full_text
+    checked: true
+    use: spec
+    note: >-
+      Badgwell 1993 표 I 에는 관 두께가 없다. 이 값의 원 출처는 논문에 적혀 있지 않다.
+
+  - id: park2000_furnace_radius
+    quantity: heater_radius
+    value: 18
+    unit: cm
+    source: park_choi_cho_ksme_2000
+    locator: "대한기계학회논문집 B 24(1) 표 2, p.15 (PDF p7)"
+    extraction: full_text
+    checked: true
+    use: spec
+    note: >-
+      히터(노체) 반지름. 원 출처 표기 없음.
+
+  - id: park2000_wafer_thickness
+    quantity: wafer_thickness
+    value: 0.5
+    unit: mm
+    source: park_choi_cho_ksme_2000
+    locator: "대한기계학회논문집 B 24(1) 표 2, p.15 (PDF p7)"
+    extraction: full_text
+    checked: true
+    use: spec
+    note: >-
+      계산 설정값.

@@ -4,13 +4,49 @@
 
 어느 출처에서 어떤 값을 가져왔고, 원문 어디에 있으며, 어디에 쓰는지 정리한 표입니다.
 
-- 출처 49개 중 값을 가져온 출처 11개
-- 파라미터 56개, 실측 표 3개 (원문 대조 완료 40개)
-- 2차 인용 1개 (다른 문헌이 인용한 값을 가져온 것. 원 출처를 따로 적음)
+- 출처 54개 중 값을 가져온 출처 16개
+- 파라미터 120개, 실측 표 7개 (원문 대조 완료 106개)
+- 2차 인용 23개 (다른 문헌이 인용한 값을 가져온 것. 원 출처를 따로 적음)
 
 쓰임새: `model_input` 엔진 입력, `validation` 검증, `scale_check` 규모 확인, `spec` 장치 사양, `literature_fit` 문헌 맞춤값(비교용), `reference` 참고(수치 없음)
 
 ## 값을 가져온 출처
+
+### `badgwell_ieee_tsm_1993`
+
+Badgwell, Edgar, Trachtenberg, Yetter, Elliott, Anderson (1993). In Situ Measurement of Wafer Temperatures in a Low-Pressure Chemical Vapor Deposition Furnace. IEEE Transactions on Semiconductor Manufacturing 6(1), 65-71. `doi:10.1109/66.210659`
+
+- 접근: 유료
+- 받는 방법: IEEE Xplore. 국내 대학 대부분 IEL(1988년 이후 원문) 구독 → 건국대 도서관 → 학술DB → IEEE Xplore 에서 DOI 로 검색. 가장 받기 쉬운 유료 논문
+- 장치: multiwafer LPCVD furnace, 150-wafer load
+- 이 출처가 가리키는 출처: `badgwell_jes_1992`, `jensen_graves_1983`, `roenigk_jensen_1985`, `badgwell_acc_1991`, `svehla_nasa_tr_r132`
+- 이 출처를 인용한 곳: `badgwell_jes_wafer_temperature`
+
+| id | 종류 | 값 | 단위 | 쓰임새 | 원문 위치 | 원문 대조 |
+|---|---|---|---|---|---|---|
+| `badgwell1993_boat_to_tube_area_ratio` | area_ratio | 0.0732 | 1 | 장치 사양 | IEEE TSM 6(1) 표 I, p.66 (PDF p2) | 예 |
+| `badgwell1993_fig12` | 실측 표 (30행) | boat_position, growth_rate | 열별 | 검증 | IEEE TSM 6(1) 그림 12, p.69 (PDF p5); 조건 p.69 본문 | 예 |
+| `badgwell1993_fig13` | 실측 표 (30행) | boat_position, thickness_nonuniformity | 열별 | 검증 | IEEE TSM 6(1) 그림 13, p.70 (PDF p6) | 예 |
+| `badgwell1993_first_wafer_position` | wafer_position | 0.744 | m | 장치 사양 | IEEE TSM 6(1) 표 I, p.66 (PDF p2) | 예 |
+| `badgwell1993_injector1_position` | injector_position | 1.14 | m | 장치 사양 | IEEE TSM 6(1) 표 I, p.66 (PDF p2) | 예 |
+| `badgwell1993_injector2_position` | injector_position | 1.36 | m | 장치 사양 | IEEE TSM 6(1) 표 I, p.66 (PDF p2) | 예 |
+| `badgwell1993_last_wafer_position` | wafer_position | 1.47 | m | 장치 사양 | IEEE TSM 6(1) 표 I, p.66 (PDF p2) | 예 |
+| `badgwell1993_liner_inner_radius` | liner_inner_radius | 0.145 | m | 장치 사양 | IEEE TSM 6(1) 표 I, p.66 (PDF p2) | 예 |
+| `badgwell1993_profile_tc1_position` | thermocouple_position | 0.572 | m | 장치 사양 | IEEE TSM 6(1) 표 I, p.66 (PDF p2) | 예 |
+| `badgwell1993_profile_tc2_position` | thermocouple_position | 0.793 | m | 장치 사양 | IEEE TSM 6(1) 표 I, p.66 (PDF p2) | 예 |
+| `badgwell1993_profile_tc3_position` | thermocouple_position | 1.13 | m | 장치 사양 | IEEE TSM 6(1) 표 I, p.66 (PDF p2) | 예 |
+| `badgwell1993_profile_tc4_position` | thermocouple_position | 1.51 | m | 장치 사양 | IEEE TSM 6(1) 표 I, p.66 (PDF p2) | 예 |
+| `badgwell1993_profile_tc5_position` | thermocouple_position | 1.61 | m | 장치 사양 | IEEE TSM 6(1) 표 I, p.66 (PDF p2) | 예 |
+| `badgwell1993_reactor_length` | reactor_length | 2.286 | m | 장치 사양 | IEEE TSM 6(1) 표 I, p.66 (PDF p2) | 예 |
+| `badgwell1993_table3` | 실측 표 (11행) | wafer_position, tc1, tc2, tc3, tc4, tc5, tc6, tc7, tc8, tc9 | 열별 | 검증 | IEEE TSM 6(1) 표 III, p.68 (PDF p4); 조건은 p.66-67 본문 | 예 |
+| `badgwell1993_tube_inner_radius` | tube_inner_radius | 0.16 | m | 장치 사양 | IEEE TSM 6(1) 표 I, p.66 (PDF p2) | 예 |
+| `badgwell1993_wafer_radius` | wafer_radius | 0.075 | m | 장치 사양 | IEEE TSM 6(1) 표 I, p.66 (PDF p2) | 예 |
+| `badgwell1993_wafer_spacing` | wafer_spacing | 0.00479 | m | 장치 사양 | IEEE TSM 6(1) 표 I, p.66 (PDF p2) | 예 |
+| `badgwell1993_wafer_tc_absolute_accuracy` | temperature_accuracy | 1.5 | degC | 장치 사양 | IEEE TSM 6(1) p.68 본문 (PDF p4) | 예 |
+| `badgwell1993_wafer_tc_relative_accuracy` | temperature_accuracy | 0.2 | degC | 장치 사양 | IEEE TSM 6(1) p.68 본문 (PDF p4) | 예 |
+| `h2_thermal_conductivity_badgwell` | thermal_conductivity | 0.00094 | cal/(cm*s*K) | 규모 확인 | IEEE TSM 6(1) p.69 본문 (PDF p5) (원 출처 `svehla_nasa_tr_r132`) | 예 |
+| `n2_thermal_conductivity_badgwell` | thermal_conductivity | 0.00015 | cal/(cm*s*K) | 규모 확인 | IEEE TSM 6(1) p.69 본문 (PDF p5) (원 출처 `svehla_nasa_tr_r132`) | 예 |
+| `sih4_thermal_conductivity_badgwell` | thermal_conductivity | 0.0002 | cal/(cm*s*K) | 규모 확인 | IEEE TSM 6(1) p.69 본문 (PDF p5) (원 출처 `svehla_nasa_tr_r132`) | 예 |
 
 ### `berkeley_erl_90_44`
 
@@ -110,6 +146,30 @@ Gieske, McMullen, Donaghey (1977). Low Pressure Chemical Vapor Deposition of Pol
 | `sih4_poly_rate_ea_gieske1977_eq4` | apparent_activation_energy | 133.4 | kJ/mol | 엔진 입력 | LBL-6901 식 (4) p.-6- (PDF p9) | 예 |
 | `sih4_poly_rate_prefactor_gieske1977` | first_order_rate_prefactor | 4.3e+07 | nm/(s*Torr) | 엔진 입력 | LBL-6901 식 (4) p.-6- (PDF p9) | 예 |
 
+### `girshick_jes_2000`
+
+Girshick, Swihart, Suh, Mahajan, Nijhawan (2000). Numerical Modeling of Gas-Phase Nucleation and Particle Growth during Chemical Vapor Deposition of Silicon. Journal of the Electrochemical Society 147(6), 2303-2311.
+
+- 접근: 무료
+- 받는 방법: 무료: 공저자(Swihart, 버펄로대) 홈페이지 공개 재인쇄본. 파일 이름은 1999 지만 실제 출판은 2000년 147권 6호
+- 주소: https://www.eng.buffalo.edu/~swihart/Reprints/Girshick_JElectrochemSoc_1999.pdf
+- 이 출처가 가리키는 출처: `ho_1994_jpc`
+
+| id | 종류 | 값 | 단위 | 쓰임새 | 원문 위치 | 원문 대조 |
+|---|---|---|---|---|---|---|
+| `si2h6_to_sih4_sih2_kinf_A_ho` | arrhenius_prefactor | 1.81e+10 | 1/s | 엔진 입력 | JES 147(6) 표 I 2번, p.2305 (PDF p3) (원 출처 `ho_1994_jpc`) | 예 |
+| `si2h6_to_sih4_sih2_kinf_Ea_ho` | activation_energy | 50203 | cal/mol | 엔진 입력 | JES 147(6) 표 I 2번, p.2305 (PDF p3) (원 출처 `ho_1994_jpc`) | 예 |
+| `sih4_decomp_k0_A_ho` | arrhenius_prefactor | 5.21e+29 | cm^3/(mol*s) | 엔진 입력 | JES 147(6) 표 I 1번, p.2305 (PDF p3) (원 출처 `ho_1994_jpc`) | 아니오 |
+| `sih4_decomp_k0_Ea_ho` | activation_energy | 57550 | cal/mol | 엔진 입력 | JES 147(6) 표 I 1번, p.2305 (PDF p3) (원 출처 `ho_1994_jpc`) | 예 |
+| `sih4_decomp_k0_beta_ho` | temperature_exponent | -3.54 | 1 | 엔진 입력 | JES 147(6) 표 I 1번, p.2305 (PDF p3) (원 출처 `ho_1994_jpc`) | 예 |
+| `sih4_decomp_kinf_A_ho` | arrhenius_prefactor | 3.12e+09 | 1/s | 엔진 입력 | JES 147(6) 표 I 1번, p.2305 (PDF p3) (원 출처 `ho_1994_jpc`) | 예 |
+| `sih4_decomp_kinf_Ea_ho` | activation_energy | 54710 | cal/mol | 엔진 입력 | JES 147(6) 표 I 1번, p.2305 (PDF p3) (원 출처 `ho_1994_jpc`) | 예 |
+| `sih4_decomp_kinf_beta_ho` | temperature_exponent | 1.7 | 1 | 엔진 입력 | JES 147(6) 표 I 1번, p.2305 (PDF p3) (원 출처 `ho_1994_jpc`) | 예 |
+| `sih4_decomp_troe_T1_ho` | troe_temperature | 209.4 | K | 엔진 입력 | JES 147(6) 표 I 1번, p.2305 (PDF p3) (원 출처 `ho_1994_jpc`) | 예 |
+| `sih4_decomp_troe_T2_ho` | troe_temperature | 2760 | K | 엔진 입력 | JES 147(6) 표 I 1번, p.2305 (PDF p3) (원 출처 `ho_1994_jpc`) | 예 |
+| `sih4_decomp_troe_T3_ho` | troe_temperature | 888.3 | K | 엔진 입력 | JES 147(6) 표 I 1번, p.2305 (PDF p3) (원 출처 `ho_1994_jpc`) | 예 |
+| `sih4_decomp_troe_a_ho` | troe_alpha | -0.4984 | 1 | 엔진 입력 | JES 147(6) 표 I 1번, p.2305 (PDF p3) (원 출처 `ho_1994_jpc`) | 예 |
+
 ### `liao_crowley_kamins_1989`
 
 Liao, Crowley, Kamins (1989). Chemical Vapor Deposition of Polycrystalline Silicon in a Rapid Thermal Processor. MRS Proceedings.
@@ -133,6 +193,45 @@ Liao, Crowley, Kamins (1989). Chemical Vapor Deposition of Polycrystalline Silic
 |---|---|---|---|---|---|---|
 | `mit_mtl_poly_deposition_rate` | deposition_rate | 100 | angstrom/min | 규모 확인 | — | 아니오 |
 | `mit_mtl_poly_nonuniformity` | thickness_nonuniformity_upper_bound | 1 | percent | 규모 확인 | — | 아니오 |
+
+### `park_choi_cho_ksme_2000`
+
+Park, Choi, Cho (2000). 저압 증기 화합물 증착 공정에서 복사열전달 및 물질전달 해석 (Analysis of Radiative Heat Transfer and Mass Transfer During Multi-Wafer Low Pressure Chemical Vapor Deposition Process). 대한기계학회논문집 B 24(1), 9-20. `doi:10.22634/KSME-B.2000.24.1.9`
+
+- 접근: 무료
+- 받는 방법: 무료: 코리아사이언스 논문 페이지의 PDF 버튼 (이 작업 공간에서는 사이트가 막혀 직접 못 받음)
+- 주소: https://koreascience.kr/article/JAKO200027542983826.page
+- 장치: horizontal multiwafer LPCVD, 150 wafers (2차원 모델)
+- 이 출처가 가리키는 출처: `duverneuil_couderc_1992`, `jensen_graves_1983`, `roenigk_jensen_1985`, `houf_grcar_breiland_1993`, `badgwell_jes_1992`, `badgwell_jes_wafer_temperature`, `coronell_jensen_1994`
+
+| id | 종류 | 값 | 단위 | 쓰임새 | 원문 위치 | 원문 대조 |
+|---|---|---|---|---|---|---|
+| `h2_lj_epsilon_park` | lennard_jones_epsilon_over_k | 59.7 | K | 엔진 입력 | 대한기계학회논문집 B 24(1) 표 3, p.16 (PDF p8) | 예 |
+| `h2_lj_sigma_park` | lennard_jones_sigma | 2.827 | angstrom | 엔진 입력 | 대한기계학회논문집 B 24(1) 표 3, p.16 (PDF p8) | 예 |
+| `park2000_furnace_radius` | heater_radius | 18 | cm | 장치 사양 | 대한기계학회논문집 B 24(1) 표 2, p.15 (PDF p7) | 예 |
+| `park2000_quartz_tube_thickness` | tube_wall_thickness | 5 | mm | 장치 사양 | 대한기계학회논문집 B 24(1) 표 2, p.15 (PDF p7) | 예 |
+| `park2000_wafer_thickness` | wafer_thickness | 0.5 | mm | 장치 사양 | 대한기계학회논문집 B 24(1) 표 2, p.15 (PDF p7) | 예 |
+| `sih4_lj_epsilon_park` | lennard_jones_epsilon_over_k | 207.6 | K | 엔진 입력 | 대한기계학회논문집 B 24(1) 표 3, p.16 (PDF p8) | 예 |
+| `sih4_lj_sigma_park` | lennard_jones_sigma | 4.084 | angstrom | 엔진 입력 | 대한기계학회논문집 B 24(1) 표 3, p.16 (PDF p8) | 예 |
+| `sih4_surface_activation_temperature_park` | activation_temperature | 18500 | K | 문헌 맞춤값(비교용) | 대한기계학회논문집 B 24(1) 식 (28), p.16 (PDF p8) | 예 |
+| `sih4_surface_k1_badgwell` | arrhenius_prefactor | 2e+09 | mol/(m^2*s*atm) | 문헌 맞춤값(비교용) | 대한기계학회논문집 B 24(1) 표 4, p.16 (PDF p8) (원 출처 `badgwell_jes_1992`) | 예 |
+| `sih4_surface_k1_roenigk_jensen` | arrhenius_prefactor | 1.6e+09 | mol/(m^2*s*atm) | 문헌 맞춤값(비교용) | 대한기계학회논문집 B 24(1) 표 4, p.16 (PDF p8) (원 출처 `roenigk_jensen_1985`) | 예 |
+| `sih4_surface_k2_badgwell` | h2_inhibition_constant | 370 | atm^-0.5 | 문헌 맞춤값(비교용) | 대한기계학회논문집 B 24(1) 표 4, p.16 (PDF p8) (원 출처 `badgwell_jes_1992`) | 예 |
+| `sih4_surface_k2_roenigk_jensen` | h2_inhibition_constant | 60 | atm^-0.5 | 문헌 맞춤값(비교용) | 대한기계학회논문집 B 24(1) 표 4, p.16 (PDF p8) (원 출처 `roenigk_jensen_1985`) | 예 |
+| `sih4_surface_k3_badgwell` | sih4_inhibition_constant | 110000 | 1/atm | 문헌 맞춤값(비교용) | 대한기계학회논문집 B 24(1) 표 4, p.16 (PDF p8) (원 출처 `badgwell_jes_1992`) | 아니오 |
+| `sih4_surface_k3_roenigk_jensen` | sih4_inhibition_constant | 70000 | 1/atm | 문헌 맞춤값(비교용) | 대한기계학회논문집 B 24(1) 표 4, p.16 (PDF p8) (원 출처 `roenigk_jensen_1985`) | 예 |
+
+### `ravindra_1998_emissivity`
+
+Ravindra, Abedrabbo, Chen, Tong, Nanda, Speranza (1998). Temperature-Dependent Emissivity of Silicon-Related Materials and Structures. IEEE Transactions on Semiconductor Manufacturing 11(1), 30-39. `doi:10.1109/66.661282`
+
+- 접근: 무료
+- 받는 방법: IEEE Xplore (건국대 IEL) 또는 ResearchGate 저자 공개본
+- 이 출처가 가리키는 출처: `sato_jjap_1967`
+
+| id | 종류 | 값 | 단위 | 쓰임새 | 원문 위치 | 원문 대조 |
+|---|---|---|---|---|---|---|
+| `si_spectral_emissivity_3p5um_sato` | spectral_emissivity | 0.7 | 1 | 규모 확인 | IEEE TSM 11(1) p.30 서론 끝 (PDF p1) (원 출처 `sato_jjap_1967`) | 예 |
 
 ### `sandia_sand89_2090`
 
@@ -194,13 +293,42 @@ Shimizu, Ogino, Sugiyama, Shimogaki (연도 미상). Predictive Model Extraction
 | `sih2_sticking_shimizu_fit` | sticking_probability | 0.05 | 1 | 문헌 맞춤값(비교용) | ECS 203 abstract 2042, 본문 3·5단락 | 예 |
 | `sih4_sticking_shimizu_fit` | sticking_probability | 1e-06 | 1 | 문헌 맞춤값(비교용) | ECS 203 abstract 2042, 본문 3단락 | 예 |
 
+### `weerts_ces_1996`
+
+Weerts, de Croon, Marin (1996). Low Pressure Chemical Vapour Deposition of Polycrystalline Silicon: Validation and Assessment of Reactor Models. Chemical Engineering Science 51(10), 2109-2118. `doi:10.1016/0009-2509(96)00068-1`
+
+- 접근: 무료
+- 받는 방법: 무료: TU/e 연구 포털(research.tue.nl)의 출판사 PDF(Taverne). 포털에서 제목으로 검색
+- 장치: TEMPRESS Junior hot-wall horizontal LPCVD, 100 mm wafers x 30, 25-50 Pa, 850-950 K
+- 이 출처가 가리키는 출처: `jensen_graves_1983`, `roenigk_jensen_1985`, `duverneuil_couderc_1992`, `badgwell_jes_1992`, `coronell_jensen_1992`, `kleijn_thesis_1991`, `weerts_kinetics`
+
+| id | 종류 | 값 | 단위 | 쓰임새 | 원문 위치 | 원문 대조 |
+|---|---|---|---|---|---|---|
+| `weerts1996_fig2` | 실측 표 (26행) | temperature, pressure, z, growth_rate | 열별 | 검증 | Chem. Eng. Sci. 51(10) 그림 2a·2b, p.2114 (PDF p7); 조건 표 1 p.2110, 본문 p.2111 | 예 |
+| `weerts1996_industrial_pressure` | pressure | 25 | Pa | 규모 확인 | Chem. Eng. Sci. 51(10) 표 1, p.2110 (PDF p6) | 예 |
+| `weerts1996_industrial_sih4_flow` | gas_flow | 400 | sccm | 규모 확인 | Chem. Eng. Sci. 51(10) 표 1, p.2110 (PDF p6) | 예 |
+| `weerts1996_industrial_temperature` | temperature | 900 | K | 규모 확인 | Chem. Eng. Sci. 51(10) 표 1, p.2110 (PDF p6) | 예 |
+| `weerts1996_industrial_tube_radius` | tube_inner_radius | 0.16 | m | 규모 확인 | Chem. Eng. Sci. 51(10) 표 1, p.2110 (PDF p6) | 예 |
+| `weerts1996_industrial_wafer_count` | wafer_count | 150 | 1 | 규모 확인 | Chem. Eng. Sci. 51(10) 표 1, p.2110 (PDF p6) | 예 |
+| `weerts1996_industrial_wafer_radius` | wafer_radius | 0.1 | m | 규모 확인 | Chem. Eng. Sci. 51(10) 표 1, p.2110 (PDF p6) | 예 |
+| `weerts1996_industrial_wafer_section_length` | wafer_section_length | 0.75 | m | 규모 확인 | Chem. Eng. Sci. 51(10) 표 1, p.2110 (PDF p6) | 예 |
+| `weerts1996_industrial_wafer_spacing` | wafer_spacing | 0.00503 | m | 규모 확인 | Chem. Eng. Sci. 51(10) 표 1, p.2110 (PDF p6) | 예 |
+| `weerts1996_tempress_first_wafer` | wafer_position | 0.32 | m | 장치 사양 | Chem. Eng. Sci. 51(10) 표 1, p.2110 (PDF p6) | 예 |
+| `weerts1996_tempress_last_wafer` | wafer_position | 0.61 | m | 장치 사양 | Chem. Eng. Sci. 51(10) 표 1, p.2110 (PDF p6) | 예 |
+| `weerts1996_tempress_reactor_length` | reactor_length | 0.94 | m | 장치 사양 | Chem. Eng. Sci. 51(10) 표 1, p.2110 (PDF p6) | 예 |
+| `weerts1996_tempress_sih4_flow` | gas_flow | 90 | sccm | 장치 사양 | Chem. Eng. Sci. 51(10) 표 1, p.2110 (PDF p6) | 예 |
+| `weerts1996_tempress_tube_radius` | tube_inner_radius | 0.067 | m | 장치 사양 | Chem. Eng. Sci. 51(10) 표 1, p.2110 (PDF p6) | 예 |
+| `weerts1996_tempress_wafer_count` | wafer_count | 30 | 1 | 장치 사양 | Chem. Eng. Sci. 51(10) 표 1, p.2110 (PDF p6) | 예 |
+| `weerts1996_tempress_wafer_radius` | wafer_radius | 0.05 | m | 장치 사양 | Chem. Eng. Sci. 51(10) 표 1, p.2110 (PDF p6) | 예 |
+| `weerts1996_tempress_wafer_section_length` | wafer_section_length | 0.29 | m | 장치 사양 | Chem. Eng. Sci. 51(10) 표 1, p.2110 (PDF p6) | 예 |
+| `weerts1996_tempress_wafer_spacing` | wafer_spacing | 0.01 | m | 장치 사양 | Chem. Eng. Sci. 51(10) 표 1, p.2110 (PDF p6) | 예 |
+
 ## 아직 값을 가져오지 않은 출처
 
 | 출처 | 서지 | 접근 | 받는 방법 | 쓸 예정 |
 |---|---|---|---|---|
 | `badgwell_acc_1991` | Badgwell, Edgar, Trachtenberg, Elliott (1991). Development of an Improved Fundamental Model for the Multiwafer LPCVD Reactor. Proceedings of the 1991 American Control Conference, 2858-2865. | 유료 | IEEE Xplore (American Control Conference 학회지는 IEEE Xplore 수록). 건국대 IEL 로 받을 가능성 높음 | 검증 |
 | `badgwell_edgar_trachtenberg_aiche` | Badgwell, Edgar, Trachtenberg (1992). Modeling and Scale-up of Multiwafer LPCVD Reactors. AIChE Journal. `doi:10.1002/aic.690380613` | 유료 | Wiley Online Library (AIChE Journal 1992). 건국대 Wiley 구독에 1992년 백파일이 들어 있는지 확인. 없으면 원문복사 | 검증 |
-| `badgwell_ieee_tsm_1993` | Badgwell, Edgar, Trachtenberg, Yetter, Elliott, Anderson (1993). In Situ Measurement of Wafer Temperatures in a Low-Pressure Chemical Vapor Deposition Furnace. IEEE Transactions on Semiconductor Manufacturing 6(1), 65-71. `doi:10.1109/66.210659` | 유료 | IEEE Xplore. 국내 대학 대부분 IEL(1988년 이후 원문) 구독 → 건국대 도서관 → 학술DB → IEEE Xplore 에서 DOI 로 검색. 가장 받기 쉬운 유료 논문 | 검증 |
 | `badgwell_jes_1992` | Badgwell, Edgar, Trachtenberg, Elliott (1992). Experimental Verification of a Fundamental Model for Multiwafer Low-Pressure Chemical Vapor Deposition of Polysilicon. Journal of the Electrochemical Society 139(2), 524-532. | 유료 | IOPscience(ECS) 유료. 건국대 도서관 → 전자저널에서 'Journal of the Electrochemical Society' 제공 연도에 출판 연도가 들어가는지 확인. 없으면 RISS 해외학술논문 → 원문복사 신청 또는 도서관 상호대차 | 검증 |
 | `badgwell_jes_wafer_temperature` | Badgwell, Trachtenberg, Edgar (1994). Modeling the Wafer Temperature Profile in a Multiwafer LPCVD Furnace. Journal of the Electrochemical Society 141(1), 161-172. `doi:10.1149/1.2054678` | 유료 | IOPscience(ECS) 유료. 건국대 도서관 → 전자저널에서 'Journal of the Electrochemical Society' 제공 연도에 출판 연도가 들어가는지 확인. 없으면 RISS 해외학술논문 → 원문복사 신청 또는 도서관 상호대차 | 엔진 입력 |
 | `badgwell_phd_1992` | Badgwell (1992). (제목 확인 필요). University of Texas at Austin (PhD). — 서지 미확인 | 유료 | ProQuest Dissertations. RISS → 해외학위논문(해외박사) 메뉴에서 'Badgwell' 검색 (KERIS 공동 구매분이면 회원 기관 무료). 없으면 건국대 ProQuest 구독 확인 | 검증 |
@@ -215,24 +343,25 @@ Shimizu, Ogino, Sugiyama, Shimogaki (연도 미상). Predictive Model Extraction
 | `coronell_jensen_1994` | Coronell, Jensen (1994). Monte Carlo Study of Radiation Heat Transfer in the Multiwafer LPCVD Reactor. Journal of the Electrochemical Society 141(2). — 서지 미확인 | 유료 | IOPscience(ECS) 유료. 건국대 도서관 → 전자저널에서 'Journal of the Electrochemical Society' 제공 연도에 출판 연도가 들어가는지 확인. 없으면 RISS 해외학술논문 → 원문복사 신청 또는 도서관 상호대차 | 문헌 맞춤값(비교용) |
 | `coronell_mit_1993` | Coronell (1993). Simulation and Analysis of Rarefied Gas Flows in Chemical Vapor Deposition Processes. MIT, Department of Chemical Engineering (PhD). `hdl:1721.1/12493` | 무료 | 무료: MIT DSpace (스캔본 PDF). 링크가 안 열리면 RISS 해외학위논문에서 'Coronell' 검색 | 문헌 맞춤값(비교용) |
 | `duverneuil_couderc_1992` | Duverneuil, Couderc (1992). Two-Dimensional Modeling of Low Pressure Chemical Vapor Deposition Hot Wall Tubular Reactors. Journal of the Electrochemical Society 139(1). — 서지 미확인 | 유료 | IOPscience(ECS) 유료. 건국대 도서관 → 전자저널에서 'Journal of the Electrochemical Society' 제공 연도에 출판 연도가 들어가는지 확인. 없으면 RISS 해외학술논문 → 원문복사 신청 또는 도서관 상호대차 | 문헌 맞춤값(비교용) |
-| `girshick_jes_1999` | Girshick, Swihart (1999). (제목 확인 필요). Journal of the Electrochemical Society. — 서지 미확인 | 무료 | 무료: 공저자(Swihart, 버펄로대) 홈페이지 공개 재인쇄본 | 엔진 입력 |
 | `heo_snu_ms_lpcvd` | Heo (연도 미상). Multiwafer LPCVD에 대한 박막 증착 모델링. 서울대학교 대학원 기계공학과 (석사, 지도교수 최만수). `hdl:10371/51755` — 서지 미확인 | 확인 필요 | RISS 학위논문에서 제목 검색 → '원문보기' | 문헌 맞춤값(비교용) |
-| `ho_1994_jpc` | Ho (1994). (제목 확인 필요). Journal of Physical Chemistry 98, 10138. — 서지 미확인 | 유료 | ACS Publications. 건국대 ACS 구독(화학 분야라 구독 가능성 높음)과 1994년 백파일 포함 여부 확인 | 엔진 입력 |
+| `ho_1994_jpc` | Ho, Coltrin, Breiland (1994). (제목 확인 필요). Journal of Physical Chemistry 98, 10138. | 유료 | ACS Publications. 건국대 ACS 구독(화학 분야라 구독 가능성 높음)과 1994년 백파일 포함 여부 확인 | 엔진 입력 |
 | `houf_grcar_breiland_1993` | Houf, Grcar, Breiland (1993). A Model for Low Pressure Chemical Vapor Deposition in a Hot-Wall Tubular Reactor. Materials Science and Engineering B 17, 163-171. `doi:10.1016/0921-5107(93)90100-2` | 유료 | ScienceDirect (Materials Science and Engineering B 1993). 국내 대학 ScienceDirect 구독은 보통 1995년 이후라 1993년은 백파일 구매 여부에 달림. 안 되면 RISS·ScienceON 원문복사 | 검증 |
 | `jensen_graves_1983` | Jensen, Graves (1983). Modeling and Analysis of Low Pressure CVD Reactors. Journal of the Electrochemical Society 130(9), 1950-1957. | 유료 | IOPscience(ECS) 유료. 건국대 도서관 → 전자저널에서 'Journal of the Electrochemical Society' 제공 연도에 출판 연도가 들어가는지 확인. 없으면 RISS 해외학술논문 → 원문복사 신청 또는 도서관 상호대차 | 엔진 입력 |
 | `kaist_poly_growth_mechanism` | 저자 미상 (연도 미상). Growth Mechanism of Polycrystalline Silicon Using Silane Gases by LPCVD (사일렌 가스를 사용하여 저압화학증착법으로 증착한 다결정 실리콘의 성장에 관한 연구). KAIST. `hdl:10203/47223` — 서지 미확인 | 확인 필요 | RISS 학위논문에서 제목 검색. KAIST DSpace 에는 파일이 없음 | 검증 |
 | `kleijn_thesis_1991` | Kleijn (1991). Transport Phenomena in Chemical Vapor Deposition Reactors. Delft University of Technology (PhD). | 확인 필요 | TU Delft repository 에서 제목 검색 (오래된 학위논문은 스캔본이 공개된 경우가 많음) | 참고(수치 없음) |
 | `nist_janaf_sih4` | 저자 미상 (연도 미상). (제목 확인 필요). NIST-JANAF Thermochemical Tables. `H-093` — 서지 미확인 | 무료 | 무료: NIST-JANAF 웹 표 | 엔진 입력 |
-| `park_choi_cho_ksme_2000` | Park, Choi, Cho (2000). 저압 증기 화합물 증착 공정에서 복사열전달 및 물질전달 해석 (Analysis of Radiative Heat Transfer and Mass Transfer During Multi-Wafer Low Pressure Chemical Vapor Deposition Process). 대한기계학회논문집 B 24(1), 9-20. `doi:10.22634/KSME-B.2000.24.1.9` | 무료 | 무료: 코리아사이언스 논문 페이지의 PDF 버튼 (이 작업 공간에서는 사이트가 막혀 직접 못 받음) | 문헌 맞춤값(비교용) |
 | `park_snu_phd_1997` | Park (1997). 실리콘계 박막제조 공정에서 열 및 물질전달과 입자역학에 관한 연구. 서울대학교 대학원 (박사, 지도교수 최만수). `hdl:10371/51868` | 확인 필요 | RISS 학위논문에서 제목 검색 → '원문보기'. S-Space 에는 파일이 없을 수 있음 | 문헌 맞춤값(비교용) |
-| `ravindra_1998_emissivity` | Ravindra, Abedrabbo, Chen, Tong, Nanda, Speranza (1998). Temperature-Dependent Emissivity of Silicon-Related Materials and Structures. IEEE Transactions on Semiconductor Manufacturing 11(1), 30-39. `doi:10.1109/66.661282` | 무료 | IEEE Xplore (건국대 IEL) 또는 ResearchGate 저자 공개본 | 엔진 입력 |
+| `praturi_lutwack_hsu_jpl_1977` | Praturi, Lutwack, Hsu (1977). Chemical Vapor Deposition of Silicon from Silane Pyrolysis. Jet Propulsion Laboratory, JPL Publication 77-38. `NTRS 19770025321` | 무료 | 무료: NASA NTRS 직접 PDF | 참고(수치 없음) |
 | `ravindra_2001_emissivity` | Ravindra, Sopori, Gokce, Cheng, Shenoy, Jin, Abedrabbo, Chen, Zhang (2001). Emissivity Measurements and Modeling of Silicon-Related Materials: An Overview. International Journal of Thermophysics 22(5), 1593-1611. `doi:10.1023/A:1012869710173` | 유료 | Springer (Int. J. Thermophysics). 건국대 SpringerLink 구독 확인 | 엔진 입력 |
 | `roenigk_jensen_1985` | Roenigk, Jensen (1985). Analysis of Multicomponent LPCVD Processes. Journal of the Electrochemical Society 132(2), 448-454. `doi:10.1149/1.2113863` — 서지 미확인 | 유료 | IOPscience(ECS) 유료. 건국대 도서관 → 전자저널에서 'Journal of the Electrochemical Society' 제공 연도에 출판 연도가 들어가는지 확인. 없으면 RISS 해외학술논문 → 원문복사 신청 또는 도서관 상호대차 | 엔진 입력 |
+| `sachs_prueger_guerrieri_1992` | Sachs, Prueger, Guerrieri (1992). An Equipment Model for Polysilicon LPCVD. IEEE Transactions on Semiconductor Manufacturing 5(1), 3-13. | 유료 | IEEE Xplore (건국대 IEL 구독으로 Badgwell 1993 과 같은 경로). 제목으로 검색 | 검증 |
 | `sandia_sand94_0033` | Creighton, Coltrin (1994). Heterogeneous Reaction Mechanisms and Kinetics Relevant to the CVD of Semiconductor Materials. Sandia National Laboratories. `SAND94-0033; OSTI 10146724` | 무료 | 무료: OSTI (받아서 원문 대조 완료) | 참고(수치 없음) |
+| `sato_jjap_1967` | Sato (1967). Spectral Emissivity of Silicon. Japanese Journal of Applied Physics 6(3), 339-347. | 유료 | IOPscience(JJAP). 건국대 IOP 구독 범위에 1967년이 들어가는지 확인 | 엔진 입력 |
 | `shimizu_mrs_2002` | Shimizu, Ogino, Sugiyama, Koshi, Shimogaki (2002). Phenomenological and Elementary Reaction Analysis of Poly-crystalline Silicon CVD Process. MRS Proceedings. | 유료 | Cambridge Core MRS Online Proceedings 유료 → 원문복사가 현실적 | 검증 |
 | `snu_1996_sih4_decomposition` | 저자 미상 (1996). Si 및 BST 박막 제조를 위한 화학 증착 공정에서 반응물의 분해 특성에 관한 연구. 서울대학교 대학원 (박사, 지도교수 문상흡). `hdl:10371/59490` — 서지 미확인 | 확인 필요 | RISS 학위논문에서 제목 검색 → '원문보기' | 엔진 입력 |
+| `svehla_nasa_tr_r132` | Svehla (1962). Estimated Viscosities and Thermal Conductivities of Gases at High Temperatures. NASA Technical Report R-132. | 무료 | 무료: NASA NTRS 19630012982 페이지의 PDF (미국 정부 저작물, 공개). 스캔본이라 표 I(a) 를 이미지로 확인해야 함 | 엔진 입력 |
+| `timans_jap_1993` | Timans (1993). Emissivity of Silicon at Elevated Temperatures. Journal of Applied Physics 74(10), 6353-6364. `doi:10.1063/1.355159` | 유료 | AIP Publishing (J. Appl. Phys.). 건국대 도서관 전자저널에서 'Journal of Applied Physics' 제공 연도 확인 | 엔진 입력 |
 | `twente_osti_6154972` | 저자 미상 (연도 미상). Extraction of Kinetic Parameters for the Chemical Vapor Deposition of Polycrystalline Silicon at Medium and Low Pressures. Journal of the Electrochemical Society. `OSTI 6154972` — 서지 미확인 | 확인 필요 | OSTI 서지 페이지만 공개. 본문은 JES 유료 → IOPscience(ECS) 유료. 건국대 도서관 → 전자저널에서 'Journal of the Electrochemical Society' 제공 연도에 출판 연도가 들어가는지 확인. 없으면 RISS 해외학술논문 → 원문복사 신청 또는 도서관 상호대차 | 엔진 입력 |
-| `weerts_ces_1996` | Weerts, de Croon, Marin (1996). Low Pressure Chemical Vapour Deposition of Polycrystalline Silicon: Validation and Assessment of Reactor Models. Chemical Engineering Science 51(10), 2109-2118. `doi:10.1016/0009-2509(96)00068-1` | 유료 | ScienceDirect (Chem. Eng. Sci. 1996). 국내 대학 ScienceDirect 구독 범위(보통 1995년 이후)에 들어갈 가능성이 높음 | 검증 |
 | `weerts_decroon_marin` | Weerts, de Croon, Marin (1997). Low-Pressure Chemical Vapor Deposition of Polycrystalline Silicon: Analysis of Nonuniform Growth in an Industrial-Scale Reactor. Journal of the Electrochemical Society 144(9), 3213-3221. | 무료 | TU/e 연구 포털(research.tue.nl)에 공개본 다운로드 기록이 있음 → 논문 페이지에서 PDF 받기. 없으면 IOPscience(ECS) 유료. 건국대 도서관 → 전자저널에서 'Journal of the Electrochemical Society' 제공 연도에 출판 연도가 들어가는지 확인. 없으면 RISS 해외학술논문 → 원문복사 신청 또는 도서관 상호대차 | 검증 |
 | `weerts_idis_report_1995` | Weerts, de Wild, de Croon (1995). Polysilicon Deposition, LPCVD Reactor Modelling and Design: Final Report of the Interreg-IDIS Programme. Eindhoven University of Technology, Chemische Reactor Technologie. | 확인 필요 | TU/e 포털에 PDF 없음. 필요하면 TU/e 도서관에 문의 | 참고(수치 없음) |
 | `weerts_kinetics` | Weerts, de Croon, Marin (연도 미상). (제목 확인 필요). Journal of the Electrochemical Society (추정, 확인 필요). — 서지 미확인 | 유료 | 제목·권호 확인 후 받기. scite 저자 페이지 초록만 확인함 | 엔진 입력 |
@@ -241,4 +370,26 @@ Shimizu, Ogino, Sugiyama, Shimogaki (연도 미상). Predictive Model Extraction
 
 | id | 가져온 곳 | 원 출처 | 원 출처 접근 |
 |---|---|---|---|
+| `h2_thermal_conductivity_badgwell` | `badgwell_ieee_tsm_1993` | `svehla_nasa_tr_r132` | 무료 |
+| `n2_thermal_conductivity_badgwell` | `badgwell_ieee_tsm_1993` | `svehla_nasa_tr_r132` | 무료 |
+| `si2h6_to_sih4_sih2_kinf_A_ho` | `girshick_jes_2000` | `ho_1994_jpc` | 유료 |
+| `si2h6_to_sih4_sih2_kinf_Ea_ho` | `girshick_jes_2000` | `ho_1994_jpc` | 유료 |
+| `si_spectral_emissivity_3p5um_sato` | `ravindra_1998_emissivity` | `sato_jjap_1967` | 유료 |
+| `sih4_decomp_k0_A_ho` | `girshick_jes_2000` | `ho_1994_jpc` | 유료 |
+| `sih4_decomp_k0_Ea_ho` | `girshick_jes_2000` | `ho_1994_jpc` | 유료 |
+| `sih4_decomp_k0_beta_ho` | `girshick_jes_2000` | `ho_1994_jpc` | 유료 |
+| `sih4_decomp_kinf_A_ho` | `girshick_jes_2000` | `ho_1994_jpc` | 유료 |
+| `sih4_decomp_kinf_Ea_ho` | `girshick_jes_2000` | `ho_1994_jpc` | 유료 |
+| `sih4_decomp_kinf_beta_ho` | `girshick_jes_2000` | `ho_1994_jpc` | 유료 |
+| `sih4_decomp_troe_T1_ho` | `girshick_jes_2000` | `ho_1994_jpc` | 유료 |
+| `sih4_decomp_troe_T2_ho` | `girshick_jes_2000` | `ho_1994_jpc` | 유료 |
+| `sih4_decomp_troe_T3_ho` | `girshick_jes_2000` | `ho_1994_jpc` | 유료 |
+| `sih4_decomp_troe_a_ho` | `girshick_jes_2000` | `ho_1994_jpc` | 유료 |
 | `sih4_rsc_625c_lpcvd_buss_via_sand89` | `sandia_sand89_2090` | `buss_jap_1988` | 유료 |
+| `sih4_surface_k1_badgwell` | `park_choi_cho_ksme_2000` | `badgwell_jes_1992` | 유료 |
+| `sih4_surface_k1_roenigk_jensen` | `park_choi_cho_ksme_2000` | `roenigk_jensen_1985` | 유료 |
+| `sih4_surface_k2_badgwell` | `park_choi_cho_ksme_2000` | `badgwell_jes_1992` | 유료 |
+| `sih4_surface_k2_roenigk_jensen` | `park_choi_cho_ksme_2000` | `roenigk_jensen_1985` | 유료 |
+| `sih4_surface_k3_badgwell` | `park_choi_cho_ksme_2000` | `badgwell_jes_1992` | 유료 |
+| `sih4_surface_k3_roenigk_jensen` | `park_choi_cho_ksme_2000` | `roenigk_jensen_1985` | 유료 |
+| `sih4_thermal_conductivity_badgwell` | `badgwell_ieee_tsm_1993` | `svehla_nasa_tr_r132` | 무료 |
