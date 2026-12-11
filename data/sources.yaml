@@ -727,10 +727,11 @@ sources:
     identifier: null
     access: open
     url: https://ntrs.nasa.gov/citations/19630012982
-    how_to_get: "무료: NASA NTRS 19630012982 페이지의 PDF (미국 정부 저작물, 공개). 스캔본이라 표 I(a) 를 이미지로 확인해야 함"
+    how_to_get: "무료: NASA NTRS 19630012982 페이지의 PDF (미국 정부 저작물, 공개). 사용자가 받아 줌, 표 I(a)·III 를 이미지로 대조"
     citation_checked: true
-    planned_use: [model_input]
-    note: Badgwell 1993 참고문헌 14. 기체 점성·열전도·레너드-존스 매개변수 표. 엔진의 기체 수송 물성 출처 후보.
+    note: >-
+      Badgwell 1993 참고문헌 14. 기체 점성·열전도·레너드-존스 매개변수 표. 표 I(b) 결정 방법 목록(1: 점성 실측 최소제곱,
+      15·16: ε_AB = sqrt(ε_A ε_B), σ_AB = (σ_A+σ_B)/2 혼합 규칙).
 
   sato_jjap_1967:
     kind: journal_article

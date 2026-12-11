@@ -567,8 +567,7 @@ parameters:
     use: model_input
     note: >-
       채프먼-엔스코그 확산계수·점성 계산용. 표에 원 출처 표기는 없다(참고문헌 12 Curtiss·Hirschfelder 1949 를 식에 인용).
-      H2 값(2.827 Å, 59.7 K)은 Svehla 1962 표 I(a) 와 같다(요약 도구로 읽음, 미대조). SiH4 의 Svehla 값은 스캔 글자가
-      깨져(σ '·084', ε/k '20Z 6') 4.084 Å·207.6 K 와 같은지 확인하지 못했다. 엔진 입력으로 쓰기 전에 Svehla PDF(무료)로 대조.
+      Svehla 1962 표 I(a) 원표(PDF p24, p26)와 대조해 SiH4·H2 모두 같은 값임을 확인했다. 엔진은 sih4_lj_*_svehla 를 쓴다.
 
   - id: sih4_lj_epsilon_park
     quantity: lennard_jones_epsilon_over_k

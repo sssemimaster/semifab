@@ -4,8 +4,8 @@
 
 어느 출처에서 어떤 값을 가져왔고, 원문 어디에 있으며, 어디에 쓰는지 정리한 표입니다.
 
-- 출처 117개 중 값을 가져온 출처 63개
-- 파라미터 328개, 실측 표 36개 (원문 대조 완료 274개)
+- 출처 117개 중 값을 가져온 출처 64개
+- 파라미터 333개, 실측 표 37개 (원문 대조 완료 280개)
 - 2차 인용 74개 (다른 문헌이 인용한 값을 가져온 것. 원 출처를 따로 적음)
 
 쓰임새: `model_input` 엔진 입력, `validation` 검증, `scale_check` 규모 확인, `spec` 장치 사양, `literature_fit` 문헌 맞춤값(비교용), `reference` 참고(수치 없음)
@@ -837,6 +837,24 @@ Sinniah, Sherman, Lewis, Weinberg, Yates, Janda (1989). Hydrogen desorption from
 |---|---|---|---|---|---|---|
 | `h2_desorption_Ea_sinniah` | activation_energy | 45 | kcal/mol | 엔진 입력 | 초록 (scilit), 레이저 유도 열탈착, 덮임 0.006–1.0 단층 | 아니오 |
 
+### `svehla_nasa_tr_r132`
+
+Svehla (1962). Estimated Viscosities and Thermal Conductivities of Gases at High Temperatures. NASA Technical Report R-132.
+
+- 접근: 무료
+- 받는 방법: 무료: NASA NTRS 19630012982 페이지의 PDF (미국 정부 저작물, 공개). 사용자가 받아 줌, 표 I(a)·III 를 이미지로 대조
+- 주소: https://ntrs.nasa.gov/citations/19630012982
+- 이 출처를 인용한 곳: `badgwell_ieee_tsm_1993`, `badgwell_ieee_tsm_1993 (h2_thermal_conductivity_badgwell)`, `badgwell_ieee_tsm_1993 (n2_thermal_conductivity_badgwell)`, `badgwell_ieee_tsm_1993 (sih4_thermal_conductivity_badgwell)`, `poling_properties_gases_liquids`
+
+| id | 종류 | 값 | 단위 | 쓰임새 | 원문 위치 | 원문 대조 |
+|---|---|---|---|---|---|---|
+| `h2_lj_epsilon_svehla` | lennard_jones_epsilon_over_k | 59.7 | K | 엔진 입력 | NASA TR R-132 표 I(a), p.22 (PDF p24) | 예 |
+| `h2_lj_sigma_svehla` | lennard_jones_sigma | 2.827 | angstrom | 엔진 입력 | NASA TR R-132 표 I(a), p.22 (PDF p24) | 예 |
+| `sih4_lj_epsilon_svehla` | lennard_jones_epsilon_over_k | 207.6 | K | 엔진 입력 | NASA TR R-132 표 I(a), p.24 (PDF p26) | 예 |
+| `sih4_lj_sigma_svehla` | lennard_jones_sigma | 4.084 | angstrom | 엔진 입력 | NASA TR R-132 표 I(a), p.24 (PDF p26); 표 III p.109 머리말에 같은 값 | 예 |
+| `sih4_molar_mass_svehla` | molar_mass | 32.12 | g/mol | 규모 확인 | NASA TR R-132 표 III p.109 (PDF p111) SiH4 머리말 | 예 |
+| `svehla1962_sih4_transport` | 실측 표 (15행) | temperature, cp_over_R, viscosity, thermal_conductivity_translational, thermal_conductivity_internal, thermal_conductivity_total | 열별 | 규모 확인 | NASA TR R-132 표 III, p.109 (PDF p111) 오른쪽 SiH4 칸 | 예 |
+
 ### `swenson_jpcrd_1983`
 
 Swenson (1983). Recommended Values for the Thermal Expansivity of Silicon from 0 to 1000 K. J. Phys. Chem. Ref. Data 12, 179-182. `doi:10.1063/1.555681`
@@ -1120,7 +1138,6 @@ Wray, Connolly (1959). Thermal Conductivity of Clear Fused Silica at High Temper
 | `shimizu_mrs_2002` | Shimizu, Ogino, Sugiyama, Koshi, Shimogaki (2002). Phenomenological and Elementary Reaction Analysis of Poly-crystalline Silicon CVD Process. MRS Proceedings. | 유료 | Cambridge Core MRS Online Proceedings 유료 → 원문복사가 현실적 | 검증 |
 | `sik_jap_1998` | Šik, Hora, Humlíček (1998). Optical functions of silicon at high temperatures. J. Appl. Phys. 84, 6291-6298. `doi:10.1063/1.368951` | 유료 | 값은 refractiveindex.info 데이터베이스에서 무료 | — |
 | `snu_1996_sih4_decomposition` | 저자 미상 (1996). Si 및 BST 박막 제조를 위한 화학 증착 공정에서 반응물의 분해 특성에 관한 연구. 서울대학교 대학원 (박사, 지도교수 문상흡). `hdl:10371/59490` — 서지 미확인 | 확인 필요 | RISS 학위논문에서 제목 검색 → '원문보기' | 엔진 입력 |
-| `svehla_nasa_tr_r132` | Svehla (1962). Estimated Viscosities and Thermal Conductivities of Gases at High Temperatures. NASA Technical Report R-132. | 무료 | 무료: NASA NTRS 19630012982 페이지의 PDF (미국 정부 저작물, 공개). 스캔본이라 표 I(a) 를 이미지로 확인해야 함 | 엔진 입력 |
 | `twente_osti_6154972` | 저자 미상 (연도 미상). Extraction of Kinetic Parameters for the Chemical Vapor Deposition of Polycrystalline Silicon at Medium and Low Pressures. Journal of the Electrochemical Society. `OSTI 6154972` — 서지 미확인 | 확인 필요 | OSTI 서지 페이지만 공개. 본문은 JES 유료 → IOPscience(ECS) 유료. 건국대 도서관 → 전자저널에서 'Journal of the Electrochemical Society' 제공 연도에 출판 연도가 들어가는지 확인. 없으면 RISS 해외학술논문 → 원문복사 신청 또는 도서관 상호대차 | 엔진 입력 |
 | `vandenabeele_maex_jap_1992` | Vandenabeele, Maex (1992). (제목 확인 필요). Journal of Applied Physics 72, 5867. — 서지 미확인 | 유료 | AIP Publishing (J. Appl. Phys. 72, 5867). Timans 1993 참고문헌 12 로만 확인. 제목은 원문 확인 필요 | — |
 | `vdi_heat_atlas_2010` | 저자 미상 (2010). VDI Heat Atlas, 2nd ed. (PPDS gas property polynomials). Springer. — 서지 미확인 | 유료 | 책은 유료. 다항식 계수는 chemicals 패키지에 무료로 실려 있음 | — |

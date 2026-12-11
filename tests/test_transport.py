@@ -10,6 +10,7 @@ from semifab.transport import (
     omega11,
     omega22,
     sih4_h2_diffusivity,
+    viscosity,
 )
 
 
@@ -64,7 +65,7 @@ def test_unit_consistency_against_cgs_form():
 def test_sih4_h2_at_weerts_condition():
     d = sih4_h2_diffusivity(900.0, 50.0)
     assert d.tag == Confidence.LITERATURE_EXTRAPOLATION
-    assert "park_choi_cho_ksme_2000" in d.sources and "neufeld_jcp_1972" in d.sources
+    assert "svehla_nasa_tr_r132" in d.sources and "neufeld_jcp_1972" in d.sources
     # 크기 확인: 저압이라 0.01–1 m^2/s 범위 (Weerts 축 방향 Pe≈1 진술과 같은 규모인지는 환형 모듈에서 확인)
     assert 0.01 < d.value < 1.0
 
@@ -90,3 +91,23 @@ def test_weerts_dimensionless_statements():
     sigma = 4.084e-10
     lam = 1.380649e-23 * 950 / (np.sqrt(2) * np.pi * sigma**2 * 25.0)
     assert 3.5e-4 < lam < 1.4e-3, lam
+
+
+def test_viscosity_reproduces_svehla_table():
+    """같은 LJ 값으로 Svehla 표 III 의 SiH4 점성을 다시 계산.
+
+    Svehla 는 Hirschfelder–Curtiss–Bird 표의 Ω(2,2)* 를 썼고 Neufeld 는 그 표가 낮은·높은 T* 에서 틀렸다고 본다
+    (Neufeld 1972 서론: Ω(2,2)* 평균 0.38%, 최대 2.1% at T*=0.3). 그래서 T* >= 1 에서는 1%, 그 아래는 2.5% 안 일치를 요구한다.
+    실제 차이: 100 K(T*=0.48) -1.2%, 300 K -0.1%, 900 K -0.5%, 1500 K -0.6%.
+    점성 식·분자량·Ω(2,2)* 사용이 맞는지 확인하는 용도이며 실측 검증은 아니다.
+    """
+    from semifab.data import load_datasets
+
+    ds = next(d for d in load_datasets() if d.id == "svehla1962_sih4_transport")
+    for row in ds.rows:
+        T, eta_uP = row[0], row[2]
+        if T / 207.6 < 0.3:
+            continue
+        ours = viscosity(temperature_K=T, molar_mass_g_mol=32.12, sigma_angstrom=4.084, epsilon_K=207.6)
+        tol = 1e-2 if T / 207.6 >= 1.0 else 2.5e-2
+        assert ours == pytest.approx(eta_uP * 1e-7, rel=tol), (T, ours, eta_uP)

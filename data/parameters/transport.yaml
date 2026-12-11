@@ -243,3 +243,60 @@ parameters:
     use: model_input
     note: >-
       1.0080 ± 0.0002 (주석 m). 검색 결과 요약으로 읽음.
+
+  # ---------------------------------------------------------------- Svehla 1962 원표 직접 대조 (NASA TR R-132)
+  - id: sih4_lj_sigma_svehla
+    quantity: lennard_jones_sigma
+    value: 4.084
+    unit: angstrom
+    source: svehla_nasa_tr_r132
+    locator: "NASA TR R-132 표 I(a), p.24 (PDF p26); 표 III p.109 머리말에 같은 값"
+    extraction: full_text
+    checked: true
+    use: model_input
+    note: >-
+      결정 방법 1(점성 실측 최소제곱, 표 I(b)), 점성 실측 참고문헌 116. 박경순 등 2000 표 3 값과 같다.
+      점성에서 얻은 LJ 값을 확산 계수에 쓰는 것은 같은 퍼텐셜 가정에 기댄 외삽이다.
+
+  - id: sih4_lj_epsilon_svehla
+    quantity: lennard_jones_epsilon_over_k
+    value: 207.6
+    unit: K
+    source: svehla_nasa_tr_r132
+    locator: "NASA TR R-132 표 I(a), p.24 (PDF p26)"
+    extraction: full_text
+    checked: true
+    use: model_input
+    note: 결정 방법 1(점성 실측 최소제곱).
+
+  - id: h2_lj_sigma_svehla
+    quantity: lennard_jones_sigma
+    value: 2.827
+    unit: angstrom
+    source: svehla_nasa_tr_r132
+    locator: "NASA TR R-132 표 I(a), p.22 (PDF p24)"
+    extraction: full_text
+    checked: true
+    use: model_input
+    note: 결정 방법 1(점성 실측 최소제곱). 스캔 글자층과 표 배치로 대조.
+
+  - id: h2_lj_epsilon_svehla
+    quantity: lennard_jones_epsilon_over_k
+    value: 59.7
+    unit: K
+    source: svehla_nasa_tr_r132
+    locator: "NASA TR R-132 표 I(a), p.22 (PDF p24)"
+    extraction: full_text
+    checked: true
+    use: model_input
+
+  - id: sih4_molar_mass_svehla
+    quantity: molar_mass
+    value: 32.12
+    unit: g/mol
+    source: svehla_nasa_tr_r132
+    locator: "NASA TR R-132 표 III p.109 (PDF p111) SiH4 머리말"
+    extraction: full_text
+    checked: true
+    use: scale_check
+    note: CIAAW 원자량으로 계산하면 32.117. 엔진은 CIAAW 값으로 계산한다.

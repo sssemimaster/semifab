@@ -6,7 +6,8 @@
 - 2성분 확산 계수 (채프먼-엔스코그 1차 근사):
       D_AB = (3/16) · (k T / p) · sqrt(2 k T / (π μ)) / (σ_AB² Ω(1,1)*(T*))
   μ 는 분자 하나의 환산 질량, T* = k T / ε_AB.
-  혼합 규칙은 σ_AB = (σ_A + σ_B)/2, ε_AB = sqrt(ε_A ε_B) (Lorentz–Berthelot, 경험 규칙).
+  혼합 규칙은 σ_AB = (σ_A + σ_B)/2, ε_AB = sqrt(ε_A ε_B) (Lorentz–Berthelot, 경험 규칙; Svehla 1962 표 I(b) 방법 15·16 과 같은 형태).
+- 순수 기체 점성 (1차 근사): η = (5/16) sqrt(π m k T) / (π σ² Ω(2,2)*(T*)).
   1차 근사를 넘는 고차 보정은 넣지 않았다(불확도에 반영할 항목, docs/phase1.md).
 """
 
@@ -143,8 +144,16 @@ def binary_diffusivity(
                   note=f"채프먼-엔스코그 1차 근사, T*={t_star:.3g}")
 
 
+def viscosity(*, temperature_K: float, molar_mass_g_mol: float, sigma_angstrom: float, epsilon_K: float) -> float:
+    """순수 기체 점성 [Pa s], 채프먼-엔스코그 1차 근사."""
+    m = molar_mass_g_mol * 1e-3 / N_A
+    sigma = sigma_angstrom * 1e-10
+    t_star = temperature_K / epsilon_K
+    return float(5.0 / 16.0 * np.sqrt(np.pi * m * K_B * temperature_K) / (np.pi * sigma**2 * float(omega22(t_star))))
+
+
 def sih4_h2_diffusivity(temperature_K: float, pressure_Pa: float) -> Tagged:
-    """SiH4–H2 확산 계수. LJ 값은 박경순 등 2000 표 3, 원자량은 CIAAW."""
+    """SiH4–H2 확산 계수. LJ 값은 Svehla 1962 표 I(a) (점성 실측 최소제곱), 원자량은 CIAAW."""
     params = {p.id: p for p in load_parameters()}
     m_si = float(params["si_atomic_weight_ciaaw"].value)
     m_h = float(params["h_atomic_weight_ciaaw"].value)
@@ -153,9 +162,9 @@ def sih4_h2_diffusivity(temperature_K: float, pressure_Pa: float) -> Tagged:
         pressure_Pa=pressure_Pa,
         molar_mass_a_g_mol=m_si + 4 * m_h,
         molar_mass_b_g_mol=2 * m_h,
-        sigma_a_angstrom=float(params["sih4_lj_sigma_park"].value),
-        sigma_b_angstrom=float(params["h2_lj_sigma_park"].value),
-        epsilon_a_K=float(params["sih4_lj_epsilon_park"].value),
-        epsilon_b_K=float(params["h2_lj_epsilon_park"].value),
-        sources=("park_choi_cho_ksme_2000", "ciaaw_abridged_atomic_weights"),
+        sigma_a_angstrom=float(params["sih4_lj_sigma_svehla"].value),
+        sigma_b_angstrom=float(params["h2_lj_sigma_svehla"].value),
+        epsilon_a_K=float(params["sih4_lj_epsilon_svehla"].value),
+        epsilon_b_K=float(params["h2_lj_epsilon_svehla"].value),
+        sources=("svehla_nasa_tr_r132", "ciaaw_abridged_atomic_weights"),
     )
