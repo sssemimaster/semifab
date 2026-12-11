@@ -40,7 +40,7 @@
 | 5 | 3D 장비 장면 | |
 
 마감일은 두지 않고, 단계마다 통과 기준을 넘어야 다음으로 갑니다.
-현재 단계는 **1단계**입니다. 진행 상황은 [docs/phase1.md](docs/phase1.md)에 있고, 0단계 기록은 [docs/phase0.md](docs/phase0.md)에 있습니다.
+현재 단계는 **2단계(준비)**입니다. 1단계는 2026-12-12 통과 기준을 모두 넘어 마감했습니다([docs/phase1.md](docs/phase1.md) 5절). 2단계 판정 절차는 실측을 열기 전에 [docs/phase2_preregistration.md](docs/phase2_preregistration.md)에 고정합니다. 0단계 기록은 [docs/phase0.md](docs/phase0.md)에 있습니다.
 
 ## 개발 환경
 

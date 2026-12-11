@@ -4,8 +4,8 @@
 
 어느 출처에서 어떤 값을 가져왔고, 원문 어디에 있으며, 어디에 쓰는지 정리한 표입니다.
 
-- 출처 123개 중 값을 가져온 출처 69개
-- 파라미터 460개, 실측 표 39개 (원문 대조 완료 391개)
+- 출처 126개 중 값을 가져온 출처 72개
+- 파라미터 468개, 실측 표 39개 (원문 대조 완료 394개)
 - 2차 인용 74개 (다른 문헌이 인용한 값을 가져온 것. 원 출처를 따로 적음)
 
 쓰임새: `model_input` 엔진 입력, `validation` 검증, `scale_check` 규모 확인, `spec` 장치 사양, `literature_fit` 문헌 맞춤값(비교용), `reference` 참고(수치 없음)
@@ -163,6 +163,18 @@ Lin (1990). Modeling and Characterization of Semiconductor Manufacturing Equipme
 | `berkeley_poly_nonuniformity_limit` | thickness_nonuniformity_upper_bound | 10 | percent | 장치 사양 | 5.9, 5.15.1 사양 시트 | 아니오 |
 | `berkeley_tystar10_target_thickness` | target_thickness | 3300 | angstrom | 규모 확인 | 5.9 10SUPLYB 사양 시트 | 아니오 |
 | `berkeley_tystar15_target_thickness` | target_thickness | 3300 | angstrom | 규모 확인 | 5.15.1 15POLY.002 사양 시트 | 아니오 |
+
+### `brooks_5850e_web`
+
+저자 미상 (연도 미상). 5850E Series Thermal Mass Flow Controllers & Meters (제품 페이지). Brooks Instrument. — 서지 미확인
+
+- 접근: 무료
+- 받는 방법: 제조사 제품 페이지
+- 주소: https://www.brooksinstrument.com/product/5850e-series
+
+| id | 종류 | 값 | 단위 | 쓰임새 | 원문 위치 | 원문 대조 |
+|---|---|---|---|---|---|---|
+| `brooks5850e_accuracy_full_scale` | mfc_accuracy_full_scale | 1 | percent | 장치 사양 | 제품 페이지 사양 'Accuracy Range' (20 slpm 이하) | 아니오 |
 
 ### `brooks_gf100_datasheet`
 
@@ -429,6 +441,19 @@ Höfer, Li, Heinz (1992). Desorption of hydrogen from Si(100)2x1 at low coverage
 | `h2_desorption_A_hofer` | arrhenius_prefactor | 2e+15 | 1/s | 엔진 입력 | 초록 (IBM Research 출판 목록) | 아니오 |
 | `h2_desorption_Ea_hofer` | activation_energy | 2.48 | eV | 엔진 입력 | 초록 (IBM Research 출판 목록), 2차 고조파 발생으로 잰 등온 탈착 | 아니오 |
 
+### `iec_60584_1`
+
+저자 미상 (2013). IEC 60584-1:2013 Thermocouples - Part 1: EMF specifications and tolerances. International Electrotechnical Commission. `IEC 60584-1:2013` — 서지 미확인
+
+- 접근: 유료
+- 받는 방법: 유료 표준. 허용차 값은 열전대 업체 공개 표(tcdirect.co.uk 'How accurate is a thermocouple?')로 읽음. 표준 PDF 는 저장소에 넣지 않는다
+- 주소: https://webstore.iec.ch/publication/2521
+
+| id | 종류 | 값 | 단위 | 쓰임새 | 원문 위치 | 원문 대조 |
+|---|---|---|---|---|---|---|
+| `iec60584_type_k_class1_relative` | thermocouple_tolerance_relative | 0.4 | percent | 장치 사양 | IEC 60584-1 K형 허용차 등급 1, 375–1000 °C 에서 ±0.004·\|t\| (t 는 °C) | 아니오 |
+| `iec60584_type_k_class2_relative` | thermocouple_tolerance_relative | 0.75 | percent | 장치 사양 | IEC 60584-1 K형 허용차 등급 2, 333–1200 °C 에서 ±0.0075·\|t\| | 아니오 |
+
 ### `kang_jksv_2016`
 
 강승환, 김병훈, 공병환, 이재원, 고한서 (2016). 두께 균일도 향상을 위한 LPCVD 챔버 내 웨이퍼 온도 분포 분석. 한국가시화정보학회지 (Journal of the Korean Society of Visualization) 14(2), 25-30. `doi:10.5407/JKSV.2016.14.2.025`
@@ -629,6 +654,18 @@ McBride, Gordon, Reno (1993). Coefficients for Calculating Thermodynamic and Tra
 | id | 종류 | 값 | 단위 | 쓰임새 | 원문 위치 | 원문 대조 |
 |---|---|---|---|---|---|---|
 | `mit_mtl_tubeb4_deposition_rate` | deposition_rate | 100 | angstrom/min | 규모 확인 | MV.B4-Poly 장비 페이지, Characteristics/FOM 칸 | 아니오 |
+
+### `mks_722c_datasheet`
+
+저자 미상 (연도 미상). 722C General Purpose Absolute Baratron Capacitance Manometer. MKS Instruments. — 서지 미확인
+
+- 접근: 무료
+- 받는 방법: 제조사 사양서 PDF
+- 주소: https://www.mks.com/mam/celum/celum_assets/mks/resources/722C-DS.pdf
+
+| id | 종류 | 값 | 단위 | 쓰임새 | 원문 위치 | 원문 대조 |
+|---|---|---|---|---|---|---|
+| `mks_baratron_general_accuracy_reading` | pressure_gauge_accuracy_reading | 0.5 | percent | 장치 사양 | 722C 사양서 'Accuracy 0.5% of Reading' | 아니오 |
 
 ### `mks_gas_correction_factors`
 
@@ -1150,11 +1187,13 @@ Weerts, de Croon, Marin (1996). Low Pressure Chemical Vapour Deposition of Polyc
 | `weerts1996_tempress_last_wafer` | wafer_position | 0.61 | m | 장치 사양 | Chem. Eng. Sci. 51(10) 표 1, p.2110 (PDF p6) | 예 |
 | `weerts1996_tempress_reactor_length` | reactor_length | 0.94 | m | 장치 사양 | Chem. Eng. Sci. 51(10) 표 1, p.2110 (PDF p6) | 예 |
 | `weerts1996_tempress_sih4_flow` | gas_flow | 90 | sccm | 장치 사양 | Chem. Eng. Sci. 51(10) 표 1, p.2110 (PDF p6) | 예 |
+| `weerts1996_tempress_temperature_uniformity` | temperature_uniformity_halfwidth | 1 | K | 장치 사양 | Chem. Eng. Sci. 51(10) p.2111 (실험 절). 학위논문 6.2절 인쇄 p.179–180 (PDF p.180–181) 에 같은 진술 | 예 |
 | `weerts1996_tempress_tube_radius` | tube_inner_radius | 0.067 | m | 장치 사양 | Chem. Eng. Sci. 51(10) 표 1, p.2110 (PDF p6) | 예 |
 | `weerts1996_tempress_wafer_count` | wafer_count | 30 | 1 | 장치 사양 | Chem. Eng. Sci. 51(10) 표 1, p.2110 (PDF p6) | 예 |
 | `weerts1996_tempress_wafer_radius` | wafer_radius | 0.05 | m | 장치 사양 | Chem. Eng. Sci. 51(10) 표 1, p.2110 (PDF p6) | 예 |
 | `weerts1996_tempress_wafer_section_length` | wafer_section_length | 0.29 | m | 장치 사양 | Chem. Eng. Sci. 51(10) 표 1, p.2110 (PDF p6) | 예 |
 | `weerts1996_tempress_wafer_spacing` | wafer_spacing | 0.01 | m | 장치 사양 | Chem. Eng. Sci. 51(10) 표 1, p.2110 (PDF p6) | 예 |
+| `weerts1996_thickness_method_deviation` | thickness_measurement_relative_deviation | 5 | percent | 장치 사양 | Chem. Eng. Sci. 51(10) p.2111 | 예 |
 
 ### `weerts_thesis_1995`
 
@@ -1167,6 +1206,7 @@ Weerts (1995). Low pressure CVD of polycrystalline silicon: reaction kinetics an
 
 | id | 종류 | 값 | 단위 | 쓰임새 | 원문 위치 | 원문 대조 |
 |---|---|---|---|---|---|---|
+| `tempress_mfc_full_scale_assumed` | mfc_full_scale | 200 | sccm | 장치 사양 | 원문에 없음 (가정) | 아니오 |
 | `weerts1995_6step_Tm` | reparameterization_temperature | 915.5 | K | 엔진 입력 | Weerts 1995 박사논문 4.3.3절 p.111 | 예 |
 | `weerts1995_6step_dH1` | activation_enthalpy | 0 | kJ/mol | 엔진 입력 | Weerts 1995 박사논문 표 4.4 (p.112, PDF p113) | 예 |
 | `weerts1995_6step_dH5` | activation_enthalpy | 186 | kJ/mol | 엔진 입력 | Weerts 1995 박사논문 표 4.4 (p.112, PDF p113) | 예 |
@@ -1261,6 +1301,7 @@ Weerts (1995). Low pressure CVD of polycrystalline silicon: reaction kinetics an
 | `weerts1995_tab56_Ea13_ci95` | activation_energy_uncertainty | 10 | kJ/mol | 엔진 입력 | 표 5.6 (p.145, PDF p146) | 예 |
 | `weerts1995_tab56_dHH_ci95` | adsorption_enthalpy_uncertainty | 23 | kJ/mol | 엔진 입력 | 표 5.6 (p.145, PDF p146) | 예 |
 | `weerts1995_table6_4_model` | 실측 표 (3행) | temperature, conversion_entrance, conversion_exit | 열별 | 문헌 맞춤값(비교용) | 표 6.4, 인쇄 p.202 (PDF p.203) | 예 |
+| `weerts1995_tempress_tube_inner_diameter_text` | tube_inner_diameter | 0.132 | m | 장치 사양 | 6.2절 본문, 인쇄 p.179 (PDF p.180) | 예 |
 
 ### `wray_connolly_jap_1959`
 
