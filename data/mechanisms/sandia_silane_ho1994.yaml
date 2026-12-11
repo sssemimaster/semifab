@@ -1,0 +1,579 @@
+description: 'Sandia silane CVD mechanism (Ho, Coltrin, Breiland, J. Phys. Chem. 98, 10138, 1994), converted
+  from ansys/pychemkin examples/data/SICH4_CVD (MIT License, Copyright 2024-2025 ANSYS, Inc.) by tools/mechanisms/build_sandia_silane.py.
+  Format fixes only: default THERMO temperatures 300/1000/2000 K, He thermo from NASA McBride 1993 (L10/90),
+  ''E 01'' exponents, bulk Si(D) as fixed-stoichiometry phase. No rate constant changed.'
+generator: ck2yaml
+input-files:
+- chem.inp
+- surf.inp
+cantera-version: 3.2.0
+date: Fri, 11 Dec 2026 17:18:35 +0900
+units:
+  length: cm
+  time: s
+  quantity: mol
+  activation-energy: cal/mol
+phases:
+- name: gas
+  thermo: ideal-gas
+  elements:
+  - Si
+  - H
+  - He
+  species:
+  - SIH4
+  - SIH2
+  - H3SISIH
+  - SI
+  - SI2H6
+  - H2SISIH2
+  - SI3H8
+  - H2
+  - HE
+  kinetics: gas
+  reactions:
+  - gas-reactions
+  state:
+    T: 300.0
+    P: 1 atm
+- name: SILICON
+  thermo: ideal-surface
+  adjacent-phases:
+  - gas
+  - SI_bulk
+  elements:
+  - Si
+  - H
+  - He
+  species:
+  - SI(S)
+  - SIH(S)
+  site-density: 2.2524e-09
+  kinetics: surface
+  reactions:
+  - SILICON-reactions
+  state:
+    T: 300.0
+    P: 1 atm
+- name: SI_bulk
+  thermo: fixed-stoichiometry
+  species:
+  - SI(D)
+species:
+- name: SIH4
+  composition:
+    Si: 1
+    H: 4
+  thermo:
+    model: NASA7
+    temperature-ranges:
+    - 300.0
+    - 1000.0
+    - 2000.0
+    data:
+    - - 1.4516404
+      - 0.013987363
+      - -4.2345639e-06
+      - -2.3606142e-09
+      - 1.3712089e-12
+      - 3113.4105
+      - 12.321855
+    - - 0.7935938
+      - 0.017671899
+      - -1.1398009e-05
+      - 3.5992604e-09
+      - -4.5241571e-13
+      - 3198.2127
+      - 15.242257
+    note: '90784'
+- name: SIH2
+  composition:
+    H: 2
+    Si: 1
+  thermo:
+    model: NASA7
+    temperature-ranges:
+    - 300.0
+    - 1000.0
+    - 2000.0
+    data:
+    - - 3.3826566
+      - 0.0025535191
+      - 3.8814477e-07
+      - 2.423497e-10
+      - -6.5710301e-13
+      - 31234.377
+      - 4.8579831
+    - - 3.7376173
+      - 0.002665214
+      - -1.0297152e-07
+      - -5.3034788e-10
+      - 1.4005514e-13
+      - 31021.018
+      - 2.598141
+    note: '80387'
+- name: H3SISIH
+  composition:
+    H: 4
+    Si: 2
+  thermo:
+    model: NASA7
+    temperature-ranges:
+    - 300.0
+    - 1000.0
+    - 2000.0
+    data:
+    - - 4.5964117
+      - 0.012892964
+      - -1.3292347e-06
+      - -6.0219376e-09
+      - 2.8389877e-12
+      - 35644.031
+      - 4.9847231
+    - - 7.2487059
+      - 0.0072414703
+      - -3.7157253e-07
+      - -1.591962e-09
+      - 4.5055078e-13
+      - 34868.457
+      - -9.0435638
+    note: '80387'
+- name: SI
+  composition:
+    Si: 1
+  thermo:
+    model: NASA7
+    temperature-ranges:
+    - 300.0
+    - 1000.0
+    - 5000.0
+    data:
+    - - 3.1793537
+      - -0.0027646992
+      - 4.4784038e-06
+      - -3.2833177e-09
+      - 9.1213631e-13
+      - 53339.032
+      - 2.7273204
+    - - 2.6506014
+      - -0.00035763852
+      - 2.9592293e-07
+      - -7.2804829e-11
+      - 5.7963329e-15
+      - 53437.054
+      - 5.2204057
+    note: J 3/67
+- name: SI2H6
+  composition:
+    Si: 2
+    H: 6
+  thermo:
+    model: NASA7
+    temperature-ranges:
+    - 300.0
+    - 1000.0
+    - 2000.0
+    data:
+    - - 0.67347983
+      - 0.040931531
+      - -4.4841255e-05
+      - 2.9952232e-08
+      - -8.9010854e-12
+      - 7932.7875
+      - 18.627403
+    - - 3.4074936
+      - 0.027206479
+      - -1.7713204e-05
+      - 5.6391177e-09
+      - -7.1378682e-13
+      - 7532.1842
+      - 6.1321754
+    note: '90784'
+- name: H2SISIH2
+  composition:
+    H: 4
+    Si: 2
+  thermo:
+    model: NASA7
+    temperature-ranges:
+    - 300.0
+    - 1000.0
+    - 2000.0
+    data:
+    - - 4.8078632
+      - 0.014031536
+      - -2.0260934e-06
+      - -7.2374284e-09
+      - 3.871725e-12
+      - 29722.699
+      - 2.2343645
+    - - 7.4178591
+      - 0.007582387
+      - -3.6212012e-07
+      - -1.6579184e-09
+      - 4.6739403e-13
+      - 29068.611
+      - -11.186441
+    note: '80387'
+- name: SI3H8
+  composition:
+    Si: 3
+    H: 8
+  thermo:
+    model: NASA7
+    temperature-ranges:
+    - 300.0
+    - 1000.0
+    - 2000.0
+    data:
+    - - 0.77196846
+      - 0.06344274
+      - -7.6726109e-05
+      - 5.4543715e-08
+      - -1.6611729e-11
+      - 12071.263
+      - 21.532507
+    - - 6.0933341
+      - 0.036580112
+      - -2.3892361e-05
+      - 7.6271932e-09
+      - -9.6769384e-13
+      - 11297.205
+      - -2.7475654
+    note: '90784'
+- name: H2
+  composition:
+    H: 2
+  thermo:
+    model: NASA7
+    temperature-ranges:
+    - 300.0
+    - 1000.0
+    - 5000.0
+    data:
+    - - 2.9432327
+      - 0.0034815509
+      - -7.7713819e-06
+      - 7.4997496e-09
+      - -2.5203379e-12
+      - -976.95413
+      - -1.8186137
+    - - 3.0558123
+      - 0.000597404
+      - -1.6747471e-09
+      - -2.1247544e-11
+      - 2.5195487e-15
+      - -861.68476
+      - -1.7207073
+    note: J 3/77
+- name: HE
+  composition:
+    He: 1
+  thermo:
+    model: NASA7
+    temperature-ranges:
+    - 200.0
+    - 6000.0
+    data:
+    - - 2.5
+      - 0.0
+      - 0.0
+      - 0.0
+      - 0.0
+      - -745.375
+      - 0.92872472
+    note: L10/90
+- name: SI(S)
+  composition:
+    Si: 1
+  thermo:
+    model: NASA7
+    temperature-ranges:
+    - 300.0
+    - 600.0
+    - 1685.0
+    data:
+    - - 0.84197538
+      - 0.0083710416
+      - -1.307703e-05
+      - 9.7593603e-09
+      - -2.727938e-12
+      - -524.86288
+      - -4.5272678
+    - - 2.4753989
+      - 0.00088112187
+      - -2.0939481e-07
+      - 4.2757187e-12
+      - 1.6006564e-14
+      - -812.5562
+      - -12.188747
+    note: J 3/67
+- name: SIH(S)
+  composition:
+    H: 1
+    Si: 1
+  thermo:
+    model: NASA7
+    temperature-ranges:
+    - 300.0
+    - 600.0
+    - 1685.0
+    data:
+    - - 0.84197538
+      - 0.0083710416
+      - -1.307703e-05
+      - 9.7593603e-09
+      - -2.727938e-12
+      - -524.86288
+      - -4.5272678
+    - - 2.4753989
+      - 0.00088112187
+      - -2.0939481e-07
+      - 4.2757187e-12
+      - 1.6006564e-14
+      - -812.5562
+      - -12.188747
+    note: J 3/67
+- name: SI(D)
+  composition:
+    Si: 1
+  thermo:
+    model: NASA7
+    temperature-ranges:
+    - 300.0
+    - 600.0
+    - 1685.0
+    data:
+    - - 0.84197538
+      - 0.0083710416
+      - -1.307703e-05
+      - 9.7593603e-09
+      - -2.727938e-12
+      - -524.86288
+      - -4.5272678
+    - - 2.4753989
+      - 0.00088112187
+      - -2.0939481e-07
+      - 4.2757187e-12
+      - 1.6006564e-14
+      - -812.5562
+      - -12.188747
+    note: J 3/67
+  equation-of-state:
+    model: constant-volume
+    density: 2.33 g/cm^3
+gas-reactions:
+- equation: SIH4 (+M) <=> SIH2 + H2 (+M)
+  type: falloff
+  low-P-rate-constant:
+    A: 5.214e+29
+    b: -3.545
+    Ea: 57550.0
+  high-P-rate-constant:
+    A: 3119000000.0
+    b: 1.669
+    Ea: 54710.0
+  Troe:
+    A: -0.4984
+    T3: 888.3
+    T1: 209.4
+    T2: 2760.0
+  efficiencies:
+    SIH4: 4.0
+    SI2H6: 4.0
+  note: 'R1
+
+    '
+- equation: H3SISIH (+M) <=> H2SISIH2 (+M)
+  type: falloff
+  low-P-rate-constant:
+    A: 1.099e+33
+    b: -5.765
+    Ea: 9152.0
+  high-P-rate-constant:
+    A: 25400000000000.0
+    b: -0.2239
+    Ea: 5381.0
+  Troe:
+    A: -0.4202
+    T3: 214.5
+    T1: 103.0
+    T2: 136.3
+  efficiencies:
+    SIH4: 4.0
+    SI2H6: 4.0
+  note: 'HF(SiH2)=64.3, anh_inc.16b,  beta(Ar,300) = 0.25 fit from 300 to 1200K
+
+    A6
+
+    '
+- equation: SI3H8 (+M) <=> SIH4 + H3SISIH (+M)
+  type: falloff
+  low-P-rate-constant:
+    A: 4.36e+76
+    b: -17.26
+    Ea: 59303.0
+  high-P-rate-constant:
+    A: 3730000000000.0
+    b: 0.992
+    Ea: 50850.0
+  Troe:
+    A: 0.4157
+    T3: 365.3
+    T1: 3102.0
+    T2: 9.724
+  efficiencies:
+    SIH4: 4.0
+    SI2H6: 4.0
+  note: "HF(H3SiSiH)=74.6, HF(H2SiSiH2)=63.1, beta(He,300) = 0.30\n  RRKM fits 3/18/93 by MEC\n"
+- equation: SI3H8 (+M) <=> SIH2 + SI2H6 (+M)
+  type: falloff
+  low-P-rate-constant:
+    A: 1.73e+69
+    b: -15.07
+    Ea: 60491.0
+  high-P-rate-constant:
+    A: 6970000000000.0
+    b: 0.9691
+    Ea: 52677.0
+  Troe:
+    A: -3.47e-05
+    T3: 442.0
+    T1: 2412.0
+    T2: 128.3
+  efficiencies:
+    SIH4: 4.0
+    SI2H6: 4.0
+- equation: SI2H6 (+M) <=> H2 + H3SISIH (+M)
+  type: falloff
+  low-P-rate-constant:
+    A: 1.945e+44
+    b: -7.772
+    Ea: 59023.0
+  high-P-rate-constant:
+    A: 9086000000.0
+    b: 1.834
+    Ea: 54197.0
+  Troe:
+    A: -0.1224
+    T3: 793.3
+    T1: 2400.0
+    T2: 11.39
+  efficiencies:
+    SIH4: 4.0
+    SI2H6: 4.0
+- equation: SI2H6 (+M) <=> SIH4 + SIH2 (+M)
+  type: falloff
+  low-P-rate-constant:
+    A: 5.09e+53
+    b: -10.37
+    Ea: 56034.0
+  high-P-rate-constant:
+    A: 18100000000.0
+    b: 1.747
+    Ea: 50203.0
+  Troe:
+    A: 4.375e-05
+    T3: 438.5
+    T1: 2726.0
+    T2: 438.2
+  efficiencies:
+    SIH4: 4.0
+    SI2H6: 4.0
+  note: "SI2H6=SIH4+SIH2        7.3E14  0.0  48580.000 ! A3 fit to Troe at 200 Torr\n A3\n"
+- equation: H3SISIH + H2 => SIH2 + SIH4
+  rate-constant:
+    A: 94057000000000.0
+    b: 0.04865
+    Ea: 4092.3
+  note: " Chemical Activation reaction fits for 760 Torr\nH3SISIH+H2=SIH2+SIH4          .59286E+14   \
+    \ .16036     .49453E+04\n                     REV/     .60871E+11   1.25132     .66472E+04/\nH3SISIH+SIH4=SI2H6+SIH2\
+    \       .32990E+08   2.53080     .75639E+04\n                     REV/     .50676E+09   2.18365  \
+    \   .71385E+04/\n Chemical Activation reaction fits for 200 Torr\n"
+- equation: SIH2 + SIH4 => H3SISIH + H2
+  rate-constant:
+    A: 94253000000.0
+    b: 1.14274
+    Ea: 5790.3
+- equation: H3SISIH + SIH4 => SI2H6 + SIH2
+  rate-constant:
+    A: 173200000000000.0
+    b: 0.44441
+    Ea: 8898.7
+- equation: SI2H6 + SIH2 => H3SISIH + SIH4
+  rate-constant:
+    A: 2648000000000000.0
+    b: 0.09813
+    Ea: 8473.4
+- equation: H3SISIH (+M) <=> SI + SIH4 (+M)
+  type: falloff
+  low-P-rate-constant:
+    A: 2.3519e+42
+    b: -7.416
+    Ea: 60957.0
+  high-P-rate-constant:
+    A: 14160000000000.0
+    b: 0.5395
+    Ea: 57548.0
+  Troe:
+    A: 0.5336
+    T3: 629.2
+    T1: 2190.0
+    T2: 626.5
+  efficiencies:
+    SIH4: 4.0
+    SI2H6: 4.0
+- equation: SI + SI2H6 <=> SIH2 + H3SISIH
+  rate-constant:
+    A: 1300000000000000.0
+    b: 0.0
+    Ea: 12600.0
+SILICON-reactions:
+- equation: SIH4 + 2 SI(S) => 2 SIH(S) + SI(D) + H2
+  rate-constant:
+    A: 8.39e+26
+    b: 0.0
+    Ea: 37450.0
+- equation: 2 SIH(S) => 2 SI(S) + H2
+  rate-constant:
+    A: 1.754e+20
+    b: 0.0
+    Ea: 47000.0
+  coverage-dependencies:
+    SIH(S):
+    - 0.0
+    - -1.0
+    - 0.0
+- equation: SIH2 => SI(D) + H2
+  sticking-coefficient:
+    A: 1.0
+    b: 0.0
+    Ea: 0.0
+- equation: SI => SI(D)
+  sticking-coefficient:
+    A: 1.0
+    b: 0.0
+    Ea: 0.0
+- equation: SI2H6 + 2 SI(S) => 2 SIH(S) + 2 SI(D) + 2 H2
+  rate-constant:
+    A: 8.39e+27
+    b: 0.0
+    Ea: 37450.0
+- equation: H2SISIH2 => 2 SI(D) + 2 H2
+  sticking-coefficient:
+    A: 1.0
+    b: 0.0
+    Ea: 0.0
+- equation: H3SISIH => 2 SI(D) + 2 H2
+  sticking-coefficient:
+    A: 1.0
+    b: 0.0
+    Ea: 0.0
+- equation: SI3H8 + 2 SI(S) => 2 SIH(S) + 3 SI(D) + 3 H2
+  rate-constant:
+    A: 8.39e+27
+    b: 0.0
+    Ea: 37450.0
+  note: 'STICK
+
+    '

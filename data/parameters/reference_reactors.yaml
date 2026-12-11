@@ -591,3 +591,82 @@ parameters:
     use: spec
     note: >-
       계산 설정값.
+
+  # ---------------------------------------------------------------- Ansys Chemkin 공개 예제 (계산 예제, 실측 아님)
+  - id: chemkin_sample_reactor_length
+    quantity: reactor_length
+    value: 228.6
+    unit: cm
+    source: ansys_chemkin_lpcvd_sample
+    locator: "Chemkin CVD Manual 5.1 / 6.1 Model Input"
+    extraction: software_example
+    checked: false
+    use: scale_check
+    note: Badgwell 1993 반응기 길이(2.286 m)와 같은 숫자.
+
+  - id: chemkin_sample_wafer_count
+    quantity: wafer_count
+    value: 150
+    unit: "1"
+    source: ansys_chemkin_lpcvd_sample
+    locator: "Chemkin CVD Manual 6.1 Model Input"
+    extraction: software_example
+    checked: false
+    use: scale_check
+
+  - id: chemkin_sample_wafer_spacing
+    quantity: wafer_spacing
+    value: 0.47919
+    unit: cm
+    source: ansys_chemkin_lpcvd_sample
+    locator: "Chemkin CVD Manual 6.1 Model Input"
+    extraction: software_example
+    checked: false
+    use: scale_check
+    note: Badgwell 1993 웨이퍼 간격 4.79 mm 와 같은 숫자.
+
+  - id: chemkin_sample_pressure
+    quantity: pressure
+    value: 0.325
+    unit: Torr
+    conditions:
+      temperature_K: 873
+      sih4_flow_sccm: 500
+    source: ansys_chemkin_lpcvd_sample
+    locator: "Chemkin CVD Manual 6.1 Model Input"
+    extraction: software_example
+    checked: false
+    use: scale_check
+    note: 실레인 500 sccm, 다섯 히터 영역 모두 873.15 K. 웨이퍼 지름 15 cm, 라이너 지름 약 30 cm, 석영관 약 32 cm, 히터 약 42 cm.
+
+  - id: chemkin_sample_si_incorporation
+    quantity: silicon_utilization
+    value: 16.395
+    unit: percent
+    conditions:
+      temperature_K: 873
+      pressure_Torr: 0.325
+      sih4_flow_sccm: 500
+    source: ansys_chemkin_lpcvd_sample
+    locator: "Chemkin CVD Manual 6.2 Model Results"
+    extraction: software_example
+    checked: false
+    use: scale_check
+    note: >-
+      Chemkin 계산 결과(입력 규소 중 막으로 들어간 비율). 실측이 아니다. 같은 쪽에 출구 SiH4 몰분율 약 0.7, 웨이퍼 안
+      불균일도 가장 좋은/나쁜 웨이퍼 2.372% / 15.170%, 웨이퍼 사이 76.871% (양 끝 웨이퍼 포함)가 적혀 있다.
+      같은 입력으로 엔진을 돌렸을 때의 비교 대상(코드 대 코드)으로만 쓴다.
+
+  # ---------------------------------------------------------------- 종형 LPCVD 승온·냉각 중 웨이퍼 안 온도차 (특허)
+  - id: us5561087_center_edge_dT_during_ramp
+    quantity: wafer_center_edge_temperature_difference
+    value: 30
+    unit: degC
+    source: us5561087_patent
+    locator: "US5561087 / US5702531 본문, 그림 4 설명"
+    extraction: web_page
+    checked: false
+    use: scale_check
+    note: >-
+      냉각 중 가장자리 평균 온도를 중심보다 30 °C 낮게 유지하는 동안에만 가스를 넣는 방법을 적었다. 승온 중에는 가장자리가 더
+      뜨겁다. 램프 속도와 온도차의 관계는 그림 4 에 있다(아직 디지타이징 안 함). 실레인 대신 PH3+SiH4 도핑 폴리 예시.

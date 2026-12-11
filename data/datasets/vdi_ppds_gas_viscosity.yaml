@@ -1,0 +1,26 @@
+dataset:
+  id: vdi_ppds_gas_viscosity
+  description: >-
+    저압 기체 점도 다항식 mu = A + B T + C T^2 + D T^3 + E T^4 (Pa s, T 는 K). 종 번호: 1 SiH4, 2 H2, 3 N2, 4 He.
+  source: chemicals_py_package
+  original_source: vdi_heat_atlas_2010
+  locator: "chemicals 1.5.2 휠, chemicals/Viscosity/VDI PPDS Dynamic viscosity of gases polynomials.tsv, 249행(Silane)·235행(H2)·261행(N2)·251행(He)"
+  extraction: data_file
+  checked: true
+  use: model_input
+  columns:
+    - {name: species_code, unit: "1"}
+    - {name: A, unit: "Pa*s"}
+    - {name: B, unit: "Pa*s/K"}
+    - {name: C, unit: "Pa*s/K^2"}
+    - {name: D, unit: "Pa*s/K^3"}
+    - {name: E, unit: "Pa*s/K^4"}
+  rows:
+    - [1, 1.0189e-06, 3.5395e-08, 0, 0, 0]
+    - [2, 1.8024e-06, 2.7174e-08, -1.3395e-11, 5.85e-15, -1.04e-18]
+    - [3, -1.02e-07, 7.4785e-08, -5.9037e-11, 3.23e-14, -6.73e-18]
+    - [4, 3.9223e-06, 6.13e-08, -3.1007e-11, 1.479e-14, -2.84e-18]
+  note: >-
+    chemicals 파일에서 Silane 행의 CAS 번호가 7440-21-3 (원소 규소의 CAS) 으로 적혀 있다. SiH4 의 CAS 는 7803-62-5 다. 이름과 계수가
+    실레인의 것인지는 Chapman–Enskog 계산과 견줘 확인한다(tests/test_free_resources2.py). 적용 온도 범위는 파일에 없다.
+    SiH4 는 1차식뿐이라 고온 외삽의 불확도가 다른 기체보다 크다.

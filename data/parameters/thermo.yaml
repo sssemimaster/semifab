@@ -7,12 +7,13 @@ parameters:
     unit: J/(mol*K)
     conditions:
       temperature_K: 298.15
-    source: nist_janaf_sih4
-    locator: "JANAF 표 H-093, 298.15 K 행"
-    extraction: handbook
-    checked: false
+    source: chemicals_py_package
+    original_source: nist_janaf_sih4
+    locator: "chemicals 1.5.2 휠, chemicals/Reactions/JANAF_1998.tsv 282행(CAS 7803-62-5) Cpg 열"
+    extraction: data_file
+    checked: true
     use: scale_check
-    note: 검색 결과 발췌로 읽은 값. NASA 7계수식(McBride 1993)과의 일치 확인용.
+    note: JANAF H-093 의 298.15 K 값. NASA 7계수식(McBride 1993)과의 일치 확인용.
 
   - id: sih4_dHf_298_janaf
     quantity: enthalpy_of_formation
@@ -20,9 +21,164 @@ parameters:
     unit: kJ/mol
     conditions:
       temperature_K: 298.15
-    source: nist_janaf_sih4
-    locator: "JANAF 표 H-093, 298.15 K 행"
-    extraction: handbook
-    checked: false
+    source: chemicals_py_package
+    original_source: nist_janaf_sih4
+    locator: "chemicals 1.5.2 휠, chemicals/Reactions/JANAF_1998.tsv 282행 Hfg 열 (34309.0 J/mol)"
+    extraction: data_file
+    checked: true
     use: scale_check
-    note: 검색 결과 발췌로 읽은 값. NASA 7계수식에서 계산한 H(298.15) 와 비교한다.
+    note: NASA 7계수식에서 계산한 H(298.15) 와 비교한다.
+
+  - id: sih4_S0_298_janaf
+    quantity: standard_entropy
+    value: 204.653
+    unit: J/(mol*K)
+    conditions:
+      temperature_K: 298.15
+    source: chemicals_py_package
+    original_source: nist_janaf_sih4
+    locator: "chemicals 1.5.2 휠, chemicals/Reactions/JANAF_1998.tsv 282행 S0g 열"
+    extraction: data_file
+    checked: true
+    use: scale_check
+    note: NASA 7계수식 S(298.15) 와 비교한다.
+
+  # ---------------------------------------------------------------- 임계 물성 (실제 기체 보정 크기 확인용)
+  - id: sih4_critical_temperature_yaws
+    quantity: critical_temperature
+    value: 269.7
+    unit: K
+    source: chemicals_py_package
+    original_source: yaws_critical_properties
+    locator: "chemicals 1.5.2, Critical Properties/Yaws Collection.tsv 4207행 (silane)"
+    extraction: data_file
+    checked: true
+    use: scale_check
+    note: 공정 온도(약 900 K)가 임계 온도의 3배가 넘고 압력이 수십 Pa 라 이상기체 가정 오차는 무시할 만하다는 근거.
+
+  - id: sih4_critical_pressure_yaws
+    quantity: critical_pressure
+    value: 4.84
+    unit: MPa
+    source: chemicals_py_package
+    original_source: yaws_critical_properties
+    locator: "chemicals 1.5.2, Critical Properties/Yaws Collection.tsv 4207행 (4840000 Pa)"
+    extraction: data_file
+    checked: true
+    use: scale_check
+
+  - id: si2h6_critical_temperature_yaws
+    quantity: critical_temperature
+    value: 432
+    unit: K
+    source: chemicals_py_package
+    original_source: yaws_critical_properties
+    locator: "chemicals 1.5.2, Critical Properties/Yaws Collection.tsv 2545행 (disilane)"
+    extraction: data_file
+    checked: true
+    use: scale_check
+
+  - id: si2h6_critical_pressure_yaws
+    quantity: critical_pressure
+    value: 5.13
+    unit: MPa
+    source: chemicals_py_package
+    original_source: yaws_critical_properties
+    locator: "chemicals 1.5.2, Critical Properties/Yaws Collection.tsv 2545행 (5130000 Pa)"
+    extraction: data_file
+    checked: true
+    use: scale_check
+
+  # ---------------------------------------------------------------- Lennard-Jones 상수 (확산·점도 계산)
+
+  - id: sih4_lj_sigma_poling
+    quantity: lennard_jones_sigma
+    value: 4.084
+    unit: angstrom
+    source: chemicals_py_package
+    original_source: poling_properties_gases_liquids
+    locator: "chemicals 1.5.2, Viscosity/PolingLJ.tsv 70행"
+    extraction: data_file
+    checked: true
+    use: model_input
+    note: "Park 2000 이 쓴 값(sih4_lj_sigma_park)과 같다. 서로 다른 두 경로(논문, 핸드북 표)가 같은 숫자를 준다."
+
+  - id: sih4_lj_epsilon_poling
+    quantity: lennard_jones_epsilon_over_k
+    value: 207.6
+    unit: K
+    source: chemicals_py_package
+    original_source: poling_properties_gases_liquids
+    locator: "chemicals 1.5.2, Viscosity/PolingLJ.tsv 70행"
+    extraction: data_file
+    checked: true
+    use: model_input
+
+  - id: h2_lj_sigma_poling
+    quantity: lennard_jones_sigma
+    value: 2.827
+    unit: angstrom
+    source: chemicals_py_package
+    original_source: poling_properties_gases_liquids
+    locator: "chemicals 1.5.2, Viscosity/PolingLJ.tsv 39행"
+    extraction: data_file
+    checked: true
+    use: model_input
+    note: "Poling 표 값."
+
+  - id: h2_lj_epsilon_poling
+    quantity: lennard_jones_epsilon_over_k
+    value: 59.7
+    unit: K
+    source: chemicals_py_package
+    original_source: poling_properties_gases_liquids
+    locator: "chemicals 1.5.2, Viscosity/PolingLJ.tsv 39행"
+    extraction: data_file
+    checked: true
+    use: model_input
+
+  - id: n2_lj_sigma_poling
+    quantity: lennard_jones_sigma
+    value: 3.798
+    unit: angstrom
+    source: chemicals_py_package
+    original_source: poling_properties_gases_liquids
+    locator: "chemicals 1.5.2, Viscosity/PolingLJ.tsv 57행"
+    extraction: data_file
+    checked: true
+    use: model_input
+    note: "Poling 표 값."
+
+  - id: n2_lj_epsilon_poling
+    quantity: lennard_jones_epsilon_over_k
+    value: 71.4
+    unit: K
+    source: chemicals_py_package
+    original_source: poling_properties_gases_liquids
+    locator: "chemicals 1.5.2, Viscosity/PolingLJ.tsv 57행"
+    extraction: data_file
+    checked: true
+    use: model_input
+
+  - id: he_lj_sigma_poling
+    quantity: lennard_jones_sigma
+    value: 2.551
+    unit: angstrom
+    source: chemicals_py_package
+    original_source: poling_properties_gases_liquids
+    locator: "chemicals 1.5.2, Viscosity/PolingLJ.tsv 46행"
+    extraction: data_file
+    checked: true
+    use: model_input
+    note: "Poling 표 값."
+
+  - id: he_lj_epsilon_poling
+    quantity: lennard_jones_epsilon_over_k
+    value: 10.22
+    unit: K
+    source: chemicals_py_package
+    original_source: poling_properties_gases_liquids
+    locator: "chemicals 1.5.2, Viscosity/PolingLJ.tsv 46행"
+    extraction: data_file
+    checked: true
+    use: model_input

@@ -29,7 +29,10 @@ def test_datasets_load_and_are_checked():
     ds = _datasets()
     assert {"lin1990_table5_1", "gieske1977_fig7", "shimizu_ecs203_fig1"} <= ds.keys()
     for d in ds.values():
-        assert d.checked and d.locator
+        assert d.locator
+        # 원문 전체를 보지 못한 표(검색 발췌, 미리보기, OCR)는 checked: false 로 두고 그 이유를 note 에 적는다.
+        if not d.checked:
+            assert d.note.strip(), f"{d.id}: checked: false 인 이유가 note 에 없습니다"
 
 
 def test_validation_sources_never_feed_model_input():

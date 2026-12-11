@@ -4,13 +4,40 @@
 
 어느 출처에서 어떤 값을 가져왔고, 원문 어디에 있으며, 어디에 쓰는지 정리한 표입니다.
 
-- 출처 66개 중 값을 가져온 출처 25개
-- 파라미터 156개, 실측 표 8개 (원문 대조 완료 131개)
-- 2차 인용 47개 (다른 문헌이 인용한 값을 가져온 것. 원 출처를 따로 적음)
+- 출처 90개 중 값을 가져온 출처 36개
+- 파라미터 184개, 실측 표 20개 (원문 대조 완료 152개)
+- 2차 인용 68개 (다른 문헌이 인용한 값을 가져온 것. 원 출처를 따로 적음)
 
 쓰임새: `model_input` 엔진 입력, `validation` 검증, `scale_check` 규모 확인, `spec` 장치 사양, `literature_fit` 문헌 맞춤값(비교용), `reference` 참고(수치 없음)
 
 ## 값을 가져온 출처
+
+### `agarwal_1971_si_emissivity`
+
+Agarwal, Tata, Jain, Borle (1971). Total emissivity of silicon at high temperatures. J. Phys. D (1971). — 서지 미확인
+
+- 접근: 유료
+- 받는 방법: 초록 무료. 원문은 IOP 구독 확인
+
+| id | 종류 | 값 | 단위 | 쓰임새 | 원문 위치 | 원문 대조 |
+|---|---|---|---|---|---|---|
+| `si_total_emissivity_range_agarwal` | total_emissivity | 0.42–0.78 | 1 | 규모 확인 | 초록 | 아니오 |
+
+### `ansys_chemkin_lpcvd_sample`
+
+저자 미상 (2026). Chemkin CVD Manual, ch. 5 LPCVD Thermal Analyzer sample and ch. 6 LPCVD Furnace Model sample (lpcvd_furnace__poly_si_deposition). Ansys public help (ansyshelp.ansys.com, v261).
+
+- 접근: 무료
+- 받는 방법: 무료: Ansys 공개 도움말. 5.1, 5.2, 6.1, 6.2 절
+- 주소: https://ansyshelp.ansys.com/public/views/secured/corp/v261/en/chemkin_cvd/pgfId-1037966.html
+
+| id | 종류 | 값 | 단위 | 쓰임새 | 원문 위치 | 원문 대조 |
+|---|---|---|---|---|---|---|
+| `chemkin_sample_pressure` | pressure | 0.325 | Torr | 규모 확인 | Chemkin CVD Manual 6.1 Model Input | 아니오 |
+| `chemkin_sample_reactor_length` | reactor_length | 228.6 | cm | 규모 확인 | Chemkin CVD Manual 5.1 / 6.1 Model Input | 아니오 |
+| `chemkin_sample_si_incorporation` | silicon_utilization | 16.395 | percent | 규모 확인 | Chemkin CVD Manual 6.2 Model Results | 아니오 |
+| `chemkin_sample_wafer_count` | wafer_count | 150 | 1 | 규모 확인 | Chemkin CVD Manual 6.1 Model Input | 아니오 |
+| `chemkin_sample_wafer_spacing` | wafer_spacing | 0.47919 | cm | 규모 확인 | Chemkin CVD Manual 6.1 Model Input | 아니오 |
 
 ### `badgwell_ieee_tsm_1993`
 
@@ -99,6 +126,47 @@ Lin (1990). Modeling and Characterization of Semiconductor Manufacturing Equipme
 | `brooks_gf100_accuracy` | flow_accuracy | 0.15 | percent_of_setpoint | 장치 사양 | — | 아니오 |
 | `brooks_gf100_response_time` | settling_time | 0.3–1 | s | 장치 사양 | — | 아니오 |
 
+### `carwile_hoge_1966`
+
+Carwile, Hoge (1966). Thermal Conductivity of Vitreous Silica: Selected Values. U.S. Army Natick Laboratories (DTIC AD0636276). `DTIC AD0636276`
+
+- 접근: 무료
+- 받는 방법: 무료: DTIC PDF
+- 주소: https://apps.dtic.mil/sti/pdfs/AD0636276.pdf
+
+| id | 종류 | 값 | 단위 | 쓰임새 | 원문 위치 | 원문 대조 |
+|---|---|---|---|---|---|---|
+| `fused_silica_k_carwile_hoge` | 실측 표 (8행) | temperature, k | 열별 | 엔진 입력 | U.S. Army Natick Labs, Thermal Conductivity of Vitreous Silica: Selected Values (1966), 표 1 | 아니오 |
+
+### `chemicals_py_package`
+
+Bell (2024). chemicals (Python package) 1.5.2 data files. PyPI / GitHub CalebBell/chemicals (MIT License).
+
+- 접근: 무료
+- 받는 방법: 무료: pip download chemicals (MIT). 데이터는 휠 안의 .tsv 파일
+- 주소: https://github.com/CalebBell/chemicals
+- 이 출처가 가리키는 출처: `vdi_heat_atlas_2010`, `poling_properties_gases_liquids`, `nist_janaf_sih4`, `yaws_critical_properties`
+
+| id | 종류 | 값 | 단위 | 쓰임새 | 원문 위치 | 원문 대조 |
+|---|---|---|---|---|---|---|
+| `h2_lj_epsilon_poling` | lennard_jones_epsilon_over_k | 59.7 | K | 엔진 입력 | chemicals 1.5.2, Viscosity/PolingLJ.tsv 39행 (원 출처 `poling_properties_gases_liquids`) | 예 |
+| `h2_lj_sigma_poling` | lennard_jones_sigma | 2.827 | angstrom | 엔진 입력 | chemicals 1.5.2, Viscosity/PolingLJ.tsv 39행 (원 출처 `poling_properties_gases_liquids`) | 예 |
+| `he_lj_epsilon_poling` | lennard_jones_epsilon_over_k | 10.22 | K | 엔진 입력 | chemicals 1.5.2, Viscosity/PolingLJ.tsv 46행 (원 출처 `poling_properties_gases_liquids`) | 예 |
+| `he_lj_sigma_poling` | lennard_jones_sigma | 2.551 | angstrom | 엔진 입력 | chemicals 1.5.2, Viscosity/PolingLJ.tsv 46행 (원 출처 `poling_properties_gases_liquids`) | 예 |
+| `n2_lj_epsilon_poling` | lennard_jones_epsilon_over_k | 71.4 | K | 엔진 입력 | chemicals 1.5.2, Viscosity/PolingLJ.tsv 57행 (원 출처 `poling_properties_gases_liquids`) | 예 |
+| `n2_lj_sigma_poling` | lennard_jones_sigma | 3.798 | angstrom | 엔진 입력 | chemicals 1.5.2, Viscosity/PolingLJ.tsv 57행 (원 출처 `poling_properties_gases_liquids`) | 예 |
+| `si2h6_critical_pressure_yaws` | critical_pressure | 5.13 | MPa | 규모 확인 | chemicals 1.5.2, Critical Properties/Yaws Collection.tsv 2545행 (5130000 Pa) (원 출처 `yaws_critical_properties`) | 예 |
+| `si2h6_critical_temperature_yaws` | critical_temperature | 432 | K | 규모 확인 | chemicals 1.5.2, Critical Properties/Yaws Collection.tsv 2545행 (disilane) (원 출처 `yaws_critical_properties`) | 예 |
+| `sih4_S0_298_janaf` | standard_entropy | 204.653 | J/(mol*K) | 규모 확인 | chemicals 1.5.2 휠, chemicals/Reactions/JANAF_1998.tsv 282행 S0g 열 (원 출처 `nist_janaf_sih4`) | 예 |
+| `sih4_cp_298_janaf` | heat_capacity_molar | 42.827 | J/(mol*K) | 규모 확인 | chemicals 1.5.2 휠, chemicals/Reactions/JANAF_1998.tsv 282행(CAS 7803-62-5) Cpg 열 (원 출처 `nist_janaf_sih4`) | 예 |
+| `sih4_critical_pressure_yaws` | critical_pressure | 4.84 | MPa | 규모 확인 | chemicals 1.5.2, Critical Properties/Yaws Collection.tsv 4207행 (4840000 Pa) (원 출처 `yaws_critical_properties`) | 예 |
+| `sih4_critical_temperature_yaws` | critical_temperature | 269.7 | K | 규모 확인 | chemicals 1.5.2, Critical Properties/Yaws Collection.tsv 4207행 (silane) (원 출처 `yaws_critical_properties`) | 예 |
+| `sih4_dHf_298_janaf` | enthalpy_of_formation | 34.309 | kJ/mol | 규모 확인 | chemicals 1.5.2 휠, chemicals/Reactions/JANAF_1998.tsv 282행 Hfg 열 (34309.0 J/mol) (원 출처 `nist_janaf_sih4`) | 예 |
+| `sih4_lj_epsilon_poling` | lennard_jones_epsilon_over_k | 207.6 | K | 엔진 입력 | chemicals 1.5.2, Viscosity/PolingLJ.tsv 70행 (원 출처 `poling_properties_gases_liquids`) | 예 |
+| `sih4_lj_sigma_poling` | lennard_jones_sigma | 4.084 | angstrom | 엔진 입력 | chemicals 1.5.2, Viscosity/PolingLJ.tsv 70행 (원 출처 `poling_properties_gases_liquids`) | 예 |
+| `vdi_ppds_gas_thermal_conductivity` | 실측 표 (4행) | species_code, A, B, C, D, E | 열별 | 엔진 입력 | chemicals 1.5.2 휠, chemicals/Thermal Conductivity/VDI PPDS Thermal conductivity of gases.tsv, 249행(Silane)·235행(H2)·261행(N2)·251행(He) (원 출처 `vdi_heat_atlas_2010`) | 예 |
+| `vdi_ppds_gas_viscosity` | 실측 표 (4행) | species_code, A, B, C, D, E | 열별 | 엔진 입력 | chemicals 1.5.2 휠, chemicals/Viscosity/VDI PPDS Dynamic viscosity of gases polynomials.tsv, 249행(Silane)·235행(H2)·261행(N2)·251행(He) (원 출처 `vdi_heat_atlas_2010`) | 예 |
+
 ### `chemkin_surface_example`
 
 저자 미상 (연도 미상). (제목 확인 필요). Ansys Chemkin. — 서지 미확인
@@ -123,6 +191,17 @@ Lin (1990). Modeling and Characterization of Semiconductor Manufacturing Equipme
 | `edwards_ih160_speed` | pumping_speed | 165 | m^3/h | 장치 사양 | — | 아니오 |
 | `edwards_ih160_ultimate_pressure` | ultimate_pressure | 0.0075 | Torr | 장치 사양 | — | 아니오 |
 | `edwards_ih_series_speed_range` | pumping_speed | 80–1800 | m^3/h | 장치 사양 | — | 아니오 |
+
+### `emis_properties_crystalline_si`
+
+Hull (1999). Properties of Crystalline Silicon (EMIS Datareviews Series No. 20), ch. 4.1 Specific heats (Kagaya, Soma; updated Brozel). INSPEC/IET. — 서지 미확인
+
+- 접근: 유료
+- 받는 방법: 책은 유료. 4.1 표 1 은 GlobalSpec 미리보기 페이지에 보임
+
+| id | 종류 | 값 | 단위 | 쓰임새 | 원문 위치 | 원문 대조 |
+|---|---|---|---|---|---|---|
+| `si_cp_emis` | 실측 표 (10행) | temperature, cp | 열별 | 규모 확인 | Properties of Crystalline Silicon, 4장 4.1 표 1 (GlobalSpec 미리보기) | 아니오 |
 
 ### `gatech_poly_recipe`
 
@@ -197,6 +276,30 @@ Girshick, Swihart, Suh, Mahajan, Nijhawan (2000). Numerical Modeling of Gas-Phas
 |---|---|---|---|---|---|---|
 | `fused_quartz_thermal_conductivity_20c` | thermal_conductivity | 1.46 | W/(m*K) | 엔진 입력 | Goodfellow fused quartz tube, Thermal Properties | 아니오 |
 
+### `greenlief_liehr_apl_1994`
+
+Greenlief, Liehr (1994). Hydrogen desorption kinetics from epitaxially grown Si(100). Appl. Phys. Lett. 64, 601-603. `doi:10.1063/1.111062`
+
+- 접근: 유료
+- 받는 방법: 초록 무료
+
+| id | 종류 | 값 | 단위 | 쓰임새 | 원문 위치 | 원문 대조 |
+|---|---|---|---|---|---|---|
+| `h2_desorption_A_greenlief` | arrhenius_prefactor | 8e+13 | 1/s | 엔진 입력 | APL 64(5) 601 초록 | 아니오 |
+| `h2_desorption_Ea_greenlief` | activation_energy | 49 | kcal/mol | 엔진 입력 | APL 64(5) 601 초록 | 아니오 |
+
+### `hofer_li_heinz_1992`
+
+Höfer, Li, Heinz (1992). Desorption of hydrogen from Si(100)2x1 at low coverages; the influence of pi-bonded dimers on the kinetics. Phys. Rev. B 45, 9485. — 서지 미확인
+
+- 접근: 유료
+- 받는 방법: 초록은 IBM Research 출판 목록 페이지에서 무료
+
+| id | 종류 | 값 | 단위 | 쓰임새 | 원문 위치 | 원문 대조 |
+|---|---|---|---|---|---|---|
+| `h2_desorption_A_hofer` | arrhenius_prefactor | 2e+15 | 1/s | 엔진 입력 | 초록 (IBM Research 출판 목록) | 아니오 |
+| `h2_desorption_Ea_hofer` | activation_energy | 2.48 | eV | 엔진 입력 | 초록 (IBM Research 출판 목록), 2차 고조파 발생으로 잰 등온 탈착 | 아니오 |
+
 ### `kanthal_apm_datasheet`
 
 저자 미상 (연도 미상). Kanthal APM resistance heating wire datasheet. Kanthal (Sandvik).
@@ -207,6 +310,10 @@ Girshick, Swihart, Suh, Mahajan, Nijhawan (2000). Numerical Modeling of Gas-Phas
 
 | id | 종류 | 값 | 단위 | 쓰임새 | 원문 위치 | 원문 대조 |
 |---|---|---|---|---|---|---|
+| `kanthal_apm_cp` | 실측 표 (8행) | temperature, cp | 열별 | 장치 사양 | Kanthal APM strip 데이터시트, Physical properties | 아니오 |
+| `kanthal_apm_ct` | 실측 표 (12행) | temperature, resistivity_factor_Ct | 열별 | 장치 사양 | Kanthal APM strip 데이터시트, Physical properties | 아니오 |
+| `kanthal_apm_emissivity_oxidized` | total_emissivity | 0.7 | 1 | 엔진 입력 | Kanthal APM strip 데이터시트, Physical properties (fully oxidized material) | 아니오 |
+| `kanthal_apm_k` | 실측 표 (6행) | temperature, k | 열별 | 장치 사양 | Kanthal APM strip 데이터시트, Physical properties | 아니오 |
 | `kanthal_apm_max_operating_temperature` | max_operating_temperature | 1425 | degC | 장치 사양 | Kanthal APM wire 데이터시트, Physical properties | 아니오 |
 | `kanthal_apm_resistivity_20c` | electrical_resistivity | 1.45 | ohm*mm^2/m | 장치 사양 | Kanthal APM strip 데이터시트, Physical properties | 아니오 |
 
@@ -259,18 +366,17 @@ McBride, Gordon, Reno (1993). Coefficients for Calculating Thermodynamic and Tra
 |---|---|---|---|---|---|---|
 | `mit_mtl_tubeb4_deposition_rate` | deposition_rate | 100 | angstrom/min | 규모 확인 | MV.B4-Poly 장비 페이지, Characteristics/FOM 칸 | 아니오 |
 
-### `nist_janaf_sih4`
+### `nist_janaf_si`
 
-Chase (1998). NIST-JANAF Thermochemical Tables, Silane (SiH4) ideal gas, table H-093. NIST. `JANAF H-093`
+Chase (1998). NIST-JANAF Thermochemical Tables, Silicon (reference state), table Si-001. NIST. `JANAF Si-001`
 
 - 접근: 무료
-- 받는 방법: 무료: janaf.nist.gov 에서 'H-093' (탭 구분 텍스트 다운로드 가능)
-- 주소: https://janaf.nist.gov/tables/H-093.txt
+- 받는 방법: 무료: janaf.nist.gov 에서 'Si-001'
+- 주소: https://janaf.nist.gov/tables/Si-001.txt
 
 | id | 종류 | 값 | 단위 | 쓰임새 | 원문 위치 | 원문 대조 |
 |---|---|---|---|---|---|---|
-| `sih4_cp_298_janaf` | heat_capacity_molar | 42.827 | J/(mol*K) | 규모 확인 | JANAF 표 H-093, 298.15 K 행 | 아니오 |
-| `sih4_dHf_298_janaf` | enthalpy_of_formation | 34.309 | kJ/mol | 규모 확인 | JANAF 표 H-093, 298.15 K 행 | 아니오 |
+| `si_cp_janaf` | 실측 표 (15행) | temperature, cp | 열별 | 엔진 입력 | JANAF 표 Si-001 (Si1(ref)), T, Cp 열 | 아니오 |
 
 ### `park_choi_cho_ksme_2000`
 
@@ -310,6 +416,22 @@ Ravindra, Abedrabbo, Chen, Tong, Nanda, Speranza (1998). Temperature-Dependent E
 | id | 종류 | 값 | 단위 | 쓰임새 | 원문 위치 | 원문 대조 |
 |---|---|---|---|---|---|---|
 | `si_spectral_emissivity_3p5um_sato` | spectral_emissivity | 0.7 | 1 | 규모 확인 | IEEE TSM 11(1) p.30 서론 끝 (PDF p1) (원 출처 `sato_jjap_1967`) | 예 |
+
+### `refractiveindex_info_database`
+
+Polyanskiy (2024). refractiveindex.info database (YAML data files). GitHub polyanskiy/refractiveindex.info-database (CC0 1.0). `Polyanskiy, Sci. Data 11, 94 (2024)`
+
+- 접근: 무료
+- 받는 방법: 무료: GitHub 저장소 (CC0, 저작권 포기). database/data/main/Si, SiO2 폴더
+- 주소: https://github.com/polyanskiy/refractiveindex.info-database
+- 이 출처가 가리키는 출처: `sik_jap_1998`, `li_jpcrd_1980`, `kitamura_ao_2007`, `malitson_josa_1965`
+
+| id | 종류 | 값 | 단위 | 쓰임새 | 원문 위치 | 원문 대조 |
+|---|---|---|---|---|---|---|
+| `fused_silica_sellmeier_malitson` | 실측 표 (3행) | B, C | 열별 | 엔진 입력 | refractiveindex.info-database database/data/main/SiO2/nk/Malitson.yml, DATA formula 1 coefficients (CC0) (원 출처 `malitson_josa_1965`) | 예 |
+| `si_n_ir_li` | 실측 표 (210행) | temperature, wavelength, n | 열별 | 엔진 입력 | refractiveindex.info-database database/data/main/Si/nk/Li-{293K,400K,500K,600K,700K,750K}.yml (CC0) (원 출처 `li_jpcrd_1980`) | 예 |
+| `si_nk_sik1998` | 실측 표 (235행) | temperature, wavelength, n, k | 열별 | 엔진 입력 | refractiveindex.info-database database/data/main/Si/nk/Sik-{25C,250C,500C,700C,850C}.yml (CC0) (원 출처 `sik_jap_1998`) | 예 |
+| `sio2_nk_popova` | 실측 표 (200행) | wavelength, n, k | 열별 | 엔진 입력 | refractiveindex.info-database database/data/main/SiO2/nk/Popova.yml (CC0) (원 출처 `kitamura_ao_2007`) | 예 |
 
 ### `sandia_sand89_2090`
 
@@ -407,6 +529,17 @@ Shimizu, Ogino, Sugiyama, Shimogaki (연도 미상). Predictive Model Extraction
 | `sih2_sticking_shimizu_fit` | sticking_probability | 0.05 | 1 | 문헌 맞춤값(비교용) | ECS 203 abstract 2042, 본문 3·5단락 | 예 |
 | `sih4_sticking_shimizu_fit` | sticking_probability | 1e-06 | 1 | 문헌 맞춤값(비교용) | ECS 203 abstract 2042, 본문 3단락 | 예 |
 
+### `sinniah_1989_h2_desorption`
+
+Sinniah, Sherman, Lewis, Weinberg, Yates, Janda (1989). Hydrogen desorption from the monohydride phase on Si(100). Phys. Rev. Lett. 62, 567 (1989); J. Chem. Phys. 92, 5700 (1990).
+
+- 접근: 무료
+- 받는 방법: 무료: 같은 내용의 ONR 기술 보고서 27호 PDF (typeset.io 등). 초록은 scilit
+
+| id | 종류 | 값 | 단위 | 쓰임새 | 원문 위치 | 원문 대조 |
+|---|---|---|---|---|---|---|
+| `h2_desorption_Ea_sinniah` | activation_energy | 45 | kcal/mol | 엔진 입력 | 초록 (scilit), 레이저 유도 열탈착, 덮임 0.006–1.0 단층 | 아니오 |
+
 ### `us4897360_patent`
 
 저자 미상 (연도 미상). Polysilicon thin film process (US 4,897,360). USPTO. `US4897360`
@@ -418,6 +551,17 @@ Shimizu, Ogino, Sugiyama, Shimogaki (연도 미상). Predictive Model Extraction
 |---|---|---|---|---|---|---|
 | `us4897360_leak_check_limit` | leak_rate_upper_bound | 10 | mTorr/min | 장치 사양 | US4897360 명세서 본문 (운전 절차) | 아니오 |
 | `us4897360_silane_mfc_correction_factor` | mfc_gas_correction_factor | 0.6 | 1 | 장치 사양 | US4897360 명세서 본문 | 아니오 |
+
+### `us5561087_patent`
+
+저자 미상 (연도 미상). Method of forming a uniform thin film by cooling wafers during CVD (US 5,561,087). USPTO. `US5561087`
+
+- 접근: 무료
+- 받는 방법: 무료: Google Patents 에서 US5561087 (같은 계열 US5702531)
+
+| id | 종류 | 값 | 단위 | 쓰임새 | 원문 위치 | 원문 대조 |
+|---|---|---|---|---|---|---|
+| `us5561087_center_edge_dT_during_ramp` | wafer_center_edge_temperature_difference | 30 | degC | 규모 확인 | US5561087 / US5702531 본문, 그림 4 설명 | 아니오 |
 
 ### `us6498082_patent`
 
@@ -460,6 +604,18 @@ Weerts, de Croon, Marin (1996). Low Pressure Chemical Vapour Deposition of Polyc
 | `weerts1996_tempress_wafer_section_length` | wafer_section_length | 0.29 | m | 장치 사양 | Chem. Eng. Sci. 51(10) 표 1, p.2110 (PDF p6) | 예 |
 | `weerts1996_tempress_wafer_spacing` | wafer_spacing | 0.01 | m | 장치 사양 | Chem. Eng. Sci. 51(10) 표 1, p.2110 (PDF p6) | 예 |
 
+### `wray_connolly_jap_1959`
+
+Wray, Connolly (1959). Thermal Conductivity of Clear Fused Silica at High Temperatures. J. Appl. Phys. 30, 1702-1705. `doi:10.1063/1.1735040`
+
+- 접근: 유료
+- 받는 방법: IEEE 아님. AIP 구독 확인 필요. 초록은 무료
+
+| id | 종류 | 값 | 단위 | 쓰임새 | 원문 위치 | 원문 대조 |
+|---|---|---|---|---|---|---|
+| `fused_silica_k_high_t_wray` | thermal_conductivity | 0.0045–0.0055 | cal/(cm*s*K) | 규모 확인 | 초록 | 아니오 |
+| `fused_silica_k_rt_wray` | thermal_conductivity | 0.0026–0.0029 | cal/(cm*s*K) | 규모 확인 | 초록 | 아니오 |
+
 ## 아직 값을 가져오지 않은 출처
 
 | 출처 | 서지 | 접근 | 받는 방법 | 쓸 예정 |
@@ -482,6 +638,7 @@ Weerts, de Croon, Marin (1996). Low Pressure Chemical Vapour Deposition of Polyc
 | `coronell_jensen_1992` | Coronell, Jensen (1992). Analysis of Transition Regime Flows in Low Pressure Chemical Vapor Deposition Reactors Using the Direct Simulation Monte Carlo Method. Journal of the Electrochemical Society 139(8), 2264-2273. `doi:10.1149/1.2221213` | 유료 | IOPscience(ECS) 유료. 건국대 도서관 → 전자저널에서 'Journal of the Electrochemical Society' 제공 연도에 출판 연도가 들어가는지 확인. 없으면 RISS 해외학술논문 → 원문복사 신청 또는 도서관 상호대차 | 문헌 맞춤값(비교용) |
 | `coronell_jensen_1994` | Coronell, Jensen (1994). Monte Carlo Study of Radiation Heat Transfer in the Multiwafer LPCVD Reactor. Journal of the Electrochemical Society 141(2). — 서지 미확인 | 유료 | IOPscience(ECS) 유료. 건국대 도서관 → 전자저널에서 'Journal of the Electrochemical Society' 제공 연도에 출판 연도가 들어가는지 확인. 없으면 RISS 해외학술논문 → 원문복사 신청 또는 도서관 상호대차 | 문헌 맞춤값(비교용) |
 | `coronell_mit_1993` | Coronell (1993). Simulation and Analysis of Rarefied Gas Flows in Chemical Vapor Deposition Processes. MIT, Department of Chemical Engineering (PhD). `hdl:1721.1/12493` | 무료 | 무료: MIT DSpace (스캔본 PDF). 링크가 안 열리면 RISS 해외학위논문에서 'Coronell' 검색 | 문헌 맞춤값(비교용) |
+| `desai_jpcrd_1986` | Desai (1986). Thermodynamic Properties of Iron and Silicon. J. Phys. Chem. Ref. Data 15, 967-983. `doi:10.1063/1.555761` | 무료 | 무료: NIST JPCRD 재인쇄 PDF | 엔진 입력 |
 | `duverneuil_couderc_1992` | Duverneuil, Couderc (1992). Two-Dimensional Modeling of Low Pressure Chemical Vapor Deposition Hot Wall Tubular Reactors. Journal of the Electrochemical Society 139(1). — 서지 미확인 | 유료 | IOPscience(ECS) 유료. 건국대 도서관 → 전자저널에서 'Journal of the Electrochemical Society' 제공 연도에 출판 연도가 들어가는지 확인. 없으면 RISS 해외학술논문 → 원문복사 신청 또는 도서관 상호대차 | 문헌 맞춤값(비교용) |
 | `heo_snu_ms_lpcvd` | Heo (연도 미상). Multiwafer LPCVD에 대한 박막 증착 모델링. 서울대학교 대학원 기계공학과 (석사, 지도교수 최만수). `hdl:10371/51755` — 서지 미확인 | 확인 필요 | RISS 학위논문에서 제목 검색 → '원문보기' | 문헌 맞춤값(비교용) |
 | `ho_1994_jpc` | Ho, Coltrin, Breiland (1994). (제목 확인 필요). Journal of Physical Chemistry 98, 10138. | 유료 | ACS Publications. 건국대 ACS 구독(화학 분야라 구독 가능성 높음)과 1994년 백파일 포함 여부 확인 | 엔진 입력 |
@@ -489,31 +646,52 @@ Weerts, de Croon, Marin (1996). Low Pressure Chemical Vapour Deposition of Polyc
 | `howell_view_factor_catalog` | Howell (연도 미상). A Catalog of Radiation Heat Transfer Configuration Factors (web edition). University of Texas at Austin. | 무료 | 무료: thermalradiation.net | 엔진 입력 |
 | `jensen_graves_1983` | Jensen, Graves (1983). Modeling and Analysis of Low Pressure CVD Reactors. Journal of the Electrochemical Society 130(9), 1950-1957. | 유료 | IOPscience(ECS) 유료. 건국대 도서관 → 전자저널에서 'Journal of the Electrochemical Society' 제공 연도에 출판 연도가 들어가는지 확인. 없으면 RISS 해외학술논문 → 원문복사 신청 또는 도서관 상호대차 | 엔진 입력 |
 | `kaist_poly_growth_mechanism` | 저자 미상 (연도 미상). Growth Mechanism of Polycrystalline Silicon Using Silane Gases by LPCVD (사일렌 가스를 사용하여 저압화학증착법으로 증착한 다결정 실리콘의 성장에 관한 연구). KAIST. `hdl:10203/47223` — 서지 미확인 | 확인 필요 | RISS 학위논문에서 제목 검색. KAIST DSpace 에는 파일이 없음 | 검증 |
+| `kitamura_ao_2007` | Kitamura, Pilon, Jonasz (2007). Optical constants of silica glass from extreme ultraviolet to far infrared at near room temperature. Appl. Opt. 46, 8118-8133. `doi:10.1364/AO.46.008118` | 확인 필요 | 값은 refractiveindex.info 데이터베이스에서 무료 | — |
 | `kleijn_thesis_1991` | Kleijn (1991). Transport Phenomena in Chemical Vapor Deposition Reactors. Delft University of Technology (PhD). | 확인 필요 | TU Delft repository 에서 제목 검색 (오래된 학위논문은 스캔본이 공개된 경우가 많음) | 참고(수치 없음) |
+| `li_jpcrd_1980` | Li (1980). Refractive index of silicon and germanium and its wavelength and temperature derivatives. J. Phys. Chem. Ref. Data 9, 561-658. `doi:10.1063/1.555624` — 서지 미확인 | 확인 필요 | 값은 refractiveindex.info 데이터베이스에서 무료. 원문은 NIST srd.nist.gov/jpcrdreprint 에 있을 수 있음 | — |
+| `malitson_josa_1965` | Malitson (1965). Interspecimen comparison of the refractive index of fused silica. J. Opt. Soc. Am. 55, 1205-1208. `doi:10.1364/JOSA.55.001205` | 유료 | 계수는 refractiveindex.info 데이터베이스에서 무료 | — |
+| `molflow_cern` | Kersevan, Ady (2019). MolFlow+ test-particle Monte Carlo vacuum simulator. CERN (GPL v3). `doi:10.18429/JACoW-IPAC2019-TUPMP037` | 무료 | 무료: CERN 배포 (GPL) | 참고(수치 없음) |
+| `nist_janaf_sih4` | Chase (1998). NIST-JANAF Thermochemical Tables, Silane (SiH4) ideal gas, table H-093. NIST. `JANAF H-093` | 무료 | 무료: janaf.nist.gov 에서 'H-093' (탭 구분 텍스트 다운로드 가능) | — |
 | `park_snu_phd_1997` | Park (1997). 실리콘계 박막제조 공정에서 열 및 물질전달과 입자역학에 관한 연구. 서울대학교 대학원 (박사, 지도교수 최만수). `hdl:10371/51868` | 확인 필요 | RISS 학위논문에서 제목 검색 → '원문보기'. S-Space 에는 파일이 없을 수 있음 | 문헌 맞춤값(비교용) |
+| `poling_properties_gases_liquids` | Poling, Prausnitz, O'Connell (2001). The Properties of Gases and Liquids, 5th ed. (Lennard-Jones parameters table). McGraw-Hill. — 서지 미확인 | 유료 | 책은 유료. 표 값은 chemicals 패키지 Viscosity/PolingLJ.tsv 에 무료 | — |
 | `praturi_lutwack_hsu_jpl_1977` | Praturi, Lutwack, Hsu (1977). Chemical Vapor Deposition of Silicon from Silane Pyrolysis. Jet Propulsion Laboratory, JPL Publication 77-38. `NTRS 19770025321` | 무료 | 무료: NASA NTRS 직접 PDF | 참고(수치 없음) |
 | `ravindra_2001_emissivity` | Ravindra, Sopori, Gokce, Cheng, Shenoy, Jin, Abedrabbo, Chen, Zhang (2001). Emissivity Measurements and Modeling of Silicon-Related Materials: An Overview. International Journal of Thermophysics 22(5), 1593-1611. `doi:10.1023/A:1012869710173` | 유료 | Springer (Int. J. Thermophysics). 건국대 SpringerLink 구독 확인 | 엔진 입력 |
+| `rinaldi_jp4_1999` | Rinaldi, Carrà, Rampoldi, Martignoni, Masi (1999). LPCVD vertical furnace optimization for undoped polysilicon film deposition. J. Phys. IV France 09, Pr8-189-Pr8-196 (EuroCVD 12). `doi:10.1051/jp4:1999823` | 확인 필요 | 초록 무료. PDF 링크가 있으나 유료 표시도 있음 — 사용자에게 검색어로 요청 | 검증 |
 | `roenigk_jensen_1985` | Roenigk, Jensen (1985). Analysis of Multicomponent LPCVD Processes. Journal of the Electrochemical Society 132(2), 448-454. `doi:10.1149/1.2113863` — 서지 미확인 | 유료 | IOPscience(ECS) 유료. 건국대 도서관 → 전자저널에서 'Journal of the Electrochemical Society' 제공 연도에 출판 연도가 들어가는지 확인. 없으면 RISS 해외학술논문 → 원문복사 신청 또는 도서관 상호대차 | 엔진 입력 |
 | `sachs_prueger_guerrieri_1992` | Sachs, Prueger, Guerrieri (1992). An Equipment Model for Polysilicon LPCVD. IEEE Transactions on Semiconductor Manufacturing 5(1), 3-13. | 유료 | IEEE Xplore (건국대 IEL 구독으로 Badgwell 1993 과 같은 경로). 제목으로 검색 | 검증 |
 | `sandia_sand94_0033` | Creighton, Coltrin (1994). Heterogeneous Reaction Mechanisms and Kinetics Relevant to the CVD of Semiconductor Materials. Sandia National Laboratories. `SAND94-0033; OSTI 10146724` | 무료 | 무료: OSTI (받아서 원문 대조 완료) | 참고(수치 없음) |
 | `sato_jjap_1967` | Sato (1967). Spectral Emissivity of Silicon. Japanese Journal of Applied Physics 6(3), 339-347. | 유료 | IOPscience(JJAP). 건국대 IOP 구독 범위에 1967년이 들어가는지 확인 | 엔진 입력 |
 | `shimizu_mrs_2002` | Shimizu, Ogino, Sugiyama, Koshi, Shimogaki (2002). Phenomenological and Elementary Reaction Analysis of Poly-crystalline Silicon CVD Process. MRS Proceedings. | 유료 | Cambridge Core MRS Online Proceedings 유료 → 원문복사가 현실적 | 검증 |
+| `sik_jap_1998` | Šik, Hora, Humlíček (1998). Optical functions of silicon at high temperatures. J. Appl. Phys. 84, 6291-6298. `doi:10.1063/1.368951` | 유료 | 값은 refractiveindex.info 데이터베이스에서 무료 | — |
 | `snu_1996_sih4_decomposition` | 저자 미상 (1996). Si 및 BST 박막 제조를 위한 화학 증착 공정에서 반응물의 분해 특성에 관한 연구. 서울대학교 대학원 (박사, 지도교수 문상흡). `hdl:10371/59490` — 서지 미확인 | 확인 필요 | RISS 학위논문에서 제목 검색 → '원문보기' | 엔진 입력 |
 | `svehla_nasa_tr_r132` | Svehla (1962). Estimated Viscosities and Thermal Conductivities of Gases at High Temperatures. NASA Technical Report R-132. | 무료 | 무료: NASA NTRS 19630012982 페이지의 PDF (미국 정부 저작물, 공개). 스캔본이라 표 I(a) 를 이미지로 확인해야 함 | 엔진 입력 |
 | `timans_jap_1993` | Timans (1993). Emissivity of Silicon at Elevated Temperatures. Journal of Applied Physics 74(10), 6353-6364. `doi:10.1063/1.355159` | 유료 | AIP Publishing (J. Appl. Phys.). 건국대 도서관 전자저널에서 'Journal of Applied Physics' 제공 연도 확인 | 엔진 입력 |
 | `twente_osti_6154972` | 저자 미상 (연도 미상). Extraction of Kinetic Parameters for the Chemical Vapor Deposition of Polycrystalline Silicon at Medium and Low Pressures. Journal of the Electrochemical Society. `OSTI 6154972` — 서지 미확인 | 확인 필요 | OSTI 서지 페이지만 공개. 본문은 JES 유료 → IOPscience(ECS) 유료. 건국대 도서관 → 전자저널에서 'Journal of the Electrochemical Society' 제공 연도에 출판 연도가 들어가는지 확인. 없으면 RISS 해외학술논문 → 원문복사 신청 또는 도서관 상호대차 | 엔진 입력 |
+| `ul_vertical_300mm_teos` | 저자 미상 (연도 미상). Simulation of silicon dioxide deposition in a vertical 300 mm LPCVD furnace. University of Limerick research portal. | 확인 필요 | 초록 무료 | 참고(수치 없음) |
+| `vdi_heat_atlas_2010` | 저자 미상 (2010). VDI Heat Atlas, 2nd ed. (PPDS gas property polynomials). Springer. — 서지 미확인 | 유료 | 책은 유료. 다항식 계수는 chemicals 패키지에 무료로 실려 있음 | — |
+| `view3d_walton` | Walton (2002). View3D view factor program (adaptive integration, NISTIR 6925). NIST (public domain); maintained ports at NREL GitHub and SourceForge. `NISTIR 6925` | 무료 | 무료: GitHub NREL/View3D-3.2 | 참고(수치 없음) |
 | `weerts_decroon_marin` | Weerts, de Croon, Marin (1997). Low-Pressure Chemical Vapor Deposition of Polycrystalline Silicon: Analysis of Nonuniform Growth in an Industrial-Scale Reactor. Journal of the Electrochemical Society 144(9), 3213-3221. | 무료 | TU/e 연구 포털(research.tue.nl)에 공개본 다운로드 기록이 있음 → 논문 페이지에서 PDF 받기. 없으면 IOPscience(ECS) 유료. 건국대 도서관 → 전자저널에서 'Journal of the Electrochemical Society' 제공 연도에 출판 연도가 들어가는지 확인. 없으면 RISS 해외학술논문 → 원문복사 신청 또는 도서관 상호대차 | 검증 |
 | `weerts_idis_report_1995` | Weerts, de Wild, de Croon (1995). Polysilicon Deposition, LPCVD Reactor Modelling and Design: Final Report of the Interreg-IDIS Programme. Eindhoven University of Technology, Chemische Reactor Technologie. | 확인 필요 | TU/e 포털에 PDF 없음. 필요하면 TU/e 도서관에 문의 | 참고(수치 없음) |
 | `weerts_kinetics` | Weerts, de Croon, Marin (연도 미상). (제목 확인 필요). Journal of the Electrochemical Society (추정, 확인 필요). — 서지 미확인 | 유료 | 제목·권호 확인 후 받기. scite 저자 페이지 초록만 확인함 | 엔진 입력 |
+| `yaws_critical_properties` | Yaws (2014). Yaws' Critical Property Data for Chemical Engineers and Chemists. Knovel. — 서지 미확인 | 유료 | 책은 유료. 값은 chemicals 패키지 Critical Properties/Yaws Collection.tsv 에 무료 | — |
 
 ## 2차 인용
 
 | id | 가져온 곳 | 원 출처 | 원 출처 접근 |
 |---|---|---|---|
+| `fused_silica_sellmeier_malitson` | `refractiveindex_info_database` | `malitson_josa_1965` | 유료 |
 | `h2_desorption_A_sandia` | `sandia_silane_mechanism_pychemkin` | `ho_1994_jpc` | 유료 |
 | `h2_desorption_Ea_sandia` | `sandia_silane_mechanism_pychemkin` | `ho_1994_jpc` | 유료 |
+| `h2_lj_epsilon_poling` | `chemicals_py_package` | `poling_properties_gases_liquids` | 유료 |
+| `h2_lj_sigma_poling` | `chemicals_py_package` | `poling_properties_gases_liquids` | 유료 |
 | `h2_thermal_conductivity_badgwell` | `badgwell_ieee_tsm_1993` | `svehla_nasa_tr_r132` | 무료 |
+| `he_lj_epsilon_poling` | `chemicals_py_package` | `poling_properties_gases_liquids` | 유료 |
+| `he_lj_sigma_poling` | `chemicals_py_package` | `poling_properties_gases_liquids` | 유료 |
+| `n2_lj_epsilon_poling` | `chemicals_py_package` | `poling_properties_gases_liquids` | 유료 |
+| `n2_lj_sigma_poling` | `chemicals_py_package` | `poling_properties_gases_liquids` | 유료 |
 | `n2_thermal_conductivity_badgwell` | `badgwell_ieee_tsm_1993` | `svehla_nasa_tr_r132` | 무료 |
+| `si2h6_critical_pressure_yaws` | `chemicals_py_package` | `yaws_critical_properties` | 유료 |
+| `si2h6_critical_temperature_yaws` | `chemicals_py_package` | `yaws_critical_properties` | 유료 |
 | `si2h6_dissociative_adsorption_A_sandia` | `sandia_silane_mechanism_pychemkin` | `ho_1994_jpc` | 유료 |
 | `si2h6_to_sih4_sih2_k0_A_sandia` | `sandia_silane_mechanism_pychemkin` | `ho_1994_jpc` | 유료 |
 | `si2h6_to_sih4_sih2_k0_Ea_sandia` | `sandia_silane_mechanism_pychemkin` | `ho_1994_jpc` | 유료 |
@@ -523,8 +701,15 @@ Weerts, de Croon, Marin (1996). Low Pressure Chemical Vapour Deposition of Polyc
 | `si2h6_to_sih4_sih2_kinf_Ea_ho` | `girshick_jes_2000` | `ho_1994_jpc` | 유료 |
 | `si2h6_to_sih4_sih2_kinf_Ea_sandia` | `sandia_silane_mechanism_pychemkin` | `ho_1994_jpc` | 유료 |
 | `si2h6_to_sih4_sih2_kinf_beta_sandia` | `sandia_silane_mechanism_pychemkin` | `ho_1994_jpc` | 유료 |
+| `si_n_ir_li` | `refractiveindex_info_database` | `li_jpcrd_1980` | 확인 필요 |
+| `si_nk_sik1998` | `refractiveindex_info_database` | `sik_jap_1998` | 유료 |
 | `si_spectral_emissivity_3p5um_sato` | `ravindra_1998_emissivity` | `sato_jjap_1967` | 유료 |
 | `si_surface_site_density_sandia` | `sandia_silane_mechanism_pychemkin` | `ho_1994_jpc` | 유료 |
+| `sih4_S0_298_janaf` | `chemicals_py_package` | `nist_janaf_sih4` | 무료 |
+| `sih4_cp_298_janaf` | `chemicals_py_package` | `nist_janaf_sih4` | 무료 |
+| `sih4_critical_pressure_yaws` | `chemicals_py_package` | `yaws_critical_properties` | 유료 |
+| `sih4_critical_temperature_yaws` | `chemicals_py_package` | `yaws_critical_properties` | 유료 |
+| `sih4_dHf_298_janaf` | `chemicals_py_package` | `nist_janaf_sih4` | 무료 |
 | `sih4_decomp_eff_sih4_sandia` | `sandia_silane_mechanism_pychemkin` | `ho_1994_jpc` | 유료 |
 | `sih4_decomp_k0_A_ho` | `girshick_jes_2000` | `ho_1994_jpc` | 유료 |
 | `sih4_decomp_k0_A_sandia` | `sandia_silane_mechanism_pychemkin` | `ho_1994_jpc` | 유료 |
@@ -548,6 +733,8 @@ Weerts, de Croon, Marin (1996). Low Pressure Chemical Vapour Deposition of Polyc
 | `sih4_decomp_troe_a_sandia` | `sandia_silane_mechanism_pychemkin` | `ho_1994_jpc` | 유료 |
 | `sih4_dissociative_adsorption_A_sandia` | `sandia_silane_mechanism_pychemkin` | `ho_1994_jpc` | 유료 |
 | `sih4_dissociative_adsorption_Ea_sandia` | `sandia_silane_mechanism_pychemkin` | `ho_1994_jpc` | 유료 |
+| `sih4_lj_epsilon_poling` | `chemicals_py_package` | `poling_properties_gases_liquids` | 유료 |
+| `sih4_lj_sigma_poling` | `chemicals_py_package` | `poling_properties_gases_liquids` | 유료 |
 | `sih4_rsc_625c_lpcvd_buss_via_sand89` | `sandia_sand89_2090` | `buss_jap_1988` | 유료 |
 | `sih4_surface_k1_badgwell` | `park_choi_cho_ksme_2000` | `badgwell_jes_1992` | 유료 |
 | `sih4_surface_k1_roenigk_jensen` | `park_choi_cho_ksme_2000` | `roenigk_jensen_1985` | 유료 |
@@ -557,3 +744,6 @@ Weerts, de Croon, Marin (1996). Low Pressure Chemical Vapour Deposition of Polyc
 | `sih4_surface_k3_roenigk_jensen` | `park_choi_cho_ksme_2000` | `roenigk_jensen_1985` | 유료 |
 | `sih4_thermal_conductivity_badgwell` | `badgwell_ieee_tsm_1993` | `svehla_nasa_tr_r132` | 무료 |
 | `sihx_unsaturated_sticking_sandia` | `sandia_silane_mechanism_pychemkin` | `ho_1994_jpc` | 유료 |
+| `sio2_nk_popova` | `refractiveindex_info_database` | `kitamura_ao_2007` | 확인 필요 |
+| `vdi_ppds_gas_thermal_conductivity` | `chemicals_py_package` | `vdi_heat_atlas_2010` | 유료 |
+| `vdi_ppds_gas_viscosity` | `chemicals_py_package` | `vdi_heat_atlas_2010` | 유료 |
