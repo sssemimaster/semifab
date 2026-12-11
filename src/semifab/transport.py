@@ -152,12 +152,37 @@ def viscosity(*, temperature_K: float, molar_mass_g_mol: float, sigma_angstrom: 
     return float(5.0 / 16.0 * np.sqrt(np.pi * m * K_B * temperature_K) / (np.pi * sigma**2 * float(omega22(t_star))))
 
 
+def marrero_mason_diffusivity(pair: str, temperature_K: float, pressure_Pa: float = 101325.0) -> float:
+    """Marrero & Mason 1972 식 (4.3-1)·표 12 추천값 [m²/s]. 실측을 평가해 만든 상관식이라 검증 비교에만 쓴다.
+
+    pair 는 매개변수 id 의 쌍 이름(h2_n2, ar_h2, he_h2, he_ar, he_n2). 압력에는 반비례로 환산한다(1 atm 기준 값).
+    """
+    params = {p.id: p for p in load_parameters()}
+    get = lambda q: float(params[f"mm1972_{pair}_{q}"].value)  # noqa: E731
+    lo, hi = params[f"mm1972_{pair}_A"].conditions["temperature_K"]
+    if not lo <= temperature_K <= hi:
+        raise ValueError(f"{pair}: {temperature_K} K 는 상관식 범위 {lo}–{hi} K 밖")
+    t = temperature_K
+    ln_pd = (np.log(get("A")) + get("s") * np.log(t) - np.log(np.log(get("phi0_over_k") / t) ** 2)
+             - get("S") / t - get("Sprime") / t**2)
+    return float(np.exp(ln_pd) * 1e-4 * 101325.0 / pressure_Pa)
+
+
+# 채프먼-엔스코그(1차 근사) + 점성에서 얻은 LJ 값이 실측 추천값과 얼마나 다른가 (tests/test_transport.py 가 고정).
+# Marrero & Mason 5개 쌍(H2-N2, Ar-H2, He-H2, He-Ar, He-N2), 850–950 K: 실측/계산 = 1.04–1.18.
+# 이 비를 계산값에 곱하지 않는다(맞추기 금지). 대신 SiH4–H2 값의 95% 범위로 쓴다. 분포 가정 없는 경험 범위.
+MODEL_FORM_RANGE_900K = (0.97, 1.20)
+
+
 def sih4_h2_diffusivity(temperature_K: float, pressure_Pa: float) -> Tagged:
-    """SiH4–H2 확산 계수. LJ 값은 Svehla 1962 표 I(a) (점성 실측 최소제곱), 원자량은 CIAAW."""
+    """SiH4–H2 확산 계수. LJ 값은 Svehla 1962 표 I(a) (점성 실측 최소제곱), 원자량은 CIAAW.
+
+    95% 범위는 다른 기체 쌍의 실측 비교에서 정한 모형 오차(MODEL_FORM_RANGE_900K). 800–1000 K 에서만 붙인다.
+    """
     params = {p.id: p for p in load_parameters()}
     m_si = float(params["si_atomic_weight_ciaaw"].value)
     m_h = float(params["h_atomic_weight_ciaaw"].value)
-    return binary_diffusivity(
+    d = binary_diffusivity(
         temperature_K=temperature_K,
         pressure_Pa=pressure_Pa,
         molar_mass_a_g_mol=m_si + 4 * m_h,
@@ -168,3 +193,9 @@ def sih4_h2_diffusivity(temperature_K: float, pressure_Pa: float) -> Tagged:
         epsilon_b_K=float(params["h2_lj_epsilon_svehla"].value),
         sources=("svehla_nasa_tr_r132", "ciaaw_abridged_atomic_weights"),
     )
+    if 800.0 <= temperature_K <= 1000.0:
+        lo, hi = MODEL_FORM_RANGE_900K
+        return Tagged(d.value, d.unit, d.tag, ci95=(lo * d.value, hi * d.value),
+                      sources=d.sources + ("marrero_mason_jpcrd_1972",),
+                      note=d.note + "; 95% 범위는 H2 포함 쌍 실측 대비 모형 오차 (실측/계산 1.04–1.18 at 850–950 K)")
+    return d

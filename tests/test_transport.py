@@ -9,6 +9,8 @@ from semifab.transport import (
     collision_integral_quadrature,
     omega11,
     omega22,
+    MODEL_FORM_RANGE_900K,
+    marrero_mason_diffusivity,
     sih4_h2_diffusivity,
     viscosity,
 )
@@ -111,3 +113,46 @@ def test_viscosity_reproduces_svehla_table():
         ours = viscosity(temperature_K=T, molar_mass_g_mol=32.12, sigma_angstrom=4.084, epsilon_K=207.6)
         tol = 1e-2 if T / 207.6 >= 1.0 else 2.5e-2
         assert ours == pytest.approx(eta_uP * 1e-7, rel=tol), (T, ours, eta_uP)
+
+
+# 검증용 분자량(g/mol). 확산 계수는 sqrt(환산 질량)에 반비례하므로 0.1% 오차는 결과에 0.05% 미만.
+_M = {"h2": 2.016, "n2": 28.014, "ar": 39.948, "he": 4.0026}
+
+
+def _ce(pair, T):
+    from semifab.data import load_parameters
+
+    p = {q.id: float(q.value) for q in load_parameters() if q.id.endswith("_svehla") and "_lj_" in q.id}
+    a, b = pair.split("_")
+    return binary_diffusivity(
+        temperature_K=T, pressure_Pa=101325.0, molar_mass_a_g_mol=_M[a], molar_mass_b_g_mol=_M[b],
+        sigma_a_angstrom=p[f"{a}_lj_sigma_svehla"], sigma_b_angstrom=p[f"{b}_lj_sigma_svehla"],
+        epsilon_a_K=p[f"{a}_lj_epsilon_svehla"], epsilon_b_K=p[f"{b}_lj_epsilon_svehla"],
+    ).value
+
+
+PAIRS = ["h2_n2", "ar_h2", "he_h2", "he_ar", "he_n2"]
+
+
+def test_chapman_enskog_vs_measured_room_temperature():
+    """300 K (실측이 가장 많은 온도, 불확도 ±1–2%): 계산이 실측 추천값과 7% 안."""
+    for pair in PAIRS:
+        ratio = _ce(pair, 300.0) / marrero_mason_diffusivity(pair, 300.0)
+        assert abs(ratio - 1) < 0.07, (pair, ratio)
+
+
+def test_chapman_enskog_underpredicts_at_deposition_temperature():
+    """850–950 K: 계산이 실측보다 체계적으로 작다(실측/계산 1.04–1.18). 이 사실을 고정하고,
+    SiH4–H2 모형 오차 범위(MODEL_FORM_RANGE_900K)가 이 비를 모두 포함하는지 확인한다.
+    실측 불확도는 이 온도에서 ±5–7% (Marrero & Mason 그림 4)."""
+    lo, hi = MODEL_FORM_RANGE_900K
+    ratios = [marrero_mason_diffusivity(pair, T) / _ce(pair, T) for pair in PAIRS for T in (850.0, 900.0, 950.0)]
+    assert min(ratios) > 1.0 and max(ratios) < 1.2, ratios
+    assert lo <= min(ratios) and max(ratios) <= hi
+
+
+def test_sih4_h2_has_model_form_ci_at_900K():
+    d = sih4_h2_diffusivity(900.0, 50.0)
+    assert d.ci95 is not None and d.ci95[1] / d.value == pytest.approx(1.20)
+    assert "marrero_mason_jpcrd_1972" in d.sources
+    assert sih4_h2_diffusivity(300.0, 50.0).ci95 is None

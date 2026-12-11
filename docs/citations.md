@@ -4,8 +4,8 @@
 
 어느 출처에서 어떤 값을 가져왔고, 원문 어디에 있으며, 어디에 쓰는지 정리한 표입니다.
 
-- 출처 117개 중 값을 가져온 출처 64개
-- 파라미터 333개, 실측 표 37개 (원문 대조 완료 280개)
+- 출처 118개 중 값을 가져온 출처 65개
+- 파라미터 364개, 실측 표 37개 (원문 대조 완료 311개)
 - 2차 인용 74개 (다른 문헌이 인용한 값을 가져온 것. 원 출처를 따로 적음)
 
 쓰임새: `model_input` 엔진 입력, `validation` 검증, `scale_check` 규모 확인, `spec` 장치 사양, `literature_fit` 문헌 맞춤값(비교용), `reference` 참고(수치 없음)
@@ -497,6 +497,42 @@ Liao, Crowley, Kamins (1989). Chemical Vapor Deposition of Polycrystalline Silic
 |---|---|---|---|---|---|---|
 | `sih4_poly_ea_liao_kamins` | apparent_activation_energy | 1.5 | eV | 엔진 입력 | — | 아니오 |
 
+### `marrero_mason_jpcrd_1972`
+
+Marrero, Mason (1972). Gaseous Diffusion Coefficients. Journal of Physical and Chemical Reference Data 1(1), 3-118. `doi:10.1063/1.3253094`
+
+- 접근: 무료
+- 받는 방법: 무료: NIST SRD 재인쇄 PDF. 사용자가 받아 줌(스캔본, 글자층 없음 → 쪽 이미지로 대조)
+- 주소: https://srd.nist.gov/jpcrdreprint/1.3253094.pdf
+
+| id | 종류 | 값 | 단위 | 쓰임새 | 원문 위치 | 원문 대조 |
+|---|---|---|---|---|---|---|
+| `mm1972_ar_h2_A` | diffusion_correlation_A | 0.0235 | atm*cm^2/(s*K^s) | 검증 | J. Phys. Chem. Ref. Data 1, 표 12 p.35 (PDF p34), Ar-H2 행 | 예 |
+| `mm1972_ar_h2_S` | diffusion_correlation_S | 39.8 | K | 검증 | J. Phys. Chem. Ref. Data 1, 표 12 p.35 (PDF p34), Ar-H2 행 | 예 |
+| `mm1972_ar_h2_Sprime` | diffusion_correlation_Sprime | 0 | K^2 | 검증 | J. Phys. Chem. Ref. Data 1, 표 12 p.35 (PDF p34), Ar-H2 행 | 예 |
+| `mm1972_ar_h2_phi0_over_k` | diffusion_correlation_phi0_over_k | 4.88e+07 | K | 검증 | J. Phys. Chem. Ref. Data 1, 표 12 p.35 (PDF p34), Ar-H2 행 | 예 |
+| `mm1972_ar_h2_s` | diffusion_correlation_s | 1.519 | 1 | 검증 | J. Phys. Chem. Ref. Data 1, 표 12 p.35 (PDF p34), Ar-H2 행 | 예 |
+| `mm1972_h2_n2_A` | diffusion_correlation_A | 0.01539 | atm*cm^2/(s*K^s) | 검증 | J. Phys. Chem. Ref. Data 1, 표 12 p.35 (PDF p34), H2-N2 행 | 예 |
+| `mm1972_h2_n2_S` | diffusion_correlation_S | -2.8 | K | 검증 | J. Phys. Chem. Ref. Data 1, 표 12 p.35 (PDF p34), H2-N2 행 | 예 |
+| `mm1972_h2_n2_Sprime` | diffusion_correlation_Sprime | 1067 | K^2 | 검증 | J. Phys. Chem. Ref. Data 1, 표 12 p.35 (PDF p34), H2-N2 행 | 예 |
+| `mm1972_h2_n2_phi0_over_k` | diffusion_correlation_phi0_over_k | 3.16e+07 | K | 검증 | J. Phys. Chem. Ref. Data 1, 표 12 p.35 (PDF p34), H2-N2 행 | 예 |
+| `mm1972_h2_n2_s` | diffusion_correlation_s | 1.548 | 1 | 검증 | J. Phys. Chem. Ref. Data 1, 표 12 p.35 (PDF p34), H2-N2 행 | 예 |
+| `mm1972_he_ar_A` | diffusion_correlation_A | 0.01521 | atm*cm^2/(s*K^s) | 검증 | J. Phys. Chem. Ref. Data 1, 표 12 p.35 (PDF p34), He-Ar 행 | 예 |
+| `mm1972_he_ar_S` | diffusion_correlation_S | 1.71 | K | 검증 | J. Phys. Chem. Ref. Data 1, 표 12 p.35 (PDF p34), He-Ar 행 | 예 |
+| `mm1972_he_ar_Sprime` | diffusion_correlation_Sprime | 0 | K^2 | 검증 | J. Phys. Chem. Ref. Data 1, 표 12 p.35 (PDF p34), He-Ar 행 | 예 |
+| `mm1972_he_ar_phi0_over_k` | diffusion_correlation_phi0_over_k | 4.1e+07 | K | 검증 | J. Phys. Chem. Ref. Data 1, 표 12 p.35 (PDF p34), He-Ar 행 | 예 |
+| `mm1972_he_ar_s` | diffusion_correlation_s | 1.552 | 1 | 검증 | J. Phys. Chem. Ref. Data 1, 표 12 p.35 (PDF p34), He-Ar 행 | 예 |
+| `mm1972_he_h2_A` | diffusion_correlation_A | 0.027 | atm*cm^2/(s*K^s) | 검증 | J. Phys. Chem. Ref. Data 1, 표 12 p.35 (PDF p34), He-H2 행 | 예 |
+| `mm1972_he_h2_S` | diffusion_correlation_S | 0 | K | 검증 | J. Phys. Chem. Ref. Data 1, 표 12 p.35 (PDF p34), He-H2 행 | 예 |
+| `mm1972_he_h2_Sprime` | diffusion_correlation_Sprime | 0 | K^2 | 검증 | J. Phys. Chem. Ref. Data 1, 표 12 p.35 (PDF p34), He-H2 행 | 예 |
+| `mm1972_he_h2_phi0_over_k` | diffusion_correlation_phi0_over_k | 5.34e+06 | K | 검증 | J. Phys. Chem. Ref. Data 1, 표 12 p.35 (PDF p34), He-H2 행 | 예 |
+| `mm1972_he_h2_s` | diffusion_correlation_s | 1.51 | 1 | 검증 | J. Phys. Chem. Ref. Data 1, 표 12 p.35 (PDF p34), He-H2 행 | 예 |
+| `mm1972_he_n2_A` | diffusion_correlation_A | 0.0158 | atm*cm^2/(s*K^s) | 검증 | J. Phys. Chem. Ref. Data 1, 표 12 p.35 (PDF p34), He-N2 행 | 예 |
+| `mm1972_he_n2_S` | diffusion_correlation_S | 0 | K | 검증 | J. Phys. Chem. Ref. Data 1, 표 12 p.35 (PDF p34), He-N2 행 | 예 |
+| `mm1972_he_n2_Sprime` | diffusion_correlation_Sprime | 0 | K^2 | 검증 | J. Phys. Chem. Ref. Data 1, 표 12 p.35 (PDF p34), He-N2 행 | 예 |
+| `mm1972_he_n2_phi0_over_k` | diffusion_correlation_phi0_over_k | 2.65e+07 | K | 검증 | J. Phys. Chem. Ref. Data 1, 표 12 p.35 (PDF p34), He-N2 행 | 예 |
+| `mm1972_he_n2_s` | diffusion_correlation_s | 1.524 | 1 | 검증 | J. Phys. Chem. Ref. Data 1, 표 12 p.35 (PDF p34), He-N2 행 | 예 |
+
 ### `mcbride_nasa_tm4513`
 
 McBride, Gordon, Reno (1993). Coefficients for Calculating Thermodynamic and Transport Properties of Individual Species. NASA TM-4513. `NASA TM-4513 (NTRS 19940013151)`
@@ -848,8 +884,14 @@ Svehla (1962). Estimated Viscosities and Thermal Conductivities of Gases at High
 
 | id | 종류 | 값 | 단위 | 쓰임새 | 원문 위치 | 원문 대조 |
 |---|---|---|---|---|---|---|
+| `ar_lj_epsilon_svehla` | lennard_jones_epsilon_over_k | 93.3 | K | 엔진 입력 | NASA TR R-132 표 I(a), p.20 (PDF p22) | 예 |
+| `ar_lj_sigma_svehla` | lennard_jones_sigma | 3.542 | angstrom | 엔진 입력 | NASA TR R-132 표 I(a), p.20 (PDF p22) | 예 |
 | `h2_lj_epsilon_svehla` | lennard_jones_epsilon_over_k | 59.7 | K | 엔진 입력 | NASA TR R-132 표 I(a), p.22 (PDF p24) | 예 |
 | `h2_lj_sigma_svehla` | lennard_jones_sigma | 2.827 | angstrom | 엔진 입력 | NASA TR R-132 표 I(a), p.22 (PDF p24) | 예 |
+| `he_lj_epsilon_svehla` | lennard_jones_epsilon_over_k | 10.22 | K | 엔진 입력 | NASA TR R-132 표 I(a), p.22 (PDF p24) | 예 |
+| `he_lj_sigma_svehla` | lennard_jones_sigma | 2.551 | angstrom | 엔진 입력 | NASA TR R-132 표 I(a), p.22 (PDF p24) | 예 |
+| `n2_lj_epsilon_svehla` | lennard_jones_epsilon_over_k | 71.4 | K | 엔진 입력 | NASA TR R-132 표 I(a), p.23 (PDF p25) | 예 |
+| `n2_lj_sigma_svehla` | lennard_jones_sigma | 3.798 | angstrom | 엔진 입력 | NASA TR R-132 표 I(a), p.23 (PDF p25) | 예 |
 | `sih4_lj_epsilon_svehla` | lennard_jones_epsilon_over_k | 207.6 | K | 엔진 입력 | NASA TR R-132 표 I(a), p.24 (PDF p26) | 예 |
 | `sih4_lj_sigma_svehla` | lennard_jones_sigma | 4.084 | angstrom | 엔진 입력 | NASA TR R-132 표 I(a), p.24 (PDF p26); 표 III p.109 머리말에 같은 값 | 예 |
 | `sih4_molar_mass_svehla` | molar_mass | 32.12 | g/mol | 규모 확인 | NASA TR R-132 표 III p.109 (PDF p111) SiH4 머리말 | 예 |
