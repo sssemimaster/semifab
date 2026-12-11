@@ -4,8 +4,8 @@
 
 어느 출처에서 어떤 값을 가져왔고, 원문 어디에 있으며, 어디에 쓰는지 정리한 표입니다.
 
-- 출처 122개 중 값을 가져온 출처 68개
-- 파라미터 434개, 실측 표 39개 (원문 대조 완료 365개)
+- 출처 123개 중 값을 가져온 출처 69개
+- 파라미터 460개, 실측 표 39개 (원문 대조 완료 391개)
 - 2차 인용 74개 (다른 문헌이 인용한 값을 가져온 것. 원 출처를 따로 적음)
 
 쓰임새: `model_input` 엔진 입력, `validation` 검증, `scale_check` 규모 확인, `spec` 장치 사양, `literature_fit` 문헌 맞춤값(비교용), `reference` 참고(수치 없음)
@@ -64,18 +64,18 @@ Agarwal, Tata, Jain, Borle (1971). Total emissivity of silicon at high temperatu
 
 | id | 종류 | 값 | 단위 | 쓰임새 | 원문 위치 | 원문 대조 |
 |---|---|---|---|---|---|---|
-| `h2_lj_epsilon_chemkin` | lj_well_depth | 38 | K | 규모 확인 | Chemkin Input Manual 표 5.1 | 아니오 |
-| `h2_lj_sigma_chemkin` | lj_collision_diameter | 2.92 | angstrom | 규모 확인 | Chemkin Input Manual 표 5.1 | 아니오 |
-| `h2sisih2_lj_epsilon_chemkin` | lj_well_depth | 312.6 | K | 엔진 입력 | Chemkin Input Manual 표 5.1 | 아니오 |
-| `h2sisih2_lj_sigma_chemkin` | lj_collision_diameter | 4.601 | angstrom | 엔진 입력 | Chemkin Input Manual 표 5.1 | 아니오 |
-| `h3sisih_lj_epsilon_chemkin` | lj_well_depth | 312.6 | K | 엔진 입력 | Chemkin Input Manual 표 5.1 | 아니오 |
-| `h3sisih_lj_sigma_chemkin` | lj_collision_diameter | 4.601 | angstrom | 엔진 입력 | Chemkin Input Manual 표 5.1 | 아니오 |
-| `si2h6_lj_epsilon_chemkin` | lj_well_depth | 301.3 | K | 엔진 입력 | Chemkin Input Manual 표 5.1 | 아니오 |
-| `si2h6_lj_sigma_chemkin` | lj_collision_diameter | 4.828 | angstrom | 엔진 입력 | Chemkin Input Manual 표 5.1 | 아니오 |
-| `sih2_lj_epsilon_chemkin` | lj_well_depth | 133.1 | K | 엔진 입력 | Chemkin Input Manual 표 5.1 | 아니오 |
-| `sih2_lj_sigma_chemkin` | lj_collision_diameter | 3.803 | angstrom | 엔진 입력 | Chemkin Input Manual 표 5.1 | 아니오 |
-| `sih4_lj_epsilon_chemkin` | lj_well_depth | 207.6 | K | 규모 확인 | Chemkin Input Manual 표 5.1 | 아니오 |
-| `sih4_lj_sigma_chemkin` | lj_collision_diameter | 4.084 | angstrom | 규모 확인 | Chemkin Input Manual 표 5.1 | 아니오 |
+| `h2_lj_epsilon_chemkin` | lennard_jones_epsilon_over_k | 38 | K | 규모 확인 | Chemkin Input Manual 표 5.1 | 아니오 |
+| `h2_lj_sigma_chemkin` | lennard_jones_sigma | 2.92 | angstrom | 규모 확인 | Chemkin Input Manual 표 5.1 | 아니오 |
+| `h2sisih2_lj_epsilon_chemkin` | lennard_jones_epsilon_over_k | 312.6 | K | 엔진 입력 | Chemkin Input Manual 표 5.1 | 아니오 |
+| `h2sisih2_lj_sigma_chemkin` | lennard_jones_sigma | 4.601 | angstrom | 엔진 입력 | Chemkin Input Manual 표 5.1 | 아니오 |
+| `h3sisih_lj_epsilon_chemkin` | lennard_jones_epsilon_over_k | 312.6 | K | 엔진 입력 | Chemkin Input Manual 표 5.1 | 아니오 |
+| `h3sisih_lj_sigma_chemkin` | lennard_jones_sigma | 4.601 | angstrom | 엔진 입력 | Chemkin Input Manual 표 5.1 | 아니오 |
+| `si2h6_lj_epsilon_chemkin` | lennard_jones_epsilon_over_k | 301.3 | K | 엔진 입력 | Chemkin Input Manual 표 5.1 | 아니오 |
+| `si2h6_lj_sigma_chemkin` | lennard_jones_sigma | 4.828 | angstrom | 엔진 입력 | Chemkin Input Manual 표 5.1 | 아니오 |
+| `sih2_lj_epsilon_chemkin` | lennard_jones_epsilon_over_k | 133.1 | K | 엔진 입력 | Chemkin Input Manual 표 5.1 | 아니오 |
+| `sih2_lj_sigma_chemkin` | lennard_jones_sigma | 3.803 | angstrom | 엔진 입력 | Chemkin Input Manual 표 5.1 | 아니오 |
+| `sih4_lj_epsilon_chemkin` | lennard_jones_epsilon_over_k | 207.6 | K | 규모 확인 | Chemkin Input Manual 표 5.1 | 아니오 |
+| `sih4_lj_sigma_chemkin` | lennard_jones_sigma | 4.084 | angstrom | 규모 확인 | Chemkin Input Manual 표 5.1 | 아니오 |
 
 ### `asm_sonora_product_page`
 
@@ -472,6 +472,43 @@ Höfer, Li, Heinz (1992). Desorption of hydrogen from Si(100)2x1 at low coverage
 | `fibrothal_embedded_element_max_temperature` | max_service_temperature | 1150 | degC | 장치 사양 | Fibrothal 브로셔, 내장형 히터 모듈 (Kanthal A-1 선, 섬유 F-3) | 아니오 |
 | `fibrothal_fiber_density` | mass_density | 200 | kg/m^3 | 엔진 입력 | Fibrothal heating modules and insulation systems, Technical data (F-3/LS, F-17/LS, F-19) | 아니오 |
 | `fibrothal_fiber_k` | 실측 표 (29행) | grade_code, temperature, k | 열별 | 엔진 입력 | Fibrothal heating modules and insulation systems 브로셔, Technical data 표 (열전도는 열량계 측정이라는 각주) | 아니오 |
+
+### `kleijn_thesis_1991`
+
+Kleijn (1991). Transport Phenomena in Chemical Vapor Deposition Reactors. Delft University of Technology (PhD).
+
+- 접근: 확인 필요
+- 받는 방법: 2026-12 사용자가 스캔본 PDF(271쪽, 150 dpi 이미지)를 구해 줌. 저장소에 넣지 않는다. 글자층이 없어 OCR 후 페이지 이미지로 대조
+- 이 출처를 인용한 곳: `weerts_ces_1996`
+
+| id | 종류 | 값 | 단위 | 쓰임새 | 원문 위치 | 원문 대조 |
+|---|---|---|---|---|---|---|
+| `kleijn1991_h2_lj_epsilon` | lennard_jones_epsilon_over_k | 59.7 | K | 규모 확인 | 부록 C, 인쇄 p.244 (PDF p.254) | 예 |
+| `kleijn1991_h2_lj_sigma` | lennard_jones_sigma | 2.827 | angstrom | 규모 확인 | 부록 C, 인쇄 p.244 (PDF p.254) | 예 |
+| `kleijn1991_omegaD_0p3_1_a0` | lj_collision_integral_polynomial_coefficient | 4.2639 | 1 | 규모 확인 | 부록 D, 인쇄 p.245 (PDF p.255), Ω_D 행, T* 구간 0.3–1 | 예 |
+| `kleijn1991_omegaD_0p3_1_a1` | lj_collision_integral_polynomial_coefficient | -7.14 | 1 | 규모 확인 | 부록 D, 인쇄 p.245 (PDF p.255), Ω_D 행, T* 구간 0.3–1 | 예 |
+| `kleijn1991_omegaD_0p3_1_a2` | lj_collision_integral_polynomial_coefficient | 6.6722 | 1 | 규모 확인 | 부록 D, 인쇄 p.245 (PDF p.255), Ω_D 행, T* 구간 0.3–1 | 예 |
+| `kleijn1991_omegaD_0p3_1_a3` | lj_collision_integral_polynomial_coefficient | -2.3599 | 1 | 규모 확인 | 부록 D, 인쇄 p.245 (PDF p.255), Ω_D 행, T* 구간 0.3–1 | 예 |
+| `kleijn1991_omegaD_10_30_a0` | lj_collision_integral_polynomial_coefficient | 0.89722 | 1 | 규모 확인 | 부록 D, 인쇄 p.245 (PDF p.255), Ω_D 행, T* 구간 10–30 | 예 |
+| `kleijn1991_omegaD_10_30_a1` | lj_collision_integral_polynomial_coefficient | -0.019064 | 1 | 규모 확인 | 부록 D, 인쇄 p.245 (PDF p.255), Ω_D 행, T* 구간 10–30 | 예 |
+| `kleijn1991_omegaD_10_30_a2` | lj_collision_integral_polynomial_coefficient | 0.00044207 | 1 | 규모 확인 | 부록 D, 인쇄 p.245 (PDF p.255), Ω_D 행, T* 구간 10–30 | 예 |
+| `kleijn1991_omegaD_10_30_a3` | lj_collision_integral_polynomial_coefficient | -3.7962e-06 | 1 | 규모 확인 | 부록 D, 인쇄 p.245 (PDF p.255), Ω_D 행, T* 구간 10–30 | 예 |
+| `kleijn1991_omegaD_1_3_a0` | lj_collision_integral_polynomial_coefficient | 2.413 | 1 | 규모 확인 | 부록 D, 인쇄 p.245 (PDF p.255), Ω_D 행, T* 구간 1–3 | 예 |
+| `kleijn1991_omegaD_1_3_a1` | lj_collision_integral_polynomial_coefficient | -1.4086 | 1 | 규모 확인 | 부록 D, 인쇄 p.245 (PDF p.255), Ω_D 행, T* 구간 1–3 | 예 |
+| `kleijn1991_omegaD_1_3_a2` | lj_collision_integral_polynomial_coefficient | 0.49307 | 1 | 규모 확인 | 부록 D, 인쇄 p.245 (PDF p.255), Ω_D 행, T* 구간 1–3 | 예 |
+| `kleijn1991_omegaD_1_3_a3` | lj_collision_integral_polynomial_coefficient | -0.062149 | 1 | 규모 확인 | 부록 D, 인쇄 p.245 (PDF p.255), Ω_D 행, T* 구간 1–3 | 예 |
+| `kleijn1991_omegaD_3_10_a0` | lj_collision_integral_polynomial_coefficient | 1.2729 | 1 | 규모 확인 | 부록 D, 인쇄 p.245 (PDF p.255), Ω_D 행, T* 구간 3–10 | 예 |
+| `kleijn1991_omegaD_3_10_a1` | lj_collision_integral_polynomial_coefficient | -0.15195 | 1 | 규모 확인 | 부록 D, 인쇄 p.245 (PDF p.255), Ω_D 행, T* 구간 3–10 | 예 |
+| `kleijn1991_omegaD_3_10_a2` | lj_collision_integral_polynomial_coefficient | 0.016376 | 1 | 규모 확인 | 부록 D, 인쇄 p.245 (PDF p.255), Ω_D 행, T* 구간 3–10 | 예 |
+| `kleijn1991_omegaD_3_10_a3` | lj_collision_integral_polynomial_coefficient | -0.00064903 | 1 | 규모 확인 | 부록 D, 인쇄 p.245 (PDF p.255), Ω_D 행, T* 구간 3–10 | 예 |
+| `kleijn1991_si2h4_lj_epsilon` | lennard_jones_epsilon_over_k | 312.6 | K | 규모 확인 | 부록 C, 인쇄 p.244 (PDF p.254) | 예 |
+| `kleijn1991_si2h4_lj_sigma` | lennard_jones_sigma | 4.601 | angstrom | 규모 확인 | 부록 C, 인쇄 p.244 (PDF p.254) | 예 |
+| `kleijn1991_si2h6_lj_epsilon` | lennard_jones_epsilon_over_k | 301.3 | K | 규모 확인 | 부록 C, 인쇄 p.244 (PDF p.254) | 예 |
+| `kleijn1991_si2h6_lj_sigma` | lennard_jones_sigma | 4.828 | angstrom | 규모 확인 | 부록 C, 인쇄 p.244 (PDF p.254) | 예 |
+| `kleijn1991_sih2_lj_epsilon` | lennard_jones_epsilon_over_k | 133.1 | K | 규모 확인 | 부록 C, 인쇄 p.244 (PDF p.254) | 예 |
+| `kleijn1991_sih2_lj_sigma` | lennard_jones_sigma | 3.803 | angstrom | 규모 확인 | 부록 C, 인쇄 p.244 (PDF p.254) | 예 |
+| `kleijn1991_sih4_lj_epsilon` | lennard_jones_epsilon_over_k | 207.6 | K | 규모 확인 | 부록 C, 인쇄 p.244 (PDF p.254) | 예 |
+| `kleijn1991_sih4_lj_sigma` | lennard_jones_sigma | 4.084 | angstrom | 규모 확인 | 부록 C, 인쇄 p.244 (PDF p.254) | 예 |
 
 ### `krulevitch_mrs_1990`
 
@@ -1268,7 +1305,7 @@ Wray, Connolly (1959). Thermal Conductivity of Clear Fused Silica at High Temper
 | `jensen_graves_1983` | Jensen, Graves (1983). Modeling and Analysis of Low Pressure CVD Reactors. Journal of the Electrochemical Society 130(9), 1950-1957. | 유료 | IOPscience(ECS) 유료. 건국대 도서관 → 전자저널에서 'Journal of the Electrochemical Society' 제공 연도에 출판 연도가 들어가는지 확인. 없으면 RISS 해외학술논문 → 원문복사 신청 또는 도서관 상호대차 | 엔진 입력 |
 | `kaist_poly_growth_mechanism` | 저자 미상 (연도 미상). Growth Mechanism of Polycrystalline Silicon Using Silane Gases by LPCVD (사일렌 가스를 사용하여 저압화학증착법으로 증착한 다결정 실리콘의 성장에 관한 연구). KAIST. `hdl:10203/47223` — 서지 미확인 | 확인 필요 | RISS 학위논문에서 제목 검색. KAIST DSpace 에는 파일이 없음 | 검증 |
 | `kitamura_ao_2007` | Kitamura, Pilon, Jonasz (2007). Optical constants of silica glass from extreme ultraviolet to far infrared at near room temperature. Appl. Opt. 46, 8118-8133. `doi:10.1364/AO.46.008118` | 확인 필요 | 값은 refractiveindex.info 데이터베이스에서 무료 | — |
-| `kleijn_thesis_1991` | Kleijn (1991). Transport Phenomena in Chemical Vapor Deposition Reactors. Delft University of Technology (PhD). | 확인 필요 | TU Delft repository 에서 제목 검색 (오래된 학위논문은 스캔본이 공개된 경우가 많음) | 참고(수치 없음) |
+| `kleijn_jes_1991` | Kleijn (1991). A Mathematical Model for the Hydrodynamics and Gas Phase Reactions in Silicon LPCVD in a Single-Wafer Reactor. Journal of The Electrochemical Society. `J. Electrochem. Soc. 138(7), 2190–2200` | 유료 | 2026-12 사용자가 PDF 를 구해 줌. 저장소에 넣지 않는다 | 참고(수치 없음) |
 | `li_jpcrd_1980` | Li (1980). Refractive index of silicon and germanium and its wavelength and temperature derivatives. J. Phys. Chem. Ref. Data 9, 561-658. `doi:10.1063/1.555624` — 서지 미확인 | 확인 필요 | 값은 refractiveindex.info 데이터베이스에서 무료. 원문은 NIST srd.nist.gov/jpcrdreprint 에 있을 수 있음 | — |
 | `malitson_josa_1965` | Malitson (1965). Interspecimen comparison of the refractive index of fused silica. J. Opt. Soc. Am. 55, 1205-1208. `doi:10.1364/JOSA.55.001205` | 유료 | 계수는 refractiveindex.info 데이터베이스에서 무료 | — |
 | `molflow_cern` | Kersevan, Ady (2019). MolFlow+ test-particle Monte Carlo vacuum simulator. CERN (GPL v3). `doi:10.18429/JACoW-IPAC2019-TUPMP037` | 무료 | 무료: CERN 배포 (GPL) | 참고(수치 없음) |
