@@ -1,0 +1,92 @@
+"""충돌 적분과 확산 계수."""
+
+import numpy as np
+import pytest
+
+from semifab.confidence import Confidence
+from semifab.transport import (
+    binary_diffusivity,
+    collision_integral_quadrature,
+    omega11,
+    omega22,
+    sih4_h2_diffusivity,
+)
+
+
+@pytest.mark.parametrize("t_star", [1.0, 5.0])
+def test_neufeld_omega11_matches_first_principles_quadrature(t_star):
+    # 원문 계수를 옮겨 적은 값이 맞는지, 물리식에서 직접 계산한 값과 비교.
+    # Neufeld 표 II: 식 자체가 표 대비 최대 0.11%. 우리 적분 오차를 더해 0.3% 로 둔다.
+    ref = collision_integral_quadrature(1, 1, t_star)
+    assert float(omega11(t_star)) == pytest.approx(ref, rel=3e-3)
+
+
+def test_neufeld_omega22_matches_first_principles_quadrature():
+    ref = collision_integral_quadrature(2, 2, 2.0)
+    assert float(omega22(2.0)) == pytest.approx(ref, rel=3e-3)
+
+
+def test_hard_sphere_limit_shape():
+    # T* 가 커지면 Ω* 는 줄어들고(반발 벽이 부드러움), 범위 밖은 거부
+    t = np.array([0.3, 1, 3, 10, 100])
+    assert np.all(np.diff(omega11(t)) < 0)
+    with pytest.raises(ValueError):
+        omega11(0.2)
+
+
+def test_diffusivity_scaling():
+    kw = dict(molar_mass_a_g_mol=32.0, molar_mass_b_g_mol=2.0, sigma_a_angstrom=4.0, sigma_b_angstrom=3.0,
+              epsilon_a_K=200.0, epsilon_b_K=60.0)
+    d1 = binary_diffusivity(temperature_K=900.0, pressure_Pa=50.0, **kw).value
+    d2 = binary_diffusivity(temperature_K=900.0, pressure_Pa=100.0, **kw).value
+    assert d1 / d2 == pytest.approx(2.0)  # 압력에 반비례
+    # 대칭: A, B 를 바꿔도 같다
+    kw_sw = dict(molar_mass_a_g_mol=2.0, molar_mass_b_g_mol=32.0, sigma_a_angstrom=3.0, sigma_b_angstrom=4.0,
+                 epsilon_a_K=60.0, epsilon_b_K=200.0)
+    assert binary_diffusivity(temperature_K=900.0, pressure_Pa=50.0, **kw_sw).value == pytest.approx(d1)
+
+
+def test_unit_consistency_against_cgs_form():
+    # 같은 식을 cgs 단위(cm, g, dyn)로 따로 계산해 SI 구현의 단위 실수를 잡는다.
+    T, p_pa = 900.0, 50.0
+    ma, mb, sa, sb, ea, eb = 32.117, 2.016, 4.084, 2.827, 207.6, 59.7
+    d_si = binary_diffusivity(temperature_K=T, pressure_Pa=p_pa, molar_mass_a_g_mol=ma, molar_mass_b_g_mol=mb,
+                              sigma_a_angstrom=sa, sigma_b_angstrom=sb, epsilon_a_K=ea, epsilon_b_K=eb).value
+    k_cgs = 1.380649e-16  # erg/K
+    mu_g = ma * mb / (ma + mb) / 6.02214076e23
+    p_cgs = p_pa * 10.0  # dyn/cm^2
+    sigma_cm = 0.5 * (sa + sb) * 1e-8
+    om = float(omega11(T / np.sqrt(ea * eb)))
+    d_cgs = 3 / 16 * np.sqrt(2 * np.pi * (k_cgs * T) ** 3 / mu_g) / (p_cgs * np.pi * sigma_cm**2 * om)
+    assert d_si == pytest.approx(d_cgs * 1e-4, rel=1e-12)
+
+
+def test_sih4_h2_at_weerts_condition():
+    d = sih4_h2_diffusivity(900.0, 50.0)
+    assert d.tag == Confidence.LITERATURE_EXTRAPOLATION
+    assert "park_choi_cho_ksme_2000" in d.sources and "neufeld_jcp_1972" in d.sources
+    # 크기 확인: 저압이라 0.01–1 m^2/s 범위 (Weerts 축 방향 Pe≈1 진술과 같은 규모인지는 환형 모듈에서 확인)
+    assert 0.01 < d.value < 1.0
+
+
+def test_weerts_dimensionless_statements():
+    """Weerts 1995 박사논문 6.3.1.1(184–185쪽) 의 크기 진술과 규모가 맞는지 확인 (판정이 아니라 단위·규모 점검).
+
+    - 환형 구역 축 방향 Pe = u L / D 가 '대략 1'
+    - 평균 자유 행로가 '최대 7e-4 m'
+    형상·유량은 Weerts 1996 표 1 (data/parameters/reference_reactors.yaml). Nml/min 은 0 °C, 1 atm 기준으로 환산(가정).
+    D 는 SiH4–H2 쌍 값이라 순수 SiH4 조건과 다를 수 있어 범위를 3배로 넓게 둔다.
+    """
+    from semifab.data import load_parameters
+
+    p = {q.id: float(q.value) for q in load_parameters() if q.id.startswith("weerts1996_tempress_")}
+    T, P = 900.0, 50.0
+    q_m3_s = p["weerts1996_tempress_sih4_flow"] * 1e-6 / 60 * (101325 / P) * (T / 273.15)
+    area = np.pi * (p["weerts1996_tempress_tube_radius"] ** 2 - p["weerts1996_tempress_wafer_radius"] ** 2)
+    u = q_m3_s / area
+    pe = u * p["weerts1996_tempress_wafer_section_length"] / sih4_h2_diffusivity(T, P).value
+    assert 1 / 3 < pe < 3, pe
+    # 평균 자유 행로 kT/(sqrt2 π σ² p), SiH4 σ, 가장 낮은 압력 25 Pa·가장 높은 온도 950 K
+    sigma = 4.084e-10
+    lam = 1.380649e-23 * 950 / (np.sqrt(2) * np.pi * sigma**2 * 25.0)
+    assert 3.5e-4 < lam < 1.4e-3, lam

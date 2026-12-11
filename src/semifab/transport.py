@@ -1,0 +1,161 @@
+"""기체 수송 물성: 레너드-존스 충돌 적분과 채프먼-엔스코그 2성분 확산 계수.
+
+- 충돌 적분 Ω(1,1)*, Ω(2,2)*: Neufeld, Janzen, Aziz 1972 표 I 경험식 (data/parameters/transport.yaml).
+- 독립 확인용으로 고전 산란 이론에서 바로 계산하는 수치 적분(collision_integral_quadrature)을 함께 둔다.
+  느리므로 엔진에서는 쓰지 않고 테스트에서만 쓴다.
+- 2성분 확산 계수 (채프먼-엔스코그 1차 근사):
+      D_AB = (3/16) · (k T / p) · sqrt(2 k T / (π μ)) / (σ_AB² Ω(1,1)*(T*))
+  μ 는 분자 하나의 환산 질량, T* = k T / ε_AB.
+  혼합 규칙은 σ_AB = (σ_A + σ_B)/2, ε_AB = sqrt(ε_A ε_B) (Lorentz–Berthelot, 경험 규칙).
+  1차 근사를 넘는 고차 보정은 넣지 않았다(불확도에 반영할 항목, docs/phase1.md).
+"""
+
+from __future__ import annotations
+
+from functools import lru_cache
+
+import numpy as np
+
+from semifab.confidence import Confidence, Tagged
+from semifab.data import load_parameters
+
+K_B = 1.380649e-23  # J/K (SI 정의값)
+N_A = 6.02214076e23  # 1/mol (SI 정의값)
+T_STAR_RANGE = (0.3, 100.0)  # Neufeld 1972 적용 범위
+
+
+@lru_cache(maxsize=None)
+def _coefficients(kind: str) -> dict[str, float]:
+    prefix = f"neufeld1972_{kind}_"
+    out = {p.id[len(prefix):]: float(p.value) for p in load_parameters() if p.id.startswith(prefix)}
+    if not out:
+        raise KeyError(f"{prefix}* 계수가 data/parameters 에 없습니다")
+    return out
+
+
+def _check_range(t_star) -> None:
+    t = np.asarray(t_star, dtype=float)
+    if np.any(t < T_STAR_RANGE[0]) or np.any(t > T_STAR_RANGE[1]):
+        raise ValueError(f"T* 가 Neufeld 식 범위 {T_STAR_RANGE} 밖입니다: {t}")
+
+
+def omega11(t_star):
+    """Ω(1,1)* (확산). Neufeld 1972 표 I."""
+    _check_range(t_star)
+    c = _coefficients("omega11")
+    t = np.asarray(t_star, dtype=float)
+    return (c["A"] / t ** c["B"] + c["C"] * np.exp(-c["D"] * t) + c["E"] * np.exp(-c["F"] * t)
+            + c["G"] * np.exp(-c["H"] * t))
+
+
+def omega22(t_star):
+    """Ω(2,2)* (점성·열전도). Neufeld 1972 표 I, 사인 항 포함."""
+    _check_range(t_star)
+    c = _coefficients("omega22")
+    t = np.asarray(t_star, dtype=float)
+    return (c["A"] / t ** c["B"] + c["C"] * np.exp(-c["D"] * t) + c["E"] * np.exp(-c["F"] * t)
+            + c["R"] * t ** c["B"] * np.sin(c["S"] * t ** c["W"] - c["P"]))
+
+
+# ------------------------------------------------------------------ 독립 확인용 수치 적분
+def _lj(r):
+    return 4.0 * (r ** -12 - r ** -6)
+
+
+def _transport_cross_section(l: int, energy: float, n_b: int = 2000, n_quad: int = 160) -> float:
+    """Q(l)*(E): 강체구 값으로 나눈 수송 단면적. 환산 단위 σ = ε = 1.
+
+    편향각 χ(b, E) = π - 2 (b/r0) ∫0^1 du / sqrt(1 - (b u / r0)² - V(r0/u)/E),
+    u = 1 - w² 로 바꿔 r0 근처 특이점을 없애고 가우스-르장드르로 적분한다.
+    r0 는 가장 바깥 전향점(궤도 운동 영역에서 바깥 근을 고름).
+    """
+    b_max = max(4.0, 1.8 * energy ** (-1.0 / 6.0) + 1.5)
+    bs = np.linspace(0.0, b_max, n_b + 1)[1:]
+    rg = np.linspace(b_max + 6.0, 0.4, 8000)
+    f_grid = 1.0 - (bs[:, None] / rg[None, :]) ** 2 - _lj(rg)[None, :] / energy
+    j = np.argmax(f_grid < 0.0, axis=1)
+    hi, lo = rg[j - 1], rg[j]
+
+    def f(r):
+        return 1.0 - (bs / r) ** 2 - _lj(r) / energy
+
+    for _ in range(60):
+        m = 0.5 * (hi + lo)
+        pos = f(m) > 0.0
+        hi = np.where(pos, m, hi)
+        lo = np.where(pos, lo, m)
+    r0 = 0.5 * (hi + lo)
+    x, wq = np.polynomial.legendre.leggauss(n_quad)
+    w = 0.5 * (x + 1.0)
+    wq = 0.5 * wq
+    u = 1.0 - w * w
+    r = r0[:, None] / u[None, :]
+    g = 1.0 - (bs[:, None] / r) ** 2 - _lj(r) / energy
+    integral = np.sum(wq * 2.0 * w / np.sqrt(np.maximum(g, 1e-300)), axis=1)
+    chi = np.pi - 2.0 * (bs / r0) * integral
+    weight = 1.0 - np.cos(chi) ** l
+    q = 2.0 * np.trapezoid(np.concatenate([[0.0], weight * bs]), np.concatenate([[0.0], bs]))
+    hard_sphere = 1.0 - (1.0 + (-1.0) ** l) / (2.0 * (l + 1.0))
+    return q / hard_sphere
+
+
+def collision_integral_quadrature(l: int, s: int, t_star: float, n_energy: int = 48) -> float:
+    """Ω(l,s)*(T*) = [1/((s+1)! T*^(s+2))] ∫ e^(-E/T*) E^(s+1) Q(l)*(E) dE 를 직접 계산 (고전 역학).
+
+    일반화 가우스-라게르 적분(가중 x^(s+1) e^-x). 테스트에서 Neufeld 식을 확인하는 데만 쓴다.
+    """
+    from math import factorial
+
+    from scipy.special import roots_genlaguerre
+
+    x, w = roots_genlaguerre(n_energy, s + 1)
+    q = np.array([_transport_cross_section(l, t_star * xi) for xi in x])
+    return float(np.sum(w * q) / factorial(s + 1))
+
+
+# ------------------------------------------------------------------ 확산 계수
+def binary_diffusivity(
+    *,
+    temperature_K: float,
+    pressure_Pa: float,
+    molar_mass_a_g_mol: float,
+    molar_mass_b_g_mol: float,
+    sigma_a_angstrom: float,
+    sigma_b_angstrom: float,
+    epsilon_a_K: float,
+    epsilon_b_K: float,
+    input_tags: tuple[Confidence, ...] = (),
+    sources: tuple[str, ...] = (),
+) -> Tagged:
+    """채프먼-엔스코그 1차 근사 2성분 확산 계수 [m²/s].
+
+    태그: 식 자체는 무극성 기체에서 확립된 운동론이지만, 실레인 계열 쌍은 우리가 실측 확산 계수와 비교하지 않았으므로
+    [문헌 외삽] 을 상한으로 두고, 입력 태그 중 더 약한 것이 있으면 그것을 따른다.
+    """
+    sigma = 0.5 * (sigma_a_angstrom + sigma_b_angstrom) * 1e-10
+    eps = np.sqrt(epsilon_a_K * epsilon_b_K)
+    t_star = temperature_K / eps
+    mu = (molar_mass_a_g_mol * molar_mass_b_g_mol / (molar_mass_a_g_mol + molar_mass_b_g_mol)) * 1e-3 / N_A
+    kt = K_B * temperature_K
+    d = 3.0 / 16.0 * (kt / pressure_Pa) * np.sqrt(2.0 * kt / (np.pi * mu)) / (sigma**2 * float(omega11(t_star)))
+    tag = Confidence.weakest(Confidence.LITERATURE_EXTRAPOLATION, *input_tags)
+    return Tagged(float(d), "m^2/s", tag, sources=("neufeld_jcp_1972", *sources),
+                  note=f"채프먼-엔스코그 1차 근사, T*={t_star:.3g}")
+
+
+def sih4_h2_diffusivity(temperature_K: float, pressure_Pa: float) -> Tagged:
+    """SiH4–H2 확산 계수. LJ 값은 박경순 등 2000 표 3, 원자량은 CIAAW."""
+    params = {p.id: p for p in load_parameters()}
+    m_si = float(params["si_atomic_weight_ciaaw"].value)
+    m_h = float(params["h_atomic_weight_ciaaw"].value)
+    return binary_diffusivity(
+        temperature_K=temperature_K,
+        pressure_Pa=pressure_Pa,
+        molar_mass_a_g_mol=m_si + 4 * m_h,
+        molar_mass_b_g_mol=2 * m_h,
+        sigma_a_angstrom=float(params["sih4_lj_sigma_park"].value),
+        sigma_b_angstrom=float(params["h2_lj_sigma_park"].value),
+        epsilon_a_K=float(params["sih4_lj_epsilon_park"].value),
+        epsilon_b_K=float(params["h2_lj_epsilon_park"].value),
+        sources=("park_choi_cho_ksme_2000", "ciaaw_abridged_atomic_weights"),
+    )

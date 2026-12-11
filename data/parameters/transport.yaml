@@ -1,0 +1,245 @@
+# 기체 수송 물성 이론 (충돌 적분, 원자량)
+parameters:
+  - id: neufeld1972_omega11_A
+    quantity: lj_collision_integral_coefficient_A
+    value: 1.06036
+    unit: "1"
+    conditions:
+      reduced_temperature: [0.3, 100]
+    source: neufeld_jcp_1972
+    locator: "J. Chem. Phys. 57, p.1101 표 I, (1,1) 행"
+    extraction: full_text
+    checked: true
+    use: model_input
+    note: >-
+      Omega(1,1)* = A/T*^B + C exp(-D T*) + E exp(-F T*) + G exp(-H T*). 확산 계수용. 사인 항 없음. 표 II 표 대비 평균 편차 0.036%, 최대 0.11% (T*=0.75).
+
+  - id: neufeld1972_omega11_B
+    quantity: lj_collision_integral_coefficient_B
+    value: 0.1561
+    unit: "1"
+    conditions:
+      reduced_temperature: [0.3, 100]
+    source: neufeld_jcp_1972
+    locator: "J. Chem. Phys. 57, p.1101 표 I, (1,1) 행"
+    extraction: full_text
+    checked: true
+    use: model_input
+
+  - id: neufeld1972_omega11_C
+    quantity: lj_collision_integral_coefficient_C
+    value: 0.193
+    unit: "1"
+    conditions:
+      reduced_temperature: [0.3, 100]
+    source: neufeld_jcp_1972
+    locator: "J. Chem. Phys. 57, p.1101 표 I, (1,1) 행"
+    extraction: full_text
+    checked: true
+    use: model_input
+
+  - id: neufeld1972_omega11_D
+    quantity: lj_collision_integral_coefficient_D
+    value: 0.47635
+    unit: "1"
+    conditions:
+      reduced_temperature: [0.3, 100]
+    source: neufeld_jcp_1972
+    locator: "J. Chem. Phys. 57, p.1101 표 I, (1,1) 행"
+    extraction: full_text
+    checked: true
+    use: model_input
+
+  - id: neufeld1972_omega11_E
+    quantity: lj_collision_integral_coefficient_E
+    value: 1.03587
+    unit: "1"
+    conditions:
+      reduced_temperature: [0.3, 100]
+    source: neufeld_jcp_1972
+    locator: "J. Chem. Phys. 57, p.1101 표 I, (1,1) 행"
+    extraction: full_text
+    checked: true
+    use: model_input
+
+  - id: neufeld1972_omega11_F
+    quantity: lj_collision_integral_coefficient_F
+    value: 1.52996
+    unit: "1"
+    conditions:
+      reduced_temperature: [0.3, 100]
+    source: neufeld_jcp_1972
+    locator: "J. Chem. Phys. 57, p.1101 표 I, (1,1) 행"
+    extraction: full_text
+    checked: true
+    use: model_input
+
+  - id: neufeld1972_omega11_G
+    quantity: lj_collision_integral_coefficient_G
+    value: 1.76474
+    unit: "1"
+    conditions:
+      reduced_temperature: [0.3, 100]
+    source: neufeld_jcp_1972
+    locator: "J. Chem. Phys. 57, p.1101 표 I, (1,1) 행"
+    extraction: full_text
+    checked: true
+    use: model_input
+
+  - id: neufeld1972_omega11_H
+    quantity: lj_collision_integral_coefficient_H
+    value: 3.89411
+    unit: "1"
+    conditions:
+      reduced_temperature: [0.3, 100]
+    source: neufeld_jcp_1972
+    locator: "J. Chem. Phys. 57, p.1101 표 I, (1,1) 행"
+    extraction: full_text
+    checked: true
+    use: model_input
+
+  - id: neufeld1972_omega22_A
+    quantity: lj_collision_integral_coefficient_A
+    value: 1.16145
+    unit: "1"
+    conditions:
+      reduced_temperature: [0.3, 100]
+    source: neufeld_jcp_1972
+    locator: "J. Chem. Phys. 57, p.1101 표 I, (2,2) 행"
+    extraction: full_text
+    checked: true
+    use: model_input
+    note: >-
+      Omega(2,2)* = A/T*^B + C exp(-D T*) + E exp(-F T*) + R T*^B sin(S T*^W - P). 점성·열전도용. 표 I 의 R 열 머리는 "R x 10^4" 이고 인쇄값 -6.435 → R = -6.435e-4. 사인 항 포함 시 표 대비 평균 0.041%, 최대 0.15% (T*=100).
+
+  - id: neufeld1972_omega22_B
+    quantity: lj_collision_integral_coefficient_B
+    value: 0.14874
+    unit: "1"
+    conditions:
+      reduced_temperature: [0.3, 100]
+    source: neufeld_jcp_1972
+    locator: "J. Chem. Phys. 57, p.1101 표 I, (2,2) 행"
+    extraction: full_text
+    checked: true
+    use: model_input
+
+  - id: neufeld1972_omega22_C
+    quantity: lj_collision_integral_coefficient_C
+    value: 0.52487
+    unit: "1"
+    conditions:
+      reduced_temperature: [0.3, 100]
+    source: neufeld_jcp_1972
+    locator: "J. Chem. Phys. 57, p.1101 표 I, (2,2) 행"
+    extraction: full_text
+    checked: true
+    use: model_input
+
+  - id: neufeld1972_omega22_D
+    quantity: lj_collision_integral_coefficient_D
+    value: 0.7732
+    unit: "1"
+    conditions:
+      reduced_temperature: [0.3, 100]
+    source: neufeld_jcp_1972
+    locator: "J. Chem. Phys. 57, p.1101 표 I, (2,2) 행"
+    extraction: full_text
+    checked: true
+    use: model_input
+
+  - id: neufeld1972_omega22_E
+    quantity: lj_collision_integral_coefficient_E
+    value: 2.16178
+    unit: "1"
+    conditions:
+      reduced_temperature: [0.3, 100]
+    source: neufeld_jcp_1972
+    locator: "J. Chem. Phys. 57, p.1101 표 I, (2,2) 행"
+    extraction: full_text
+    checked: true
+    use: model_input
+
+  - id: neufeld1972_omega22_F
+    quantity: lj_collision_integral_coefficient_F
+    value: 2.43787
+    unit: "1"
+    conditions:
+      reduced_temperature: [0.3, 100]
+    source: neufeld_jcp_1972
+    locator: "J. Chem. Phys. 57, p.1101 표 I, (2,2) 행"
+    extraction: full_text
+    checked: true
+    use: model_input
+
+  - id: neufeld1972_omega22_R
+    quantity: lj_collision_integral_coefficient_R
+    value: -0.0006435
+    unit: "1"
+    conditions:
+      reduced_temperature: [0.3, 100]
+    source: neufeld_jcp_1972
+    locator: "J. Chem. Phys. 57, p.1101 표 I, (2,2) 행"
+    extraction: full_text
+    checked: true
+    use: model_input
+
+  - id: neufeld1972_omega22_S
+    quantity: lj_collision_integral_coefficient_S
+    value: 18.0323
+    unit: "1"
+    conditions:
+      reduced_temperature: [0.3, 100]
+    source: neufeld_jcp_1972
+    locator: "J. Chem. Phys. 57, p.1101 표 I, (2,2) 행"
+    extraction: full_text
+    checked: true
+    use: model_input
+
+  - id: neufeld1972_omega22_W
+    quantity: lj_collision_integral_coefficient_W
+    value: -0.7683
+    unit: "1"
+    conditions:
+      reduced_temperature: [0.3, 100]
+    source: neufeld_jcp_1972
+    locator: "J. Chem. Phys. 57, p.1101 표 I, (2,2) 행"
+    extraction: full_text
+    checked: true
+    use: model_input
+
+  - id: neufeld1972_omega22_P
+    quantity: lj_collision_integral_coefficient_P
+    value: 7.27371
+    unit: "1"
+    conditions:
+      reduced_temperature: [0.3, 100]
+    source: neufeld_jcp_1972
+    locator: "J. Chem. Phys. 57, p.1101 표 I, (2,2) 행"
+    extraction: full_text
+    checked: true
+    use: model_input
+
+  - id: si_atomic_weight_ciaaw
+    quantity: standard_atomic_weight
+    value: 28.085
+    unit: "g/mol"
+    source: ciaaw_abridged_atomic_weights
+    locator: "CIAAW abridged table, Z=14"
+    extraction: web_page
+    checked: false
+    use: model_input
+    note: >-
+      28.085 ± 0.001. 검색 결과 요약으로 읽음.
+
+  - id: h_atomic_weight_ciaaw
+    quantity: standard_atomic_weight
+    value: 1.008
+    unit: "g/mol"
+    source: ciaaw_abridged_atomic_weights
+    locator: "CIAAW abridged table, Z=1"
+    extraction: web_page
+    checked: false
+    use: model_input
+    note: >-
+      1.0080 ± 0.0002 (주석 m). 검색 결과 요약으로 읽음.

@@ -4,8 +4,8 @@
 
 어느 출처에서 어떤 값을 가져왔고, 원문 어디에 있으며, 어디에 쓰는지 정리한 표입니다.
 
-- 출처 115개 중 값을 가져온 출처 61개
-- 파라미터 308개, 실측 표 36개 (원문 대조 완료 256개)
+- 출처 117개 중 값을 가져온 출처 63개
+- 파라미터 328개, 실측 표 36개 (원문 대조 완료 274개)
 - 2차 인용 74개 (다른 문헌이 인용한 값을 가져온 것. 원 출처를 따로 적음)
 
 쓰임새: `model_input` 엔진 입력, `validation` 검증, `scale_check` 규모 확인, `spec` 장치 사양, `literature_fit` 문헌 맞춤값(비교용), `reference` 참고(수치 없음)
@@ -205,6 +205,19 @@ Bell (2024). chemicals (Python package) 1.5.2 data files. PyPI / GitHub CalebBel
 |---|---|---|---|---|---|---|
 | `si_bulk_density` | mass_density | 2.33 | g/cm^3 | 엔진 입력 | — | 아니오 |
 | `si_surface_site_density_chemkin` | surface_site_density | 1.66e-09 | mol/cm^2 | 엔진 입력 | — | 아니오 |
+
+### `ciaaw_abridged_atomic_weights`
+
+저자 미상 (연도 미상). Abridged Standard Atomic Weights. IUPAC Commission on Isotopic Abundances and Atomic Weights (CIAAW).
+
+- 접근: 무료
+- 받는 방법: 무료 웹 페이지
+- 주소: https://ciaaw.org/abridged-atomic-weights.htm
+
+| id | 종류 | 값 | 단위 | 쓰임새 | 원문 위치 | 원문 대조 |
+|---|---|---|---|---|---|---|
+| `h_atomic_weight_ciaaw` | standard_atomic_weight | 1.008 | g/mol | 엔진 입력 | CIAAW abridged table, Z=1 | 아니오 |
+| `si_atomic_weight_ciaaw` | standard_atomic_weight | 28.085 | g/mol | 엔진 입력 | CIAAW abridged table, Z=14 | 아니오 |
 
 ### `desai_jpcrd_1986`
 
@@ -545,6 +558,34 @@ McBride, Gordon, Reno (1993). Coefficients for Calculating Thermodynamic and Tra
 |---|---|---|---|---|---|---|
 | `fused_quartz_cp_20c_momentive` | specific_heat | 670 | J/(kg*K) | 규모 확인 | Momentive Technologies 'Quartz Properties' 페이지, Mechanical/Thermal 표 | 아니오 |
 | `fused_quartz_design_tensile_strength_momentive` | tensile_strength | 48 | MPa | 장치 사양 | Momentive Technologies 'Quartz Properties' 페이지, Mechanical Properties (4.8e7 Pa, 7000 psi) | 아니오 |
+
+### `neufeld_jcp_1972`
+
+Neufeld, Janzen, Aziz (1972). Empirical Equations to Calculate 16 of the Transport Collision Integrals Omega(l,s)* for the Lennard-Jones (12-6) Potential. Journal of Chemical Physics 57(3), 1100-1102. `doi:10.1063/1.1678363`
+
+- 접근: 유료
+- 받는 방법: AIP Publishing(pubs.aip.org) 유료. 사용자가 PDF 를 받아 줌(저장소에는 넣지 않음)
+
+| id | 종류 | 값 | 단위 | 쓰임새 | 원문 위치 | 원문 대조 |
+|---|---|---|---|---|---|---|
+| `neufeld1972_omega11_A` | lj_collision_integral_coefficient_A | 1.06036 | 1 | 엔진 입력 | J. Chem. Phys. 57, p.1101 표 I, (1,1) 행 | 예 |
+| `neufeld1972_omega11_B` | lj_collision_integral_coefficient_B | 0.1561 | 1 | 엔진 입력 | J. Chem. Phys. 57, p.1101 표 I, (1,1) 행 | 예 |
+| `neufeld1972_omega11_C` | lj_collision_integral_coefficient_C | 0.193 | 1 | 엔진 입력 | J. Chem. Phys. 57, p.1101 표 I, (1,1) 행 | 예 |
+| `neufeld1972_omega11_D` | lj_collision_integral_coefficient_D | 0.47635 | 1 | 엔진 입력 | J. Chem. Phys. 57, p.1101 표 I, (1,1) 행 | 예 |
+| `neufeld1972_omega11_E` | lj_collision_integral_coefficient_E | 1.03587 | 1 | 엔진 입력 | J. Chem. Phys. 57, p.1101 표 I, (1,1) 행 | 예 |
+| `neufeld1972_omega11_F` | lj_collision_integral_coefficient_F | 1.52996 | 1 | 엔진 입력 | J. Chem. Phys. 57, p.1101 표 I, (1,1) 행 | 예 |
+| `neufeld1972_omega11_G` | lj_collision_integral_coefficient_G | 1.76474 | 1 | 엔진 입력 | J. Chem. Phys. 57, p.1101 표 I, (1,1) 행 | 예 |
+| `neufeld1972_omega11_H` | lj_collision_integral_coefficient_H | 3.89411 | 1 | 엔진 입력 | J. Chem. Phys. 57, p.1101 표 I, (1,1) 행 | 예 |
+| `neufeld1972_omega22_A` | lj_collision_integral_coefficient_A | 1.16145 | 1 | 엔진 입력 | J. Chem. Phys. 57, p.1101 표 I, (2,2) 행 | 예 |
+| `neufeld1972_omega22_B` | lj_collision_integral_coefficient_B | 0.14874 | 1 | 엔진 입력 | J. Chem. Phys. 57, p.1101 표 I, (2,2) 행 | 예 |
+| `neufeld1972_omega22_C` | lj_collision_integral_coefficient_C | 0.52487 | 1 | 엔진 입력 | J. Chem. Phys. 57, p.1101 표 I, (2,2) 행 | 예 |
+| `neufeld1972_omega22_D` | lj_collision_integral_coefficient_D | 0.7732 | 1 | 엔진 입력 | J. Chem. Phys. 57, p.1101 표 I, (2,2) 행 | 예 |
+| `neufeld1972_omega22_E` | lj_collision_integral_coefficient_E | 2.16178 | 1 | 엔진 입력 | J. Chem. Phys. 57, p.1101 표 I, (2,2) 행 | 예 |
+| `neufeld1972_omega22_F` | lj_collision_integral_coefficient_F | 2.43787 | 1 | 엔진 입력 | J. Chem. Phys. 57, p.1101 표 I, (2,2) 행 | 예 |
+| `neufeld1972_omega22_P` | lj_collision_integral_coefficient_P | 7.27371 | 1 | 엔진 입력 | J. Chem. Phys. 57, p.1101 표 I, (2,2) 행 | 예 |
+| `neufeld1972_omega22_R` | lj_collision_integral_coefficient_R | -0.0006435 | 1 | 엔진 입력 | J. Chem. Phys. 57, p.1101 표 I, (2,2) 행 | 예 |
+| `neufeld1972_omega22_S` | lj_collision_integral_coefficient_S | 18.0323 | 1 | 엔진 입력 | J. Chem. Phys. 57, p.1101 표 I, (2,2) 행 | 예 |
+| `neufeld1972_omega22_W` | lj_collision_integral_coefficient_W | -0.7683 | 1 | 엔진 입력 | J. Chem. Phys. 57, p.1101 표 I, (2,2) 행 | 예 |
 
 ### `nist_janaf_si`
 
