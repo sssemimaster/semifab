@@ -16,7 +16,7 @@ import yaml
 
 from semifab.data import DATA_DIR, DataRuleError, load_datasets
 
-ROLES = {"validation_holdout", "calibration_allowed", "shape_only", "measured_input", "property_crosscheck"}
+ROLES = {"validation_holdout", "calibration_allowed", "shape_only", "measured_input", "property_crosscheck", "spent_validation"}
 
 
 @dataclass(frozen=True)
