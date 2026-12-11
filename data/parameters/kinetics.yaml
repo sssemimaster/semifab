@@ -1574,3 +1574,120 @@ parameters:
     note: >-
       B2 와 같은 이유로 미확인.
 
+
+  # ---------------------------------------------------------------- Weerts 1995 6단계 모델 보조 값 (반응 속도 모듈용, 쪽 이미지 대조)
+  - id: weerts1995_6step_dS1_ci95
+    quantity: activation_entropy_ci95_halfwidth
+    value: 3
+    unit: "J/(mol*K)"
+    source: weerts_thesis_1995
+    locator: "Weerts 1995 박사논문 표 4.4 (p.112, PDF p113)"
+    extraction: full_text
+    checked: true
+    use: model_input
+    note: 근사 개별 95% 신뢰 구간 반폭(t 값 기반, 식 4.19). 매개변수 사이 상관은 표에 없고 본문에 최대 상관 계수 0.90(ΔS1 과 재매개변수화한 ΔS_H) 만 있다(p.111).
+
+  - id: weerts1995_6step_dS5_ci95
+    quantity: activation_entropy_ci95_halfwidth
+    value: 16
+    unit: "J/(mol*K)"
+    source: weerts_thesis_1995
+    locator: "Weerts 1995 박사논문 표 4.4 (p.112, PDF p113)"
+    extraction: full_text
+    checked: true
+    use: model_input
+
+  - id: weerts1995_6step_dH5_ci95
+    quantity: activation_enthalpy_ci95_halfwidth
+    value: 14
+    unit: kJ/mol
+    source: weerts_thesis_1995
+    locator: "Weerts 1995 박사논문 표 4.4 (p.112, PDF p113)"
+    extraction: full_text
+    checked: true
+    use: model_input
+
+  - id: weerts1995_6step_dSH_ci95
+    quantity: adsorption_entropy_ci95_halfwidth
+    value: 55
+    unit: "J/(mol*K)"
+    source: weerts_thesis_1995
+    locator: "Weerts 1995 박사논문 표 4.4 (p.112, PDF p113)"
+    extraction: full_text
+    checked: true
+    use: model_input
+
+  - id: weerts1995_6step_dHH_ci95
+    quantity: adsorption_enthalpy_ci95_halfwidth
+    value: 50
+    unit: kJ/mol
+    source: weerts_thesis_1995
+    locator: "Weerts 1995 박사논문 표 4.4 (p.112, PDF p113)"
+    extraction: full_text
+    checked: true
+    use: model_input
+
+  - id: weerts1995_6step_z
+    quantity: surface_coordination_number
+    value: 4
+    unit: "1"
+    source: weerts_thesis_1995
+    locator: "Weerts 1995 박사논문 4.3.3절 식 (4.13) 아래, p.109–110"
+    extraction: full_text
+    checked: true
+    use: model_input
+    note: 활성 자리의 최근접 이웃 수. k1 = (z/2)(kT/h) exp(ΔS1/R) exp(-ΔH1/RT).
+
+  - id: weerts1995_si_molar_mass
+    quantity: molar_mass
+    value: 28.086
+    unit: g/mol
+    source: weerts_thesis_1995
+    locator: "Weerts 1995 박사논문 식 (4.12) 아래, p.109"
+    extraction: full_text
+    checked: true
+    use: model_input
+    note: 성장 속도 환산 R_Si = Gr_Si M_Si / ρ_Si 에 쓴 값. 회귀에 같은 값을 썼으므로 모델 재현에는 이 값을 쓴다.
+
+  - id: weerts1995_si_density
+    quantity: density
+    value: 2.33e+3
+    unit: kg/m^3
+    source: weerts_thesis_1995
+    locator: "Weerts 1995 박사논문 식 (4.12) 아래, p.109"
+    extraction: full_text
+    checked: true
+    use: model_input
+    note: 고체 실리콘 밀도. 다결정 막 밀도와 같다고 본 값(원문 가정).
+
+  - id: weerts1995_6step_range_pressure
+    quantity: fit_range_total_pressure
+    value: [25, 50]
+    unit: Pa
+    source: weerts_thesis_1995
+    locator: "Weerts 1995 박사논문 표 4.3 (p.106, PDF p107)"
+    extraction: full_text
+    checked: true
+    use: spec
+    note: 기상 반응을 무시할 수 있는 실험 범위. 6단계 모델은 이 범위의 150 실험으로 회귀했다.
+
+  - id: weerts1995_6step_range_temperature
+    quantity: fit_range_temperature
+    value: [863, 963]
+    unit: K
+    source: weerts_thesis_1995
+    locator: "Weerts 1995 박사논문 표 4.3 (p.106, PDF p107)"
+    extraction: full_text
+    checked: true
+    use: spec
+
+  - id: weerts1995_6step_range_h2_sih4_inlet
+    quantity: fit_range_inlet_h2_to_sih4_ratio
+    value: [0, 2]
+    unit: "1"
+    source: weerts_thesis_1995
+    locator: "Weerts 1995 박사논문 표 4.3 (p.106, PDF p107)"
+    extraction: full_text
+    checked: true
+    use: spec
+    note: 입구 H2/SiH4 몰비. 그 밖에 입구 SiH4/Ar 0.7–9, SiH4 전환율 0.4–64%, 공간 시간 22–91 m3 s/mol.
