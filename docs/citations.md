@@ -5,7 +5,7 @@
 어느 출처에서 어떤 값을 가져왔고, 원문 어디에 있으며, 어디에 쓰는지 정리한 표입니다.
 
 - 출처 122개 중 값을 가져온 출처 68개
-- 파라미터 430개, 실측 표 39개 (원문 대조 완료 361개)
+- 파라미터 434개, 실측 표 39개 (원문 대조 완료 365개)
 - 2차 인용 74개 (다른 문헌이 인용한 값을 가져온 것. 원 출처를 따로 적음)
 
 쓰임새: `model_input` 엔진 입력, `validation` 검증, `scale_check` 규모 확인, `spec` 장치 사양, `literature_fit` 문헌 맞춤값(비교용), `reference` 참고(수치 없음)
@@ -1167,6 +1167,10 @@ Weerts (1995). Low pressure CVD of polycrystalline silicon: reaction kinetics an
 | `weerts1995_case65_wafer_radius` | wafer_radius | 0.1 | m | 장치 사양 | 표 6.5, p.204 | 예 |
 | `weerts1995_case65_wafer_section_length` | wafer_section_length | 0.75 | m | 장치 사양 | 표 6.5, p.204 | 예 |
 | `weerts1995_case65_wafer_spacing` | wafer_spacing | 0.00503 | m | 장치 사양 | 표 6.5, p.204 | 예 |
+| `weerts1995_ch2_k1_900K_100Pa` | rate_constant_sih4_decomposition | 0.0087 | 1/s | 규모 확인 | 2장 미세 혼합 분석, 식 (2.12)–(2.13) 아래 본문, 인쇄 p.44 (PDF p.45) | 예 |
+| `weerts1995_ch2_k2_900K_100Pa` | rate_constant_sih2_sih4_insertion | 1.05e+06 | m^3/(mol*s) | 규모 확인 | 2장 미세 혼합 분석, 인쇄 p.44 (PDF p.45) | 예 |
+| `weerts1995_ch2_km1_900K_100Pa` | rate_constant_sih2_h2_insertion | 1523 | m^3/(mol*s) | 규모 확인 | 2장 미세 혼합 분석, 인쇄 p.44 (PDF p.45) | 예 |
+| `weerts1995_ch2_km2_900K_100Pa` | rate_constant_si2h6_decomposition | 15.7 | 1/s | 규모 확인 | 2장 미세 혼합 분석, 인쇄 p.44 (PDF p.45) | 예 |
 | `weerts1995_collision_efficiency_ar` | collision_deactivation_efficiency | 0.3 | 1 | 엔진 입력 | 5.4.3절 p.141 | 예 |
 | `weerts1995_collision_efficiency_h2` | collision_deactivation_efficiency | 0.3 | 1 | 엔진 입력 | 5.4.3절 p.141 (식 5.30 아래) | 예 |
 | `weerts1995_collision_efficiency_other` | collision_deactivation_efficiency | 1 | 1 | 엔진 입력 | 5.4.3절 p.141 | 예 |

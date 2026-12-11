@@ -192,10 +192,20 @@ def test_reproduces_weerts_industrial_case(case65):
     assert en[-1] == pytest.approx(_v("weerts1995_case65_edge_nonuniformity_exit"), abs=0.3)
 
 
+def test_equilibrium_constants_match_those_implied_by_weerts():
+    """원문 2장(p.44)은 900 K·100 Pa 정·역 속도 상수를 함께 적는다. 역방향은 원저자가 Coltrin 열역학으로 계산한 값이므로
+    K = k_정/k_역 이 원저자가 쓴 평형 상수다. 우리 Sandia 1994 값과 유효 숫자(2–3자리) 수준에서 맞아야 한다."""
+    K = gk.equilibrium_constants(900.0)
+    k1w = _v("weerts1995_ch2_k1_900K_100Pa") / _v("weerts1995_ch2_km1_900K_100Pa")
+    k2w = _v("weerts1995_ch2_k2_900K_100Pa") / _v("weerts1995_ch2_km2_900K_100Pa")
+    assert K[0] / k1w == pytest.approx(1.0, abs=0.03)  # 0.980
+    assert K[1] / k2w == pytest.approx(1.0, abs=0.03)  # 1.013
+
+
 @pytest.mark.xfail(strict=True, reason=(
     "알려진 불일치: 입구 쪽 가장자리 불균일도가 원문 7.5 % 보다 약 2 %p 낮다(우리 약 5.5 %). 원문은 입구→출구로 줄고 우리는 거의 일정. "
-    "민감도: K2(Si2H6 ⇌ SiH2 + SiH4) 를 0.5 배 하면 6.3 % 로 오른다. 원문은 Coltrin 열역학, 우리는 Sandia 1994 라 그 차이가 후보지만 "
-    "Coltrin 자료 없이 확인할 수 없다 [미규명 가설]. 맞추려고 매개변수를 고치지 않는다."))
+    "열역학 차이 가설은 900 K 에서 K1·K2 가 원저자 값과 2 % 안으로 맞아(위 테스트) 설명이 되지 않는다. "
+    "남은 후보: 중간체 전송 물성(원저자는 Kleijn 1991), 원문 수치 방법 [미규명]. 맞추려고 매개변수를 고치지 않는다."))
 def test_industrial_case_entrance_edge_nonuniformity(case65):
     en = 100 * case65.edge_nonuniformity_cells()
     assert en[0] == pytest.approx(_v("weerts1995_case65_edge_nonuniformity_entrance"), abs=0.5)
