@@ -41,8 +41,8 @@ coreOk &= await run(
   `
 import sys
 sys.path.insert(0, "/repo/src")
-from semifab.data import load_parameters
-f"{len(load_parameters())} 개 파라미터 규칙 통과"
+from semifab.data import load_datasets, load_parameters
+f"{len(load_parameters())} 개 파라미터, {len(load_datasets())} 개 실측 표 규칙 통과"
 `
 );
 coreOk &= await run(

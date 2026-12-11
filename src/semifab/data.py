@@ -29,6 +29,22 @@ ALLOWED_UNITS = {
     "sccm",
     "angstrom/min",
     "nm/min",
+    "nm/s",
+    "nm/(s*Torr)",
+    "K",
+    "kJ/mol",
+    "kcal/mol",
+    "cm",
+    "mm",
+    "cm^2",
+    "degC/cm",
+    "ln(angstrom/min)",
+    "1e9 dyn/cm^2",
+    "log10(percent)",
+    "Pa",
+    "1/sccm",
+    "cm/angstrom",
+    "angstrom/(min*mTorr^alpha)",
 }
 
 # 쓰임새. 엔진 입력과 검증 데이터는 절대 겹치지 않는다.
@@ -36,7 +52,8 @@ ALLOWED_USES = {
     "model_input",  # 엔진이 계산에 쓰는 물리 파라미터
     "validation",  # 보정에 쓰지 않고 남겨 두는 실측 (단계 통과 판정용)
     "scale_check",  # 규모 확인용 대략값. 보정·검증 어디에도 쓰지 않는다
-    "spec",  # 하드웨어 사양
+    "spec",  # 하드웨어·실험 장치 사양
+    "literature_fit",  # 다른 연구자가 실측에 맞춘 값. 비교용으로만 쓰고 엔진 입력으로 쓰지 않는다
 }
 
 # 값을 어디서 읽었는가
@@ -63,6 +80,17 @@ REQUIRED_PARAM_KEYS = {
     "use",
 }
 REQUIRED_SOURCE_KEYS = {"kind", "year", "access", "citation_checked"}
+REQUIRED_DATASET_KEYS = {
+    "id",
+    "description",
+    "source",
+    "locator",
+    "extraction",
+    "checked",
+    "use",
+    "columns",
+    "rows",
+}
 
 
 class DataRuleError(ValueError):
@@ -160,3 +188,91 @@ def load_parameters(data_dir: Path = DATA_DIR) -> list[Parameter]:
                 )
             )
     return params
+
+
+@dataclass(frozen=True)
+class Dataset:
+    """표 형태의 실측. 열마다 단위가 붙는다."""
+
+    id: str
+    description: str
+    source: str
+    locator: str
+    extraction: str
+    checked: bool
+    use: str
+    columns: tuple[str, ...]
+    units: dict[str, str]
+    rows: tuple[tuple[float, ...], ...]
+    fixed_conditions: dict[str, Any]
+    note: str
+    file: str
+
+    def column(self, name: str) -> list[float]:
+        i = self.columns.index(name)
+        return [r[i] for r in self.rows]
+
+
+def load_datasets(data_dir: Path = DATA_DIR) -> list[Dataset]:
+    sources = load_sources(data_dir)
+    out: list[Dataset] = []
+    seen: set[str] = set()
+    for path in sorted((data_dir / "datasets").glob("*.yaml")):
+        raw = (yaml.safe_load(path.read_text(encoding="utf-8")) or {}).get("dataset") or {}
+        where = f"{path.name}:{raw.get('id', '?')}"
+        missing = REQUIRED_DATASET_KEYS - raw.keys()
+        if missing:
+            raise DataRuleError(f"{where}: 필수 항목 누락 {sorted(missing)}")
+        if raw["id"] in seen:
+            raise DataRuleError(f"{where}: id 중복")
+        seen.add(raw["id"])
+        if raw["source"] not in sources:
+            raise DataRuleError(f"{where}: 출처 {raw['source']!r} 가 sources.yaml 에 없음")
+        if raw["use"] not in ALLOWED_USES:
+            raise DataRuleError(f"{where}: use {raw['use']!r} 허용 안 됨")
+        if raw["extraction"] not in ALLOWED_EXTRACTIONS:
+            raise DataRuleError(f"{where}: extraction {raw['extraction']!r} 허용 안 됨")
+        if not isinstance(raw["checked"], bool):
+            raise DataRuleError(f"{where}: checked 는 true/false")
+        if raw["checked"] and not raw.get("locator"):
+            raise DataRuleError(f"{where}: 원문 확인(checked)한 값은 locator(쪽·표·그림)가 필요")
+        names: list[str] = []
+        units: dict[str, str] = {}
+        for col in raw["columns"]:
+            name, unit = col.get("name"), col.get("unit")
+            if not name or name in units:
+                raise DataRuleError(f"{where}: 열 이름이 비었거나 중복 ({name!r})")
+            if unit not in ALLOWED_UNITS:
+                raise DataRuleError(f"{where}: 열 {name} 의 단위 {unit!r} 허용 안 됨")
+            names.append(name)
+            units[name] = unit
+        rows = []
+        for i, row in enumerate(raw["rows"]):
+            if len(row) != len(names):
+                raise DataRuleError(f"{where}: {i + 1}번째 행의 값 개수 {len(row)} 가 열 개수 {len(names)} 와 다름")
+            if not all(_is_number(v) for v in row):
+                raise DataRuleError(f"{where}: {i + 1}번째 행에 숫자가 아닌 값")
+            rows.append(tuple(float(v) for v in row))
+        if not rows:
+            raise DataRuleError(f"{where}: 행이 없음")
+        fixed = raw.get("fixed_conditions") or {}
+        for ck, cv in fixed.items():
+            _parse_value(cv, f"{where}.fixed_conditions.{ck}")
+        out.append(
+            Dataset(
+                id=raw["id"],
+                description=raw["description"],
+                source=raw["source"],
+                locator=raw["locator"],
+                extraction=raw["extraction"],
+                checked=raw["checked"],
+                use=raw["use"],
+                columns=tuple(names),
+                units=units,
+                rows=tuple(rows),
+                fixed_conditions=fixed,
+                note=raw.get("note", ""),
+                file=path.name,
+            )
+        )
+    return out

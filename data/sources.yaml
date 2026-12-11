@@ -30,8 +30,10 @@ sources:
     url: https://escholarship.org/uc/item/3mc2f1sx
     access: open
     citation_checked: true
-    reactor: hot-wall LPCVD tube
-    note: 600-700 °C 에서 SiH4 1차 반응, 활성화 에너지 1.33e5 J/g-mol (초록).
+    reactor: hot-wall LPCVD tube (수평, 3인치 웨이퍼 150장)
+    note: >-
+      원문 확인 완료. 600-700 °C SiH4 1차, Ea 1.33e5 J/g-mol, 속도식 (4), 장치 기하, 그림 7 고갈 분포.
+      그림 3 설명의 1.55e5 J/g-mol 이 초록·결론 값과 어긋난다.
 
   twente_osti_6154972:
     kind: journal_article
@@ -80,8 +82,10 @@ sources:
     url: https://www.osti.gov/biblio/10146724
     access: open
     citation_checked: true
-    planned_use: [model_input]
-    note: 표면 반응 메커니즘·속도 파라미터 정리.
+    planned_use: [reference]
+    note: >-
+      원문 확인 결과 수치 파라미터는 없는 해설 보고서. LPCVD poly-Si 는 표면 화학(Si(100) 단수소화물의 H2 탈착, 1차)이
+      지배한다고 정리하고, 수평 퍼니스 자료(Badgwell)와 맞는 메커니즘으로 Houf, Grcar, Breiland 1993 (참고문헌 39)을 가리킨다.
 
   chemkin_surface_example:
     kind: software_documentation
@@ -183,8 +187,10 @@ sources:
     access: open
     citation_checked: true
     reactor: 2D-flow tubular CVD reactor, silane in helium (furnace 아님)
-    planned_use: [validation]
-    note: 표면 반응(sticking coefficient) 식 검증용. 퍼니스 검증용은 아님.
+    planned_use: [literature_fit]
+    note: >-
+      원문 확인 완료. 상압(약 620 Torr) 실측에 맞춘 반응 부착 계수 식 (1)(2), LPCVD 625 °C 값 5e-5 (Buss 등 인용), 40 kcal/mol 가정 식 (3)(4).
+      원 실측(표 1~10)은 상압이라 퍼니스 검증용은 아님.
 
   shimizu_ecs_203_2042:
     kind: proceedings
@@ -196,9 +202,11 @@ sources:
     url: https://www.electrochem.org/dl/ma/203/pdfs/2042.pdf
     access: open
     citation_checked: true
-    reactor: commercial LPCVD reactor, gas fed from bottom, 6-inch wafers
+    reactor: commercial vertical (longitudinal) LPCVD reactor, gas fed from bottom, 6-inch wafers
     planned_use: [validation]
-    note: 550 °C, 100 Pa, 웨이퍼 간격 4.1 mm 조건의 축 방향·웨이퍼 안 분포. 짧은 초록이라 수치가 그림에만 있을 수 있음.
+    note: >-
+      원문 확인 완료. 550 °C, 100 Pa, 웨이퍼 간격 4.1 mm. 인 도핑(PH3 0.8%) 조건. 그림 1 웨이퍼 안 분포는 벡터 그림에서 추출.
+      부착 확률(SiH4 1e-6, SiH2 5e-2, Si2H6 7e-4)은 저자들이 이 분포에 맞춘 값.
 
   shimizu_mrs_2002:
     kind: proceedings

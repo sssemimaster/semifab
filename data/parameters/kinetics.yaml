@@ -1,7 +1,13 @@
 # SiH4 → poly-Si 반응 속도 파라미터.
-# 앞 인자(pre-exponential)는 아직 원문에서 뽑지 않았다. 추정값을 넣지 않는다.
+# 원문 쪽 번호: Gieske 보고서는 인쇄 쪽 번호가 "-n-" 꼴이고 PDF 쪽 = 인쇄 쪽 + 3.
+#
+# 쓰임새 구분
+#   model_input     : 엔진이 쓰는 값
+#   literature_fit  : 다른 연구자가 자기 실측에 맞춘 값. 비교만 하고 엔진 입력으로 쓰지 않는다.
+#                     특히 그 연구의 실측이 우리 검증 데이터일 때는 절대 입력으로 쓰지 않는다.
 
 parameters:
+  # ---------------------------------------------------------------- Gieske 1977
   - id: sih4_poly_ea_gieske1977
     quantity: apparent_activation_energy
     value: 1.33e+5
@@ -9,12 +15,58 @@ parameters:
     conditions:
       temperature_degC: [600, 700]
     source: gieske_1977
-    locator: null
-    extraction: abstract
-    checked: false
+    locator: "LBL-6901 초록 p.-1- (PDF p4); 결론 p.-7- (PDF p10); 식 (4) 지수 133.4 p.-6- (PDF p9)"
+    extraction: full_text
+    checked: true
     use: model_input
-    note: SiH4 에 대해 1차 반응으로 정리한 값. 약 1.38 eV.
+    note: >-
+      원문 표기 1.33x10^5 J/g-mole (32 kcal). SiH4 1차, 표면 반응 지배 영역.
+      같은 보고서 p.-5- 의 그림 3 설명에는 1.55x10^5 J/g-mole (37 kcal) 이 적혀 있어 서로 맞지 않는다
+      (sih4_poly_ea_gieske1977_fig3_text 참고). 원문 안에서 해소되지 않으므로 UQ 범위를 정할 때 두 값을 모두 본다.
 
+  - id: sih4_poly_ea_gieske1977_fig3_text
+    quantity: apparent_activation_energy
+    value: 1.55e+5
+    unit: J/mol
+    conditions:
+      temperature_degC: [600, 700]
+    source: gieske_1977
+    locator: "LBL-6901 p.-5- (PDF p8), 그림 3 아래 본문"
+    extraction: full_text
+    checked: true
+    use: literature_fit
+    note: >-
+      같은 보고서 안에서 초록·결론·식 (4) 의 1.33e5 와 어긋나는 값. 어느 쪽이 오기인지 원문만으로는 알 수 없다.
+      엔진 입력으로 쓰지 않고, 활성화 에너지 불확실성 폭을 정할 때 참고한다.
+
+  - id: sih4_poly_rate_prefactor_gieske1977
+    quantity: first_order_rate_prefactor
+    value: 4.3e+7
+    unit: nm/(s*Torr)
+    conditions:
+      temperature_degC: [600, 700]
+    source: gieske_1977
+    locator: "LBL-6901 식 (4) p.-6- (PDF p9)"
+    extraction: full_text
+    checked: true
+    use: model_input
+    note: >-
+      식 (4) G ≈ 4.3x10^7 exp(-133.4/RT) p_SiH4, G 는 nm/s, p 는 Torr. 지수의 133.4 는 kJ/mol 로 읽힌다
+      (초록의 1.33e5 J/mol 과 일치). 앞 인자와 지수가 한 쌍이므로 Ea 만 바꿔 쓰면 안 된다.
+      이 식은 반응기 안 부분압 기준의 겉보기 속도식이라, 표면 반응 확률로 옮길 때는 별도 유도가 필요하다.
+
+  - id: sih4_poly_rate_ea_gieske1977_eq4
+    quantity: apparent_activation_energy
+    value: 133.4
+    unit: kJ/mol
+    source: gieske_1977
+    locator: "LBL-6901 식 (4) p.-6- (PDF p9)"
+    extraction: full_text
+    checked: true
+    use: model_input
+    note: 식 (4) 의 지수 값. sih4_poly_rate_prefactor_gieske1977 과 한 쌍.
+
+  # ---------------------------------------------------------------- 다른 출처
   - id: sih4_poly_ea_liao_kamins
     quantity: apparent_activation_energy
     value: 1.5
@@ -38,3 +90,228 @@ parameters:
     checked: false
     use: model_input
     note: 예제 입력값. 측정값이 아니므로 이 값에 기대는 결과는 [문헌 외삽] 이하로 태그한다.
+
+  # ---------------------------------------------------------------- Breiland & Coltrin, SAND89-2090
+  # 상압(약 620 Torr) He 희석 2차원 반응기 실측에 맞춘 식. LPCVD 퍼니스 값이 아니다.
+  - id: sih4_rsc_prefactor_sand89_eq1
+    quantity: reactive_sticking_coefficient_prefactor
+    value: 5.37e-2
+    unit: "1"
+    conditions:
+      pressure_Torr: 620
+    source: sandia_sand89_2090
+    locator: "SAND89-2090 식 (1), 인쇄 p.13"
+    extraction: full_text
+    checked: true
+    use: literature_fit
+    note: γ(SiH4) = 5.37x10^-2 exp(-9400/T). 상압 실측에 맞춘 식.
+
+  - id: sih4_rsc_activation_temperature_sand89_eq1
+    quantity: reactive_sticking_coefficient_activation_temperature
+    value: 9400
+    unit: K
+    conditions:
+      pressure_Torr: 620
+    source: sandia_sand89_2090
+    locator: "SAND89-2090 식 (1), 인쇄 p.13"
+    extraction: full_text
+    checked: true
+    use: literature_fit
+    note: 9400 K x R ≈ 78 kJ/mol 로, LPCVD 겉보기 활성화 에너지(약 130 kJ/mol)보다 작다. 압력 영역이 달라 생기는 차이로 보이며 이 저장소에서 해석하지 않는다.
+
+  - id: si2h6_rsc_prefactor_sand89_eq2
+    quantity: reactive_sticking_coefficient_prefactor
+    value: 5.37e-1
+    unit: "1"
+    conditions:
+      pressure_Torr: 620
+    source: sandia_sand89_2090
+    locator: "SAND89-2090 식 (2), 인쇄 p.14"
+    extraction: full_text
+    checked: true
+    use: literature_fit
+    note: γ(Si2H6) = 5.37x10^-1 exp(-9400/T). SiH4 식의 10배로 둔 값.
+
+  - id: sih4_rsc_625c_lpcvd_buss_via_sand89
+    quantity: reactive_sticking_coefficient
+    value: 5.0e-5
+    unit: "1"
+    conditions:
+      temperature_degC: 625
+    source: sandia_sand89_2090
+    locator: "SAND89-2090 인쇄 p.15 (PDF p14)"
+    extraction: full_text
+    checked: true
+    use: literature_fit
+    note: >-
+      Buss 등의 LPCVD 자료 정리에서 가져온 값으로 보고서가 인용한 것 (SiH4 유속 기준 3e19 cm^-2 s^-1, 0.13 Torr).
+      식 (1) 로 625 °C 를 계산한 값보다 약 33배 크다고 보고서가 직접 적고 있다. 2차 인용이므로 원 출처(Buss) 확인 전까지 비교용.
+
+  - id: sih4_rsc_prefactor_sand89_eq3
+    quantity: reactive_sticking_coefficient_prefactor
+    value: 2.72e+5
+    unit: "1"
+    source: sandia_sand89_2090
+    locator: "SAND89-2090 식 (3), 인쇄 p.15 (PDF p14)"
+    extraction: full_text
+    checked: true
+    use: literature_fit
+    note: γ(SiH4) = 2.72x10^5 exp(-20131/T). 40 kcal/mol 을 가정하고 625 °C 의 LPCVD 값 5e-5 를 지나도록 정한 식.
+
+  - id: sih4_rsc_activation_temperature_sand89_eq3
+    quantity: reactive_sticking_coefficient_activation_temperature
+    value: 20131
+    unit: K
+    source: sandia_sand89_2090
+    locator: "SAND89-2090 식 (3), 인쇄 p.15"
+    extraction: full_text
+    checked: true
+    use: literature_fit
+    note: 40 kcal/mol / R. 식 (4) Si2H6 는 앞 인자만 10배(2.72e6).
+
+  - id: si2h6_rsc_prefactor_sand89_eq4
+    quantity: reactive_sticking_coefficient_prefactor
+    value: 2.72e+6
+    unit: "1"
+    source: sandia_sand89_2090
+    locator: "SAND89-2090 식 (4), 인쇄 p.15"
+    extraction: full_text
+    checked: true
+    use: literature_fit
+    note: γ(Si2H6) = 2.72x10^6 exp(-20131/T).
+
+  # ---------------------------------------------------------------- Shimizu 등, ECS 203 #2042
+  # 자기 웨이퍼 안 두께 분포에 맞춘 값이고, 그 분포는 우리 검증 데이터다. 엔진 입력 금지.
+  - id: sih4_sticking_shimizu_fit
+    quantity: sticking_probability
+    value: 1.0e-6
+    unit: "1"
+    conditions:
+      temperature_degC: 550
+      pressure_Pa: 100
+    source: shimizu_ecs_203_2042
+    locator: "ECS 203 abstract 2042, 본문 3단락"
+    extraction: full_text
+    checked: true
+    use: literature_fit
+    note: 인 도핑(PH3 0.8%) 조건에서 웨이퍼 안 분포에 맞춘 값.
+
+  - id: sih2_sticking_shimizu_fit
+    quantity: sticking_probability
+    value: 5.0e-2
+    unit: "1"
+    conditions:
+      temperature_degC: 550
+      pressure_Pa: 100
+    source: shimizu_ecs_203_2042
+    locator: "ECS 203 abstract 2042, 본문 3·5단락"
+    extraction: full_text
+    checked: true
+    use: literature_fit
+    note: 저자들이 '전구체 1' 로 맞춘 뒤 SiH2 로 판단한 값. 종 판단은 저자의 해석.
+
+  - id: si2h6_sticking_shimizu_fit
+    quantity: sticking_probability
+    value: 7.0e-4
+    unit: "1"
+    conditions:
+      temperature_degC: 550
+      pressure_Pa: 100
+    source: shimizu_ecs_203_2042
+    locator: "ECS 203 abstract 2042, 본문 3·5단락"
+    extraction: full_text
+    checked: true
+    use: literature_fit
+    note: 저자들이 '전구체 2' 로 맞춘 뒤 Si2H6 로 판단한 값.
+
+  # ---------------------------------------------------------------- Lin 1990 (ERL M90/44)
+  # Lin 의 표 5.1 은 우리 검증 데이터다. 그 표에 맞춘 아래 값은 엔진 입력으로 쓰면 안 된다.
+  - id: lin1990_final_ln_r0_intercept
+    quantity: linearized_rate_model_intercept
+    value: 20.65
+    unit: ln(angstrom/min)
+    source: berkeley_erl_90_44
+    locator: "ERL M90/44 식 (5.5), 인쇄 p.58 (PDF p68)"
+    extraction: full_text
+    checked: true
+    use: literature_fit
+    note: lnR0 = 20.65 + 0.29 lnP - 15189.21/T - 47.97/Q (P mTorr, T K, Q sccm). 괄호 안 표준오차 0.73.
+
+  - id: lin1990_final_pressure_order
+    quantity: apparent_pressure_order
+    value: 0.29
+    unit: "1"
+    source: berkeley_erl_90_44
+    locator: "ERL M90/44 식 (5.5)·(5.6) 아래, 인쇄 p.58 (PDF p68)"
+    extraction: full_text
+    checked: true
+    use: literature_fit
+    note: 표준오차 0.06. 원문도 "이상적인 1 과 다르다" 고 적는다. Gieske 의 1차와 비교 대상.
+
+  - id: lin1990_final_activation_energy
+    quantity: apparent_activation_energy
+    value: 30.18
+    unit: kcal/mol
+    source: berkeley_erl_90_44
+    locator: "ERL M90/44 식 (5.6) 아래, 인쇄 p.58 (PDF p68)"
+    extraction: full_text
+    checked: true
+    use: literature_fit
+    note: 15189.21 K x 1.98719 cal/mol/K 와 일치. 약 126 kJ/mol.
+
+  - id: lin1990_final_prefactor
+    quantity: arrhenius_prefactor
+    value: 9.29e+8
+    unit: angstrom/(min*mTorr^alpha)
+    source: berkeley_erl_90_44
+    locator: "ERL M90/44 식 (5.6) 아래, 인쇄 p.58 (PDF p68)"
+    extraction: full_text
+    checked: true
+    use: literature_fit
+    note: exp(20.65) 와 일치. alpha = 0.29.
+
+  - id: lin1990_final_depletion_lambda
+    quantity: depletion_parameter
+    value: 23.98
+    unit: 1/sccm
+    source: berkeley_erl_90_44
+    locator: "ERL M90/44 식 (5.6) 아래, 인쇄 p.58 (PDF p68)"
+    extraction: full_text
+    checked: true
+    use: literature_fit
+    note: 원문 표기 그대로 "λ = 23.98 sccm^-1". 식 (5.5) 의 Q 항 계수 47.97 과의 관계는 원문에 풀어 쓰여 있지 않다.
+
+  - id: lin1990_first_stage_ln_r0_intercept
+    quantity: linearized_rate_model_intercept
+    value: 21.51
+    unit: ln(angstrom/min)
+    source: berkeley_erl_90_44
+    locator: "ERL M90/44 식 (5.3), 인쇄 p.53 (PDF p63)"
+    extraction: full_text
+    checked: true
+    use: literature_fit
+    note: 1단계(앞 실험) 식 lnR0 = 21.51 + 0.22 lnP - 15414.13/T - 61.92/Q. 최종 식 (5.5) 와 계수가 다르다.
+
+  - id: lin1990_prediction_error_1sigma
+    quantity: model_prediction_error_1sigma
+    value: 0.027
+    unit: ln(angstrom/min)
+    source: berkeley_erl_90_44
+    locator: "ERL M90/44 인쇄 p.53 (PDF p63)"
+    extraction: full_text
+    checked: true
+    use: literature_fit
+    note: 1단계 모델의 평균 응답 예측 오차. 원문은 평균 증착 속도의 약 3% 라고 적는다.
+
+  - id: lin1990_replication_error_1sigma
+    quantity: replication_error_1sigma
+    value: 0.055
+    unit: ln(angstrom/min)
+    source: berkeley_erl_90_44
+    locator: "ERL M90/44 인쇄 p.53 (PDF p63)"
+    extraction: full_text
+    checked: true
+    use: validation
+    note: >-
+      같은 런을 반복했을 때 장비 응답이 흩어지는 정도(약 6%). 장비 자체의 재현성이라 모델이 줄일 수 없는 하한이다.
+      2단계 판정(±15%)을 해석할 때 측정 쪽 불확실성으로 쓴다.
