@@ -1,0 +1,40 @@
+{
+ "criterion": "all points |model-meas|/meas <= 0.15",
+ "n_points": 26,
+ "n_excluded_outside": 0,
+ "excluded": [],
+ "passed": false,
+ "max_abs_rel": 0.44261344820183834,
+ "n_fail": 9,
+ "per_case": {
+  "T850_P50": {
+   "n": 8,
+   "mean_rel": -0.3926929128222918,
+   "max_abs_rel": 0.44261344820183834,
+   "slope_sign_same": false,
+   "overlap_fraction": 0.0
+  },
+  "T900_P25": {
+   "n": 5,
+   "mean_rel": -0.0430701656821665,
+   "max_abs_rel": 0.07303693620605134,
+   "slope_sign_same": false,
+   "overlap_fraction": 1.0
+  },
+  "T900_P50": {
+   "n": 8,
+   "mean_rel": -0.07424282392185036,
+   "max_abs_rel": 0.11419596896376737,
+   "slope_sign_same": false,
+   "overlap_fraction": 0.875
+  },
+  "T950_P50": {
+   "n": 5,
+   "mean_rel": 0.1062824170815587,
+   "max_abs_rel": 0.20751579427629516,
+   "slope_sign_same": true,
+   "overlap_fraction": 0.4
+  }
+ },
+ "overlap_fraction_all": 0.5384615384615384
+}
