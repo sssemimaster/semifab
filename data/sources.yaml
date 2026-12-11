@@ -1730,3 +1730,43 @@ sources:
     planned_use: [reference]
     note: >-
       전송 물성 단락(p.2191): LJ 값은 Coltrin et al. 1986 과 Svehla 에서, 혼합 물성은 반경험 규칙. 학위논문 부록 C 와 같은 계열임을 확인하는 데만 썼다.
+
+  # ---------- 2단계 불확도 근거 (장비 사양·표준) ----------
+  brooks_5850e_web:
+    kind: datasheet
+    authors: []
+    title: "5850E Series Thermal Mass Flow Controllers & Meters (제품 페이지)"
+    publisher: Brooks Instrument
+    year: null
+    identifier: null
+    url: https://www.brooksinstrument.com/product/5850e-series
+    access: open
+    how_to_get: "제조사 제품 페이지"
+    citation_checked: false
+    note: Weerts TEMPRESS 반응기의 유량계 모델. 현재 사양이라 당시 사양과 같은지 미확인.
+
+  iec_60584_1:
+    kind: book
+    authors: []
+    title: "IEC 60584-1:2013 Thermocouples - Part 1: EMF specifications and tolerances"
+    publisher: International Electrotechnical Commission
+    year: 2013
+    identifier: "IEC 60584-1:2013"
+    url: https://webstore.iec.ch/publication/2521
+    access: paywalled
+    how_to_get: "유료 표준. 허용차 값은 열전대 업체 공개 표(tcdirect.co.uk 'How accurate is a thermocouple?')로 읽음. 표준 PDF 는 저장소에 넣지 않는다"
+    citation_checked: false
+    note: K형 열전대 허용차 등급. 1995판과 2013판의 K형 등급 1·2 값은 같은 것으로 알려져 있으나 미확인.
+
+  mks_722c_datasheet:
+    kind: datasheet
+    authors: []
+    title: "722C General Purpose Absolute Baratron Capacitance Manometer"
+    publisher: MKS Instruments
+    year: null
+    identifier: null
+    url: https://www.mks.com/mam/celum/celum_assets/mks/resources/722C-DS.pdf
+    access: open
+    how_to_get: "제조사 사양서 PDF"
+    citation_checked: false
+    note: Weerts 가 쓴 Baratron 222 사양서를 못 찾아 같은 계열 범용 모델 값을 빌림(외삽).
