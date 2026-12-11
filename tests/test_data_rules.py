@@ -18,7 +18,8 @@ def test_repository_data_passes_rules():
 
 def test_every_source_is_used_or_planned():
     sources = load_sources()
-    used = {p.source for p in load_parameters()} | {d.source for d in load_datasets()}
+    items = [*load_parameters(), *load_datasets()]
+    used = {x.source for x in items} | {x.original_source for x in items if x.original_source}
     for key, src in sources.items():
         assert key in used or src.get("planned_use"), f"출처 {key} 가 쓰이지도, 쓸 계획도 없습니다"
 

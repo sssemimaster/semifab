@@ -1,0 +1,21 @@
+dataset:
+  id: kanthal_apm_cp
+  description: Kanthal APM 비열.
+  source: kanthal_apm_datasheet
+  locator: "Kanthal APM strip 데이터시트, Physical properties"
+  extraction: datasheet
+  checked: false
+  use: spec
+  columns:
+    - {name: temperature, unit: degC}
+    - {name: cp, unit: "kJ/(kg*K)"}
+  rows:
+    - [20, 0.46]
+    - [200, 0.56]
+    - [400, 0.63]
+    - [600, 0.75]
+    - [800, 0.71]
+    - [1000, 0.72]
+    - [1200, 0.74]
+    - [1400, 0.8]
+  note: WebFetch 요약으로 읽었다. 800 °C 값이 600 °C 값보다 낮은 것도 데이터시트에 적힌 그대로 옮겼다.

@@ -1,0 +1,28 @@
+dataset:
+  id: kanthal_apm_ct
+  description: >-
+    Kanthal APM (FeCrAl) 히터 재질의 온도별 물성. 저항률 온도 계수 Ct (rho(T) = Ct rho(20 °C)), 비열, 열전도.
+    표마다 온도 칸이 달라 값이 없는 칸은 행을 나눠 적었다.
+  source: kanthal_apm_datasheet
+  locator: "Kanthal APM strip 데이터시트, Physical properties"
+  extraction: datasheet
+  checked: false
+  use: spec
+  columns:
+    - {name: temperature, unit: degC}
+    - {name: resistivity_factor_Ct, unit: "1"}
+  rows:
+    - [100, 1.00]
+    - [200, 1.00]
+    - [300, 1.00]
+    - [500, 1.01]
+    - [600, 1.02]
+    - [700, 1.02]
+    - [800, 1.03]
+    - [900, 1.03]
+    - [1000, 1.04]
+    - [1100, 1.04]
+    - [1200, 1.04]
+    - [1400, 1.05]
+  note: >-
+    WebFetch 요약으로 읽었다(400 °C, 1300 °C 칸은 요약에 없음). 비열·열전도는 kanthal_apm_cp, kanthal_apm_k 에 있다.

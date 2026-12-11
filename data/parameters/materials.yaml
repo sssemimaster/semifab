@@ -27,3 +27,54 @@ parameters:
     use: scale_check
     note: >-
       광택 연마한 실리콘, 650 °C 이상, 파장 3.5 µm 에서 '약 0.7'. 분광(단일 파장) 방사율이라 퍼니스 복사 계산에 필요한
+
+  - id: si_total_emissivity_range_agarwal
+    quantity: total_emissivity
+    value: [0.42, 0.78]
+    unit: "1"
+    conditions:
+      temperature_K: [880, 1550]
+    source: agarwal_1971_si_emissivity
+    locator: "초록"
+    extraction: abstract
+    checked: false
+    use: scale_check
+    note: >-
+      저항률이 다른 실리콘 4종. 온도와 저항률(운반자 농도)에 따라 0.42–0.78. 약 950 K 에서 최대, 약 1200 K 에서 넓은 최소.
+      600 °C 퍼니스 웨이퍼 복사율이 도핑에 따라 크게 달라질 수 있다는 근거. 모델 입력에는 Si 광학 상수에서 계산한 값을 쓴다.
+
+  - id: fused_silica_k_rt_wray
+    quantity: thermal_conductivity
+    value: [2.6e-3, 2.9e-3]
+    unit: cal/(cm*s*K)
+    conditions:
+      temperature_K: 300
+    source: wray_connolly_jap_1959
+    locator: "초록"
+    extraction: abstract
+    checked: false
+    use: scale_check
+    note: 복사 전달을 줄인 실험. Carwile & Hoge 선정값(300 K 3.28e-3)보다 낮다. 두 값의 차이가 실온 석영 열전도 불확도의 크기.
+
+  - id: fused_silica_k_high_t_wray
+    quantity: thermal_conductivity
+    value: [4.5e-3, 5.5e-3]
+    unit: cal/(cm*s*K)
+    conditions:
+      temperature_K: [1000, 2100]
+    source: wray_connolly_jap_1959
+    locator: "초록"
+    extraction: abstract
+    checked: false
+    use: scale_check
+
+  - id: kanthal_apm_emissivity_oxidized
+    quantity: total_emissivity
+    value: 0.70
+    unit: "1"
+    source: kanthal_apm_datasheet
+    locator: "Kanthal APM strip 데이터시트, Physical properties (fully oxidized material)"
+    extraction: datasheet
+    checked: false
+    use: model_input
+    note: 완전히 산화된 히터 선의 복사율. 온도 의존성은 적혀 있지 않다.

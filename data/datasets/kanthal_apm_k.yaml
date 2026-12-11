@@ -1,0 +1,19 @@
+dataset:
+  id: kanthal_apm_k
+  description: Kanthal APM 열전도율.
+  source: kanthal_apm_datasheet
+  locator: "Kanthal APM strip 데이터시트, Physical properties"
+  extraction: datasheet
+  checked: false
+  use: spec
+  columns:
+    - {name: temperature, unit: degC}
+    - {name: k, unit: "W/(m*K)"}
+  rows:
+    - [50, 11]
+    - [600, 20]
+    - [800, 22]
+    - [1000, 26]
+    - [1200, 27]
+    - [1400, 35]
+  note: WebFetch 요약으로 읽었다.

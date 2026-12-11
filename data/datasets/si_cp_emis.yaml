@@ -1,0 +1,23 @@
+dataset:
+  id: si_cp_emis
+  description: 결정 실리콘 비열 추천값 (EMIS Datareview, Kagaya & Soma, Brozel 갱신 1998), 300–1600 K.
+  source: emis_properties_crystalline_si
+  locator: "Properties of Crystalline Silicon, 4장 4.1 표 1 (GlobalSpec 미리보기)"
+  extraction: handbook
+  checked: false
+  use: scale_check
+  columns:
+    - {name: temperature, unit: K}
+    - {name: cp, unit: J/(g*K)}
+  rows:
+    - [300, 0.713]
+    - [400, 0.785]
+    - [500, 0.832]
+    - [600, 0.849]
+    - [700, 0.866]
+    - [800, 0.883]
+    - [900, 0.899]
+    - [1000, 0.916]
+    - [1100, 0.933]
+    - [1200, 0.950]
+  note: 책 미리보기 페이지로 읽은 표라 미확인으로 둔다. JANAF 표와 견줘 차이를 확인하는 용도. 600 K 이상에서 JANAF 보다 2–3% 낮다.

@@ -1,0 +1,25 @@
+dataset:
+  id: vdi_ppds_gas_thermal_conductivity
+  description: >-
+    저압 기체 열전도율 다항식 k = A + B T + C T^2 + D T^3 + E T^4 (W/(m K), T 는 K). 종 번호: 1 SiH4, 2 H2, 3 N2, 4 He.
+  source: chemicals_py_package
+  original_source: vdi_heat_atlas_2010
+  locator: "chemicals 1.5.2 휠, chemicals/Thermal Conductivity/VDI PPDS Thermal conductivity of gases.tsv, 249행(Silane)·235행(H2)·261행(N2)·251행(He)"
+  extraction: data_file
+  checked: true
+  use: model_input
+  columns:
+    - {name: species_code, unit: "1"}
+    - {name: A, unit: W/(m*K)}
+    - {name: B, unit: W/(m*K^2)}
+    - {name: C, unit: W/(m*K^3)}
+    - {name: D, unit: W/(m*K^4)}
+    - {name: E, unit: W/(m*K^5)}
+  rows:
+    - [1, -0.001601, 6.2e-05, 7.4888e-08, -2.9302e-11, 3.487e-15]
+    - [2, 0.000651, 0.000767, -6.8705e-07, 5.0651e-10, -1.3854e-13]
+    - [3, -0.000133, 0.000101, -6.065e-08, 3.361e-11, -7.1e-15]
+    - [4, 0.034, 0.000457, -2.1489e-07, 1.0071e-10, -1.914e-14]
+  note: >-
+    Silane 행 CAS 가 7440-21-3 으로 잘못 적힌 것은 점도 표와 같다. Badgwell 1993 이 쓴 SiH4 열전도(2.0e-4 cal/(cm s K))와
+    견준다(tests). 적용 온도 범위는 파일에 없다.
