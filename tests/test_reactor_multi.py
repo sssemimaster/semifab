@@ -205,7 +205,9 @@ def test_equilibrium_constants_match_those_implied_by_weerts():
 @pytest.mark.xfail(strict=True, reason=(
     "알려진 불일치: 입구 쪽 가장자리 불균일도가 원문 7.5 % 보다 약 2 %p 낮다(우리 약 5.5 %). 원문은 입구→출구로 줄고 우리는 거의 일정. "
     "열역학 차이 가설은 900 K 에서 K1·K2 가 원저자 값과 2 % 안으로 맞아(위 테스트) 설명이 되지 않는다. "
-    "남은 후보: 중간체 전송 물성(원저자는 Kleijn 1991), 원문 수치 방법 [미규명]. 맞추려고 매개변수를 고치지 않는다."))
+    "Kleijn 1991 부록 C 의 LJ 값은 우리 값과 같고, 부록 D 충돌 적분으로 바꿔도 0.01 %p 안에서만 변한다(test_kleijn_transport). "
+    "원문도 Stefan–Maxwell 식을 쓴다(Weerts 6.3절). 남은 후보: 원문 수치 방법(직교 콜로케이션의 가장자리 해상도)과 아직 대조하지 못한 "
+    "모델 구성 세부 [미규명]. 맞추려고 매개변수를 고치지 않는다."))
 def test_industrial_case_entrance_edge_nonuniformity(case65):
     en = 100 * case65.edge_nonuniformity_cells()
     assert en[0] == pytest.approx(_v("weerts1995_case65_edge_nonuniformity_entrance"), abs=0.5)

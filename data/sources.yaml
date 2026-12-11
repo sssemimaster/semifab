@@ -713,10 +713,11 @@ sources:
     year: 1991
     identifier: null
     access: unknown
-    how_to_get: "TU Delft repository 에서 제목 검색 (오래된 학위논문은 스캔본이 공개된 경우가 많음)"
+    how_to_get: "2026-12 사용자가 스캔본 PDF(271쪽, 150 dpi 이미지)를 구해 줌. 저장소에 넣지 않는다. 글자층이 없어 OCR 후 페이지 이미지로 대조"
     citation_checked: true
-    planned_use: [reference]
-    note: CVD 반응기 수송 현상 박사논문. 실레인 화학과 수송을 함께 다룸.
+    note: >-
+      CVD 반응기 수송 현상 박사논문. Weerts 1995 가 전송 물성(Chapman–Enskog, 혼합 규칙)을 인용한 자료.
+      부록 C LJ 표(SiH2·Si2H4·Si2H6 는 Coltrin 1986), 부록 D 충돌 적분 3차 다항식.
 
   svehla_nasa_tr_r132:
     kind: report
@@ -1715,3 +1716,17 @@ sources:
     note: >-
       Chemkin 표준 전송 물성 데이터베이스 전체 표. 같은 매뉴얼(Getting Started 3.3.4)은 일부 값이 점성 실측 맞춤이고 일부는 추정치라고
       적는다. 웹 요약 도구로 읽어 값은 checked false. 실리콘 수소화물 값은 Weerts 1995 부록 5B 의 SiH4 기준 충돌 지름과 맞는다(테스트).
+
+  kleijn_jes_1991:
+    kind: journal_article
+    authors: [Kleijn]
+    title: "A Mathematical Model for the Hydrodynamics and Gas Phase Reactions in Silicon LPCVD in a Single-Wafer Reactor"
+    publisher: Journal of The Electrochemical Society
+    year: 1991
+    identifier: "J. Electrochem. Soc. 138(7), 2190–2200"
+    access: paywalled
+    how_to_get: "2026-12 사용자가 PDF 를 구해 줌. 저장소에 넣지 않는다"
+    citation_checked: true
+    planned_use: [reference]
+    note: >-
+      전송 물성 단락(p.2191): LJ 값은 Coltrin et al. 1986 과 Svehla 에서, 혼합 물성은 반경험 규칙. 학위논문 부록 C 와 같은 계열임을 확인하는 데만 썼다.

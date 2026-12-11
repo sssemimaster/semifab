@@ -703,7 +703,7 @@ parameters:
   # ---------------------------------------------------------------- Chemkin tran.dat 실리콘 수소화물 LJ 값 (다성분 확산용)
 
   - id: sih2_lj_sigma_chemkin
-    quantity: lj_collision_diameter
+    quantity: lennard_jones_sigma
     value: 3.803
     unit: "angstrom"
     source: ansys_chemkin_tran_dat
@@ -715,7 +715,7 @@ parameters:
       기하 지수 2(비선형), 쌍극자 0. 추정치일 수 있음(매뉴얼 설명).
 
   - id: sih2_lj_epsilon_chemkin
-    quantity: lj_well_depth
+    quantity: lennard_jones_epsilon_over_k
     value: 133.1
     unit: "K"
     source: ansys_chemkin_tran_dat
@@ -727,7 +727,7 @@ parameters:
       ε/k.
 
   - id: si2h6_lj_sigma_chemkin
-    quantity: lj_collision_diameter
+    quantity: lennard_jones_sigma
     value: 4.828
     unit: "angstrom"
     source: ansys_chemkin_tran_dat
@@ -739,7 +739,7 @@ parameters:
       기하 지수 2(비선형), 쌍극자 0. 추정치일 수 있음(매뉴얼 설명).
 
   - id: si2h6_lj_epsilon_chemkin
-    quantity: lj_well_depth
+    quantity: lennard_jones_epsilon_over_k
     value: 301.3
     unit: "K"
     source: ansys_chemkin_tran_dat
@@ -751,7 +751,7 @@ parameters:
       ε/k.
 
   - id: h3sisih_lj_sigma_chemkin
-    quantity: lj_collision_diameter
+    quantity: lennard_jones_sigma
     value: 4.601
     unit: "angstrom"
     source: ansys_chemkin_tran_dat
@@ -763,7 +763,7 @@ parameters:
       기하 지수 2(비선형), 쌍극자 0. 추정치일 수 있음(매뉴얼 설명).
 
   - id: h3sisih_lj_epsilon_chemkin
-    quantity: lj_well_depth
+    quantity: lennard_jones_epsilon_over_k
     value: 312.6
     unit: "K"
     source: ansys_chemkin_tran_dat
@@ -775,7 +775,7 @@ parameters:
       ε/k.
 
   - id: h2sisih2_lj_sigma_chemkin
-    quantity: lj_collision_diameter
+    quantity: lennard_jones_sigma
     value: 4.601
     unit: "angstrom"
     source: ansys_chemkin_tran_dat
@@ -787,7 +787,7 @@ parameters:
       기하 지수 2(비선형), 쌍극자 0. 추정치일 수 있음(매뉴얼 설명).
 
   - id: h2sisih2_lj_epsilon_chemkin
-    quantity: lj_well_depth
+    quantity: lennard_jones_epsilon_over_k
     value: 312.6
     unit: "K"
     source: ansys_chemkin_tran_dat
@@ -799,7 +799,7 @@ parameters:
       ε/k.
 
   - id: sih4_lj_sigma_chemkin
-    quantity: lj_collision_diameter
+    quantity: lennard_jones_sigma
     value: 4.084
     unit: "angstrom"
     source: ansys_chemkin_tran_dat
@@ -811,7 +811,7 @@ parameters:
       Svehla 1962 값과 같다 (scale check).
 
   - id: sih4_lj_epsilon_chemkin
-    quantity: lj_well_depth
+    quantity: lennard_jones_epsilon_over_k
     value: 207.6
     unit: "K"
     source: ansys_chemkin_tran_dat
@@ -823,7 +823,7 @@ parameters:
       Svehla 1962 값과 같다.
 
   - id: h2_lj_sigma_chemkin
-    quantity: lj_collision_diameter
+    quantity: lennard_jones_sigma
     value: 2.92
     unit: "angstrom"
     source: ansys_chemkin_tran_dat
@@ -835,7 +835,7 @@ parameters:
       Svehla 1962 (2.827 Å, 59.7 K) 와 다르다. 우리는 점성 실측 맞춤인 Svehla 값을 쓴다.
 
   - id: h2_lj_epsilon_chemkin
-    quantity: lj_well_depth
+    quantity: lennard_jones_epsilon_over_k
     value: 38.0
     unit: "K"
     source: ansys_chemkin_tran_dat
@@ -867,3 +867,292 @@ parameters:
     checked: true
     use: scale_check
     note: Si2H6 분해 RRKM 계산의 충돌 지름(SiH4 기준).
+
+  # ---------------------------------------------------------------- Kleijn 1991 학위논문 부록 C (LJ 표), 부록 D (충돌 적분 다항식)
+  # Weerts 1995 가 전송 물성을 인용한 자료(Weerts 6.4절). 우리 값과의 대조용(scale_check). 스캔본이라 OCR 후 페이지 이미지로 확인.
+
+  - id: kleijn1991_sih2_lj_sigma
+    quantity: lennard_jones_sigma
+    value: 3.803
+    unit: angstrom
+    source: kleijn_thesis_1991
+    locator: "부록 C, 인쇄 p.244 (PDF p.254)"
+    extraction: full_text
+    checked: true
+    use: scale_check
+    note: "원문 표의 출처 표기: Coltrin et al. 1986. Si2H4 는 이성질체 구분 없이 한 줄."
+
+  - id: kleijn1991_sih2_lj_epsilon
+    quantity: lennard_jones_epsilon_over_k
+    value: 133.1
+    unit: K
+    source: kleijn_thesis_1991
+    locator: "부록 C, 인쇄 p.244 (PDF p.254)"
+    extraction: full_text
+    checked: true
+    use: scale_check
+    note: "원문 표의 출처 표기: Coltrin et al. 1986. Si2H4 는 이성질체 구분 없이 한 줄."
+
+  - id: kleijn1991_sih4_lj_sigma
+    quantity: lennard_jones_sigma
+    value: 4.084
+    unit: angstrom
+    source: kleijn_thesis_1991
+    locator: "부록 C, 인쇄 p.244 (PDF p.254)"
+    extraction: full_text
+    checked: true
+    use: scale_check
+    note: "원문 표의 출처 표기: Svehla 1962. Si2H4 는 이성질체 구분 없이 한 줄."
+
+  - id: kleijn1991_sih4_lj_epsilon
+    quantity: lennard_jones_epsilon_over_k
+    value: 207.6
+    unit: K
+    source: kleijn_thesis_1991
+    locator: "부록 C, 인쇄 p.244 (PDF p.254)"
+    extraction: full_text
+    checked: true
+    use: scale_check
+    note: "원문 표의 출처 표기: Svehla 1962. Si2H4 는 이성질체 구분 없이 한 줄."
+
+  - id: kleijn1991_si2h4_lj_sigma
+    quantity: lennard_jones_sigma
+    value: 4.601
+    unit: angstrom
+    source: kleijn_thesis_1991
+    locator: "부록 C, 인쇄 p.244 (PDF p.254)"
+    extraction: full_text
+    checked: true
+    use: scale_check
+    note: "원문 표의 출처 표기: Coltrin et al. 1986. Si2H4 는 이성질체 구분 없이 한 줄."
+
+  - id: kleijn1991_si2h4_lj_epsilon
+    quantity: lennard_jones_epsilon_over_k
+    value: 312.6
+    unit: K
+    source: kleijn_thesis_1991
+    locator: "부록 C, 인쇄 p.244 (PDF p.254)"
+    extraction: full_text
+    checked: true
+    use: scale_check
+    note: "원문 표의 출처 표기: Coltrin et al. 1986. Si2H4 는 이성질체 구분 없이 한 줄."
+
+  - id: kleijn1991_si2h6_lj_sigma
+    quantity: lennard_jones_sigma
+    value: 4.828
+    unit: angstrom
+    source: kleijn_thesis_1991
+    locator: "부록 C, 인쇄 p.244 (PDF p.254)"
+    extraction: full_text
+    checked: true
+    use: scale_check
+    note: "원문 표의 출처 표기: Coltrin et al. 1986. Si2H4 는 이성질체 구분 없이 한 줄."
+
+  - id: kleijn1991_si2h6_lj_epsilon
+    quantity: lennard_jones_epsilon_over_k
+    value: 301.3
+    unit: K
+    source: kleijn_thesis_1991
+    locator: "부록 C, 인쇄 p.244 (PDF p.254)"
+    extraction: full_text
+    checked: true
+    use: scale_check
+    note: "원문 표의 출처 표기: Coltrin et al. 1986. Si2H4 는 이성질체 구분 없이 한 줄."
+
+  - id: kleijn1991_h2_lj_sigma
+    quantity: lennard_jones_sigma
+    value: 2.827
+    unit: angstrom
+    source: kleijn_thesis_1991
+    locator: "부록 C, 인쇄 p.244 (PDF p.254)"
+    extraction: full_text
+    checked: true
+    use: scale_check
+    note: "원문 표의 출처 표기: Svehla 1962. Si2H4 는 이성질체 구분 없이 한 줄."
+
+  - id: kleijn1991_h2_lj_epsilon
+    quantity: lennard_jones_epsilon_over_k
+    value: 59.7
+    unit: K
+    source: kleijn_thesis_1991
+    locator: "부록 C, 인쇄 p.244 (PDF p.254)"
+    extraction: full_text
+    checked: true
+    use: scale_check
+    note: "원문 표의 출처 표기: Svehla 1962. Si2H4 는 이성질체 구분 없이 한 줄."
+
+  - id: kleijn1991_omegaD_0p3_1_a0
+    quantity: lj_collision_integral_polynomial_coefficient
+    value: +4.2639
+    unit: "1"
+    source: kleijn_thesis_1991
+    locator: "부록 D, 인쇄 p.245 (PDF p.255), Ω_D 행, T* 구간 0.3–1"
+    extraction: full_text
+    checked: true
+    use: scale_check
+    note: "Ω_D(T*) = a0 + a1 T* + a2 T*² + a3 T*³ 의 a0. 페이지 이미지(220 dpi)로 확인."
+
+  - id: kleijn1991_omegaD_0p3_1_a1
+    quantity: lj_collision_integral_polynomial_coefficient
+    value: -7.14
+    unit: "1"
+    source: kleijn_thesis_1991
+    locator: "부록 D, 인쇄 p.245 (PDF p.255), Ω_D 행, T* 구간 0.3–1"
+    extraction: full_text
+    checked: true
+    use: scale_check
+    note: "Ω_D(T*) = a0 + a1 T* + a2 T*² + a3 T*³ 의 a1. 페이지 이미지(220 dpi)로 확인."
+
+  - id: kleijn1991_omegaD_0p3_1_a2
+    quantity: lj_collision_integral_polynomial_coefficient
+    value: +6.6722
+    unit: "1"
+    source: kleijn_thesis_1991
+    locator: "부록 D, 인쇄 p.245 (PDF p.255), Ω_D 행, T* 구간 0.3–1"
+    extraction: full_text
+    checked: true
+    use: scale_check
+    note: "Ω_D(T*) = a0 + a1 T* + a2 T*² + a3 T*³ 의 a2. 페이지 이미지(220 dpi)로 확인."
+
+  - id: kleijn1991_omegaD_0p3_1_a3
+    quantity: lj_collision_integral_polynomial_coefficient
+    value: -2.3599
+    unit: "1"
+    source: kleijn_thesis_1991
+    locator: "부록 D, 인쇄 p.245 (PDF p.255), Ω_D 행, T* 구간 0.3–1"
+    extraction: full_text
+    checked: true
+    use: scale_check
+    note: "Ω_D(T*) = a0 + a1 T* + a2 T*² + a3 T*³ 의 a3. 페이지 이미지(220 dpi)로 확인."
+
+  - id: kleijn1991_omegaD_1_3_a0
+    quantity: lj_collision_integral_polynomial_coefficient
+    value: +2.413
+    unit: "1"
+    source: kleijn_thesis_1991
+    locator: "부록 D, 인쇄 p.245 (PDF p.255), Ω_D 행, T* 구간 1–3"
+    extraction: full_text
+    checked: true
+    use: scale_check
+    note: "Ω_D(T*) = a0 + a1 T* + a2 T*² + a3 T*³ 의 a0. 페이지 이미지(220 dpi)로 확인."
+
+  - id: kleijn1991_omegaD_1_3_a1
+    quantity: lj_collision_integral_polynomial_coefficient
+    value: -1.4086
+    unit: "1"
+    source: kleijn_thesis_1991
+    locator: "부록 D, 인쇄 p.245 (PDF p.255), Ω_D 행, T* 구간 1–3"
+    extraction: full_text
+    checked: true
+    use: scale_check
+    note: "Ω_D(T*) = a0 + a1 T* + a2 T*² + a3 T*³ 의 a1. 페이지 이미지(220 dpi)로 확인."
+
+  - id: kleijn1991_omegaD_1_3_a2
+    quantity: lj_collision_integral_polynomial_coefficient
+    value: +0.49307
+    unit: "1"
+    source: kleijn_thesis_1991
+    locator: "부록 D, 인쇄 p.245 (PDF p.255), Ω_D 행, T* 구간 1–3"
+    extraction: full_text
+    checked: true
+    use: scale_check
+    note: "Ω_D(T*) = a0 + a1 T* + a2 T*² + a3 T*³ 의 a2. 페이지 이미지(220 dpi)로 확인."
+
+  - id: kleijn1991_omegaD_1_3_a3
+    quantity: lj_collision_integral_polynomial_coefficient
+    value: -0.062149
+    unit: "1"
+    source: kleijn_thesis_1991
+    locator: "부록 D, 인쇄 p.245 (PDF p.255), Ω_D 행, T* 구간 1–3"
+    extraction: full_text
+    checked: true
+    use: scale_check
+    note: "Ω_D(T*) = a0 + a1 T* + a2 T*² + a3 T*³ 의 a3. 페이지 이미지(220 dpi)로 확인."
+
+  - id: kleijn1991_omegaD_3_10_a0
+    quantity: lj_collision_integral_polynomial_coefficient
+    value: +1.2729
+    unit: "1"
+    source: kleijn_thesis_1991
+    locator: "부록 D, 인쇄 p.245 (PDF p.255), Ω_D 행, T* 구간 3–10"
+    extraction: full_text
+    checked: true
+    use: scale_check
+    note: "Ω_D(T*) = a0 + a1 T* + a2 T*² + a3 T*³ 의 a0. 페이지 이미지(220 dpi)로 확인."
+
+  - id: kleijn1991_omegaD_3_10_a1
+    quantity: lj_collision_integral_polynomial_coefficient
+    value: -0.15195
+    unit: "1"
+    source: kleijn_thesis_1991
+    locator: "부록 D, 인쇄 p.245 (PDF p.255), Ω_D 행, T* 구간 3–10"
+    extraction: full_text
+    checked: true
+    use: scale_check
+    note: "Ω_D(T*) = a0 + a1 T* + a2 T*² + a3 T*³ 의 a1. 페이지 이미지(220 dpi)로 확인."
+
+  - id: kleijn1991_omegaD_3_10_a2
+    quantity: lj_collision_integral_polynomial_coefficient
+    value: +0.016376
+    unit: "1"
+    source: kleijn_thesis_1991
+    locator: "부록 D, 인쇄 p.245 (PDF p.255), Ω_D 행, T* 구간 3–10"
+    extraction: full_text
+    checked: true
+    use: scale_check
+    note: "Ω_D(T*) = a0 + a1 T* + a2 T*² + a3 T*³ 의 a2. 페이지 이미지(220 dpi)로 확인."
+
+  - id: kleijn1991_omegaD_3_10_a3
+    quantity: lj_collision_integral_polynomial_coefficient
+    value: -0.00064903
+    unit: "1"
+    source: kleijn_thesis_1991
+    locator: "부록 D, 인쇄 p.245 (PDF p.255), Ω_D 행, T* 구간 3–10"
+    extraction: full_text
+    checked: true
+    use: scale_check
+    note: "Ω_D(T*) = a0 + a1 T* + a2 T*² + a3 T*³ 의 a3. 페이지 이미지(220 dpi)로 확인."
+
+  - id: kleijn1991_omegaD_10_30_a0
+    quantity: lj_collision_integral_polynomial_coefficient
+    value: +0.89722
+    unit: "1"
+    source: kleijn_thesis_1991
+    locator: "부록 D, 인쇄 p.245 (PDF p.255), Ω_D 행, T* 구간 10–30"
+    extraction: full_text
+    checked: true
+    use: scale_check
+    note: "Ω_D(T*) = a0 + a1 T* + a2 T*² + a3 T*³ 의 a0. 페이지 이미지(220 dpi)로 확인."
+
+  - id: kleijn1991_omegaD_10_30_a1
+    quantity: lj_collision_integral_polynomial_coefficient
+    value: -0.019064
+    unit: "1"
+    source: kleijn_thesis_1991
+    locator: "부록 D, 인쇄 p.245 (PDF p.255), Ω_D 행, T* 구간 10–30"
+    extraction: full_text
+    checked: true
+    use: scale_check
+    note: "Ω_D(T*) = a0 + a1 T* + a2 T*² + a3 T*³ 의 a1. 페이지 이미지(220 dpi)로 확인."
+
+  - id: kleijn1991_omegaD_10_30_a2
+    quantity: lj_collision_integral_polynomial_coefficient
+    value: +0.00044207
+    unit: "1"
+    source: kleijn_thesis_1991
+    locator: "부록 D, 인쇄 p.245 (PDF p.255), Ω_D 행, T* 구간 10–30"
+    extraction: full_text
+    checked: true
+    use: scale_check
+    note: "Ω_D(T*) = a0 + a1 T* + a2 T*² + a3 T*³ 의 a2. 페이지 이미지(220 dpi)로 확인."
+
+  - id: kleijn1991_omegaD_10_30_a3
+    quantity: lj_collision_integral_polynomial_coefficient
+    value: -3.7962e-06
+    unit: "1"
+    source: kleijn_thesis_1991
+    locator: "부록 D, 인쇄 p.245 (PDF p.255), Ω_D 행, T* 구간 10–30"
+    extraction: full_text
+    checked: true
+    use: scale_check
+    note: "Ω_D(T*) = a0 + a1 T* + a2 T*² + a3 T*³ 의 a3. 페이지 이미지(220 dpi)로 확인."
