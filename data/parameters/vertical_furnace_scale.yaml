@@ -96,3 +96,48 @@ parameters:
     checked: false
     use: scale_check
     note: 이 논문이 선행 연구를 인용해 적은 값(2차 인용). 원 출처는 원문의 참고문헌 번호를 확인해 original_source 로 연결해야 한다.
+
+  # ---------------------------------------------------------------- 300 mm 종형로 규모 (특허·제조사 공개 페이지)
+  - id: us7575431_wafers_per_boat_300mm
+    quantity: wafer_count
+    value: [50, 100]
+    unit: "1"
+    source: us7575431_patent
+    locator: "US7575431 본문 (실시예: 300 mm 웨이퍼 약 50–100장, 거의 일정한 간격)"
+    extraction: web_page
+    checked: false
+    use: scale_check
+    note: 보트는 투명 석영, 석영 보온통 위 회전대에 놓인다. 200 mm 도 가능하다고 적혀 있다.
+
+  - id: us11450542_wafer_pitch_vertical
+    quantity: wafer_spacing
+    value: [6, 10]
+    unit: mm
+    source: us11450542_patent
+    locator: "US11450542 본문 ('typical vertical spacing ... about 6 mm to about 10 mm')"
+    extraction: web_page
+    checked: false
+    use: scale_check
+    note: 같은 계열 특허(US11908719, US12438023)는 보트 한 대에 약 50–125장, 300 mm 이하 웨이퍼를 적었다.
+
+  - id: us9105591_sidewall_heater_zones
+    quantity: heater_zone_count
+    value: 5
+    unit: "1"
+    source: us9105591_patent
+    locator: "US9105591 배경 기술, 그림 1 설명"
+    extraction: web_page
+    checked: false
+    use: scale_check
+    note: 다른 통상 배치(그림 2)는 측벽 3구역 + 상부 1 + 하부 1. 두 배치 모두 300 mm 이하 웨이퍼용 기존 퍼니스로 설명된다.
+
+  - id: asm_sonora_max_batch_300mm
+    quantity: wafer_count
+    value: 150
+    unit: "1"
+    source: asm_sonora_product_page
+    locator: "ASM SONORA 제품 페이지 Major features"
+    extraction: web_page
+    checked: false
+    use: scale_check
+    note: 300 mm 종형 배치로, LPCVD 폴리·질화막·산화막. 이중 반응관·이중 보트.

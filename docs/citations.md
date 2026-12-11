@@ -4,9 +4,9 @@
 
 어느 출처에서 어떤 값을 가져왔고, 원문 어디에 있으며, 어디에 쓰는지 정리한 표입니다.
 
-- 출처 90개 중 값을 가져온 출처 36개
-- 파라미터 184개, 실측 표 20개 (원문 대조 완료 152개)
-- 2차 인용 68개 (다른 문헌이 인용한 값을 가져온 것. 원 출처를 따로 적음)
+- 출처 107개 중 값을 가져온 출처 52개
+- 파라미터 207개, 실측 표 30개 (원문 대조 완료 155개)
+- 2차 인용 71개 (다른 문헌이 인용한 값을 가져온 것. 원 출처를 따로 적음)
 
 쓰임새: `model_input` 엔진 입력, `validation` 검증, `scale_check` 규모 확인, `spec` 장치 사양, `literature_fit` 문헌 맞춤값(비교용), `reference` 참고(수치 없음)
 
@@ -23,6 +23,21 @@ Agarwal, Tata, Jain, Borle (1971). Total emissivity of silicon at high temperatu
 |---|---|---|---|---|---|---|
 | `si_total_emissivity_range_agarwal` | total_emissivity | 0.42–0.78 | 1 | 규모 확인 | 초록 | 아니오 |
 
+### `airliquide_gas_encyclopedia_silane`
+
+저자 미상 (연도 미상). Gas Encyclopedia — Silane. Air Liquide.
+
+- 접근: 무료
+- 받는 방법: 무료 웹 페이지
+- 주소: https://encyclopedia.airliquide.com/silane
+
+| id | 종류 | 값 | 단위 | 쓰임새 | 원문 위치 | 원문 대조 |
+|---|---|---|---|---|---|---|
+| `sih4_critical_temperature_airliquide` | critical_temperature | -3.45 | degC | 규모 확인 | Air Liquide Gas Encyclopedia, Silane, Critical point (48.4 bar) | 아니오 |
+| `sih4_lower_flammability_limit` | lower_flammability_limit | 1.4 | percent | 장치 사양 | Air Liquide Gas Encyclopedia, Silane, Safety (NFPA 325, IEC 80079-20-1) | 아니오 |
+| `sih4_thermal_conductivity_0c_airliquide` | thermal_conductivity | 20.345 | mW/(m*K) | 규모 확인 | Air Liquide Gas Encyclopedia, Silane, Gas phase | 아니오 |
+| `sih4_viscosity_0c_airliquide` | dynamic_viscosity | 1.0704e-05 | Pa*s | 규모 확인 | Air Liquide Gas Encyclopedia, Silane, Gas phase (1.0704E-4 Po) | 아니오 |
+
 ### `ansys_chemkin_lpcvd_sample`
 
 저자 미상 (2026). Chemkin CVD Manual, ch. 5 LPCVD Thermal Analyzer sample and ch. 6 LPCVD Furnace Model sample (lpcvd_furnace__poly_si_deposition). Ansys public help (ansyshelp.ansys.com, v261).
@@ -38,6 +53,18 @@ Agarwal, Tata, Jain, Borle (1971). Total emissivity of silicon at high temperatu
 | `chemkin_sample_si_incorporation` | silicon_utilization | 16.395 | percent | 규모 확인 | Chemkin CVD Manual 6.2 Model Results | 아니오 |
 | `chemkin_sample_wafer_count` | wafer_count | 150 | 1 | 규모 확인 | Chemkin CVD Manual 6.1 Model Input | 아니오 |
 | `chemkin_sample_wafer_spacing` | wafer_spacing | 0.47919 | cm | 규모 확인 | Chemkin CVD Manual 6.1 Model Input | 아니오 |
+
+### `asm_sonora_product_page`
+
+저자 미상 (연도 미상). SONORA 300 mm batch vertical furnace. ASM International.
+
+- 접근: 무료
+- 받는 방법: 무료 웹 페이지
+- 주소: https://www.asm.com/our-technology-products/vertical-furnace/sonora
+
+| id | 종류 | 값 | 단위 | 쓰임새 | 원문 위치 | 원문 대조 |
+|---|---|---|---|---|---|---|
+| `asm_sonora_max_batch_300mm` | wafer_count | 150 | 1 | 규모 확인 | ASM SONORA 제품 페이지 Major features | 아니오 |
 
 ### `badgwell_ieee_tsm_1993`
 
@@ -179,6 +206,19 @@ Bell (2024). chemicals (Python package) 1.5.2 data files. PyPI / GitHub CalebBel
 | `si_bulk_density` | mass_density | 2.33 | g/cm^3 | 엔진 입력 | — | 아니오 |
 | `si_surface_site_density_chemkin` | surface_site_density | 1.66e-09 | mol/cm^2 | 엔진 입력 | — | 아니오 |
 
+### `desai_jpcrd_1986`
+
+Desai (1986). Thermodynamic Properties of Iron and Silicon. J. Phys. Chem. Ref. Data 15, 967-983. `doi:10.1063/1.555761`
+
+- 접근: 무료
+- 받는 방법: 무료: NIST JPCRD 재인쇄 PDF
+- 주소: https://srd.nist.gov/jpcrdreprint/1.555761.pdf
+
+| id | 종류 | 값 | 단위 | 쓰임새 | 원문 위치 | 원문 대조 |
+|---|---|---|---|---|---|---|
+| `si_cp_298_desai` | molar_heat_capacity | 20.007 | J/(mol*K) | 규모 확인 | J. Phys. Chem. Ref. Data 15, 967, 표 5 (p.981) 298.15 K 행 | 아니오 |
+| `si_cp_uncertainty_desai` | relative_uncertainty | 3 | percent | 엔진 입력 | J. Phys. Chem. Ref. Data 15, 967, 본문 불확도 설명 | 아니오 |
+
 ### `edwards_ih_datasheet`
 
 저자 미상 (연도 미상). (제목 확인 필요). Edwards. — 서지 미확인
@@ -288,6 +328,59 @@ Greenlief, Liehr (1994). Hydrogen desorption kinetics from epitaxially grown Si(
 | `h2_desorption_A_greenlief` | arrhenius_prefactor | 8e+13 | 1/s | 엔진 입력 | APL 64(5) 601 초록 | 아니오 |
 | `h2_desorption_Ea_greenlief` | activation_energy | 49 | kcal/mol | 엔진 입력 | APL 64(5) 601 초록 | 아니오 |
 
+### `hangas_mrs_1991`
+
+Hangas, Liu, Oei, McCarthy, Peters (1991). The Effect of Deposition Temperature on the Microstructure of LPCVD Polysilicon Films. MRS Proc. 239, 93. `doi:10.1557/PROC-239-93`
+
+- 접근: 유료
+- 받는 방법: 초록 무료 (Cambridge Core)
+
+| id | 종류 | 값 | 단위 | 쓰임새 | 원문 위치 | 원문 대조 |
+|---|---|---|---|---|---|---|
+| `poly_tensile_window_T_hangas` | deposition_temperature | 600 | degC | 검증 | MRS Proc. 239, 93 초록 | 아니오 |
+
+### `heraeus_om100_datasheet`
+
+저자 미상 (2022). OM 100 opaque high purity quartz glass (data sheet). Heraeus.
+
+- 접근: 무료
+- 받는 방법: 무료: 제조사 PDF (heraeus-covantics.com 으로 넘겨짐)
+- 주소: https://www.heraeus-conamic.com/media/Media/Documents/Products_and_Solutions/SEMI/EN/OM100_EN.pdf
+
+| id | 종류 | 값 | 단위 | 쓰임새 | 원문 위치 | 원문 대조 |
+|---|---|---|---|---|---|---|
+| `opaque_quartz_om100` | 실측 표 (8행) | temperature, k, dL_over_L20, cp | 열별 | 규모 확인 | OM 100 데이터시트 (Heraeus, 2022), 열물성 표 | 아니오 |
+
+### `heraeus_quartz_optics_2007`
+
+저자 미상 (2007). Quartz Glass for Optics – Data and Properties (HQS-SO 05.2007). Heraeus Quarzglas.
+
+- 접근: 무료
+- 받는 방법: 무료: LBNL 연구자 페이지에 올라온 제조사 PDF
+- 주소: https://www-eng.lbl.gov/~shuman/NEXT/MATERIALS&COMPONENTS/Quartz/Heraeus_Quartz_Properties.pdf
+
+| id | 종류 | 값 | 단위 | 쓰임새 | 원문 위치 | 원문 대조 |
+|---|---|---|---|---|---|---|
+| `fused_silica_density_heraeus` | mass_density | 2.2 | g/cm^3 | 엔진 입력 | Quartz Glass for Optics – Data and Properties, density | 아니오 |
+| `fused_silica_k_heraeus` | 실측 표 (6행) | temperature, k | 열별 | 엔진 입력 | Quartz Glass for Optics – Data and Properties (HQS-SO 05.2007), Thermal data 표, Heat conductivity | 아니오 |
+| `fused_silica_max_working_temperature_heraeus` | max_service_temperature | 950–1150 | degC | 장치 사양 | Quartz Glass for Optics – Data and Properties, Max. working temperature continuous | 아니오 |
+| `fused_silica_mean_cp_0_500C_heraeus` | mean_specific_heat | 964 | J/(kg*K) | 규모 확인 | Quartz Glass for Optics – Data and Properties, Thermal data, Mean specific heat | 아니오 |
+| `fused_silica_mean_cp_0_900C_heraeus` | mean_specific_heat | 1052 | J/(kg*K) | 규모 확인 | Quartz Glass for Optics – Data and Properties, Thermal data, Mean specific heat | 아니오 |
+| `fused_silica_mean_cte_0_600C_heraeus` | mean_thermal_expansion_coefficient | 0.54 | 1e-6/K | 엔진 입력 | Quartz Glass for Optics – Data and Properties, Thermal data, Mean expansion coefficient (5.4e-7 /K) | 아니오 |
+| `fused_silica_strain_point_heraeus` | strain_temperature | 1025–1075 | degC | 장치 사양 | Quartz Glass for Optics – Data and Properties, Thermal data (합성 Suprasil 1025, 천연 Herasil/HOQ 1075) | 아니오 |
+
+### `ho_powell_liley_jpcrd_1972`
+
+Ho, Powell, Liley (1972). Thermal Conductivity of the Elements. J. Phys. Chem. Ref. Data 1, 279. `doi:10.1063/1.3253100`
+
+- 접근: 무료
+- 받는 방법: 무료: NIST JPCRD 재인쇄 PDF
+- 주소: https://srd.nist.gov/jpcrdreprint/1.3253100.pdf
+
+| id | 종류 | 값 | 단위 | 쓰임새 | 원문 위치 | 원문 대조 |
+|---|---|---|---|---|---|---|
+| `si_k_ho1972` | 실측 표 (29행) | temperature, k | 열별 | 엔진 입력 | J. Phys. Chem. Ref. Data 1, 279 (1972), 'Thermal Conductivity of Silicon' 절 RECOMMENDED VALUES 표 | 아니오 |
+
 ### `hofer_li_heinz_1992`
 
 Höfer, Li, Heinz (1992). Desorption of hydrogen from Si(100)2x1 at low coverages; the influence of pi-bonded dimers on the kinetics. Phys. Rev. B 45, 9485. — 서지 미확인
@@ -316,6 +409,32 @@ Höfer, Li, Heinz (1992). Desorption of hydrogen from Si(100)2x1 at low coverage
 | `kanthal_apm_k` | 실측 표 (6행) | temperature, k | 열별 | 장치 사양 | Kanthal APM strip 데이터시트, Physical properties | 아니오 |
 | `kanthal_apm_max_operating_temperature` | max_operating_temperature | 1425 | degC | 장치 사양 | Kanthal APM wire 데이터시트, Physical properties | 아니오 |
 | `kanthal_apm_resistivity_20c` | electrical_resistivity | 1.45 | ohm*mm^2/m | 장치 사양 | Kanthal APM strip 데이터시트, Physical properties | 아니오 |
+
+### `kanthal_fibrothal_brochure`
+
+저자 미상 (연도 미상). Fibrothal heating modules and insulation systems. Kanthal.
+
+- 접근: 무료
+- 받는 방법: 무료: Kanthal 제품 PDF
+- 주소: https://prodshop.kanthal.com/globalassets/kanthal-global/downloads/fibrothal-heating-modules-and-insulation-systems_b_eng_ca.pdf
+
+| id | 종류 | 값 | 단위 | 쓰임새 | 원문 위치 | 원문 대조 |
+|---|---|---|---|---|---|---|
+| `fibrothal_embedded_element_max_temperature` | max_service_temperature | 1150 | degC | 장치 사양 | Fibrothal 브로셔, 내장형 히터 모듈 (Kanthal A-1 선, 섬유 F-3) | 아니오 |
+| `fibrothal_fiber_density` | mass_density | 200 | kg/m^3 | 엔진 입력 | Fibrothal heating modules and insulation systems, Technical data (F-3/LS, F-17/LS, F-19) | 아니오 |
+| `fibrothal_fiber_k` | 실측 표 (29행) | grade_code, temperature, k | 열별 | 엔진 입력 | Fibrothal heating modules and insulation systems 브로셔, Technical data 표 (열전도는 열량계 측정이라는 각주) | 아니오 |
+
+### `krulevitch_mrs_1990`
+
+Krulevitch, Nguyen, Johnson, Howe, Wenk, Gronsky (1990). LPCVD Polycrystalline Silicon Thin Films: The Evolution of Structure, Texture and Stress. MRS Proc. 202, 167. `doi:10.1557/PROC-202-167`
+
+- 접근: 유료
+- 받는 방법: 초록 무료 (Cambridge Core)
+
+| id | 종류 | 값 | 단위 | 쓰임새 | 원문 위치 | 원문 대조 |
+|---|---|---|---|---|---|---|
+| `poly_compressive_above_T_krulevitch` | deposition_temperature | 620 | degC | 검증 | MRS Proc. 202, 167 초록 | 아니오 |
+| `poly_tensile_amorphous_crystallize_T_krulevitch` | deposition_temperature | 605 | degC | 검증 | MRS Proc. 202, 167 초록 | 아니오 |
 
 ### `liao_crowley_kamins_1989`
 
@@ -366,6 +485,31 @@ McBride, Gordon, Reno (1993). Coefficients for Calculating Thermodynamic and Tra
 |---|---|---|---|---|---|---|
 | `mit_mtl_tubeb4_deposition_rate` | deposition_rate | 100 | angstrom/min | 규모 확인 | MV.B4-Poly 장비 페이지, Characteristics/FOM 칸 | 아니오 |
 
+### `mks_gas_correction_factors`
+
+저자 미상 (2012). Gas Correction Factors for Thermal-based Mass Flow Controllers. MKS Instruments (사본 Univ. of Arizona 클린룸).
+
+- 접근: 무료
+- 받는 방법: 무료: MKS 웹 페이지(mks.com Gas Correction Factors) 또는 대학 사본
+- 주소: https://nfc.arizona.edu/sites/default/files/2022-02/mfc_correction.pdf
+
+| id | 종류 | 값 | 단위 | 쓰임새 | 원문 위치 | 원문 대조 |
+|---|---|---|---|---|---|---|
+| `mks_mfc_gas_correction` | 실측 표 (9행) | gas_code, cp, density_0C, correction_factor | 열별 | 엔진 입력 | MKS 'Gas Correction Factors for Thermal-based Mass Flow Controllers' 표 (Univ. Arizona 클린룸 사본 PDF) | 아니오 |
+
+### `momentive_quartz_properties`
+
+저자 미상 (연도 미상). Quartz Properties (fused quartz typical properties). Momentive Technologies.
+
+- 접근: 무료
+- 받는 방법: 무료 웹 페이지
+- 주소: https://momentivetech.com/?p=13612
+
+| id | 종류 | 값 | 단위 | 쓰임새 | 원문 위치 | 원문 대조 |
+|---|---|---|---|---|---|---|
+| `fused_quartz_cp_20c_momentive` | specific_heat | 670 | J/(kg*K) | 규모 확인 | Momentive Technologies 'Quartz Properties' 페이지, Mechanical/Thermal 표 | 아니오 |
+| `fused_quartz_design_tensile_strength_momentive` | tensile_strength | 48 | MPa | 장치 사양 | Momentive Technologies 'Quartz Properties' 페이지, Mechanical Properties (4.8e7 Pa, 7000 psi) | 아니오 |
+
 ### `nist_janaf_si`
 
 Chase (1998). NIST-JANAF Thermochemical Tables, Silicon (reference state), table Si-001. NIST. `JANAF Si-001`
@@ -377,6 +521,19 @@ Chase (1998). NIST-JANAF Thermochemical Tables, Silicon (reference state), table
 | id | 종류 | 값 | 단위 | 쓰임새 | 원문 위치 | 원문 대조 |
 |---|---|---|---|---|---|---|
 | `si_cp_janaf` | 실측 표 (15행) | temperature, cp | 열별 | 엔진 입력 | JANAF 표 Si-001 (Si1(ref)), T, Cp 열 | 아니오 |
+
+### `nist_janaf_sih4`
+
+Chase (1998). NIST-JANAF Thermochemical Tables, Silane (SiH4) ideal gas, table H-093. NIST. `JANAF H-093`
+
+- 접근: 무료
+- 받는 방법: 무료: janaf.nist.gov 에서 'H-093' (탭 구분 텍스트 다운로드 가능)
+- 주소: https://janaf.nist.gov/tables/H-093.txt
+- 이 출처를 인용한 곳: `chemicals_py_package`, `chemicals_py_package (sih4_S0_298_janaf)`, `chemicals_py_package (sih4_cp_298_janaf)`, `chemicals_py_package (sih4_dHf_298_janaf)`
+
+| id | 종류 | 값 | 단위 | 쓰임새 | 원문 위치 | 원문 대조 |
+|---|---|---|---|---|---|---|
+| `sih4_janaf_h093` | 실측 표 (13행) | temperature, cp, S, H_minus_H298 | 열별 | 규모 확인 | janaf.nist.gov/tables/H-093.txt | 아니오 |
 
 ### `park_choi_cho_ksme_2000`
 
@@ -428,9 +585,12 @@ Polyanskiy (2024). refractiveindex.info database (YAML data files). GitHub polya
 
 | id | 종류 | 값 | 단위 | 쓰임새 | 원문 위치 | 원문 대조 |
 |---|---|---|---|---|---|---|
+| `asi_nk_pierce1972` | 실측 표 (46행) | wavelength, n, k | 열별 | 엔진 입력 | refractiveindex.info-database database/data/main/Si/nk/Pierce.yml (CC0) (원 출처 `pierce_spicer_prb_1972`) | 예 |
 | `fused_silica_sellmeier_malitson` | 실측 표 (3행) | B, C | 열별 | 엔진 입력 | refractiveindex.info-database database/data/main/SiO2/nk/Malitson.yml, DATA formula 1 coefficients (CC0) (원 출처 `malitson_josa_1965`) | 예 |
 | `si_n_ir_li` | 실측 표 (210행) | temperature, wavelength, n | 열별 | 엔진 입력 | refractiveindex.info-database database/data/main/Si/nk/Li-{293K,400K,500K,600K,700K,750K}.yml (CC0) (원 출처 `li_jpcrd_1980`) | 예 |
+| `si_nk_green2008` | 실측 표 (121행) | wavelength, n, k | 열별 | 엔진 입력 | refractiveindex.info-database database/data/main/Si/nk/Green-2008.yml (CC0) (원 출처 `green_semsc_2008`) | 예 |
 | `si_nk_sik1998` | 실측 표 (235행) | temperature, wavelength, n, k | 열별 | 엔진 입력 | refractiveindex.info-database database/data/main/Si/nk/Sik-{25C,250C,500C,700C,850C}.yml (CC0) (원 출처 `sik_jap_1998`) | 예 |
+| `si_nk_vuye1993` | 실측 표 (1161행) | temperature, wavelength, n, k | 열별 | 엔진 입력 | refractiveindex.info-database database/data/main/Si/nk/Vuye-{20C,100C,...,450C}.yml (CC0) (원 출처 `vuye_tsf_1993`) | 예 |
 | `sio2_nk_popova` | 실측 표 (200행) | wavelength, n, k | 열별 | 엔진 입력 | refractiveindex.info-database database/data/main/SiO2/nk/Popova.yml (CC0) (원 출처 `kitamura_ao_2007`) | 예 |
 
 ### `sandia_sand89_2090`
@@ -540,6 +700,29 @@ Sinniah, Sherman, Lewis, Weinberg, Yates, Janda (1989). Hydrogen desorption from
 |---|---|---|---|---|---|---|
 | `h2_desorption_Ea_sinniah` | activation_energy | 45 | kcal/mol | 엔진 입력 | 초록 (scilit), 레이저 유도 열탈착, 덮임 0.006–1.0 단층 | 아니오 |
 
+### `swenson_jpcrd_1983`
+
+Swenson (1983). Recommended Values for the Thermal Expansivity of Silicon from 0 to 1000 K. J. Phys. Chem. Ref. Data 12, 179-182. `doi:10.1063/1.555681`
+
+- 접근: 무료
+- 받는 방법: 무료: NIST JPCRD 재인쇄 PDF
+- 주소: https://srd.nist.gov/jpcrdreprint/1.555681.pdf
+
+| id | 종류 | 값 | 단위 | 쓰임새 | 원문 위치 | 원문 대조 |
+|---|---|---|---|---|---|---|
+| `si_thermal_expansion_swenson1983` | 실측 표 (18행) | temperature, alpha, dL_over_L20 | 열별 | 엔진 입력 | J. Phys. Chem. Ref. Data 12, 179 (1983), 표 2 (p.181) | 아니오 |
+
+### `us11450542_patent`
+
+저자 미상 (연도 미상). Rounded vertical wafer vessel rods (US 11,450,542). USPTO. `US11450542`
+
+- 접근: 무료
+- 받는 방법: 무료: Google Patents 에서 US11450542 (같은 계열 US11908719, US12438023)
+
+| id | 종류 | 값 | 단위 | 쓰임새 | 원문 위치 | 원문 대조 |
+|---|---|---|---|---|---|---|
+| `us11450542_wafer_pitch_vertical` | wafer_spacing | 6–10 | mm | 규모 확인 | US11450542 본문 ('typical vertical spacing ... about 6 mm to about 10 mm') | 아니오 |
+
 ### `us4897360_patent`
 
 저자 미상 (연도 미상). Polysilicon thin film process (US 4,897,360). USPTO. `US4897360`
@@ -573,6 +756,28 @@ Sinniah, Sherman, Lewis, Weinberg, Yates, Janda (1989). Hydrogen desorption from
 | id | 종류 | 값 | 단위 | 쓰임새 | 원문 위치 | 원문 대조 |
 |---|---|---|---|---|---|---|
 | `us6498082_vertical_poly_deposition_rate` | deposition_rate | 100 | angstrom/min | 규모 확인 | US6498082 명세서 본문 | 아니오 |
+
+### `us7575431_patent`
+
+저자 미상 (연도 미상). Vertical heat processing apparatus and method for using the same (US 7,575,431). USPTO. `US7575431`
+
+- 접근: 무료
+- 받는 방법: 무료: Google Patents 에서 US7575431
+
+| id | 종류 | 값 | 단위 | 쓰임새 | 원문 위치 | 원문 대조 |
+|---|---|---|---|---|---|---|
+| `us7575431_wafers_per_boat_300mm` | wafer_count | 50–100 | 1 | 규모 확인 | US7575431 본문 (실시예: 300 mm 웨이퍼 약 50–100장, 거의 일정한 간격) | 아니오 |
+
+### `us9105591_patent`
+
+저자 미상 (연도 미상). Rotatable and tunable heaters for semiconductor furnace (US 9,105,591). USPTO. `US9105591`
+
+- 접근: 무료
+- 받는 방법: 무료: Google Patents 에서 US9105591 (같은 계열 US8536491)
+
+| id | 종류 | 값 | 단위 | 쓰임새 | 원문 위치 | 원문 대조 |
+|---|---|---|---|---|---|---|
+| `us9105591_sidewall_heater_zones` | heater_zone_count | 5 | 1 | 규모 확인 | US9105591 배경 기술, 그림 1 설명 | 아니오 |
 
 ### `weerts_ces_1996`
 
@@ -638,8 +843,8 @@ Wray, Connolly (1959). Thermal Conductivity of Clear Fused Silica at High Temper
 | `coronell_jensen_1992` | Coronell, Jensen (1992). Analysis of Transition Regime Flows in Low Pressure Chemical Vapor Deposition Reactors Using the Direct Simulation Monte Carlo Method. Journal of the Electrochemical Society 139(8), 2264-2273. `doi:10.1149/1.2221213` | 유료 | IOPscience(ECS) 유료. 건국대 도서관 → 전자저널에서 'Journal of the Electrochemical Society' 제공 연도에 출판 연도가 들어가는지 확인. 없으면 RISS 해외학술논문 → 원문복사 신청 또는 도서관 상호대차 | 문헌 맞춤값(비교용) |
 | `coronell_jensen_1994` | Coronell, Jensen (1994). Monte Carlo Study of Radiation Heat Transfer in the Multiwafer LPCVD Reactor. Journal of the Electrochemical Society 141(2). — 서지 미확인 | 유료 | IOPscience(ECS) 유료. 건국대 도서관 → 전자저널에서 'Journal of the Electrochemical Society' 제공 연도에 출판 연도가 들어가는지 확인. 없으면 RISS 해외학술논문 → 원문복사 신청 또는 도서관 상호대차 | 문헌 맞춤값(비교용) |
 | `coronell_mit_1993` | Coronell (1993). Simulation and Analysis of Rarefied Gas Flows in Chemical Vapor Deposition Processes. MIT, Department of Chemical Engineering (PhD). `hdl:1721.1/12493` | 무료 | 무료: MIT DSpace (스캔본 PDF). 링크가 안 열리면 RISS 해외학위논문에서 'Coronell' 검색 | 문헌 맞춤값(비교용) |
-| `desai_jpcrd_1986` | Desai (1986). Thermodynamic Properties of Iron and Silicon. J. Phys. Chem. Ref. Data 15, 967-983. `doi:10.1063/1.555761` | 무료 | 무료: NIST JPCRD 재인쇄 PDF | 엔진 입력 |
 | `duverneuil_couderc_1992` | Duverneuil, Couderc (1992). Two-Dimensional Modeling of Low Pressure Chemical Vapor Deposition Hot Wall Tubular Reactors. Journal of the Electrochemical Society 139(1). — 서지 미확인 | 유료 | IOPscience(ECS) 유료. 건국대 도서관 → 전자저널에서 'Journal of the Electrochemical Society' 제공 연도에 출판 연도가 들어가는지 확인. 없으면 RISS 해외학술논문 → 원문복사 신청 또는 도서관 상호대차 | 문헌 맞춤값(비교용) |
+| `green_semsc_2008` | Green (2008). Self-consistent optical parameters of intrinsic silicon at 300K including temperature coefficients. Sol. Energy Mater. Sol. Cells 92, 1305-1310. `doi:10.1016/j.solmat.2008.06.009` | 유료 | 값은 refractiveindex.info 데이터베이스에서 무료 | — |
 | `heo_snu_ms_lpcvd` | Heo (연도 미상). Multiwafer LPCVD에 대한 박막 증착 모델링. 서울대학교 대학원 기계공학과 (석사, 지도교수 최만수). `hdl:10371/51755` — 서지 미확인 | 확인 필요 | RISS 학위논문에서 제목 검색 → '원문보기' | 문헌 맞춤값(비교용) |
 | `ho_1994_jpc` | Ho, Coltrin, Breiland (1994). (제목 확인 필요). Journal of Physical Chemistry 98, 10138. | 유료 | ACS Publications. 건국대 ACS 구독(화학 분야라 구독 가능성 높음)과 1994년 백파일 포함 여부 확인 | 엔진 입력 |
 | `houf_grcar_breiland_1993` | Houf, Grcar, Breiland (1993). A Model for Low Pressure Chemical Vapor Deposition in a Hot-Wall Tubular Reactor. Materials Science and Engineering B 17, 163-171. `doi:10.1016/0921-5107(93)90100-2` | 유료 | ScienceDirect (Materials Science and Engineering B 1993). 국내 대학 ScienceDirect 구독은 보통 1995년 이후라 1993년은 백파일 구매 여부에 달림. 안 되면 RISS·ScienceON 원문복사 | 검증 |
@@ -651,8 +856,8 @@ Wray, Connolly (1959). Thermal Conductivity of Clear Fused Silica at High Temper
 | `li_jpcrd_1980` | Li (1980). Refractive index of silicon and germanium and its wavelength and temperature derivatives. J. Phys. Chem. Ref. Data 9, 561-658. `doi:10.1063/1.555624` — 서지 미확인 | 확인 필요 | 값은 refractiveindex.info 데이터베이스에서 무료. 원문은 NIST srd.nist.gov/jpcrdreprint 에 있을 수 있음 | — |
 | `malitson_josa_1965` | Malitson (1965). Interspecimen comparison of the refractive index of fused silica. J. Opt. Soc. Am. 55, 1205-1208. `doi:10.1364/JOSA.55.001205` | 유료 | 계수는 refractiveindex.info 데이터베이스에서 무료 | — |
 | `molflow_cern` | Kersevan, Ady (2019). MolFlow+ test-particle Monte Carlo vacuum simulator. CERN (GPL v3). `doi:10.18429/JACoW-IPAC2019-TUPMP037` | 무료 | 무료: CERN 배포 (GPL) | 참고(수치 없음) |
-| `nist_janaf_sih4` | Chase (1998). NIST-JANAF Thermochemical Tables, Silane (SiH4) ideal gas, table H-093. NIST. `JANAF H-093` | 무료 | 무료: janaf.nist.gov 에서 'H-093' (탭 구분 텍스트 다운로드 가능) | — |
 | `park_snu_phd_1997` | Park (1997). 실리콘계 박막제조 공정에서 열 및 물질전달과 입자역학에 관한 연구. 서울대학교 대학원 (박사, 지도교수 최만수). `hdl:10371/51868` | 확인 필요 | RISS 학위논문에서 제목 검색 → '원문보기'. S-Space 에는 파일이 없을 수 있음 | 문헌 맞춤값(비교용) |
+| `pierce_spicer_prb_1972` | Pierce, Spicer (1972). Electronic structure of amorphous Si from photoemission and optical studies. Phys. Rev. B 5, 3017-3029. `doi:10.1103/PhysRevB.5.3017` | 유료 | 값은 refractiveindex.info 데이터베이스에서 무료 | — |
 | `poling_properties_gases_liquids` | Poling, Prausnitz, O'Connell (2001). The Properties of Gases and Liquids, 5th ed. (Lennard-Jones parameters table). McGraw-Hill. — 서지 미확인 | 유료 | 책은 유료. 표 값은 chemicals 패키지 Viscosity/PolingLJ.tsv 에 무료 | — |
 | `praturi_lutwack_hsu_jpl_1977` | Praturi, Lutwack, Hsu (1977). Chemical Vapor Deposition of Silicon from Silane Pyrolysis. Jet Propulsion Laboratory, JPL Publication 77-38. `NTRS 19770025321` | 무료 | 무료: NASA NTRS 직접 PDF | 참고(수치 없음) |
 | `ravindra_2001_emissivity` | Ravindra, Sopori, Gokce, Cheng, Shenoy, Jin, Abedrabbo, Chen, Zhang (2001). Emissivity Measurements and Modeling of Silicon-Related Materials: An Overview. International Journal of Thermophysics 22(5), 1593-1611. `doi:10.1023/A:1012869710173` | 유료 | Springer (Int. J. Thermophysics). 건국대 SpringerLink 구독 확인 | 엔진 입력 |
@@ -670,6 +875,7 @@ Wray, Connolly (1959). Thermal Conductivity of Clear Fused Silica at High Temper
 | `ul_vertical_300mm_teos` | 저자 미상 (연도 미상). Simulation of silicon dioxide deposition in a vertical 300 mm LPCVD furnace. University of Limerick research portal. | 확인 필요 | 초록 무료 | 참고(수치 없음) |
 | `vdi_heat_atlas_2010` | 저자 미상 (2010). VDI Heat Atlas, 2nd ed. (PPDS gas property polynomials). Springer. — 서지 미확인 | 유료 | 책은 유료. 다항식 계수는 chemicals 패키지에 무료로 실려 있음 | — |
 | `view3d_walton` | Walton (2002). View3D view factor program (adaptive integration, NISTIR 6925). NIST (public domain); maintained ports at NREL GitHub and SourceForge. `NISTIR 6925` | 무료 | 무료: GitHub NREL/View3D-3.2 | 참고(수치 없음) |
+| `vuye_tsf_1993` | Vuye, Fisson, Nguyen Van, Wang, Rivory, Abelès (1993). Temperature dependence of the dielectric function of silicon using in situ spectroscopic ellipsometry. Thin Solid Films 233, 166-170. `doi:10.1016/0040-6090(93)90082-Z` | 유료 | 값은 refractiveindex.info 데이터베이스에서 무료 | — |
 | `weerts_decroon_marin` | Weerts, de Croon, Marin (1997). Low-Pressure Chemical Vapor Deposition of Polycrystalline Silicon: Analysis of Nonuniform Growth in an Industrial-Scale Reactor. Journal of the Electrochemical Society 144(9), 3213-3221. | 무료 | TU/e 연구 포털(research.tue.nl)에 공개본 다운로드 기록이 있음 → 논문 페이지에서 PDF 받기. 없으면 IOPscience(ECS) 유료. 건국대 도서관 → 전자저널에서 'Journal of the Electrochemical Society' 제공 연도에 출판 연도가 들어가는지 확인. 없으면 RISS 해외학술논문 → 원문복사 신청 또는 도서관 상호대차 | 검증 |
 | `weerts_idis_report_1995` | Weerts, de Wild, de Croon (1995). Polysilicon Deposition, LPCVD Reactor Modelling and Design: Final Report of the Interreg-IDIS Programme. Eindhoven University of Technology, Chemische Reactor Technologie. | 확인 필요 | TU/e 포털에 PDF 없음. 필요하면 TU/e 도서관에 문의 | 참고(수치 없음) |
 | `weerts_kinetics` | Weerts, de Croon, Marin (연도 미상). (제목 확인 필요). Journal of the Electrochemical Society (추정, 확인 필요). — 서지 미확인 | 유료 | 제목·권호 확인 후 받기. scite 저자 페이지 초록만 확인함 | 엔진 입력 |
@@ -679,6 +885,7 @@ Wray, Connolly (1959). Thermal Conductivity of Clear Fused Silica at High Temper
 
 | id | 가져온 곳 | 원 출처 | 원 출처 접근 |
 |---|---|---|---|
+| `asi_nk_pierce1972` | `refractiveindex_info_database` | `pierce_spicer_prb_1972` | 유료 |
 | `fused_silica_sellmeier_malitson` | `refractiveindex_info_database` | `malitson_josa_1965` | 유료 |
 | `h2_desorption_A_sandia` | `sandia_silane_mechanism_pychemkin` | `ho_1994_jpc` | 유료 |
 | `h2_desorption_Ea_sandia` | `sandia_silane_mechanism_pychemkin` | `ho_1994_jpc` | 유료 |
@@ -702,7 +909,9 @@ Wray, Connolly (1959). Thermal Conductivity of Clear Fused Silica at High Temper
 | `si2h6_to_sih4_sih2_kinf_Ea_sandia` | `sandia_silane_mechanism_pychemkin` | `ho_1994_jpc` | 유료 |
 | `si2h6_to_sih4_sih2_kinf_beta_sandia` | `sandia_silane_mechanism_pychemkin` | `ho_1994_jpc` | 유료 |
 | `si_n_ir_li` | `refractiveindex_info_database` | `li_jpcrd_1980` | 확인 필요 |
+| `si_nk_green2008` | `refractiveindex_info_database` | `green_semsc_2008` | 유료 |
 | `si_nk_sik1998` | `refractiveindex_info_database` | `sik_jap_1998` | 유료 |
+| `si_nk_vuye1993` | `refractiveindex_info_database` | `vuye_tsf_1993` | 유료 |
 | `si_spectral_emissivity_3p5um_sato` | `ravindra_1998_emissivity` | `sato_jjap_1967` | 유료 |
 | `si_surface_site_density_sandia` | `sandia_silane_mechanism_pychemkin` | `ho_1994_jpc` | 유료 |
 | `sih4_S0_298_janaf` | `chemicals_py_package` | `nist_janaf_sih4` | 무료 |

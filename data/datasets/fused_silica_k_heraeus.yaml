@@ -1,0 +1,21 @@
+dataset:
+  id: fused_silica_k_heraeus
+  description: 석영 유리(Heraeus 광학 등급) 열전도 20–950 °C. 석영관·라이너·보트 전도 계산.
+  source: heraeus_quartz_optics_2007
+  locator: "Quartz Glass for Optics – Data and Properties (HQS-SO 05.2007), Thermal data 표, Heat conductivity"
+  extraction: datasheet
+  checked: false
+  use: model_input
+  note: >-
+    WebFetch 요약과 검색 발췌 두 경로에서 같은 숫자를 읽었지만 원본 표를 직접 보지 않아 미확인. 표에는 등급별 구분 없이 한 줄로
+    적혀 있다. 950 °C 값은 복사 기여를 포함한 겉보기 값일 수 있다(문서에 측정 방식 설명 없음).
+  columns:
+    - {name: temperature, unit: degC}
+    - {name: k, unit: W/(m*K)}
+  rows:
+    - [20, 1.38]
+    - [100, 1.46]
+    - [200, 1.55]
+    - [300, 1.67]
+    - [400, 1.84]
+    - [950, 2.68]

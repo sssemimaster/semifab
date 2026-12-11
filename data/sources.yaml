@@ -1122,8 +1122,7 @@ sources:
     access: open
     how_to_get: "무료: NIST JPCRD 재인쇄 PDF"
     citation_checked: true
-    planned_use: [model_input]
-    note: 실리콘 열용량 1–3600 K 추천값, 불확도 ±1.5–5%. JANAF·EMIS 값의 판정 기준으로 쓸 예정. 아직 표를 옮기지 않았다.
+    note: 실리콘 열용량 1–3600 K 추천값, 불확도 ±1.5–5%. 298.15 K 값과 불확도만 넣었다. 표 5 는 스캔이 깨져 옮기지 않았다.
 
   carwile_hoge_1966:
     kind: report
@@ -1278,3 +1277,205 @@ sources:
     citation_checked: true
     planned_use: [reference]
     note: 가려짐이 있는 3차원 형태계수 계산. 보트 기둥·노즐이 웨이퍼를 가리는 효과의 교차 확인용.
+
+  # ---------- 2026-12-11 셋째 묶음 ----------
+  vuye_tsf_1993:
+    kind: journal_article
+    authors: [Vuye, Fisson, Nguyen Van, Wang, Rivory, Abelès]
+    title: Temperature dependence of the dielectric function of silicon using in situ spectroscopic ellipsometry
+    venue: Thin Solid Films 233, 166-170
+    year: 1993
+    identifier: "doi:10.1016/0040-6090(93)90082-Z"
+    access: paywalled
+    how_to_get: "값은 refractiveindex.info 데이터베이스에서 무료"
+    citation_checked: true
+
+  pierce_spicer_prb_1972:
+    kind: journal_article
+    authors: [Pierce, Spicer]
+    title: Electronic structure of amorphous Si from photoemission and optical studies
+    venue: Phys. Rev. B 5, 3017-3029
+    year: 1972
+    identifier: "doi:10.1103/PhysRevB.5.3017"
+    access: paywalled
+    how_to_get: "값은 refractiveindex.info 데이터베이스에서 무료"
+    citation_checked: true
+
+  green_semsc_2008:
+    kind: journal_article
+    authors: [Green]
+    title: Self-consistent optical parameters of intrinsic silicon at 300K including temperature coefficients
+    venue: Sol. Energy Mater. Sol. Cells 92, 1305-1310
+    year: 2008
+    identifier: "doi:10.1016/j.solmat.2008.06.009"
+    access: paywalled
+    how_to_get: "값은 refractiveindex.info 데이터베이스에서 무료"
+    citation_checked: true
+
+  ho_powell_liley_jpcrd_1972:
+    kind: journal_article
+    authors: [Ho, Powell, Liley]
+    title: Thermal Conductivity of the Elements
+    venue: J. Phys. Chem. Ref. Data 1, 279
+    year: 1972
+    identifier: "doi:10.1063/1.3253100"
+    url: https://srd.nist.gov/jpcrdreprint/1.3253100.pdf
+    access: open
+    how_to_get: "무료: NIST JPCRD 재인쇄 PDF"
+    citation_checked: true
+
+  swenson_jpcrd_1983:
+    kind: journal_article
+    authors: [Swenson]
+    title: Recommended Values for the Thermal Expansivity of Silicon from 0 to 1000 K
+    venue: J. Phys. Chem. Ref. Data 12, 179-182
+    year: 1983
+    identifier: "doi:10.1063/1.555681"
+    url: https://srd.nist.gov/jpcrdreprint/1.555681.pdf
+    access: open
+    how_to_get: "무료: NIST JPCRD 재인쇄 PDF"
+    citation_checked: true
+
+  heraeus_quartz_optics_2007:
+    kind: datasheet
+    authors: []
+    title: "Quartz Glass for Optics – Data and Properties (HQS-SO 05.2007)"
+    publisher: Heraeus Quarzglas
+    year: 2007
+    identifier: null
+    url: "https://www-eng.lbl.gov/~shuman/NEXT/MATERIALS&COMPONENTS/Quartz/Heraeus_Quartz_Properties.pdf"
+    access: open
+    how_to_get: "무료: LBNL 연구자 페이지에 올라온 제조사 PDF"
+    citation_checked: true
+    note: 광학용 등급(합성 Suprasil, 천연 Herasil/HOQ) 문서다. 반도체 퍼니스 관 등급(HSQ 계열) 표와는 다를 수 있다.
+
+  heraeus_om100_datasheet:
+    kind: datasheet
+    authors: []
+    title: "OM 100 opaque high purity quartz glass (data sheet)"
+    publisher: Heraeus
+    year: 2022
+    identifier: null
+    url: https://www.heraeus-conamic.com/media/Media/Documents/Products_and_Solutions/SEMI/EN/OM100_EN.pdf
+    access: open
+    how_to_get: "무료: 제조사 PDF (heraeus-covantics.com 으로 넘겨짐)"
+    citation_checked: true
+
+  momentive_quartz_properties:
+    kind: web_page
+    authors: []
+    title: Quartz Properties (fused quartz typical properties)
+    publisher: Momentive Technologies
+    year: null
+    identifier: null
+    url: https://momentivetech.com/?p=13612
+    access: open
+    how_to_get: "무료 웹 페이지"
+    citation_checked: true
+
+  kanthal_fibrothal_brochure:
+    kind: datasheet
+    authors: []
+    title: Fibrothal heating modules and insulation systems
+    publisher: Kanthal
+    year: null
+    identifier: null
+    url: https://prodshop.kanthal.com/globalassets/kanthal-global/downloads/fibrothal-heating-modules-and-insulation-systems_b_eng_ca.pdf
+    access: open
+    how_to_get: "무료: Kanthal 제품 PDF"
+    citation_checked: true
+    note: Kanthal 은 같은 계열 모듈을 반도체·태양전지 확산로 카세트로 판매한다(Kanthal 확산로 응용 페이지).
+
+  mks_gas_correction_factors:
+    kind: web_page
+    authors: []
+    title: Gas Correction Factors for Thermal-based Mass Flow Controllers
+    publisher: MKS Instruments (사본 Univ. of Arizona 클린룸)
+    year: 2012
+    identifier: null
+    url: https://nfc.arizona.edu/sites/default/files/2022-02/mfc_correction.pdf
+    access: open
+    how_to_get: "무료: MKS 웹 페이지(mks.com Gas Correction Factors) 또는 대학 사본"
+    citation_checked: true
+
+  airliquide_gas_encyclopedia_silane:
+    kind: database
+    authors: []
+    title: Gas Encyclopedia — Silane
+    publisher: Air Liquide
+    year: null
+    identifier: null
+    url: https://encyclopedia.airliquide.com/silane
+    access: open
+    how_to_get: "무료 웹 페이지"
+    citation_checked: true
+
+  krulevitch_mrs_1990:
+    kind: proceedings
+    authors: [Krulevitch, Nguyen, Johnson, Howe, Wenk, Gronsky]
+    title: "LPCVD Polycrystalline Silicon Thin Films: The Evolution of Structure, Texture and Stress"
+    venue: MRS Proc. 202, 167
+    year: 1990
+    identifier: "doi:10.1557/PROC-202-167"
+    access: paywalled
+    how_to_get: "초록 무료 (Cambridge Core)"
+    citation_checked: true
+
+  hangas_mrs_1991:
+    kind: proceedings
+    authors: [Hangas, Liu, Oei, McCarthy, Peters]
+    title: The Effect of Deposition Temperature on the Microstructure of LPCVD Polysilicon Films
+    venue: MRS Proc. 239, 93
+    year: 1991
+    identifier: "doi:10.1557/PROC-239-93"
+    access: paywalled
+    how_to_get: "초록 무료 (Cambridge Core)"
+    citation_checked: true
+
+  us7575431_patent:
+    kind: patent
+    authors: []
+    title: Vertical heat processing apparatus and method for using the same (US 7,575,431)
+    publisher: USPTO
+    year: null
+    identifier: "US7575431"
+    url: null
+    access: open
+    how_to_get: "무료: Google Patents 에서 US7575431"
+    citation_checked: true
+
+  us11450542_patent:
+    kind: patent
+    authors: []
+    title: Rounded vertical wafer vessel rods (US 11,450,542)
+    publisher: USPTO
+    year: null
+    identifier: "US11450542"
+    url: null
+    access: open
+    how_to_get: "무료: Google Patents 에서 US11450542 (같은 계열 US11908719, US12438023)"
+    citation_checked: true
+
+  us9105591_patent:
+    kind: patent
+    authors: []
+    title: Rotatable and tunable heaters for semiconductor furnace (US 9,105,591)
+    publisher: USPTO
+    year: null
+    identifier: "US9105591"
+    url: null
+    access: open
+    how_to_get: "무료: Google Patents 에서 US9105591 (같은 계열 US8536491)"
+    citation_checked: true
+
+  asm_sonora_product_page:
+    kind: web_page
+    authors: []
+    title: SONORA 300 mm batch vertical furnace
+    publisher: ASM International
+    year: null
+    identifier: null
+    url: https://www.asm.com/our-technology-products/vertical-furnace/sonora
+    access: open
+    how_to_get: "무료 웹 페이지"
+    citation_checked: true
