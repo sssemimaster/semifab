@@ -58,6 +58,7 @@ ALLOWED_UNITS = {
     "1e9 dyn/cm^2",
     "log10(percent)",
     "Pa",
+    "1/m",
     "1/sccm",
     "cm/angstrom",
     "angstrom/(min*mTorr^alpha)",

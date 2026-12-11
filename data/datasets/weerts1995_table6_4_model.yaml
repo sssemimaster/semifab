@@ -1,0 +1,28 @@
+dataset:
+  id: weerts1995_table6_4_model
+  description: >-
+    Weerts 1995 표 6.4: 1차원 두 구역 모델로 계산한 웨이퍼 구간 입구·출구 SiH4 전환율. TEMPRESS 반응기, 순수 SiH4 90 Nml/min, 50 Pa.
+    원저자 모델 계산값이며 실측이 아니다.
+  source: weerts_thesis_1995
+  locator: "표 6.4, 인쇄 p.202 (PDF p.203)"
+  extraction: full_text
+  checked: true
+  use: literature_fit
+  fixed_conditions:
+    sih4_flow_sccm: 90
+    sih4_mole_fraction: 1.0
+    pressure_Pa: 50
+  columns:
+    - {name: temperature, unit: K}
+    - {name: conversion_entrance, unit: percent}
+    - {name: conversion_exit, unit: percent}
+  rows:
+    - [850, 8.6, 11.2]
+    - [900, 28.7, 37.0]
+    - [950, 58.7, 74.2]
+  note: >-
+    원문 2장 식 (2.8) 은 전환율을 몰 유량 기준 (F0 − F)/F0 으로 정의한다. 그러나 6장 본문은 이 표의 정의를 따로 적지 않았고,
+    우리 계산에서 표 값은 1 − y_SiH4 (환형 구역 몰분율) 와 0.3 %p 안으로 맞는다. 식 (2.8) 을 출구 몰 유량에 그대로 쓰면
+    5.9·22.5·58.6 % 로 크게 다르다(부피 팽창 때문). 6.6절 산업용 사례(47.8 → 66.3 %)도 1 − y 와 맞는다.
+    따라서 비교는 1 − y 로 하되, 원저자가 실제로 이 정의를 썼다는 것은 원문에 적힌 사실이 아니라 우리 계산에서 나온 해석이다 [미규명 가설].
+    입구 값은 Danckwerts 계단 바로 뒤(z = 0+) 값이다. 그 지점에서는 전체 몰 유량이 공급과 같아 두 정의가 일치한다.

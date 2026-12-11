@@ -699,3 +699,171 @@ parameters:
     extraction: full_text
     checked: true
     use: model_input
+
+  # ---------------------------------------------------------------- Chemkin tran.dat 실리콘 수소화물 LJ 값 (다성분 확산용)
+
+  - id: sih2_lj_sigma_chemkin
+    quantity: lj_collision_diameter
+    value: 3.803
+    unit: "angstrom"
+    source: ansys_chemkin_tran_dat
+    locator: "Chemkin Input Manual 표 5.1"
+    extraction: web_page
+    checked: false
+    use: model_input
+    note: >-
+      기하 지수 2(비선형), 쌍극자 0. 추정치일 수 있음(매뉴얼 설명).
+
+  - id: sih2_lj_epsilon_chemkin
+    quantity: lj_well_depth
+    value: 133.1
+    unit: "K"
+    source: ansys_chemkin_tran_dat
+    locator: "Chemkin Input Manual 표 5.1"
+    extraction: web_page
+    checked: false
+    use: model_input
+    note: >-
+      ε/k.
+
+  - id: si2h6_lj_sigma_chemkin
+    quantity: lj_collision_diameter
+    value: 4.828
+    unit: "angstrom"
+    source: ansys_chemkin_tran_dat
+    locator: "Chemkin Input Manual 표 5.1"
+    extraction: web_page
+    checked: false
+    use: model_input
+    note: >-
+      기하 지수 2(비선형), 쌍극자 0. 추정치일 수 있음(매뉴얼 설명).
+
+  - id: si2h6_lj_epsilon_chemkin
+    quantity: lj_well_depth
+    value: 301.3
+    unit: "K"
+    source: ansys_chemkin_tran_dat
+    locator: "Chemkin Input Manual 표 5.1"
+    extraction: web_page
+    checked: false
+    use: model_input
+    note: >-
+      ε/k.
+
+  - id: h3sisih_lj_sigma_chemkin
+    quantity: lj_collision_diameter
+    value: 4.601
+    unit: "angstrom"
+    source: ansys_chemkin_tran_dat
+    locator: "Chemkin Input Manual 표 5.1"
+    extraction: web_page
+    checked: false
+    use: model_input
+    note: >-
+      기하 지수 2(비선형), 쌍극자 0. 추정치일 수 있음(매뉴얼 설명).
+
+  - id: h3sisih_lj_epsilon_chemkin
+    quantity: lj_well_depth
+    value: 312.6
+    unit: "K"
+    source: ansys_chemkin_tran_dat
+    locator: "Chemkin Input Manual 표 5.1"
+    extraction: web_page
+    checked: false
+    use: model_input
+    note: >-
+      ε/k.
+
+  - id: h2sisih2_lj_sigma_chemkin
+    quantity: lj_collision_diameter
+    value: 4.601
+    unit: "angstrom"
+    source: ansys_chemkin_tran_dat
+    locator: "Chemkin Input Manual 표 5.1"
+    extraction: web_page
+    checked: false
+    use: model_input
+    note: >-
+      기하 지수 2(비선형), 쌍극자 0. 추정치일 수 있음(매뉴얼 설명).
+
+  - id: h2sisih2_lj_epsilon_chemkin
+    quantity: lj_well_depth
+    value: 312.6
+    unit: "K"
+    source: ansys_chemkin_tran_dat
+    locator: "Chemkin Input Manual 표 5.1"
+    extraction: web_page
+    checked: false
+    use: model_input
+    note: >-
+      ε/k.
+
+  - id: sih4_lj_sigma_chemkin
+    quantity: lj_collision_diameter
+    value: 4.084
+    unit: "angstrom"
+    source: ansys_chemkin_tran_dat
+    locator: "Chemkin Input Manual 표 5.1"
+    extraction: web_page
+    checked: false
+    use: scale_check
+    note: >-
+      Svehla 1962 값과 같다 (scale check).
+
+  - id: sih4_lj_epsilon_chemkin
+    quantity: lj_well_depth
+    value: 207.6
+    unit: "K"
+    source: ansys_chemkin_tran_dat
+    locator: "Chemkin Input Manual 표 5.1"
+    extraction: web_page
+    checked: false
+    use: scale_check
+    note: >-
+      Svehla 1962 값과 같다.
+
+  - id: h2_lj_sigma_chemkin
+    quantity: lj_collision_diameter
+    value: 2.92
+    unit: "angstrom"
+    source: ansys_chemkin_tran_dat
+    locator: "Chemkin Input Manual 표 5.1"
+    extraction: web_page
+    checked: false
+    use: scale_check
+    note: >-
+      Svehla 1962 (2.827 Å, 59.7 K) 와 다르다. 우리는 점성 실측 맞춤인 Svehla 값을 쓴다.
+
+  - id: h2_lj_epsilon_chemkin
+    quantity: lj_well_depth
+    value: 38.0
+    unit: "K"
+    source: ansys_chemkin_tran_dat
+    locator: "Chemkin Input Manual 표 5.1"
+    extraction: web_page
+    checked: false
+    use: scale_check
+    note: >-
+      위와 같음.
+
+  - id: weerts1995_rrkm_collision_diameter_h3sisih_sih4
+    quantity: lj_collision_diameter
+    value: 4.343
+    unit: "angstrom"
+    source: weerts_thesis_1995
+    locator: "부록 5B 표 5B.2 (p.170)"
+    extraction: full_text
+    checked: true
+    use: scale_check
+    note: H3SiSiH 이성질화 RRKM 계산의 충돌 지름(SiH4 욕조 기체 기준). (σ_SiH4 + σ_H3SiSiH)/2 와 비교.
+
+  - id: weerts1995_rrkm_collision_diameter_si2h6_sih4
+    quantity: lj_collision_diameter
+    value: 4.456
+    unit: "angstrom"
+    source: weerts_thesis_1995
+    locator: "부록 5B 표 5B.3, 5B.4 (p.171)"
+    extraction: full_text
+    checked: true
+    use: scale_check
+    note: Si2H6 분해 RRKM 계산의 충돌 지름(SiH4 기준).
