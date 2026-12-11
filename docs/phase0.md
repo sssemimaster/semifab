@@ -27,6 +27,8 @@
 - [x] 실측 표 형식(`data/datasets/`)과 검사기 추가. 열마다 단위, 행 길이·숫자 검사
 - [x] 검증 데이터 추출: Lin 1990 표 5.1 (24회), Gieske 1977 그림 7 (고갈 분포), Shimizu 그림 1 (종형 웨이퍼 안 분포)
 - [x] 1차 속도식 앞 인자: Gieske 식 (4) G ≈ 4.3e7 exp(-133.4 kJ/mol / RT) p_SiH4 [nm/s, Torr]
+- [x] 인용 기록 자동 생성(`docs/citations.md`), 2차 인용 원 출처 연결, 출처별 받는 방법(`how_to_get`) 기록
+- [x] 인용 추적으로 출처 24개 추가 (Weerts 속도론·산업 반응기, Buss 반응 부착 계수 원 자료, 국내 학위논문, 300 mm 종형 퍼니스 JSTS 2026 등)
 - [ ] H₂ 억제 항 파라미터 추출 (Houf 1993, Twente OSTI 6154972, Jensen & Graves 1983 — 모두 유료)
 - [ ] 남은 원문 확인: Liao·Kamins 1.5 eV, Chemkin 예제 값, 하드웨어 사양서 쪽 번호
 
