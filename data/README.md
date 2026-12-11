@@ -39,6 +39,13 @@
 - 논문 표·그래프에서 읽은 **수치**만 출처와 위치를 붙여 저장합니다.
 - 그래프를 디지타이징했으면 `extraction: digitized_figure` 로 표시하고, 디지타이징 오차를 `note` 에 적습니다.
 
+## 인용 추적
+
+- `sources.yaml` 의 `cites`: 이 출처가 참고문헌으로 가리키는 다른 출처 (확인한 것만)
+- `sources.yaml` 의 `how_to_get`: 원문을 받는 방법. 유료 출처는 필수
+- 값의 `original_source`: 다른 문헌이 인용한 값을 가져왔을 때(2차 인용) 원래 출처
+- [docs/citations.md](../docs/citations.md): 출처별로 어떤 값을 어디서 가져왔는지 자동으로 만든 표. `python -m semifab.citations > docs/citations.md`
+
 ## 실측 표 (`datasets/`)
 
 파일 하나에 `dataset` 하나. `source`, `locator`, `extraction`, `checked`, `use`, `columns`(이름·단위), `rows` 가 필수입니다.

@@ -15,6 +15,7 @@ sources:
     year: 1983
     identifier: null
     access: paywalled
+    how_to_get: "IOPscience(ECS) 유료. 건국대 도서관 → 전자저널에서 'Journal of the Electrochemical Society' 제공 연도에 출판 연도가 들어가는지 확인. 없으면 RISS 해외학술논문 → 원문복사 신청 또는 도서관 상호대차"
     citation_checked: true
     reactor: hot-wall multiwafer tube (model)
     planned_use: [model_input]
@@ -29,6 +30,7 @@ sources:
     identifier: "LBL-6901"
     url: https://escholarship.org/uc/item/3mc2f1sx
     access: open
+    how_to_get: "무료: eScholarship (받아서 원문 대조 완료)"
     citation_checked: true
     reactor: hot-wall LPCVD tube (수평, 3인치 웨이퍼 150장)
     note: >-
@@ -38,15 +40,19 @@ sources:
   twente_osti_6154972:
     kind: journal_article
     authors: []
-    title: null
+    title: Extraction of Kinetic Parameters for the Chemical Vapor Deposition of Polycrystalline Silicon at Medium and Low Pressures
+    venue: Journal of the Electrochemical Society
     publisher: University of Twente (OSTI 수록)
     year: null
     identifier: "OSTI 6154972"
     url: https://www.osti.gov/biblio/6154972
     access: unknown
+    how_to_get: "OSTI 서지 페이지만 공개. 본문은 JES 유료 → IOPscience(ECS) 유료. 건국대 도서관 → 전자저널에서 'Journal of the Electrochemical Society' 제공 연도에 출판 연도가 들어가는지 확인. 없으면 RISS 해외학술논문 → 원문복사 신청 또는 도서관 상호대차"
     citation_checked: false
     planned_use: [model_input]
-    note: 흡착 등온선·H2 억제를 다룬 다결정 실리콘 증착 속도론. 제목·저자는 OSTI 페이지에서 확인 필요.
+    note: >-
+      OSTI 초록: SiH4 분압 0.5-100 Pa, 전체 압력 10-1000 Pa, 운반 가스 N2 또는 He. 낮은 SiH4 분압에서 H2 와 PH3 가 증착을
+      억제하고, 높은 압력에서는 SiH4 단분자 분해가 지배한다. He 는 약한 충돌 상대. 저자·권호는 아직 확인 못 함.
 
   liao_crowley_kamins_1989:
     kind: proceedings
@@ -56,6 +62,7 @@ sources:
     year: 1989
     identifier: null
     access: paywalled
+    how_to_get: "Cambridge Core MRS Online Proceedings 유료. 국내 대학 구독이 드물어 RISS·KISTI ScienceON 원문복사가 현실적"
     citation_checked: true
     reactor: cold-wall rapid thermal processor (furnace 아님)
     note: 600-800 °C 겉보기 활성화 에너지 약 1.5 eV. 저자들은 LPCVD·APCVD 결과와 대체로 맞는다고 씀.
@@ -68,6 +75,7 @@ sources:
     year: 1979
     identifier: null
     access: paywalled
+    how_to_get: "잡지(Solid State Technology) 1979. 국내 소장 드묾 → RISS 해외 원문복사 또는 KISTI ScienceON 원문복사 신청"
     citation_checked: false
     reactor: hot-wall LPCVD tube
     planned_use: [model_input]
@@ -81,6 +89,8 @@ sources:
     identifier: "SAND94-0033; OSTI 10146724"
     url: https://www.osti.gov/biblio/10146724
     access: open
+    how_to_get: "무료: OSTI (받아서 원문 대조 완료)"
+    cites: [houf_grcar_breiland_1993, badgwell_jes_1992]
     citation_checked: true
     planned_use: [reference]
     note: >-
@@ -94,6 +104,7 @@ sources:
     publisher: Ansys Chemkin
     identifier: null
     access: open
+    how_to_get: "Ansys Chemkin 설치본 예제 폴더 (라이선스 필요)"
     citation_checked: false
     note: 실리콘 CVD 표면 반응 예제 입력. 측정값이 아니라 예제 설정값이다.
 
@@ -106,6 +117,7 @@ sources:
     year: 1992
     identifier: null
     access: paywalled
+    how_to_get: "IOPscience(ECS) 유료. 건국대 도서관 → 전자저널에서 'Journal of the Electrochemical Society' 제공 연도에 출판 연도가 들어가는지 확인. 없으면 RISS 해외학술논문 → 원문복사 신청 또는 도서관 상호대차"
     citation_checked: true
     reactor: industrial hot-wall multiwafer furnace (SEMATECH)
     planned_use: [validation]
@@ -119,6 +131,7 @@ sources:
     year: 1992
     identifier: "doi:10.1002/aic.690380613"
     access: paywalled
+    how_to_get: "Wiley Online Library (AIChE Journal 1992). 건국대 Wiley 구독에 1992년 백파일이 들어 있는지 확인. 없으면 원문복사"
     citation_checked: true
     reactor: two industrial-scale polysilicon reactors (SEMATECH 등)
     planned_use: [validation]
@@ -128,10 +141,12 @@ sources:
     kind: journal_article
     authors: [Badgwell, Edgar, Trachtenberg, Yetter, Elliott, Anderson]
     title: In Situ Measurement of Wafer Temperatures in a Low-Pressure Chemical Vapor Deposition Furnace
-    venue: IEEE Transactions on Semiconductor Manufacturing 6(1), 65-
+    venue: IEEE Transactions on Semiconductor Manufacturing 6(1), 65-71
     year: 1993
-    identifier: null
+    identifier: "doi:10.1109/66.210659"
     access: paywalled
+    how_to_get: "IEEE Xplore. 국내 대학 대부분 IEL(1988년 이후 원문) 구독 → 건국대 도서관 → 학술DB → IEEE Xplore 에서 DOI 로 검색. 가장 받기 쉬운 유료 논문"
+    cites: [badgwell_jes_1992, jensen_graves_1983]
     citation_checked: true
     reactor: multiwafer LPCVD furnace, 150-wafer load
     planned_use: [validation]
@@ -141,11 +156,13 @@ sources:
     kind: journal_article
     authors: [Badgwell, Trachtenberg, Edgar]
     title: Modeling the Wafer Temperature Profile in a Multiwafer LPCVD Furnace
-    venue: Journal of the Electrochemical Society
-    year: null
+    venue: Journal of the Electrochemical Society 141(1), 161-172
+    year: 1994
     identifier: "doi:10.1149/1.2054678"
     access: paywalled
-    citation_checked: false
+    how_to_get: "IOPscience(ECS) 유료. 건국대 도서관 → 전자저널에서 'Journal of the Electrochemical Society' 제공 연도에 출판 연도가 들어가는지 확인. 없으면 RISS 해외학술논문 → 원문복사 신청 또는 도서관 상호대차"
+    cites: [badgwell_ieee_tsm_1993, badgwell_jes_1992, badgwell_phd_1992]
+    citation_checked: true
     planned_use: [model_input]
 
   berkeley_erl_90_44:
@@ -157,6 +174,7 @@ sources:
     identifier: "UCB/ERL M90/44"
     url: https://www2.eecs.berkeley.edu/Pubs/TechRpts/1990/ERL-90-44.pdf
     access: open
+    how_to_get: "무료: UC Berkeley EECS 기술보고서 (받아서 원문 대조 완료)"
     citation_checked: true
     reactor: production LPCVD furnace, undoped polysilicon
     planned_use: [validation]
@@ -171,6 +189,7 @@ sources:
     identifier: "UCB/ERL M90/122"
     url: https://www2.eecs.berkeley.edu/Pubs/TechRpts/1990/ERL-90-122.pdf
     access: open
+    how_to_get: "무료: UC Berkeley EECS 기술보고서"
     citation_checked: true
     reactor: modified commercial LPCVD furnace tube (epitaxy)
     planned_use: [model_input]
@@ -185,6 +204,8 @@ sources:
     identifier: "SAND89-2090; OSTI 5370171"
     url: https://www.osti.gov/biblio/5370171
     access: open
+    how_to_get: "무료: OSTI (받아서 원문 대조 완료)"
+    cites: [buss_jap_1988, coltrin_kee_miller_1984, coltrin_kee_miller_1986]
     citation_checked: true
     reactor: 2D-flow tubular CVD reactor, silane in helium (furnace 아님)
     planned_use: [literature_fit]
@@ -201,6 +222,8 @@ sources:
     identifier: null
     url: https://www.electrochem.org/dl/ma/203/pdfs/2042.pdf
     access: open
+    how_to_get: "무료: electrochem.org 학회 초록 (받아서 원문 대조 완료)"
+    cites: [ho_1994_jpc]
     citation_checked: true
     reactor: commercial vertical (longitudinal) LPCVD reactor, gas fed from bottom, 6-inch wafers
     planned_use: [validation]
@@ -216,6 +239,8 @@ sources:
     year: 2002
     identifier: null
     access: paywalled
+    how_to_get: "Cambridge Core MRS Online Proceedings 유료 → 원문복사가 현실적"
+    cites: [buss_jap_1988, coltrin_kee_miller_1984, coltrin_kee_miller_1986]
     citation_checked: true
     reactor: commercial LPCVD reactor, 6-inch wafers
     planned_use: [validation]
@@ -229,6 +254,7 @@ sources:
     year: 1993
     identifier: "doi:10.1016/0921-5107(93)90100-2"
     access: paywalled
+    how_to_get: "ScienceDirect (Materials Science and Engineering B 1993). 국내 대학 ScienceDirect 구독은 보통 1995년 이후라 1993년은 백파일 구매 여부에 달림. 안 되면 RISS·ScienceON 원문복사"
     citation_checked: true
     reactor: commercial multiwafer reactor
     planned_use: [validation]
@@ -237,12 +263,18 @@ sources:
     kind: journal_article
     authors: [Weerts, de Croon, Marin]
     title: "Low-Pressure Chemical Vapor Deposition of Polycrystalline Silicon: Analysis of Nonuniform Growth in an Industrial-Scale Reactor"
-    year: null
+    venue: Journal of the Electrochemical Society 144(9), 3213-3221
+    year: 1997
     identifier: null
-    access: unknown
-    citation_checked: false
+    url: https://research.tue.nl/en/publications/low-pressure-chemical-vapor-deposition-of-polycrystalline-silicon/
+    access: open
+    how_to_get: "TU/e 연구 포털(research.tue.nl)에 공개본 다운로드 기록이 있음 → 논문 페이지에서 PDF 받기. 없으면 IOPscience(ECS) 유료. 건국대 도서관 → 전자저널에서 'Journal of the Electrochemical Society' 제공 연도에 출판 연도가 들어가는지 확인. 없으면 RISS 해외학술논문 → 원문복사 신청 또는 도서관 상호대차"
+    citation_checked: true
     reactor: industrial-scale LPCVD reactor, 25 Pa, 900 K
     planned_use: [validation]
+    note: >-
+      산업용 반응기를 1차원 2구역 모델로 계산. 반응식은 같은 저자들이 따로 측정한 것(weerts_kinetics)이라 이 반응기와 독립.
+      웨이퍼 안 불균일은 SiH2·Si2H6 의 반경 방향 변화로 정해진다고 결론. 관 반지름·웨이퍼 간격 영향도 다룸.
 
   # ---------- 물성 ----------
   nist_janaf_sih4:
@@ -252,6 +284,7 @@ sources:
     publisher: NIST-JANAF Thermochemical Tables
     identifier: "H-093"
     access: open
+    how_to_get: "무료: NIST-JANAF 웹 표"
     citation_checked: false
     planned_use: [model_input]
 
@@ -263,6 +296,7 @@ sources:
     year: 2001
     identifier: "doi:10.1023/A:1012869710173"
     access: paywalled
+    how_to_get: "Springer (Int. J. Thermophysics). 건국대 SpringerLink 구독 확인"
     citation_checked: true
     planned_use: [model_input]
 
@@ -274,6 +308,7 @@ sources:
     year: 1998
     identifier: "doi:10.1109/66.661282"
     access: open
+    how_to_get: "IEEE Xplore (건국대 IEL) 또는 ResearchGate 저자 공개본"
     citation_checked: true
     planned_use: [model_input]
     note: 저자 공개본이 ResearchGate 에 있음. 300-2000 K, 1-20 µm 측정.
@@ -286,6 +321,7 @@ sources:
     publisher: Edwards
     identifier: null
     access: open
+    how_to_get: "제조사 웹 사양서"
     citation_checked: false
     note: iH 시리즈 건식 펌프.
 
@@ -296,6 +332,7 @@ sources:
     publisher: Brooks Instrument
     identifier: null
     access: open
+    how_to_get: "제조사 웹 사양서"
     citation_checked: false
     note: GF100 질량 유량 제어기(MFC).
 
@@ -307,6 +344,7 @@ sources:
     publisher: MIT Microsystems Technology Laboratories
     identifier: null
     access: open
+    how_to_get: "MIT MTL 웹 페이지"
     citation_checked: false
 
   gatech_poly_recipe:
@@ -316,4 +354,352 @@ sources:
     publisher: Georgia Tech
     identifier: null
     access: open
+    how_to_get: "Georgia Tech 클린룸 웹 페이지"
     citation_checked: false
+
+  # ---------- 2026-12-11 추가: 원문 대조·인용 추적으로 찾은 출처 ----------
+  # how_to_get: 건국대 학생 기준으로 받는 방법. 구독 범위는 학교가 해마다 바꾸므로 도서관 전자저널 목록에서 연도를 꼭 확인.
+  # cites: 이 출처가 참고문헌으로 가리키는 다른 출처 (확인한 것만, 전체 목록 아님).
+
+  buss_jap_1988:
+    kind: journal_article
+    authors: [Buss, Ho, Breiland, Coltrin]
+    title: Reactive Sticking Coefficients for Silane and Disilane on Polycrystalline Silicon
+    venue: Journal of Applied Physics 63(8), 2808-2819
+    year: 1988
+    identifier: null
+    access: paywalled
+    how_to_get: "AIP Publishing (J. Appl. Phys.). 건국대 AIP 구독과 1988년 백파일 포함 여부 확인. 안 되면 원문복사"
+    citation_checked: true
+    reactor: molecular beam scattering + very low pressure cold-wall cell
+    planned_use: [model_input]
+    note: >-
+      SiH4·Si2H6 반응 부착 계수(RSC)의 1차 실측. SAND89-2090 의 625 °C 값 5e-5 와 식 (3)(4) 의 원 출처(SAND89 참고문헌 55).
+      RSC 는 비선형 Arrhenius 이고 710 °C 에서 유속이 크면 줄어든다(초록).
+
+  buss_osti_6014713:
+    kind: report
+    authors: [Buss, Ho, Breiland, Coltrin]
+    title: Reactive Sticking Coefficients of Silane on Silicon
+    publisher: Sandia National Laboratories (학회 발표 원고)
+    year: null
+    identifier: "OSTI 6014713"
+    url: https://www.osti.gov/biblio/6014713
+    access: open
+    how_to_get: "무료: OSTI 서지 페이지의 'Full Text' 버튼 (스캔본일 수 있음)"
+    citation_checked: true
+    reactor: molecular beam + very low pressure CVD cell
+    planned_use: [model_input]
+    cites: []
+    note: buss_jap_1988 의 앞선 발표본. OSTI 초록에 RSC 범위 6e-5 ~ 4e-2, Si2H6 는 SiH4 의 약 10배라고 적혀 있음. 학술지판을 못 구하면 이 원고로 대신 확인.
+
+  coltrin_kee_miller_1984:
+    kind: journal_article
+    authors: [Coltrin, Kee, Miller]
+    title: null
+    venue: Journal of the Electrochemical Society 131, 425
+    year: 1984
+    identifier: null
+    access: paywalled
+    how_to_get: "IOPscience(ECS) 유료. 건국대 도서관 → 전자저널에서 'Journal of the Electrochemical Society' 제공 연도에 출판 연도가 들어가는지 확인. 없으면 RISS 해외학술논문 → 원문복사 신청 또는 도서관 상호대차"
+    citation_checked: false
+    planned_use: [model_input]
+    note: 실레인 CVD 기상·표면 반응 모델(CKM). SAND89-2090 참고문헌 5 로 서지 확인. 제목은 아직 확인 못 함.
+
+  coltrin_kee_miller_1986:
+    kind: journal_article
+    authors: [Coltrin, Kee, Miller]
+    title: null
+    venue: Journal of the Electrochemical Society 133, 1206
+    year: 1986
+    identifier: null
+    access: paywalled
+    how_to_get: "IOPscience(ECS) 유료. 건국대 도서관 → 전자저널에서 'Journal of the Electrochemical Society' 제공 연도에 출판 연도가 들어가는지 확인. 없으면 RISS 해외학술논문 → 원문복사 신청 또는 도서관 상호대차"
+    citation_checked: false
+    planned_use: [model_input]
+    note: CKM 모델 후속. SAND89-2090 참고문헌 6.
+
+  coltrin_kee_evans_1989:
+    kind: journal_article
+    authors: [Coltrin, Kee, Evans]
+    title: A Mathematical Model of the Fluid Mechanics and Gas-Phase Chemistry in a Rotating Disk Chemical Vapor Deposition Reactor
+    venue: Journal of the Electrochemical Society 136, 819-829
+    year: 1989
+    identifier: null
+    access: paywalled
+    how_to_get: "IOPscience(ECS) 유료. 건국대 도서관 → 전자저널에서 'Journal of the Electrochemical Society' 제공 연도에 출판 연도가 들어가는지 확인. 없으면 RISS 해외학술논문 → 원문복사 신청 또는 도서관 상호대차"
+    citation_checked: false
+    planned_use: [model_input]
+    note: 실레인 CVD 표준 화학 모델(화학종 16, 반응 27). Delft 보고서들(van Veldhuizen, Vuik, Kleijn)이 벤치마크로 씀. 서지는 그 보고서의 인용으로만 확인.
+
+  ho_1994_jpc:
+    kind: journal_article
+    authors: [Ho]
+    title: null
+    venue: Journal of Physical Chemistry 98, 10138
+    year: 1994
+    identifier: null
+    access: paywalled
+    how_to_get: "ACS Publications. 건국대 ACS 구독(화학 분야라 구독 가능성 높음)과 1994년 백파일 포함 여부 확인"
+    citation_checked: false
+    planned_use: [model_input]
+    note: Shimizu 초록 참고문헌 1. Shimizu 가 CHEMKIN 기상 반응 계산에 쓴 실레인 분해 반응 속도의 출처. 공저자 목록은 원문 확인 필요.
+
+  girshick_jes_1999:
+    kind: journal_article
+    authors: [Girshick, Swihart]
+    title: null
+    venue: Journal of the Electrochemical Society
+    year: 1999
+    identifier: null
+    url: https://www.eng.buffalo.edu/~swihart/Reprints/Girshick_JElectrochemSoc_1999.pdf
+    access: open
+    how_to_get: "무료: 공저자(Swihart, 버펄로대) 홈페이지 공개 재인쇄본"
+    citation_checked: false
+    planned_use: [model_input]
+    cites: [ho_1994_jpc]
+    note: >-
+      실레인 열분해 중 입자 생성 모델. 표 I 에 반응과 속도 상수가 있고, 규소 1~2개 화학종 반응(1~11번)은 Ho 등의 권장값을 쓴다고 적음.
+      LPCVD 기상 반응(SiH4 → SiH2 + H2 등) 속도 상수를 무료로 확인할 수 있는 경로. 공저자 전체와 권호는 원문 확인 필요.
+
+  roenigk_jensen_1985:
+    kind: journal_article
+    authors: [Roenigk, Jensen]
+    title: Analysis of Multicomponent LPCVD Processes
+    venue: Journal of the Electrochemical Society 132(2), 448-454
+    year: 1985
+    identifier: "doi:10.1149/1.2113863"
+    access: paywalled
+    how_to_get: "IOPscience(ECS) 유료. 건국대 도서관 → 전자저널에서 'Journal of the Electrochemical Society' 제공 연도에 출판 연도가 들어가는지 확인. 없으면 RISS 해외학술논문 → 원문복사 신청 또는 도서관 상호대차"
+    citation_checked: false
+    planned_use: [model_input]
+    note: 다중 웨이퍼 LPCVD 다성분 모델. 제목은 대한기계학회 논문 참고문헌 표기('Analysis of LPCVD Reactor')와 Badgwell 1993 참고문헌 표기가 달라 원문 확인 필요.
+
+  coronell_jensen_1992:
+    kind: journal_article
+    authors: [Coronell, Jensen]
+    title: Analysis of Transition Regime Flows in Low Pressure Chemical Vapor Deposition Reactors Using the Direct Simulation Monte Carlo Method
+    venue: Journal of the Electrochemical Society 139(8), 2264-2273
+    year: 1992
+    identifier: "doi:10.1149/1.2221213"
+    access: paywalled
+    how_to_get: "IOPscience(ECS) 유료. 건국대 도서관 → 전자저널에서 'Journal of the Electrochemical Society' 제공 연도에 출판 연도가 들어가는지 확인. 없으면 RISS 해외학술논문 → 원문복사 신청 또는 도서관 상호대차"
+    citation_checked: true
+    reactor: horizontal multiwafer LPCVD (DSMC simulation)
+    planned_use: [literature_fit]
+    note: 웨이퍼 사이 희박 기체 흐름. 반응 확률이 0.01 보다 크면 불균일이 남는다(초록). 연속체 가정이 어디서 깨지는지 확인하는 비교 대상.
+
+  coronell_mit_1993:
+    kind: thesis
+    authors: [Coronell]
+    title: Simulation and Analysis of Rarefied Gas Flows in Chemical Vapor Deposition Processes
+    publisher: MIT, Department of Chemical Engineering (PhD)
+    year: 1993
+    identifier: "hdl:1721.1/12493"
+    url: http://hdl.handle.net/1721.1/12493
+    access: open
+    how_to_get: "무료: MIT DSpace (스캔본 PDF). 링크가 안 열리면 RISS 해외학위논문에서 'Coronell' 검색"
+    citation_checked: true
+    planned_use: [literature_fit]
+    note: coronell_jensen_1992 와 다중 웨이퍼 복사 열전달 몬테카를로 연구의 바탕 학위논문.
+
+  coronell_jensen_1994:
+    kind: journal_article
+    authors: [Coronell, Jensen]
+    title: Monte Carlo Study of Radiation Heat Transfer in the Multiwafer LPCVD Reactor
+    venue: Journal of the Electrochemical Society 141(2)
+    year: 1994
+    identifier: null
+    access: paywalled
+    how_to_get: "IOPscience(ECS) 유료. 건국대 도서관 → 전자저널에서 'Journal of the Electrochemical Society' 제공 연도에 출판 연도가 들어가는지 확인. 없으면 RISS 해외학술논문 → 원문복사 신청 또는 도서관 상호대차"
+    citation_checked: false
+    planned_use: [literature_fit]
+    note: 웨이퍼 적재 구역 복사 열전달. 대한기계학회 논문 참고문헌 8 로만 확인.
+
+  duverneuil_couderc_1992:
+    kind: journal_article
+    authors: [Duverneuil, Couderc]
+    title: Two-Dimensional Modeling of Low Pressure Chemical Vapor Deposition Hot Wall Tubular Reactors
+    venue: Journal of the Electrochemical Society 139(1)
+    year: 1992
+    identifier: null
+    access: paywalled
+    how_to_get: "IOPscience(ECS) 유료. 건국대 도서관 → 전자저널에서 'Journal of the Electrochemical Society' 제공 연도에 출판 연도가 들어가는지 확인. 없으면 RISS 해외학술논문 → 원문복사 신청 또는 도서관 상호대차"
+    citation_checked: false
+    planned_use: [literature_fit]
+    note: 고온벽 튜브 2차원 모델. 대한기계학회 논문 참고문헌 1 로만 확인. 제목 표기는 원문 확인 필요.
+
+  badgwell_phd_1992:
+    kind: thesis
+    authors: [Badgwell]
+    title: null
+    publisher: University of Texas at Austin (PhD)
+    year: 1992
+    identifier: null
+    access: paywalled
+    how_to_get: "ProQuest Dissertations. RISS → 해외학위논문(해외박사) 메뉴에서 'Badgwell' 검색 (KERIS 공동 구매분이면 회원 기관 무료). 없으면 건국대 ProQuest 구독 확인"
+    citation_checked: false
+    planned_use: [validation]
+    note: Badgwell 1994 참고문헌 4 에 'THESIS U TEXAS AUSTIN 1992' 로 표기. 학술지 논문 셋(JES 1992, AIChE 1992, IEEE TSM 1993)의 실측이 표 형태로 다 들어 있을 가능성이 큼.
+
+  badgwell_acc_1991:
+    kind: proceedings
+    authors: [Badgwell, Edgar, Trachtenberg, Elliott]
+    title: Development of an Improved Fundamental Model for the Multiwafer LPCVD Reactor
+    venue: Proceedings of the 1991 American Control Conference, 2858-2865
+    year: 1991
+    identifier: null
+    access: paywalled
+    how_to_get: "IEEE Xplore (American Control Conference 학회지는 IEEE Xplore 수록). 건국대 IEL 로 받을 가능성 높음"
+    citation_checked: true
+    reactor: two widely differing industrial reactors
+    planned_use: [validation]
+    note: 두 반응기 실측과 모델 비교, 축·반경 온도 변화를 가정하면 예측이 나아진다(초록). JES 1992 보다 먼저 나온 같은 연구.
+
+  weerts_ces_1996:
+    kind: journal_article
+    authors: [Weerts, de Croon, Marin]
+    title: "Low Pressure Chemical Vapour Deposition of Polycrystalline Silicon: Validation and Assessment of Reactor Models"
+    venue: Chemical Engineering Science 51(10), 2109-2118
+    year: 1996
+    identifier: "doi:10.1016/0009-2509(96)00068-1"
+    access: paywalled
+    how_to_get: "ScienceDirect (Chem. Eng. Sci. 1996). 국내 대학 ScienceDirect 구독 범위(보통 1995년 이후)에 들어갈 가능성이 높음"
+    citation_checked: true
+    planned_use: [validation]
+    note: 반응기 모델 검증·평가. 산업 반응기 실측이 들어 있을 가능성.
+
+  weerts_kinetics:
+    kind: journal_article
+    authors: [Weerts, de Croon, Marin]
+    title: null
+    venue: Journal of the Electrochemical Society (추정, 확인 필요)
+    year: null
+    identifier: null
+    access: paywalled
+    how_to_get: "제목·권호 확인 후 받기. scite 저자 페이지 초록만 확인함"
+    citation_checked: false
+    reactor: continuous flow perfectly mixed reactor with microbalance, 25-125 Pa, 863-963 K
+    planned_use: [model_input]
+    note: >-
+      초록: 마이크로저울과 질량분석기를 단 완전 혼합 반응기로 고유 속도 상수를 얻음. 기상 4단계 + 표면 10단계 기초 반응망.
+      표면에서는 SiH4·H2·고반응성 중간체 흡착과 H2 1차 탈착만 속도에 중요하고, SiH2·Si2H6 가 성장의 약 1/5 을 맡는다.
+      산업 반응기(weerts_decroon_marin)와 독립된 측정이라, H2 억제 항의 가장 유력한 엔진 입력 후보.
+
+  weerts_idis_report_1995:
+    kind: report
+    authors: [Weerts, de Wild, de Croon]
+    title: "Polysilicon Deposition, LPCVD Reactor Modelling and Design: Final Report of the Interreg-IDIS Programme"
+    publisher: Eindhoven University of Technology, Chemische Reactor Technologie
+    year: 1995
+    identifier: null
+    url: https://research.tue.nl/en/publications/polysilicon-deposition-lpcvd-reactor-modelling-and-design-final-r/
+    access: unknown
+    how_to_get: "TU/e 포털에 PDF 없음. 필요하면 TU/e 도서관에 문의"
+    citation_checked: true
+    planned_use: [reference]
+    note: 56쪽 보고서.
+
+  park_choi_cho_ksme_2000:
+    kind: journal_article
+    authors: [Park, Choi, Cho]
+    title: 저압 증기 화합물 증착 공정에서 복사열전달 및 물질전달 해석 (Analysis of Radiative Heat Transfer and Mass Transfer During Multi-Wafer Low Pressure Chemical Vapor Deposition Process)
+    venue: 대한기계학회논문집 B 24(1), 9-20
+    year: 2000
+    identifier: "doi:10.22634/KSME-B.2000.24.1.9"
+    url: https://koreascience.kr/article/JAKO200027542983826.page
+    access: open
+    how_to_get: "무료: 코리아사이언스 논문 페이지의 PDF 버튼 (이 작업 공간에서는 사이트가 막혀 직접 못 받음)"
+    citation_checked: true
+    reactor: horizontal multiwafer LPCVD, 150 wafers (2차원 모델)
+    planned_use: [literature_fit]
+    cites: [duverneuil_couderc_1992, jensen_graves_1983, roenigk_jensen_1985, houf_grcar_breiland_1993, badgwell_jes_1992, badgwell_jes_wafer_temperature, coronell_jensen_1994]
+    note: >-
+      웨이퍼·히터·석영관·측판 사이 정반사 복사로 150장 온도 분포를 구하고 두 가지 표면 반응 모델로 증착 속도를 계산해 이전 실측과 비교(초록).
+      한국어 논문이라 읽기 쉽고, 복사 열전달 설정(방사율 등)을 확인하기 좋음.
+
+  park_snu_phd_1997:
+    kind: thesis
+    authors: [Park]
+    title: 실리콘계 박막제조 공정에서 열 및 물질전달과 입자역학에 관한 연구
+    publisher: 서울대학교 대학원 (박사, 지도교수 최만수)
+    year: 1997
+    identifier: "hdl:10371/51868"
+    url: https://s-space.snu.ac.kr/handle/10371/51868
+    access: unknown
+    how_to_get: "RISS 학위논문에서 제목 검색 → '원문보기'. S-Space 에는 파일이 없을 수 있음"
+    citation_checked: true
+    planned_use: [literature_fit]
+    note: park_choi_cho_ksme_2000 의 바탕 학위논문(그 논문 참고문헌 11). 저압화학증착 열·물질 전달 포함.
+
+  heo_snu_ms_lpcvd:
+    kind: thesis
+    authors: [Heo]
+    title: Multiwafer LPCVD에 대한 박막 증착 모델링
+    publisher: 서울대학교 대학원 기계공학과 (석사, 지도교수 최만수)
+    year: null
+    identifier: "hdl:10371/51755"
+    url: https://s-space.snu.ac.kr/handle/10371/51755
+    access: unknown
+    how_to_get: "RISS 학위논문에서 제목 검색 → '원문보기'"
+    citation_checked: false
+    planned_use: [literature_fit]
+    note: 저자 허종태. 졸업 연도 확인 필요.
+
+  snu_1996_sih4_decomposition:
+    kind: thesis
+    authors: []
+    title: Si 및 BST 박막 제조를 위한 화학 증착 공정에서 반응물의 분해 특성에 관한 연구
+    publisher: 서울대학교 대학원 (박사, 지도교수 문상흡)
+    year: 1996
+    identifier: "hdl:10371/59490"
+    url: https://s-space.snu.ac.kr/handle/10371/59490
+    access: unknown
+    how_to_get: "RISS 학위논문에서 제목 검색 → '원문보기'"
+    citation_checked: false
+    planned_use: [model_input]
+    note: 질량분석기·FTIR 로 SiH4 분해 반응 기구를 본 화학공학과 박사논문. 저자 이름 확인 필요. 기상 반응 속도 상수의 국내 1차 자료 후보.
+
+  kaist_poly_growth_mechanism:
+    kind: thesis
+    authors: []
+    title: Growth Mechanism of Polycrystalline Silicon Using Silane Gases by LPCVD (사일렌 가스를 사용하여 저압화학증착법으로 증착한 다결정 실리콘의 성장에 관한 연구)
+    publisher: KAIST
+    year: null
+    identifier: "hdl:10203/47223"
+    url: https://dspace.kaist.ac.kr/handle/10203/47223
+    access: unknown
+    how_to_get: "RISS 학위논문에서 제목 검색. KAIST DSpace 에는 파일이 없음"
+    citation_checked: false
+    planned_use: [validation]
+    note: 약 600 °C 성장 기구. 저자·연도 확인 필요.
+
+  seo_jsts_2026:
+    kind: journal_article
+    authors: [Seo, Lee, Baik, Lee]
+    title: Particle Reduction through Temperature Control in Furnace Equipment for LPCVD Process
+    venue: Journal of Semiconductor Technology and Science 26(3), 203-211
+    year: 2026
+    identifier: "doi:10.5573/JSTS.2026.26.3.203"
+    url: https://jsts.org/jsts/XmlViewer/f454930
+    access: open
+    how_to_get: "무료: JSTS 웹 원문"
+    citation_checked: true
+    reactor: vertical LPCVD furnace, 12-inch (300 mm), poly-Si, 생산 장비
+    planned_use: [scale_check]
+    note: >-
+      현재 찾은 자료 중 유일한 300 mm 종형 퍼니스 생산 장비 자료. 증착 압력·유량은 없고, 보트 장입 속도와 장입 중 웨이퍼 가장자리-중심 온도차,
+      보트 위쪽이 가운데보다 30-40 K 낮다는 선행 연구 인용이 있음. 장입 과도 열 해석의 규모 확인용.
+
+  kleijn_thesis_1991:
+    kind: thesis
+    authors: [Kleijn]
+    title: Transport Phenomena in Chemical Vapor Deposition Reactors
+    publisher: Delft University of Technology (PhD)
+    year: 1991
+    identifier: null
+    access: unknown
+    how_to_get: "TU Delft repository 에서 제목 검색 (오래된 학위논문은 스캔본이 공개된 경우가 많음)"
+    citation_checked: true
+    planned_use: [reference]
+    note: CVD 반응기 수송 현상 박사논문. 실레인 화학과 수송을 함께 다룸.

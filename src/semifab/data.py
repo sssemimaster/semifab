@@ -45,6 +45,7 @@ ALLOWED_UNITS = {
     "1/sccm",
     "cm/angstrom",
     "angstrom/(min*mTorr^alpha)",
+    "mm/min",
 }
 
 # 쓰임새. 엔진 입력과 검증 데이터는 절대 겹치지 않는다.
@@ -68,6 +69,9 @@ ALLOWED_EXTRACTIONS = {
 }
 
 ALLOWED_ACCESS = {"open", "paywalled", "unknown"}
+
+# 아직 값을 뽑지 않은 출처의 예정 용도. reference 는 수치 없이 다른 출처를 가리키는 데만 쓰는 출처.
+ALLOWED_PLANNED_USES = ALLOWED_USES | {"reference"}
 
 REQUIRED_PARAM_KEYS = {
     "id",
@@ -111,6 +115,7 @@ class Parameter:
     locator: str | None
     note: str
     file: str
+    original_source: str | None = None
 
 
 def _is_number(x: Any) -> bool:
@@ -139,7 +144,28 @@ def load_sources(data_dir: Path = DATA_DIR) -> dict[str, dict[str, Any]]:
             raise DataRuleError(f"출처 {key}: access 값 {src['access']!r} 허용 안 됨")
         if not isinstance(src["citation_checked"], bool):
             raise DataRuleError(f"출처 {key}: citation_checked 는 true/false")
+        for use in src.get("planned_use") or []:
+            if use not in ALLOWED_PLANNED_USES:
+                raise DataRuleError(f"출처 {key}: planned_use {use!r} 허용 안 됨")
+    for key, src in sources.items():
+        for cited in src.get("cites") or []:
+            if cited not in sources:
+                raise DataRuleError(f"출처 {key}: cites 의 {cited!r} 가 sources.yaml 에 없음")
+            if cited == key:
+                raise DataRuleError(f"출처 {key}: 자기 자신을 cites 에 넣음")
     return sources
+
+
+def _check_original_source(raw: dict[str, Any], sources: dict[str, Any], where: str) -> str | None:
+    """2차 인용이면 원 출처를 적는다. 원 출처는 sources.yaml 에 있어야 하고, 인용한 출처와 달라야 한다."""
+    orig = raw.get("original_source")
+    if orig is None:
+        return None
+    if orig not in sources:
+        raise DataRuleError(f"{where}: original_source {orig!r} 가 sources.yaml 에 없음")
+    if orig == raw["source"]:
+        raise DataRuleError(f"{where}: original_source 가 source 와 같음")
+    return orig
 
 
 def load_parameters(data_dir: Path = DATA_DIR) -> list[Parameter]:
@@ -171,6 +197,7 @@ def load_parameters(data_dir: Path = DATA_DIR) -> list[Parameter]:
             conditions = raw.get("conditions") or {}
             for ck, cv in conditions.items():
                 _parse_value(cv, f"{where}.conditions.{ck}")
+            original_source = _check_original_source(raw, sources, where)
             params.append(
                 Parameter(
                     id=raw["id"],
@@ -185,6 +212,7 @@ def load_parameters(data_dir: Path = DATA_DIR) -> list[Parameter]:
                     locator=raw.get("locator"),
                     note=raw.get("note", ""),
                     file=path.name,
+                    original_source=original_source,
                 )
             )
     return params
@@ -207,6 +235,7 @@ class Dataset:
     fixed_conditions: dict[str, Any]
     note: str
     file: str
+    original_source: str | None = None
 
     def column(self, name: str) -> list[float]:
         i = self.columns.index(name)
@@ -255,6 +284,7 @@ def load_datasets(data_dir: Path = DATA_DIR) -> list[Dataset]:
             rows.append(tuple(float(v) for v in row))
         if not rows:
             raise DataRuleError(f"{where}: 행이 없음")
+        original_source = _check_original_source(raw, sources, where)
         fixed = raw.get("fixed_conditions") or {}
         for ck, cv in fixed.items():
             _parse_value(cv, f"{where}.fixed_conditions.{ck}")
@@ -273,6 +303,7 @@ def load_datasets(data_dir: Path = DATA_DIR) -> list[Dataset]:
                 fixed_conditions=fixed,
                 note=raw.get("note", ""),
                 file=path.name,
+                original_source=original_source,
             )
         )
     return out

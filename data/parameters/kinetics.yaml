@@ -139,12 +139,13 @@ parameters:
     conditions:
       temperature_degC: 625
     source: sandia_sand89_2090
+    original_source: buss_jap_1988
     locator: "SAND89-2090 인쇄 p.15 (PDF p14)"
     extraction: full_text
     checked: true
     use: literature_fit
     note: >-
-      Buss 등의 LPCVD 자료 정리에서 가져온 값으로 보고서가 인용한 것 (SiH4 유속 기준 3e19 cm^-2 s^-1, 0.13 Torr).
+      Buss 등(SAND89 참고문헌 55 = J. Appl. Phys. 63, 2808, 1988)의 자료에서 보고서가 인용한 값 (SiH4 유속 기준 3e19 cm^-2 s^-1, 0.13 Torr).
       식 (1) 로 625 °C 를 계산한 값보다 약 33배 크다고 보고서가 직접 적고 있다. 2차 인용이므로 원 출처(Buss) 확인 전까지 비교용.
 
   - id: sih4_rsc_prefactor_sand89_eq3
