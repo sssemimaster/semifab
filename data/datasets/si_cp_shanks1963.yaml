@@ -1,0 +1,28 @@
+dataset:
+  id: si_cp_shanks1963
+  description: >-
+    Shanks 1963 이 열전도 계산에 쓴 실리콘 비열 273–1373 K (Dennison 측정, 시편 4A, Bunsen 열량계). 웨이퍼 열용량 교차 확인용.
+  source: shanks_physrev_1963
+  locator: "Phys. Rev. 130, 1743 (1963), 표 II (p.1745, PDF p3)"
+  extraction: full_text
+  checked: true
+  use: validation
+  note: >-
+    2026-12 사용자가 준 PDF 의 표 II 를 페이지 이미지로 읽어 확인. 원문 정확도 ±0.5%. JANAF·NIST 비열과 비교하는 데 쓰고,
+    엔진 입력은 JANAF/NIST 값을 유지한다.
+  columns:
+    - {name: temperature, unit: K}
+    - {name: cp, unit: cal/(g*K)}
+  rows:
+    - [273, 0.1650]
+    - [373, 0.1840]
+    - [473, 0.1970]
+    - [573, 0.2025]
+    - [673, 0.2065]
+    - [773, 0.2105]
+    - [873, 0.2145]
+    - [973, 0.2180]
+    - [1073, 0.2215]
+    - [1173, 0.2250]
+    - [1273, 0.2290]
+    - [1373, 0.2345]

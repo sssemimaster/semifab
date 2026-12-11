@@ -112,10 +112,10 @@
 | 우선 | 검색어 | 왜 필요한가 |
 |---|---|---|
 | 1 | `Rinaldi Carrà "LPCVD vertical furnace optimization" polysilicon J. Phys. IV 1999` | 종형 폴리 퍼니스 실측 성장 속도 — 종형 결과의 [문헌 외삽] 꼬리표를 떼는 데 가장 직접적인 자료 |
-| 2 | `"vertical 300 mm LPCVD furnace" simulation silicon dioxide Limerick` | 300 mm 종형로 유동·열 모델과 실측 비교 |
+| ~~2~~ | 받음(2026-12) — `vertical 300 mm LPCVD furnace` Schoof 2002 | 300 mm 종형로 유동·열 모델과 실측 비교 |
 | 3 | `莊詠淞 多晶圓 LPCVD 晶圓溫度 膜厚 預測模型` 또는 `multiwafer LPCVD furnace wafer temperature film thickness prediction model Chang Gung` | 다영역 퍼니스 웨이퍼 온도·두께 예측 학위논문(무료 공개 가능성) |
-| 4 | `Timans 1993 "emissivity of silicon at elevated temperatures" J. Appl. Phys. 74 6353` | 웨이퍼 복사율의 온도·도핑 의존 — 열 모델 핵심 |
-| 5 | `Sato 1967 "Spectral emissivity of silicon" Jpn. J. Appl. Phys.` | 같은 목적, 오래된 기본 측정 |
-| 6 | `Shanks Maycock Sidles Danielson 1963 thermal conductivity silicon Phys. Rev. 130 1743` (Ames 보고서는 UNT 디지털 도서관 무료) | 고온 Si 열전도 |
+| ~~4~~ | 받음(2026-12) — `Timans 1993 "emissivity of silicon at elevated temperatures" J. Appl. Phys. 74 6353` | 웨이퍼 복사율의 온도·도핑 의존 — 열 모델 핵심 |
+| ~~5~~ | 받음(2026-12) — `Sato 1967 "Spectral emissivity of silicon" Jpn. J. Appl. Phys.` | 같은 목적, 오래된 기본 측정 |
+| ~~6~~ | 받음(2026-12) — `Shanks Maycock Sidles Danielson 1963 thermal conductivity silicon Phys. Rev. 130 1743` (Ames 보고서는 UNT 디지털 도서관 무료) | 고온 Si 열전도 |
 | 7 | `Buss Ho Breiland Coltrin reactive sticking coefficient silane SAND-87` (OSTI) | 실레인 반응 부착 계수 실측 |
 

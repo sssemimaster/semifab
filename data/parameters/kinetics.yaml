@@ -1017,3 +1017,561 @@ parameters:
     checked: false
     use: model_input
     note: 초록 표기 '8×10^(13±1) s^-1', 즉 10배 단위 불확도.
+
+  # ---------------------------------------------------------------- Weerts 1995 박사논문 표 6.3 (반응기 계산에 쓴 전체 반응식)
+  # 기상 4단계 + 표면 10단계. 실험실 반응기(25–125 Pa, 863–963 K) 210 실험에서 얻었고 TEMPRESS 실측에는 맞추지 않았다.
+  - id: weerts1995_gas1_A
+    quantity: arrhenius_prefactor
+    value: 1.28e+10
+    unit: "1/s"
+    conditions:
+      pressure_Pa: [25, 125]
+      temperature_K: [863, 963]
+    source: weerts_thesis_1995
+    locator: "Weerts 1995 박사논문 표 6.3 (p.198, PDF p199)"
+    extraction: full_text
+    checked: true
+    use: model_input
+    note: >-
+      SiH4 -> SiH2 + H2 (정방향). 단분자 반응, 표 값은 고압 한계가 아니다. 실제 속도 상수는 식 (5.30)에 충돌 효율(H2 0.3, 나머지 1.0)과 표 5.4 압력 보정 상수를 넣어 구한다(표 6.3 각주). 역방향은 열역학(식 5.31)으로 계산.
+
+  - id: weerts1995_gas1_Ea
+    quantity: activation_energy
+    value: 215.8
+    unit: "kJ/mol"
+    conditions:
+      pressure_Pa: [25, 125]
+      temperature_K: [863, 963]
+    source: weerts_thesis_1995
+    locator: "Weerts 1995 박사논문 표 6.3 (p.198, PDF p199)"
+    extraction: full_text
+    checked: true
+    use: model_input
+
+  - id: weerts1995_gas2r_A
+    quantity: arrhenius_prefactor
+    value: 3.53e+9
+    unit: "1/s"
+    conditions:
+      pressure_Pa: [25, 125]
+      temperature_K: [863, 963]
+    source: weerts_thesis_1995
+    locator: "Weerts 1995 박사논문 표 6.3 (p.198, PDF p199)"
+    extraction: full_text
+    checked: true
+    use: model_input
+    note: >-
+      Si2H6 -> SiH4 + SiH2 (반응 2 의 역방향). 단분자 반응, 표 값은 고압 한계가 아니다. 실제 속도 상수는 식 (5.30)에 충돌 효율(H2 0.3, 나머지 1.0)과 표 5.4 압력 보정 상수를 넣어 구한다(표 6.3 각주). 역방향은 열역학(식 5.31)으로 계산.
+
+  - id: weerts1995_gas2r_Ea
+    quantity: activation_energy
+    value: 163.3
+    unit: "kJ/mol"
+    conditions:
+      pressure_Pa: [25, 125]
+      temperature_K: [863, 963]
+    source: weerts_thesis_1995
+    locator: "Weerts 1995 박사논문 표 6.3 (p.198, PDF p199)"
+    extraction: full_text
+    checked: true
+    use: model_input
+
+  - id: weerts1995_gas3_A
+    quantity: arrhenius_prefactor
+    value: 9.68e+9
+    unit: "1/s"
+    conditions:
+      pressure_Pa: [25, 125]
+      temperature_K: [863, 963]
+    source: weerts_thesis_1995
+    locator: "Weerts 1995 박사논문 표 6.3 (p.198, PDF p199)"
+    extraction: full_text
+    checked: true
+    use: model_input
+    note: >-
+      Si2H6 -> H3SiSiH + H2 (정방향). 단분자 반응, 표 값은 고압 한계가 아니다. 실제 속도 상수는 식 (5.30)에 충돌 효율(H2 0.3, 나머지 1.0)과 표 5.4 압력 보정 상수를 넣어 구한다(표 6.3 각주). 역방향은 열역학(식 5.31)으로 계산.
+
+  - id: weerts1995_gas3_Ea
+    quantity: activation_energy
+    value: 180.6
+    unit: "kJ/mol"
+    conditions:
+      pressure_Pa: [25, 125]
+      temperature_K: [863, 963]
+    source: weerts_thesis_1995
+    locator: "Weerts 1995 박사논문 표 6.3 (p.198, PDF p199)"
+    extraction: full_text
+    checked: true
+    use: model_input
+
+  - id: weerts1995_gas4_A
+    quantity: arrhenius_prefactor
+    value: 6.02e+4
+    unit: "1/s"
+    conditions:
+      pressure_Pa: [25, 125]
+      temperature_K: [863, 963]
+    source: weerts_thesis_1995
+    locator: "Weerts 1995 박사논문 표 6.3 (p.198, PDF p199)"
+    extraction: full_text
+    checked: true
+    use: model_input
+    note: >-
+      H3SiSiH -> H2SiSiH2 (정방향). 단분자 반응, 표 값은 고압 한계가 아니다. 실제 속도 상수는 식 (5.30)에 충돌 효율(H2 0.3, 나머지 1.0)과 표 5.4 압력 보정 상수를 넣어 구한다(표 6.3 각주). 역방향은 열역학(식 5.31)으로 계산.
+
+  - id: weerts1995_gas4_Ea
+    quantity: activation_energy
+    value: 4.2
+    unit: "kJ/mol"
+    conditions:
+      pressure_Pa: [25, 125]
+      temperature_K: [863, 963]
+    source: weerts_thesis_1995
+    locator: "Weerts 1995 박사논문 표 6.3 (p.198, PDF p199)"
+    extraction: full_text
+    checked: true
+    use: model_input
+
+  - id: weerts1995_surf5_A
+    quantity: arrhenius_prefactor
+    value: 3.89e+4
+    unit: "m^3/(mol*s)"
+    conditions:
+      pressure_Pa: [25, 125]
+      temperature_K: [863, 963]
+    source: weerts_thesis_1995
+    locator: "Weerts 1995 박사논문 표 6.3 (p.198, PDF p199)"
+    extraction: full_text
+    checked: true
+    use: model_input
+    note: >-
+      SiH4 + 2* -> SiH3* + H*. 활성화 에너지 0 (표 6.3). 단위는 표 머리의 's^-1, m3 mol^-1 s^-1 or m3 mol^-1' 중 흡착 속도 상수 단위로 적었다(4장 식 4.13 앞 본문이 흡착 속도 상수 k1 을 m3 mol^-1 s^-1 로 정의, p.109). 반응 10–12 는 표에 '거의 즉시'로 적혀 값이 없다.
+
+  - id: weerts1995_surf6_A
+    quantity: arrhenius_prefactor
+    value: 1.76e+7
+    unit: "m^3/(mol*s)"
+    conditions:
+      pressure_Pa: [25, 125]
+      temperature_K: [863, 963]
+    source: weerts_thesis_1995
+    locator: "Weerts 1995 박사논문 표 6.3 (p.198, PDF p199)"
+    extraction: full_text
+    checked: true
+    use: model_input
+    note: >-
+      SiH2 + * -> SiH2*. 활성화 에너지 0 (표 6.3).
+
+  - id: weerts1995_surf7_A
+    quantity: arrhenius_prefactor
+    value: 1.23e+6
+    unit: "m^3/(mol*s)"
+    conditions:
+      pressure_Pa: [25, 125]
+      temperature_K: [863, 963]
+    source: weerts_thesis_1995
+    locator: "Weerts 1995 박사논문 표 6.3 (p.198, PDF p199)"
+    extraction: full_text
+    checked: true
+    use: model_input
+    note: >-
+      Si2H6 + * -> SiH4 + SiH2*. 활성화 에너지 0 (표 6.3).
+
+  - id: weerts1995_surf8_A
+    quantity: arrhenius_prefactor
+    value: 1.25e+7
+    unit: "m^3/(mol*s)"
+    conditions:
+      pressure_Pa: [25, 125]
+      temperature_K: [863, 963]
+    source: weerts_thesis_1995
+    locator: "Weerts 1995 박사논문 표 6.3 (p.198, PDF p199)"
+    extraction: full_text
+    checked: true
+    use: model_input
+    note: >-
+      H3SiSiH + 2* -> 2SiH2*. 활성화 에너지 0 (표 6.3).
+
+  - id: weerts1995_surf9_A
+    quantity: arrhenius_prefactor
+    value: 1.25e+7
+    unit: "m^3/(mol*s)"
+    conditions:
+      pressure_Pa: [25, 125]
+      temperature_K: [863, 963]
+    source: weerts_thesis_1995
+    locator: "Weerts 1995 박사논문 표 6.3 (p.198, PDF p199)"
+    extraction: full_text
+    checked: true
+    use: model_input
+    note: >-
+      H2SiSiH2 + 2* -> 2SiH2*. 활성화 에너지 0 (표 6.3).
+
+  - id: weerts1995_surf13_A
+    quantity: arrhenius_prefactor
+    value: 4.47e+11
+    unit: "1/s"
+    conditions:
+      pressure_Pa: [25, 125]
+      temperature_K: [863, 963]
+    source: weerts_thesis_1995
+    locator: "Weerts 1995 박사논문 표 6.3 (p.198, PDF p199)"
+    extraction: full_text
+    checked: true
+    use: model_input
+    note: >-
+      H* -> H° + * (흡착 수소의 들뜸, 1차 탈착 경로의 속도 결정 단계). 표 6.3 각주: 이 값은 수소 원자 들뜸 단계의 아레니우스 매개변수.
+
+  - id: weerts1995_surf13_Ea
+    quantity: activation_energy
+    value: 188.4
+    unit: "kJ/mol"
+    conditions:
+      pressure_Pa: [25, 125]
+      temperature_K: [863, 963]
+    source: weerts_thesis_1995
+    locator: "Weerts 1995 박사논문 표 6.3 (p.198, PDF p199)"
+    extraction: full_text
+    checked: true
+    use: model_input
+    note: >-
+      표 5.6 회귀값 188±10 kJ/mol 의 반올림 전 값. 1차 H2 탈착 문헌값(Sinniah 188±8 kJ/mol)과 같은 크기.
+
+  - id: weerts1995_surf14_KH_prefactor
+    quantity: equilibrium_prefactor
+    value: 8.99e-18
+    unit: "m^3/mol"
+    conditions:
+      pressure_Pa: [25, 125]
+      temperature_K: [863, 963]
+    source: weerts_thesis_1995
+    locator: "Weerts 1995 박사논문 표 6.3 (p.198, PDF p199)"
+    extraction: full_text
+    checked: true
+    use: model_input
+    note: >-
+      H2 해리 흡착 평형 상수 K_H 의 반트호프 앞 인자(표 6.3 각주). 표면 반응 14 (H* + H° = H2 + *)의 역방향과 묶인 평형.
+
+  - id: weerts1995_surf14_dH
+    quantity: adsorption_enthalpy
+    value: -360.6
+    unit: "kJ/mol"
+    conditions:
+      pressure_Pa: [25, 125]
+      temperature_K: [863, 963]
+    source: weerts_thesis_1995
+    locator: "Weerts 1995 박사논문 표 6.3 (p.198, PDF p199)"
+    extraction: full_text
+    checked: true
+    use: model_input
+    note: >-
+      H2 해리 흡착 표준 엔탈피 변화. 표 5.6 회귀값 -361±23.
+
+  # ---------------------------------------------------------------- Weerts 1995 회귀 불확도와 기상 반응이 없는 영역의 6단계 모형
+  - id: weerts1995_gas1_A_ci95
+    quantity: arrhenius_prefactor_uncertainty
+    value: 3.0e+8
+    unit: "1/s"
+    conditions:
+      pressure_Pa: [25, 125]
+      temperature_K: [863, 963]
+    source: weerts_thesis_1995
+    locator: "Weerts 1995 박사논문 표 5.6 (p.145, PDF p146)"
+    extraction: full_text
+    checked: true
+    use: model_input
+    note: >-
+      반응 1 앞 인자의 95% 신뢰 구간 반폭 (1.28±0.03)e10. 회귀 210 실험. 저자는 이 값이 RRKM 값(표 5.4)과 약 40배 차이가 난다고 따로 적었다(p.146).
+
+  - id: weerts1995_6step_dS1
+    quantity: activation_entropy
+    value: -172
+    unit: "J/(mol*K)"
+    conditions:
+      pressure_Pa: [25, 50]
+      temperature_K: [863, 963]
+    source: weerts_thesis_1995
+    locator: "Weerts 1995 박사논문 표 4.4 (p.112, PDF p113)"
+    extraction: full_text
+    checked: true
+    use: model_input
+    note: >-
+      SiH4 이중 자리 해리 흡착의 표준 활성화 엔트로피, 95% 구간 ±3. 표준 상태 1 mol/m3, θ = 0.5. 기상 반응이 무시되는 영역(표 4.3) 150 실험 회귀.
+
+  - id: weerts1995_6step_dH1
+    quantity: activation_enthalpy
+    value: 0
+    unit: "kJ/mol"
+    conditions:
+      pressure_Pa: [25, 50]
+      temperature_K: [863, 963]
+    source: weerts_thesis_1995
+    locator: "Weerts 1995 박사논문 표 4.4 (p.112, PDF p113)"
+    extraction: full_text
+    checked: true
+    use: model_input
+    note: >-
+      회귀에서 0 으로 고정한 값(문헌상 0–17 kJ/mol).
+
+  - id: weerts1995_6step_dS5
+    quantity: activation_entropy
+    value: -33
+    unit: "J/(mol*K)"
+    conditions:
+      pressure_Pa: [25, 50]
+      temperature_K: [863, 963]
+    source: weerts_thesis_1995
+    locator: "Weerts 1995 박사논문 표 4.4 (p.112, PDF p113)"
+    extraction: full_text
+    checked: true
+    use: model_input
+    note: >-
+      흡착 수소 들뜸(반응 5)의 표준 활성화 엔트로피, ±16.
+
+  - id: weerts1995_6step_dH5
+    quantity: activation_enthalpy
+    value: 186
+    unit: "kJ/mol"
+    conditions:
+      pressure_Pa: [25, 50]
+      temperature_K: [863, 963]
+    source: weerts_thesis_1995
+    locator: "Weerts 1995 박사논문 표 4.4 (p.112, PDF p113)"
+    extraction: full_text
+    checked: true
+    use: model_input
+    note: >-
+      흡착 수소 들뜸의 표준 활성화 엔탈피, ±14.
+
+  - id: weerts1995_6step_dSH
+    quantity: adsorption_entropy
+    value: -336
+    unit: "J/(mol*K)"
+    conditions:
+      pressure_Pa: [25, 50]
+      temperature_K: [863, 963]
+    source: weerts_thesis_1995
+    locator: "Weerts 1995 박사논문 표 4.4 (p.112, PDF p113)"
+    extraction: full_text
+    checked: true
+    use: model_input
+    note: >-
+      H2 해리 흡착 표준 엔트로피 변화, ±55. 앞의 활성화 엔트로피 dS1 과 상관 계수 0.90 (p.111).
+
+  - id: weerts1995_6step_dHH
+    quantity: adsorption_enthalpy
+    value: -369
+    unit: "kJ/mol"
+    conditions:
+      pressure_Pa: [25, 50]
+      temperature_K: [863, 963]
+    source: weerts_thesis_1995
+    locator: "Weerts 1995 박사논문 표 4.4 (p.112, PDF p113)"
+    extraction: full_text
+    checked: true
+    use: model_input
+    note: >-
+      H2 해리 흡착 표준 엔탈피 변화, ±50.
+
+  - id: weerts1995_site_density
+    quantity: surface_site_density
+    value: 1.13e-5
+    unit: "mol/m^2"
+    source: weerts_thesis_1995
+    locator: "Weerts 1995 박사논문 4.3.2절 p.108"
+    extraction: full_text
+    checked: true
+    use: model_input
+    note: >-
+      활성 자리 총 농도 L_t. Si(100) 댕글링 본드 6.8e18 m^-2 에 해당.
+
+  - id: weerts1995_6step_Tm
+    quantity: reparameterization_temperature
+    value: 915.5
+    unit: "K"
+    source: weerts_thesis_1995
+    locator: "Weerts 1995 박사논문 4.3.3절 p.111"
+    extraction: full_text
+    checked: true
+    use: model_input
+    note: >-
+      식 4.20–4.21 재매개변수화에 쓴 실험 평균 온도. 표 5.6 의 '재매개변수화' 값도 이 꼴.
+
+  - id: weerts1995_apparent_Ea
+    quantity: apparent_activation_energy
+    value: 155.5
+    unit: "kJ/mol"
+    conditions:
+      pressure_Pa: [25, 50]
+      temperature_K: [863, 963]
+    source: weerts_thesis_1995
+    locator: "Weerts 1995 박사논문 요약 p.4"
+    extraction: full_text
+    checked: true
+    use: literature_fit
+    note: >-
+      기상 반응이 무시되는 영역의 겉보기 활성화 에너지. 저자 해석: 수소 탈착이 중요한 영역.
+
+  - id: weerts1995_6step_fit_error
+    quantity: model_fit_deviation
+    value: 15
+    unit: "percent"
+    conditions:
+      pressure_Pa: [25, 50]
+      temperature_K: [863, 963]
+    source: weerts_thesis_1995
+    locator: "Weerts 1995 박사논문 4.3.3절 p.111"
+    extraction: full_text
+    checked: true
+    use: validation
+    note: >-
+      6단계 모형 계산값과 실측 성장 속도의 차이가 대개 15% 미만. 모형 구조 불확도의 하한으로 본다.
+
+  # ---------------------------------------------------------------- Weerts 1995 표 5.4 RRKM 압력 낙하 상관식 (식 5.19)
+  # k_uni = A p^B1 exp(-(Ea + B2 ln p + B3 (ln p)^2)/RT), p 는 Pa, 실레인 충돌 상대. 반응기 계산(표 6.3)은 A·Ea 는 6.3, B 는 이 표를 쓴다.
+  - id: weerts1995_rrkm_gas1_A
+    quantity: arrhenius_prefactor
+    value: 3.53e+8
+    unit: "1/s"
+    conditions:
+      pressure_Pa: [1, 1000]
+      temperature_K: [800, 1000]
+    source: weerts_thesis_1995
+    locator: "Weerts 1995 박사논문 표 5.4 (p.136, PDF p137)"
+    extraction: full_text
+    checked: true
+    use: literature_fit
+    note: >-
+      SiH4 -> SiH2 + H2 의 RRKM 앞 인자. 회귀값(표 5.6, 1.28e10)과 약 40배 다르다고 저자가 직접 적었다(p.146). 비교용.
+
+  - id: weerts1995_rrkm_gas1_B1
+    quantity: pressure_exponent
+    value: 1.0013
+    unit: "1"
+    conditions:
+      pressure_Pa: [1, 1000]
+      temperature_K: [800, 1000]
+    source: weerts_thesis_1995
+    locator: "Weerts 1995 박사논문 표 5.4 (p.136, PDF p137)"
+    extraction: full_text
+    checked: true
+    use: model_input
+    note: >-
+      100 Pa, 900 K 에서 k1 = 1.0e-2 s^-1 이라는 본문 값(p.146)을 이 행 값으로 다시 계산해 확인(tests/test_uploads3.py).
+
+  - id: weerts1995_rrkm_gas1_B2
+    quantity: activation_energy_pressure_coefficient
+    value: -35.5
+    unit: "J/mol"
+    conditions:
+      pressure_Pa: [1, 1000]
+      temperature_K: [800, 1000]
+    source: weerts_thesis_1995
+    locator: "Weerts 1995 박사논문 표 5.4 (p.136, PDF p137)"
+    extraction: full_text
+    checked: true
+    use: model_input
+
+  - id: weerts1995_rrkm_gas1_B3
+    quantity: activation_energy_pressure_coefficient
+    value: 12.3
+    unit: "J/mol"
+    conditions:
+      pressure_Pa: [1, 1000]
+      temperature_K: [800, 1000]
+    source: weerts_thesis_1995
+    locator: "Weerts 1995 박사논문 표 5.4 (p.136, PDF p137)"
+    extraction: full_text
+    checked: true
+    use: model_input
+
+  - id: weerts1995_rrkm_gas2r_B1
+    quantity: pressure_exponent
+    value: 1.0953
+    unit: "1"
+    conditions:
+      pressure_Pa: [1, 1000]
+      temperature_K: [800, 1000]
+    source: weerts_thesis_1995
+    locator: "Weerts 1995 박사논문 표 5.4 (p.136, PDF p137)"
+    extraction: full_text
+    checked: true
+    use: model_input
+    note: >-
+      Si2H6 -> SiH4 + SiH2.
+
+  - id: weerts1995_rrkm_gas2r_B2
+    quantity: activation_energy_pressure_coefficient
+    value: 1.21e+3
+    unit: "J/mol"
+    conditions:
+      pressure_Pa: [1, 1000]
+      temperature_K: [800, 1000]
+    source: weerts_thesis_1995
+    locator: "Weerts 1995 박사논문 표 5.4 (p.136, PDF p137)"
+    extraction: full_text
+    checked: false
+    use: model_input
+    note: >-
+      Si2H6 -> SiH4 + SiH2. 스캔에서 위 첨자 지수가 흐려 직접 읽을 수 없다. 본문(p.136)의 '100 Pa 에서 다이실레인·트라이실레인 분해 활성화 에너지가 5–15% 바뀐다'는 조건을 B2 는 10^3, B3 는 10^2 로 읽을 때만 만족해 그렇게 적었다(B3 를 10^3 으로 읽으면 20% 이상). 원문 고해상도 확인 전까지 미확인.
+
+  - id: weerts1995_rrkm_gas2r_B3
+    quantity: activation_energy_pressure_coefficient
+    value: 1.80e+2
+    unit: "J/mol"
+    conditions:
+      pressure_Pa: [1, 1000]
+      temperature_K: [800, 1000]
+    source: weerts_thesis_1995
+    locator: "Weerts 1995 박사논문 표 5.4 (p.136, PDF p137)"
+    extraction: full_text
+    checked: false
+    use: model_input
+    note: >-
+      B2 와 같은 이유로 미확인.
+
+  - id: weerts1995_rrkm_gas3_B1
+    quantity: pressure_exponent
+    value: 1.1076
+    unit: "1"
+    conditions:
+      pressure_Pa: [1, 1000]
+      temperature_K: [800, 1000]
+    source: weerts_thesis_1995
+    locator: "Weerts 1995 박사논문 표 5.4 (p.136, PDF p137)"
+    extraction: full_text
+    checked: true
+    use: model_input
+    note: >-
+      Si2H6 -> H3SiSiH + H2.
+
+  - id: weerts1995_rrkm_gas3_B2
+    quantity: activation_energy_pressure_coefficient
+    value: 1.97e+3
+    unit: "J/mol"
+    conditions:
+      pressure_Pa: [1, 1000]
+      temperature_K: [800, 1000]
+    source: weerts_thesis_1995
+    locator: "Weerts 1995 박사논문 표 5.4 (p.136, PDF p137)"
+    extraction: full_text
+    checked: false
+    use: model_input
+    note: >-
+      Si2H6 -> H3SiSiH + H2. 스캔에서 위 첨자 지수가 흐려 직접 읽을 수 없다. 본문(p.136)의 '100 Pa 에서 다이실레인·트라이실레인 분해 활성화 에너지가 5–15% 바뀐다'는 조건을 B2 는 10^3, B3 는 10^2 로 읽을 때만 만족해 그렇게 적었다(B3 를 10^3 으로 읽으면 20% 이상). 원문 고해상도 확인 전까지 미확인.
+
+  - id: weerts1995_rrkm_gas3_B3
+    quantity: activation_energy_pressure_coefficient
+    value: 1.55e+2
+    unit: "J/mol"
+    conditions:
+      pressure_Pa: [1, 1000]
+      temperature_K: [800, 1000]
+    source: weerts_thesis_1995
+    locator: "Weerts 1995 박사논문 표 5.4 (p.136, PDF p137)"
+    extraction: full_text
+    checked: false
+    use: model_input
+    note: >-
+      B2 와 같은 이유로 미확인.
+

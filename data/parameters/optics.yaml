@@ -1,0 +1,354 @@
+# 실리콘 광학·복사 모형 계수. 퍼니스 안 웨이퍼의 적외선 흡수·방사율 계산.
+# Timans 1993 식 번호를 그대로 적는다. 계수 한 벌은 같은 식 안에서만 짝이 맞으므로 다른 식의 값과 섞지 않는다.
+
+parameters:
+  # ---------------------------------------------------------------- Timans 1993 띠간격 (식 11)
+  - id: si_eg0_timans1993
+    quantity: band_gap_at_0K
+    value: 1.155
+    unit: "eV"
+    source: timans_jap_1993
+    locator: "J. Appl. Phys. 74, 6353 (1993), 식 (11) p.6357"
+    extraction: full_text
+    checked: true
+    use: model_input
+    note: >-
+      Eg(T) = Eg(0) - A T^2/(B + T). 흡수 모형(식 6–10) 안에서만 쓰는 띠간격.
+
+  - id: si_eg_varshni_A_timans1993
+    quantity: varshni_alpha
+    value: 4.73e-4
+    unit: "eV/K"
+    source: timans_jap_1993
+    locator: "J. Appl. Phys. 74, 6353 (1993), 식 (11) p.6357"
+    extraction: full_text
+    checked: true
+    use: model_input
+
+  - id: si_eg_varshni_B_timans1993
+    quantity: varshni_beta
+    value: 635
+    unit: "K"
+    source: timans_jap_1993
+    locator: "J. Appl. Phys. 74, 6353 (1993), 식 (11) p.6357"
+    extraction: full_text
+    checked: true
+    use: model_input
+
+  # ---------------------------------------------------------------- Timans 1993 띠간격 흡수 (식 6–10)
+  - id: si_phonon_theta1_timans1993
+    quantity: phonon_temperature
+    value: 212
+    unit: "K"
+    source: timans_jap_1993
+    locator: "J. Appl. Phys. 74, 6353 (1993), 식 (6) p.6356–6357"
+    extraction: full_text
+    checked: true
+    use: model_input
+    note: >-
+      포논 흡수·방출 항의 특성 온도. θ1·θ2 는 흡수·방출 두 갈래, θ3·θ4 는 흡수 갈래만 쓴다.
+
+  - id: si_phonon_theta2_timans1993
+    quantity: phonon_temperature
+    value: 670
+    unit: "K"
+    source: timans_jap_1993
+    locator: "J. Appl. Phys. 74, 6353 (1993), 식 (6) p.6356–6357"
+    extraction: full_text
+    checked: true
+    use: model_input
+
+  - id: si_phonon_theta3_timans1993
+    quantity: phonon_temperature
+    value: 1050
+    unit: "K"
+    source: timans_jap_1993
+    locator: "J. Appl. Phys. 74, 6353 (1993), 식 (9) p.6356–6357"
+    extraction: full_text
+    checked: true
+    use: model_input
+
+  - id: si_phonon_theta4_timans1993
+    quantity: phonon_temperature
+    value: 1420
+    unit: "K"
+    source: timans_jap_1993
+    locator: "J. Appl. Phys. 74, 6353 (1993), 식 (10) p.6356–6357"
+    extraction: full_text
+    checked: true
+    use: model_input
+
+  - id: si_bg_x0_timans1993
+    quantity: threshold_offset
+    value: 0.0055
+    unit: "eV"
+    source: timans_jap_1993
+    locator: "J. Appl. Phys. 74, 6353 (1993), 식 (7)·(8) p.6356"
+    extraction: full_text
+    checked: true
+    use: model_input
+    note: >-
+      F1·F2 의 제곱 항이 켜지는 문턱 x = 0.0055 eV. x 는 E - Eg ± kθ.
+
+  - id: si_bg_F1_sqrt_timans1993
+    quantity: absorption_coefficient_factor
+    value: 0.504
+    unit: "eV^0.5/cm"
+    source: timans_jap_1993
+    locator: "J. Appl. Phys. 74, 6353 (1993), 식 (7) p.6356"
+    extraction: full_text
+    checked: true
+    use: model_input
+    note: >-
+      F1(x) = 0.504 sqrt(x) + 392 (x - 0.0055)^2 (x ≥ 0.0055), 0.504 sqrt(x) (0 < x < 0.0055), 0 (x ≤ 0). F 단위 eV/cm, α = ΣF/E.
+
+  - id: si_bg_F1_quad_timans1993
+    quantity: absorption_coefficient_factor
+    value: 392
+    unit: "1/(eV*cm)"
+    source: timans_jap_1993
+    locator: "J. Appl. Phys. 74, 6353 (1993), 식 (7) p.6356"
+    extraction: full_text
+    checked: true
+    use: model_input
+
+  - id: si_bg_F2_sqrt_timans1993
+    quantity: absorption_coefficient_factor
+    value: 18.08
+    unit: "eV^0.5/cm"
+    source: timans_jap_1993
+    locator: "J. Appl. Phys. 74, 6353 (1993), 식 (8) p.6356"
+    extraction: full_text
+    checked: true
+    use: model_input
+    note: >-
+      F2(x) = 18.08 sqrt(x) + 5760 (x - 0.0055)^2, 문턱 처리는 F1 과 같다.
+
+  - id: si_bg_F2_quad_timans1993
+    quantity: absorption_coefficient_factor
+    value: 5760
+    unit: "1/(eV*cm)"
+    source: timans_jap_1993
+    locator: "J. Appl. Phys. 74, 6353 (1993), 식 (8) p.6356"
+    extraction: full_text
+    checked: true
+    use: model_input
+
+  - id: si_bg_alpha3_coef_timans1993
+    quantity: absorption_coefficient_factor
+    value: 536
+    unit: "1/(eV*cm)"
+    source: timans_jap_1993
+    locator: "J. Appl. Phys. 74, 6353 (1993), 식 (9) p.6357"
+    extraction: full_text
+    checked: true
+    use: model_input
+    note: >-
+      α3a = 536 (E - Eg + kθ3)^2 / (E [exp(θ3/T) - 1]), E ≥ Eg - kθ3 에서만. 단위 1/cm.
+
+  - id: si_bg_alpha4_coef_timans1993
+    quantity: absorption_coefficient_factor
+    value: 988
+    unit: "1/(eV*cm)"
+    source: timans_jap_1993
+    locator: "J. Appl. Phys. 74, 6353 (1993), 식 (10) p.6357"
+    extraction: full_text
+    checked: true
+    use: model_input
+    note: >-
+      α4a = 988 (E - Eg + kθ4)^2 / (E [exp(θ4/T) - 1]).
+
+  # ---------------------------------------------------------------- Timans 1993 자유 운반자 흡수 (식 12–15, 24)
+  - id: si_fc_sigma_n_timans1993
+    quantity: free_carrier_cross_section_coefficient
+    value: 1.01e-20
+    unit: "cm^2/(um^2*K)"
+    source: timans_jap_1993
+    locator: "J. Appl. Phys. 74, 6353 (1993), 식 (13) p.6357"
+    extraction: full_text
+    checked: true
+    use: model_input
+    note: >-
+      σn = 1.01e-20 λ^2 T (cm², λ 는 µm, T 는 K). α_FC = n σn + p σp. 고유 운반자 농도는 원문이 Morin & Maita 를 썼다(이 저장소에는 아직 없음).
+
+  - id: si_fc_sigma_p_timans1993
+    quantity: free_carrier_cross_section_coefficient
+    value: 0.51e-20
+    unit: "cm^2/(um^2*K)"
+    source: timans_jap_1993
+    locator: "J. Appl. Phys. 74, 6353 (1993), 식 (14) p.6357"
+    extraction: full_text
+    checked: true
+    use: model_input
+    note: >-
+      σp = 0.51e-20 λ^2 T.
+
+  - id: si_fc_sato_fit_prefactor_timans1993
+    quantity: free_carrier_absorption_prefactor
+    value: 0.175
+    unit: "1/(cm*um^2*K^1.5)"
+    source: timans_jap_1993
+    locator: "J. Appl. Phys. 74, 6353 (1993), 식 (24) p.6362"
+    extraction: full_text
+    checked: true
+    use: literature_fit
+    note: >-
+      α = 0.175 λ^2 T^1.5 exp(-7000/T) (1/cm, λ µm). Sato 1967 자료를 근사한 식이라 literature_fit. 원문 설명: λ>5 µm 에서 λ² 비례라는 Sato 관찰에 맞춘 외삽식이고 자유 운반자 흡수의 세부 과정은 다루지 않는다(p.6362). 5 µm 아래에는 쓰지 않는다.
+
+  - id: si_fc_sato_fit_temperature_timans1993
+    quantity: free_carrier_absorption_activation_temperature
+    value: 7000
+    unit: "K"
+    source: timans_jap_1993
+    locator: "J. Appl. Phys. 74, 6353 (1993), 식 (24)·(25) p.6362"
+    extraction: full_text
+    checked: true
+    use: literature_fit
+    note: >-
+      식 24 와 Vandenabeele & Maex 식 25 가 같은 exp(-7000/T) 를 쓴다.
+
+  - id: si_fc_vm_prefactor_timans1993
+    quantity: free_carrier_absorption_prefactor
+    value: 4.15e-5
+    unit: "1"
+    source: timans_jap_1993
+    original_source: vandenabeele_maex_jap_1992
+    locator: "J. Appl. Phys. 74, 6353 (1993), 식 (25) p.6362"
+    extraction: full_text
+    checked: true
+    use: literature_fit
+    note: >-
+      Vandenabeele & Maex 식 α = 4.15e-5 λ^1.51 T^2.95 exp(-7000/T) (1/cm, λ µm, T K), 1.5 < λ < 5 µm. 지수가 정수가 아니라
+      앞 인자 단위를 따로 적지 않고 "1" 로 두며, 이 식 꼴 안에서만 쓴다. Timans 가 재인용한 값(원 논문 미확인).
+
+  - id: si_fc_vm_wavelength_exponent_timans1993
+    quantity: power_law_exponent
+    value: 1.51
+    unit: "1"
+    source: timans_jap_1993
+    original_source: vandenabeele_maex_jap_1992
+    locator: "J. Appl. Phys. 74, 6353 (1993), 식 (25) p.6362"
+    extraction: full_text
+    checked: true
+    use: literature_fit
+
+  - id: si_fc_vm_temperature_exponent_timans1993
+    quantity: power_law_exponent
+    value: 2.95
+    unit: "1"
+    source: timans_jap_1993
+    original_source: vandenabeele_maex_jap_1992
+    locator: "J. Appl. Phys. 74, 6353 (1993), 식 (25) p.6362"
+    extraction: full_text
+    checked: true
+    use: literature_fit
+
+  # ---------------------------------------------------------------- Timans 1993 측정 결과
+  - id: si_total_emissivity_heavily_doped_timans1993
+    quantity: total_hemispherical_emissivity
+    value: 0.7
+    unit: "1"
+    conditions:
+      temperature_degC: [200, 800]
+    source: timans_jap_1993
+    locator: "J. Appl. Phys. 74, 6353 (1993), 결론 p.6363"
+    extraction: full_text
+    checked: true
+    use: validation
+    note: >-
+      0.012 Ω·cm(3.5e18 cm^-3) 390 µm 시편. 200–800 °C 에서 거의 일정. 원문 오차 약 10%.
+
+  - id: si_total_emissivity_light_280C_timans1993
+    quantity: total_hemispherical_emissivity
+    value: 0.12
+    unit: "1"
+    conditions:
+      temperature_degC: 280
+    source: timans_jap_1993
+    locator: "J. Appl. Phys. 74, 6353 (1993), 결론 p.6363"
+    extraction: full_text
+    checked: true
+    use: validation
+    note: >-
+      78 Ω·cm 390 µm 시편, 280 °C. 온도가 오르면 늘어 약 650 °C 이상에서 0.7 근처로 포화. 같은 온도에서 Sato 자료 기반 예측은 0.07.
+
+  - id: si_total_emissivity_light_limit_timans1993
+    quantity: total_hemispherical_emissivity
+    value: 0.7
+    unit: "1"
+    conditions:
+      temperature_degC: [650, 800]
+    source: timans_jap_1993
+    locator: "J. Appl. Phys. 74, 6353 (1993), 결론 p.6363"
+    extraction: full_text
+    checked: true
+    use: validation
+    note: >-
+      저도핑 390 µm 시편이 약 650 °C 이상에서 다다르는 한계값. 폴리 증착 온도(580–650 °C)는 이 전이 구간 끝에 걸려 있어 웨이퍼 방사율을 상수로 두면 안 된다.
+
+  - id: si_opaque_onset_timans1993
+    quantity: opacity_onset_temperature
+    value: 780
+    unit: "degC"
+    source: timans_jap_1993
+    locator: "J. Appl. Phys. 74, 6353 (1993), 4절 결과 p.6360"
+    extraction: full_text
+    checked: true
+    use: validation
+    note: >-
+      390 µm 시편이 1.1–1.6 µm 전 범위에서 불투명해지는 온도(약).
+
+  - id: si_reflectance_timans1993
+    quantity: normal_reflectance
+    value: 0.32
+    unit: "1"
+    source: timans_jap_1993
+    locator: "J. Appl. Phys. 74, 6353 (1993), p.6358"
+    extraction: full_text
+    checked: true
+    use: validation
+    note: >-
+      n = 3.6 일 때의 한 면 반사율. 계산에 쓴 근사값.
+
+  # ---------------------------------------------------------------- Sato 1967
+  - id: si_spectral_emissivity_flat_sato1967
+    quantity: spectral_emissivity
+    value: 0.7
+    unit: "1"
+    conditions:
+      temperature_K: [873, 1073]
+    source: sato_jjap_1967
+    locator: "Jpn. J. Appl. Phys. 6, 339 (1967), 그림 3 (p.341) 과 본문"
+    extraction: digitized_figure
+    checked: false
+    use: validation
+    note: >-
+      15 Ω·cm, 1.77 mm 시편. 870 K 이상에서 적외선 전 범위 방사율이 거의 평평하게 약 0.7. 그림에서 눈으로 읽은 값이라 미확인.
+
+  - id: si_spectral_emissivity_065um_sato1967
+    quantity: spectral_emissivity
+    value: 0.6
+    unit: "1"
+    conditions:
+      temperature_K: 1070
+      wavelength_um: 0.65
+    source: sato_jjap_1967
+    locator: "Jpn. J. Appl. Phys. 6, 339 (1967), 본문 p.342"
+    extraction: full_text
+    checked: true
+    use: validation
+    note: >-
+      0.65 µm, 1070 K. 고온계(파이로미터) 파장대 방사율.
+
+  - id: si_intrinsic_onset_sato1967
+    quantity: intrinsic_onset_temperature
+    value: 570
+    unit: "K"
+    source: sato_jjap_1967
+    locator: "Jpn. J. Appl. Phys. 6, 339 (1967), 본문 p.343"
+    extraction: full_text
+    checked: true
+    use: validation
+    note: >-
+      15 Ω·cm 시편이 고유 반도체가 되는 온도. 이보다 높으면 운반자 흡수가 급히 늘어 방사율이 오른다.
+

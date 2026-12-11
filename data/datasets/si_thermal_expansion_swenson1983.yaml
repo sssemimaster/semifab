@@ -5,16 +5,18 @@ dataset:
   source: swenson_jpcrd_1983
   locator: "J. Phys. Chem. Ref. Data 12, 179 (1983), 표 2 (p.181)"
   extraction: full_text
-  checked: false
+  checked: true
   use: model_input
   note: >-
-    NIST 무료 PDF 를 WebFetch 요약으로 읽어 미확인으로 둔다. 850 K 이하는 식 (1) 값, 900–1000 K 는 원문에서 괄호로 표시한 외삽값
-    (원문: 1000 K 값 1–2% 정도). 850 K 까지 불확도 약 ±1e-8 /K. 300 K 아래 행은 스캔 부호가 불확실해 넣지 않았다.
+    2026-12 사용자가 준 PDF 의 표 2 를 직접 대조해 확인. 표 각주로 α 는 T>300 K 에서 식 (1), ΔL/L 은 식 (1) 적분값이다.
+    900–1000 K 는 원문에서 괄호로 표시한 외삽값. 표에 850 K 행 ±4, 1000 K 행 ±10 의 불확도 표기가 있다.
+    원문 정확도 서술은 850 K 까지 ±1e-8 /K.
   columns:
     - {name: temperature, unit: K}
     - {name: alpha, unit: 1e-6/K}
     - {name: dL_over_L20, unit: "1e-6"}
   rows:
+    - [280, 2.432, -32.8]
     - [293.15, 2.555, 0]
     - [300, 2.618, 17.7]
     - [325, 2.816, 85.7]
