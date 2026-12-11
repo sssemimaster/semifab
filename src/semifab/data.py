@@ -56,6 +56,16 @@ ALLOWED_UNITS = {
     "atm^-0.5",
     "1/atm",
     "cal/(cm*s*K)",
+    "cm^5/(mol^2*s)",
+    "ohm*mm^2/m",
+    "W/(m*K)",
+    "J/(mol*K)",
+    "mTorr/min",
+    "K^-1",
+    "K^-2",
+    "K^-3",
+    "K^-4",
+    "cm^2/(mol*s)",
 }
 
 # 쓰임새. 엔진 입력과 검증 데이터는 절대 겹치지 않는다.
@@ -76,6 +86,7 @@ ALLOWED_EXTRACTIONS = {
     "web_page",  # 대학 장비 페이지 등
     "software_example",  # 소프트웨어 예제 입력값 (측정값 아님)
     "handbook",  # 교과서·핸드북의 표준 물성
+    "data_file",  # 공개 기계 판독 데이터 파일(반응 메커니즘·열역학 계수)을 줄 단위로 읽음
 }
 
 ALLOWED_ACCESS = {"open", "paywalled", "unknown"}

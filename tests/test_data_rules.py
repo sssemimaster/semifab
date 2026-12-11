@@ -6,7 +6,7 @@ from pathlib import Path
 import pytest
 import yaml
 
-from semifab.data import DATA_DIR, DataRuleError, load_parameters, load_sources
+from semifab.data import DATA_DIR, DataRuleError, load_datasets, load_parameters, load_sources
 
 EV_IN_J_PER_MOL = 96485.33212  # 1 eV × 아보가드로 수 (CODATA 2018 정확값에서 계산)
 
@@ -18,7 +18,7 @@ def test_repository_data_passes_rules():
 
 def test_every_source_is_used_or_planned():
     sources = load_sources()
-    used = {p.source for p in load_parameters()}
+    used = {p.source for p in load_parameters()} | {d.source for d in load_datasets()}
     for key, src in sources.items():
         assert key in used or src.get("planned_use"), f"출처 {key} 가 쓰이지도, 쓸 계획도 없습니다"
 

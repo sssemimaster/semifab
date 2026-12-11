@@ -1,0 +1,28 @@
+# 기체 열역학 물성. 계수 표 자체는 datasets/nasa7_sih4_mcbride.yaml 에 있다.
+
+parameters:
+  - id: sih4_cp_298_janaf
+    quantity: heat_capacity_molar
+    value: 42.827
+    unit: J/(mol*K)
+    conditions:
+      temperature_K: 298.15
+    source: nist_janaf_sih4
+    locator: "JANAF 표 H-093, 298.15 K 행"
+    extraction: handbook
+    checked: false
+    use: scale_check
+    note: 검색 결과 발췌로 읽은 값. NASA 7계수식(McBride 1993)과의 일치 확인용.
+
+  - id: sih4_dHf_298_janaf
+    quantity: enthalpy_of_formation
+    value: 34.309
+    unit: kJ/mol
+    conditions:
+      temperature_K: 298.15
+    source: nist_janaf_sih4
+    locator: "JANAF 표 H-093, 298.15 K 행"
+    extraction: handbook
+    checked: false
+    use: scale_check
+    note: 검색 결과 발췌로 읽은 값. NASA 7계수식에서 계산한 H(298.15) 와 비교한다.
