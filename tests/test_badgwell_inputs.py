@@ -174,3 +174,12 @@ def test_frozen_ut_prediction_is_consistent():
     assert np.all(lo <= nom) and np.all(nom <= hi) and np.all(nom > 0)
     meta = json.loads((ROOT / "results" / "phase2" / "ut1992_predictions_meta.json").read_text())
     assert meta["working_tree_dirty_src_or_data"] is False and meta["n_samples"] == 64 and meta["grid_nominal"] == [50, 16]
+
+
+def test_frozen_ut_verdict():
+    v = json.loads((ROOT / "results" / "phase2" / "ut1992_verdict.json").read_text())
+    assert v["main_pass"] is False and v["interior_pass"] is True and v["band_overlap_pass"] is True
+    assert v["n_within_tolerance"] == 14 and v["n_interior_within_tolerance"] == 12 and v["n_band_overlap"] == 16
+    assert v["failed_positions"] == [0.0, 1.0]
+    assert -0.10 < v["level_bias_model_mean_over_meas_minus_1"] < -0.09
+    assert v["interpretation_row"].startswith("내부 통과, 끝만 실패")

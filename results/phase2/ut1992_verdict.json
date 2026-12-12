@@ -1,0 +1,32 @@
+{
+ "criterion": "16점 모두 |모델−마커평균| ≤ 0.15×평균+1.0 Å/min; 내부 12점 동일; 띠 겹침 ≥ 14/16",
+ "main_pass": false,
+ "interior_pass": true,
+ "band_overlap_pass": true,
+ "interpretation_row": "내부 통과, 끝만 실패 (끝 해석 보류)",
+ "n_within_tolerance": 14,
+ "n_within_tolerance_strict_no_read_allowance": 14,
+ "n_interior_within_tolerance": 12,
+ "n_interior": 12,
+ "n_band_overlap": 16,
+ "failed_positions": [
+  0.0,
+  1.0
+ ],
+ "level_bias_model_mean_over_meas_minus_1": -0.09394524914629421,
+ "level_bias_interior": -0.06400476698313129,
+ "rel_error_interior_min_max": [
+  -0.09609129350529114,
+  -0.011510839189022019
+ ],
+ "rel_error_ends": {
+  "0.0": -0.2752093917466761,
+  "0.0605": -0.06481148983614758,
+  "0.938": -0.06773487144158662,
+  "1.0": -0.45638065268498895
+ },
+ "grid_fine_vs_nominal_max_rel_interior": 0.00019627936003008273,
+ "grid_coarse_vs_nominal_max_rel_interior": 0.0020000606567287527,
+ "gas_phase_off_mean_over_nominal": 0.9475345154297397,
+ "gas_phase_off_level_bias_vs_meas": -0.14148185069702035
+}
