@@ -140,7 +140,14 @@ def weerts_full(gas4_reading: int = 0) -> FullParams:
 
 
 def equilibrium_constants(T: float, prm: FullParams | None = None) -> np.ndarray:
-    """K1 [mol/m³], K2 [m³/mol], K3 [mol/m³], K4 [-], Sandia NASA 다항식."""
+    """K1 [mol/m³], K2 [m³/mol], K3 [mol/m³], K4 [-], Sandia NASA 다항식.
+
+    T 가 배열이면 모양 (4, *T.shape). 각 원소를 스칼라 T 로 같은 식에 넣어 쌓는다(다항식 구간 판정이 스칼라용)."""
+    if np.ndim(T) > 0:
+        Ta = np.asarray(T, dtype=float)
+        uniq, inv = np.unique(Ta.ravel(), return_inverse=True)  # 셀 온도는 열(반경 방향)마다 되풀이되므로 서로 다른 값만 계산
+        Ku = np.array([equilibrium_constants(float(t), prm) for t in uniq])  # (n_uniq, 4)
+        return Ku[inv].T.reshape((4,) + Ta.shape)
     s = lambda n: SANDIA_NAME[n]  # noqa: E731
     K = np.array([
         thermo_nasa.kc(T, {s("SiH4"): 1}, {s("SiH2"): 1, s("H2"): 1}),

@@ -1,0 +1,79 @@
+"""Badgwell 1993 모델 입력(src/semifab/badgwell.py)과 사전 등록 규칙 시험."""
+from pathlib import Path
+
+import numpy as np
+import pytest
+
+from semifab import badgwell as bw
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def test_geometry_and_injectors():
+    g = bw.geometry()
+    assert g.tube_radius_m == pytest.approx(0.145) and g.n_wafers == 150 and g.wafer_pitch_m == pytest.approx(0.00479)
+    assert bw.geometry("tube").tube_radius_m == pytest.approx(0.16)
+    z1, z2 = bw.injector_positions_m()
+    assert z1 == pytest.approx(1.14 - 0.744) and z2 == pytest.approx(1.36 - 0.744)
+    assert bw.PRESSURE_PA == pytest.approx(24.0, rel=1e-4)
+
+
+def test_wafer_temperatures_exclude_bad_tc():
+    wt = bw.wafer_temperatures()
+    assert len(wt.wafer_number) == 11 and wt.n_tc[wt.wafer_number == 148][0] == 8
+    assert wt.mean_degC.max() < 615.0 and wt.mean_degC[wt.wafer_number == 76][0] == pytest.approx(612.7, abs=0.05)
+
+
+def test_profile_values_from_registration():
+    g = bw.geometry()
+    T = bw.z_profile(g)(np.arange(150) * g.wafer_pitch_m)
+    assert T.min() == pytest.approx(843.46, abs=0.05) and T.max() == pytest.approx(870.88, abs=0.05)
+    assert np.count_nonzero(T >= 863.0) == 141  # 사전 등록 6절 표
+
+
+def test_profile_outside_table_raises():
+    with pytest.raises(ValueError):
+        bw.wafer_temperatures().profile_K()(np.array([0.5]))
+
+
+def test_prediction_code_does_not_read_growth_measurements():
+    for path in (ROOT / "src" / "semifab" / "badgwell.py", ROOT / "src" / "semifab" / "uq_badgwell.py",
+                 ROOT / "tools" / "phase2_predict_badgwell1993.py"):
+        text = path.read_text(encoding="utf-8")
+        assert "fig12" not in text and "fig13" not in text, path.name
+
+
+# ------------------------------------------------------------ 고정 예측 (성장 속도 실측은 읽지 않음)
+import csv
+
+PRED = ROOT / "results" / "phase2" / "badgwell1993_predictions.csv"
+COARSE = ROOT / "results" / "phase2" / "badgwell1993_nominal_coarse.csv"
+
+
+def test_prediction_file_shape_and_band():
+    rows = list(csv.DictReader(open(PRED)))
+    assert [int(r["wafer"]) for r in rows] == list(range(1, 151))
+    nom = np.array([float(r["growth_nominal_nm_s"]) for r in rows])
+    lo = np.array([float(r["growth_lo95_nm_s"]) for r in rows])
+    hi = np.array([float(r["growth_hi95_nm_s"]) for r in rows])
+    assert np.all(lo <= nom) and np.all(nom <= hi) and np.all(lo > 0)
+    mid = slice(30, 120)
+    assert np.all((hi[mid] - lo[mid]) / nom[mid] > 0.1)  # 온도 불확도 ±6.5 K ≈ ±15 %
+
+
+def test_frozen_coarse_nominal_reproduces():
+    from semifab import uq_badgwell
+
+    frozen = np.array([float(r["growth_nominal_nm_s_grid30x8"]) for r in csv.DictReader(open(COARSE))])
+    res = uq_badgwell.run_case(grid=(30, 8))
+    assert np.allclose(res.wafer_growth_m_s * 1e9, frozen, rtol=1e-9, atol=0)
+
+
+def test_frozen_verdict_numbers():
+    """2026-12-12 판정 결과 (docs/phase2_preregistration_badgwell1993.md 8절). 결과 파일이 바뀌면 안 된다."""
+    import json
+
+    v = json.loads((ROOT / "results" / "phase2" / "badgwell1993_verdict.json").read_text())
+    assert v["main_pass"] is False and v["n_within_tol"] == 28 and v["n_points"] == 30
+    assert v["interior_points"]["n_within_tol"] == 27 and v["interior_points"]["band_overlap_fraction"] == 1.0
+    assert v["edge_points"]["n_within_tol"] == 1

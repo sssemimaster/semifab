@@ -14,6 +14,7 @@
 #   shape_only           : 모양(상대 분포)만 비교. 절대값 비교 금지
 #   measured_input       : 측정된 경계 조건으로 엔진에 넣을 수 있음(맞추지 않음). 해당 모듈을 검증할 때는 판정 전용
 #   property_crosscheck  : 물성끼리 교차 확인용. 엔진 계산 검증에는 쓰지 않음
+#   spent_validation     : 첫 판정을 마친 검증 데이터(판정 결과는 docs 에 기록). 원인 조사에 쓸 수 있으나 이후 모델의 검증 근거로는 쓰지 않는다
 
 allowed_calibration_parameters:
   - wafer_temperature_offset
@@ -35,13 +36,19 @@ splits:
 
   - dataset: weerts1996_fig2
     groups:
-      - role: validation_holdout
+      - role: spent_validation
         rows: all
-        reason: 반응식(Weerts 1995 실험실 반응기)과 독립인 TEMPRESS 실측. 원저자도 반응식 조정 없이 비교했다.
+        reason: >-
+          2026-12-12 첫 판정에서 ±15 % 기준 실패(docs/phase2_preregistration.md 3절). 이날부터 원인 조사에 쓰며,
+          조사 결과로 모델을 바꾸면 이 데이터는 그 모델의 검증 근거가 될 수 없다. 원래 역할: validation_holdout.
 
   - dataset: badgwell1993_fig12
     groups:
-      - {role: validation_holdout, rows: all, reason: 600 °C 산업 퍼니스 축 방향 증착 속도.}
+      - role: spent_validation
+        rows: all
+        reason: >-
+          2026-12-12 판정을 마쳤다(docs/phase2_preregistration_badgwell1993.md 8절, 주 기준 30점 중 28점 통과로 실패).
+          이후 모델을 바꾸면 이 데이터는 그 모델의 검증 근거가 될 수 없다. 원래 역할: validation_holdout.
   - dataset: badgwell1993_fig13
     groups:
       - {role: validation_holdout, rows: all, reason: 같은 퍼니스의 웨이퍼 안 불균일.}
