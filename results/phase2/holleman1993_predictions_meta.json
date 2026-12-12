@@ -1,0 +1,11 @@
+{
+ "generated_from_commit": "55a53aa9806c1f34a4e45fb3ec0414f2cbc0f5f7",
+ "working_tree_dirty_src_or_data": false,
+ "n_samples": 24,
+ "seed": 20261216,
+ "quantity_fig7": "delta_inverse_growth_rate [min/nm] = 1/r(pH2) - 1/r(0)",
+ "quantity_fig5": "growth_rate [nm/min]",
+ "model": "gas_kinetics.weerts_full() 의 surface_rates 를 비고갈 극한(기상 중간체 0)에서 직접 계산",
+ "numpy": "2.5.3",
+ "python": "3.13.18"
+}

@@ -45,6 +45,7 @@ ALLOWED_UNITS = {
     "sccm",
     "angstrom/min",
     "nm/min",
+    "min/nm",
     "nm/s",
     "nm/(s*Torr)",
     "K",

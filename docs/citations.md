@@ -4,8 +4,8 @@
 
 어느 출처에서 어떤 값을 가져왔고, 원문 어디에 있으며, 어디에 쓰는지 정리한 표입니다.
 
-- 출처 127개 중 값을 가져온 출처 75개
-- 파라미터 497개, 실측 표 45개 (원문 대조 완료 430개)
+- 출처 128개 중 값을 가져온 출처 76개
+- 파라미터 497개, 실측 표 47개 (원문 대조 완료 432개)
 - 2차 인용 74개 (다른 문헌이 인용한 값을 가져온 것. 원 출처를 따로 적음)
 
 쓰임새: `model_input` 엔진 입력, `validation` 검증, `scale_check` 규모 확인, `spec` 장치 사양, `literature_fit` 문헌 맞춤값(비교용), `reference` 참고(수치 없음)
@@ -494,6 +494,19 @@ Höfer, Li, Heinz (1992). Desorption of hydrogen from Si(100)2x1 at low coverage
 |---|---|---|---|---|---|---|
 | `h2_desorption_A_hofer` | arrhenius_prefactor | 2e+15 | 1/s | 엔진 입력 | 초록 (IBM Research 출판 목록) | 아니오 |
 | `h2_desorption_Ea_hofer` | activation_energy | 2.48 | eV | 엔진 입력 | 초록 (IBM Research 출판 목록), 2차 고조파 발생으로 잰 등온 탈착 | 아니오 |
+
+### `holleman_verweij_jes_1993`
+
+Holleman, Verweij (1993). Extraction of Kinetic Parameters for the Chemical Vapor Deposition of Polycrystalline Silicon at Medium and Low Pressures. Journal of the Electrochemical Society 140(7), 2089-2099.
+
+- 접근: 유료
+- 받는 방법: 사용자가 2026-12-12 PDF(9쪽 전문)를 보냄. 저장소에 넣지 않는다
+- 장치: horizontal three-zone hot-wall tube, 12 cm ID, 3 in. wafers, 5 mm slot spacing (U. Twente), flat temperature zone
+
+| id | 종류 | 값 | 단위 | 쓰임새 | 원문 위치 | 원문 대조 |
+|---|---|---|---|---|---|---|
+| `holleman1993_fig5_region1` | 실측 표 (11행) | sih4_partial_pressure, h2_partial_pressure, growth_rate | 열별 | 검증 | J. Electrochem. Soc. 140(7) 그림 5, p.2091 (PDF p3, 400 dpi 로 렌더링해 디지타이징) | 예 |
+| `holleman1993_fig7` | 실측 표 (17행) | temperature, h2_partial_pressure, delta_inverse_growth_rate | 열별 | 검증 | J. Electrochem. Soc. 140(7) 그림 7, p.2093 (PDF p5, 400 dpi 로 렌더링해 디지타이징) | 예 |
 
 ### `iec_60584_1`
 

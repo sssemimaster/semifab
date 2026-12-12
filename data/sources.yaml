@@ -807,6 +807,26 @@ sources:
       2026-12-12 확인: 본문이 'the current work was conducted with undiluted reactant gases'라고 밝혀 순수 실란 실험이다(Roenigk 와 Jensen 은 질소 희석).
       따라서 수소 희석(수소 분율·실란 분압 의존성) 시험에는 쓸 수 없다. 순수 실란 영역의 보조 자료일 뿐이다.
 
+  holleman_verweij_jes_1993:
+    kind: journal_article
+    authors: [Holleman, Verweij]
+    title: Extraction of Kinetic Parameters for the Chemical Vapor Deposition of Polycrystalline Silicon at Medium and Low Pressures
+    venue: Journal of the Electrochemical Society 140(7), 2089-2099
+    year: 1993
+    identifier: null
+    access: paywalled
+    how_to_get: "사용자가 2026-12-12 PDF(9쪽 전문)를 보냄. 저장소에 넣지 않는다"
+    citation_checked: true
+    reactor: horizontal three-zone hot-wall tube, 12 cm ID, 3 in. wafers, 5 mm slot spacing (U. Twente), flat temperature zone
+    planned_use: [validation, literature_fit]
+    note: >-
+      2026-12-12 원문 확인(9쪽). 625 °C, 온도 평탄 구간 30 cm(열전대와 고상 에피 온도 모니터로 보정, 웨이퍼 온도는 압력에 무관하다고 보고), 웨이퍼 간격 5·15 mm 를 같은 실행에서 번갈아 바꿈,
+      순수 실란 또는 N2·He 운반 가스, 실란 분압 0.5~100 Pa, 총압 10~1000 Pa. 성장 속도는 그림에만 있다(그림 1–5, 9–11 위치·분압 곡선, 그림 7·8 수소 분압·온도에 따른 성장 속도 변화).
+      표 I(충돌 매개변수), 표 II(문헌 속도 상수), 표 III(맞춘 상수)은 숫자로 있다. 표 III 은 이미지로 확인함: 898 K 에서 수소 흡착 평형 상수 K_H2 = 470 m3/mol (±15 %), 수소 탈착 속도 상수 k2 = 5.2e-5 mol m-2 s-1,
+      SiH4 반응 고착 계수 8e-4, 겉보기 활성화 에너지 180 kJ/mol(550–650 °C), H2 화학 흡착 엔탈피 160–190 kJ/mol, 단분자 분해 속도 상수 k6(SiH4) = 3.5e-1 s-1 (100 Pa 총압, 압력에 선형), 충돌 효율 N2 0.8, He 0.3.
+      본문 결론: 실란 분압 10 Pa 미만(영역 1)에서 수소가 성장을 중간 정도 억제하고, 10 Pa 이상(영역 2·3)에서는 수소 영향을 못 봤다. 영역 3(고압)은 기상 반응이 지배한다.
+      주의: 속도식은 이 논문의 적합값이다(표 III). 검증에 쓸 때는 보정 부분(수소 효과 그림 7·8)과 검증 부분(그림 9–11)을 사전에 나눠야 한다. 우리 모델(Weerts 표면 기구)에도 수소 흡착 평형 상수 K_H 가 있으나 표면 평형식의 정의가 달라(Weerts 는 θ²/(1−θ) 꼴, 이 논문은 식 [3]) 값을 직접 비교하지 않는다. SEMATECH 판정에서 실란 몰분율이 낮을수록 모델이 더 낮았던 것(수소 분율 상관 −0.85)과의 관계는 시험하지 않았다.
+
   praturi_lutwack_hsu_jpl_1977:
     kind: report
     authors: [Praturi, Lutwack, Hsu]
