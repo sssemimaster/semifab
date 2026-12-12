@@ -146,14 +146,14 @@ def test_roenigk_jensen_langmuir_scale_vs_weerts(temperature_k, pressure_pa):
 
 
 def test_badgwell_k3_exponent_reading_is_the_only_plausible_one():
-    """표 4 Badgwell k3 의 지수(10^5 또는 10^3)가 스캔에서 구별되지 않는다(checked: false).
+    """표 4 Badgwell k3 의 지수(10^5 또는 10^3)는 스캔에서 구별되지 않았으나, 2026-12-12 받은 JES 1992 원문 표 IX 가 10^5 임을 확인했다(checked: true).
 
-    10^5 로 읽으면 Weerts 네 조건에서 식/실측 = 0.63~0.96, 10^3 으로 읽으면 21~34배.
-    이 비교는 10^5 쪽이 맞을 가능성이 크다는 정황일 뿐 원문 대조를 대신하지 않는다. 그래서 checked 는 그대로 둔다.
+    10^5 로 읽으면 Weerts 네 조건에서 식/실측 = 0.63~0.96, 10^3 으로 읽으면 21~34배. 이 정황 비교는 원문 확인 전에 쓴 것이고 결과가 같았다.
     """
     p = _p()
     k3 = p["sih4_surface_k3_badgwell"]
-    assert k3.checked is False
+    assert k3.checked is True
+    assert k3.value == p["badgwell_jes1992_k3_thermal"].value
     k1 = p["sih4_surface_k1_badgwell"].value
     for t, pa in CONDITIONS:
         measured = _weerts_mean(t, pa)

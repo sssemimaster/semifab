@@ -183,3 +183,45 @@ def test_frozen_ut_verdict():
     assert v["failed_positions"] == [0.0, 1.0]
     assert -0.10 < v["level_bias_model_mean_over_meas_minus_1"] < -0.09
     assert v["interpretation_row"].startswith("내부 통과, 끝만 실패")
+
+
+def _ds(name):
+    import yaml
+    return yaml.safe_load(open(ROOT / "data" / "datasets" / f"{name}.yaml"))["dataset"]
+
+
+def test_jes1992_tables_structure_and_design():
+    t4, t5 = _ds("badgwell1992_jes_table4"), _ds("badgwell1992_jes_table5")
+    assert [r[0] for r in t4["rows"]] == list(range(1, 29)) == [r[0] for r in t5["rows"]]
+    assert [r[:5] for r in t4["rows"]] == [r[:5] for r in t5["rows"]]  # 두 표의 조건이 같다
+    conds = {int(r[0]): tuple(r[1:5]) for r in t4["rows"]}
+    centre = (615.0, 0.6, 230.0, 325.0)
+    assert [k for k, v in conds.items() if v == centre] == [1, 2, 24]
+    assert conds[3] == (630.0, 0.6, 230.0, 325.0)       # 온도만 바꾼 점검 런
+    assert conds[26] == (615.0, 1.0, 230.0, 325.0)       # 기상 중합 뒤 압력을 낮춰 다시 한 런
+    assert conds[11] == (600.0, 0.2, 230.0, 325.0)       # 본문의 예(런 11 = - - 0 0)
+    assert len(set(conds.values())) == 26                # 중심점 3회가 한 조건
+    # 중심점 세 번의 성장 속도가 서로 가깝다(원문: 높은 신뢰)
+    g = {int(r[0]): r[5:] for r in t4["rows"]}
+    for a, b in ((1, 2), (1, 24)):
+        assert max(abs(x / y - 1) for x, y in zip(g[a][:8], g[b][:8])) < 0.03
+    # 원문이 믿을 수 없다고 한 웨이퍼 150 의 불균일은 20 % 초과
+    n = {int(r[0]): r[5:] for r in t5["rows"]}
+    assert all(n[k][8] > 19 for k in (19, 21, 23, 28))
+    # 텍스트층 오류를 이미지로 바로잡은 칸
+    assert n[24][8] == 4.20
+
+
+def test_ut_table6_matches_digitized_within_stated_uncertainty():
+    fig9, t6 = _ds("aiche1992_ut_fig9")["rows"], _ds("badgwell1992_jes_table6")["rows"]
+    assert len(fig9) == len(t6) == 16
+    for f, t in zip(fig9, t6):
+        assert abs(f[0] - (t[0] - 1) / 49) < 0.005
+        assert abs(f[1] - sum(t[1:]) / 3) <= 1.0
+
+
+def test_frozen_ut_table6_recheck_keeps_verdict():
+    v = json.loads((ROOT / "results" / "phase2" / "ut1992_table6_recheck.json").read_text())
+    assert v["main_pass"] is False and v["n_within_tolerance"] == 14 and v["n_interior_within_tolerance"] == 12
+    assert v["failed_positions"][0] == 0.0 and abs(v["failed_positions"][1] - 1.0) < 1e-12
+    assert v["max_abs_difference_mean_digitized_vs_table_A_min"] <= 1.0

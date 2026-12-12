@@ -4,8 +4,8 @@
 
 어느 출처에서 어떤 값을 가져왔고, 원문 어디에 있으며, 어디에 쓰는지 정리한 표입니다.
 
-- 출처 127개 중 값을 가져온 출처 74개
-- 파라미터 485개, 실측 표 41개 (원문 대조 완료 413개)
+- 출처 127개 중 값을 가져온 출처 75개
+- 파라미터 497개, 실측 표 45개 (원문 대조 완료 430개)
 - 2차 인용 74개 (다른 문헌이 인용한 값을 가져온 것. 원 출처를 따로 적음)
 
 쓰임새: `model_input` 엔진 입력, `validation` 검증, `scale_check` 규모 확인, `spec` 장치 사양, `literature_fit` 문헌 맞춤값(비교용), `reference` 참고(수치 없음)
@@ -149,6 +149,34 @@ Badgwell, Edgar, Trachtenberg, Yetter, Elliott, Anderson (1993). In Situ Measure
 | `h2_thermal_conductivity_badgwell` | thermal_conductivity | 0.00094 | cal/(cm*s*K) | 규모 확인 | IEEE TSM 6(1) p.69 본문 (PDF p5) (원 출처 `svehla_nasa_tr_r132`) | 예 |
 | `n2_thermal_conductivity_badgwell` | thermal_conductivity | 0.00015 | cal/(cm*s*K) | 규모 확인 | IEEE TSM 6(1) p.69 본문 (PDF p5) (원 출처 `svehla_nasa_tr_r132`) | 예 |
 | `sih4_thermal_conductivity_badgwell` | thermal_conductivity | 0.0002 | cal/(cm*s*K) | 규모 확인 | IEEE TSM 6(1) p.69 본문 (PDF p5) (원 출처 `svehla_nasa_tr_r132`) | 예 |
+
+### `badgwell_jes_1992`
+
+Badgwell, Edgar, Trachtenberg, Elliott (1992). Experimental Verification of a Fundamental Model for Multiwafer Low-Pressure Chemical Vapor Deposition of Polysilicon. Journal of the Electrochemical Society 139(2), 524-532.
+
+- 접근: 유료
+- 받는 방법: IOPscience(ECS) 유료. 건국대 도서관 → 전자저널에서 'Journal of the Electrochemical Society' 제공 연도에 출판 연도가 들어가는지 확인. 없으면 RISS 해외학술논문 → 원문복사 신청 또는 도서관 상호대차
+- 장치: industrial hot-wall multiwafer furnace (SEMATECH)
+- 이 출처를 인용한 곳: `badgwell_ieee_tsm_1993`, `badgwell_jes_wafer_temperature`, `park_choi_cho_ksme_2000`, `park_choi_cho_ksme_2000 (sih4_surface_k1_badgwell)`, `park_choi_cho_ksme_2000 (sih4_surface_k2_badgwell)`, `park_choi_cho_ksme_2000 (sih4_surface_k3_badgwell)`, `sandia_sand94_0033`, `weerts_ces_1996`
+
+| id | 종류 | 값 | 단위 | 쓰임새 | 원문 위치 | 원문 대조 |
+|---|---|---|---|---|---|---|
+| `badgwell1992_jes_table4` | 실측 표 (28행) | run, temperature_setpoint, sih4_mole_fraction, total_inlet_flow, pressure, wafer_1, wafer_13, wafer_26, wafer_51, wafer_76, wafer_101, wafer_126, wafer_138, wafer_150 | 열별 | 검증 | J. Electrochem. Soc. 139(2) 표 IV, p.527 (PDF p4, 이미지로 확인); 조건 표 I·II p.526-527 | 예 |
+| `badgwell1992_jes_table5` | 실측 표 (28행) | run, temperature_setpoint, sih4_mole_fraction, total_inlet_flow, pressure, wafer_1, wafer_13, wafer_26, wafer_51, wafer_76, wafer_101, wafer_126, wafer_138, wafer_150 | 열별 | 검증 | J. Electrochem. Soc. 139(2) 표 V, p.528 (PDF p5, 이미지로 확인); 조건 표 I·II p.526-527 | 예 |
+| `badgwell1992_jes_table6` | 실측 표 (16행) | wafer, run1, run2, run3 | 열별 | 검증 | J. Electrochem. Soc. 139(2) 표 VI, p.529 (PDF p6, 이미지로 확인) | 예 |
+| `badgwell1992_jes_table7` | 실측 표 (16행) | wafer, run1, run2, run3 | 열별 | 검증 | J. Electrochem. Soc. 139(2) 표 VII, p.530 (PDF p7, 이미지로 확인) | 예 |
+| `badgwell_jes1992_k1_isothermal` | arrhenius_prefactor | 3.7e+08 | mol/(m^2*s*atm) | 문헌 맞춤값(비교용) | J. Electrochem. Soc. 139(2) 표 VIII, p.530 (PDF p7, 이미지로 확인) | 예 |
+| `badgwell_jes1992_k1_thermal` | arrhenius_prefactor | 2e+09 | mol/(m^2*s*atm) | 문헌 맞춤값(비교용) | J. Electrochem. Soc. 139(2) 표 IX, p.530 (PDF p7, 이미지로 확인) | 예 |
+| `badgwell_jes1992_k2_isothermal` | h2_inhibition_constant | 41 | atm^-0.5 | 문헌 맞춤값(비교용) | J. Electrochem. Soc. 139(2) 표 VIII, p.530 (PDF p7, 이미지로 확인) | 예 |
+| `badgwell_jes1992_k2_thermal` | h2_inhibition_constant | 370 | atm^-0.5 | 문헌 맞춤값(비교용) | J. Electrochem. Soc. 139(2) 표 IX, p.530 (PDF p7, 이미지로 확인) | 예 |
+| `badgwell_jes1992_k3_isothermal` | sih4_inhibition_constant | 15000 | 1/atm | 문헌 맞춤값(비교용) | J. Electrochem. Soc. 139(2) 표 VIII, p.530 (PDF p7, 이미지로 확인) | 예 |
+| `badgwell_jes1992_k3_thermal` | sih4_inhibition_constant | 110000 | 1/atm | 문헌 맞춤값(비교용) | J. Electrochem. Soc. 139(2) 표 IX, p.530 (PDF p7, 이미지로 확인) | 예 |
+| `badgwell_jes1992_thermal_a1` | axial_end_temperature_drop_coefficient | 240 | K | 문헌 맞춤값(비교용) | J. Electrochem. Soc. 139(2) 표 IX와 식 [2], p.525·530 | 예 |
+| `badgwell_jes1992_thermal_b0` | wafer_center_edge_temperature_drop_mid_load | 1.1 | K | 문헌 맞춤값(비교용) | J. Electrochem. Soc. 139(2) 표 IX와 식 [3]-[4], p.525·530 | 예 |
+| `badgwell_jes1992_thermal_b1` | wafer_center_edge_temperature_drop_end_coefficient | 3900 | K | 문헌 맞춤값(비교용) | J. Electrochem. Soc. 139(2) 표 IX와 식 [4], p.525·530 | 예 |
+| `jes1992_sematech_first_wafer_position` | wafer_position | 0.744 | m | 장치 사양 | J. Electrochem. Soc. 139(2) 표 III, p.527 (PDF p4, 이미지로 확인) | 예 |
+| `jes1992_sematech_last_wafer_position` | wafer_position | 1.47 | m | 장치 사양 | J. Electrochem. Soc. 139(2) 표 III, p.527 (PDF p4, 이미지로 확인) | 예 |
+| `jes1992_ut_reactor_length` | reactor_length | 1.186 | m | 장치 사양 | J. Electrochem. Soc. 139(2) 표 III, p.527 (PDF p4, 이미지로 확인) | 예 |
 
 ### `berkeley_erl_90_44`
 
@@ -821,7 +849,7 @@ Park, Choi, Cho (2000). 저압 증기 화합물 증착 공정에서 복사열전
 | `sih4_surface_k1_roenigk_jensen` | arrhenius_prefactor | 1.6e+09 | mol/(m^2*s*atm) | 문헌 맞춤값(비교용) | 대한기계학회논문집 B 24(1) 표 4, p.16 (PDF p8) (원 출처 `roenigk_jensen_1985`) | 예 |
 | `sih4_surface_k2_badgwell` | h2_inhibition_constant | 370 | atm^-0.5 | 문헌 맞춤값(비교용) | 대한기계학회논문집 B 24(1) 표 4, p.16 (PDF p8) (원 출처 `badgwell_jes_1992`) | 예 |
 | `sih4_surface_k2_roenigk_jensen` | h2_inhibition_constant | 60 | atm^-0.5 | 문헌 맞춤값(비교용) | 대한기계학회논문집 B 24(1) 표 4, p.16 (PDF p8) (원 출처 `roenigk_jensen_1985`) | 예 |
-| `sih4_surface_k3_badgwell` | sih4_inhibition_constant | 110000 | 1/atm | 문헌 맞춤값(비교용) | 대한기계학회논문집 B 24(1) 표 4, p.16 (PDF p8) (원 출처 `badgwell_jes_1992`) | 아니오 |
+| `sih4_surface_k3_badgwell` | sih4_inhibition_constant | 110000 | 1/atm | 문헌 맞춤값(비교용) | 대한기계학회논문집 B 24(1) 표 4, p.16 (PDF p8) (원 출처 `badgwell_jes_1992`) | 예 |
 | `sih4_surface_k3_roenigk_jensen` | sih4_inhibition_constant | 70000 | 1/atm | 문헌 맞춤값(비교용) | 대한기계학회논문집 B 24(1) 표 4, p.16 (PDF p8) (원 출처 `roenigk_jensen_1985`) | 예 |
 
 ### `park_kjmr_1991`
@@ -1362,7 +1390,6 @@ Wray, Connolly (1959). Thermal Conductivity of Clear Fused Silica at High Temper
 | 출처 | 서지 | 접근 | 받는 방법 | 쓸 예정 |
 |---|---|---|---|---|
 | `badgwell_acc_1991` | Badgwell, Edgar, Trachtenberg, Elliott (1991). Development of an Improved Fundamental Model for the Multiwafer LPCVD Reactor. Proceedings of the 1991 American Control Conference, 2858-2865. | 유료 | IEEE Xplore (American Control Conference 학회지는 IEEE Xplore 수록). 건국대 IEL 로 받을 가능성 높음 | 검증 |
-| `badgwell_jes_1992` | Badgwell, Edgar, Trachtenberg, Elliott (1992). Experimental Verification of a Fundamental Model for Multiwafer Low-Pressure Chemical Vapor Deposition of Polysilicon. Journal of the Electrochemical Society 139(2), 524-532. | 유료 | IOPscience(ECS) 유료. 건국대 도서관 → 전자저널에서 'Journal of the Electrochemical Society' 제공 연도에 출판 연도가 들어가는지 확인. 없으면 RISS 해외학술논문 → 원문복사 신청 또는 도서관 상호대차 | 검증 |
 | `badgwell_jes_wafer_temperature` | Badgwell, Trachtenberg, Edgar (1994). Modeling the Wafer Temperature Profile in a Multiwafer LPCVD Furnace. Journal of the Electrochemical Society 141(1), 161-172. `doi:10.1149/1.2054678` | 유료 | IOPscience(ECS) 유료. 건국대 도서관 → 전자저널에서 'Journal of the Electrochemical Society' 제공 연도에 출판 연도가 들어가는지 확인. 없으면 RISS 해외학술논문 → 원문복사 신청 또는 도서관 상호대차 | 엔진 입력 |
 | `badgwell_phd_1992` | Badgwell (1992). (제목 확인 필요). University of Texas at Austin (PhD). — 서지 미확인 | 유료 | ProQuest Dissertations. RISS → 해외학위논문(해외박사) 메뉴에서 'Badgwell' 검색 (KERIS 공동 구매분이면 회원 기관 무료). 없으면 건국대 ProQuest 구독 확인 | 검증 |
 | `berkeley_erl_90_122` | Galewski (1990). Hot-Wall Silicon Epitaxy. UC Berkeley ERL. `UCB/ERL M90/122` | 무료 | 무료: UC Berkeley EECS 기술보고서 | 엔진 입력 |

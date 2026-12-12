@@ -1,0 +1,41 @@
+dataset:
+  id: badgwell1992_jes_table7
+  description: >-
+    웨이퍼 안 두께 불균일(%) = 13점 표준편차/평균, 3회 실행. U.T. 소형 수평 LPCVD 반응기(4인치 웨이퍼 50장, 라이너 없음, 3구역 퍼니스, 온도 램프 없음). 같은 조건(615 °C, 322 mTorr, 실란 102 sccm)으로 3번 실행(run1~3).
+    모니터 웨이퍼 16장의 웨이퍼 번호(1~50). 무차원 위치 = (번호-1)/49. 증착 시간 33 min, 웨이퍼마다 13점 측정(Nanometrics Nanospec/AFT).
+    AIChE 1992 그림 9·10(디지타이징)과 같은 실험의 표 값이다. 증착 중 웨이퍼 온도는 재지 않았다.
+  source: badgwell_jes_1992
+  locator: "J. Electrochem. Soc. 139(2) 표 VII, p.530 (PDF p7, 이미지로 확인)"
+  extraction: full_text
+  checked: true
+  use: validation
+  fixed_conditions:
+    temperature_setpoint_degC: 615
+    pressure_mTorr: 322
+    sih4_inlet_sccm: 102
+    deposition_time_s: 1980
+    wafer_diameter_mm: 100
+  columns:
+    - {name: wafer, unit: "1"}
+    - {name: run1, unit: percent}
+    - {name: run2, unit: percent}
+    - {name: run3, unit: percent}
+  rows:
+    - [1.0, 2.76, 5.67, 4.49]
+    - [4.0, 2.82, 2.9, 2.59]
+    - [7.0, 1.43, 1.7, 2.19]
+    - [10.0, 1.76, 1.63, 1.45]
+    - [13.0, 2.24, 1.64, 1.86]
+    - [19.0, 1.9, 1.44, 1.53]
+    - [23.0, 1.47, 1.37, 1.21]
+    - [25.0, 2.34, 1.97, 1.47]
+    - [26.0, 1.5, 1.38, 1.33]
+    - [28.0, 1.01, 1.35, 1.28]
+    - [32.0, 1.4, 1.59, 1.75]
+    - [38.0, 1.97, 2.16, 1.85]
+    - [41.0, 0.94, 1.36, 1.65]
+    - [44.0, 0.7, 0.57, 1.26]
+    - [47.0, 1.02, 0.56, 0.74]
+    - [50.0, 1.34, 1.1, 2.58]
+  note: >-
+    이미지로 모든 칸을 확인했고 텍스트층과 같았다. 정의가 표준편차/평균(13점)이라 AIChE 그림 10 마커의 정의 확인용이다.

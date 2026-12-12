@@ -1,0 +1,41 @@
+dataset:
+  id: badgwell1992_jes_table6
+  description: >-
+    웨이퍼별 평균 성장 속도(Å/min), 3회 실행. U.T. 소형 수평 LPCVD 반응기(4인치 웨이퍼 50장, 라이너 없음, 3구역 퍼니스, 온도 램프 없음). 같은 조건(615 °C, 322 mTorr, 실란 102 sccm)으로 3번 실행(run1~3).
+    모니터 웨이퍼 16장의 웨이퍼 번호(1~50). 무차원 위치 = (번호-1)/49. 증착 시간 33 min, 웨이퍼마다 13점 측정(Nanometrics Nanospec/AFT).
+    AIChE 1992 그림 9·10(디지타이징)과 같은 실험의 표 값이다. 증착 중 웨이퍼 온도는 재지 않았다.
+  source: badgwell_jes_1992
+  locator: "J. Electrochem. Soc. 139(2) 표 VI, p.529 (PDF p6, 이미지로 확인)"
+  extraction: full_text
+  checked: true
+  use: validation
+  fixed_conditions:
+    temperature_setpoint_degC: 615
+    pressure_mTorr: 322
+    sih4_inlet_sccm: 102
+    deposition_time_s: 1980
+    wafer_diameter_mm: 100
+  columns:
+    - {name: wafer, unit: "1"}
+    - {name: run1, unit: angstrom/min}
+    - {name: run2, unit: angstrom/min}
+    - {name: run3, unit: angstrom/min}
+  rows:
+    - [1.0, 82.9, 81.2, 80.8]
+    - [4.0, 105.0, 102.0, 102.0]
+    - [7.0, 113.0, 110.0, 110.0]
+    - [10.0, 116.0, 112.0, 114.0]
+    - [13.0, 120.0, 113.0, 115.0]
+    - [19.0, 117.0, 114.0, 115.0]
+    - [23.0, 115.0, 113.0, 114.0]
+    - [25.0, 115.0, 113.0, 113.0]
+    - [26.0, 113.0, 111.0, 113.0]
+    - [28.0, 112.0, 111.0, 112.0]
+    - [32.0, 110.0, 109.0, 111.0]
+    - [38.0, 103.0, 105.0, 107.0]
+    - [41.0, 98.9, 101.0, 104.0]
+    - [44.0, 95.0, 99.1, 101.0]
+    - [47.0, 90.5, 94.3, 96.1]
+    - [50.0, 80.4, 82.4, 86.7]
+  note: >-
+    원문 표의 유효숫자(런 1·2·3 모두 3자리, 일부 1/10 자리)를 그대로 적었다. 이미지로 모든 칸을 확인했고 텍스트층과 같았다.
