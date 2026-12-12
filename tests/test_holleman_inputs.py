@@ -60,3 +60,26 @@ def test_data_stats_frozen_file_matches_formulas():
         assert u >= np.sqrt(np.log(1.15) ** 2 + np.log(1.05) ** 2) - 1e-12
     assert j["fig7"]["E_app_kJ_mol"]["tol"] >= 25.0
     assert len(j["fig5"]["n2_region1_means_nm_min"]) == 7
+
+
+def test_fig9_inputs_and_geometry():
+    from semifab import holleman1993 as hl
+
+    d = _ds("holleman1993_fig9")
+    assert len(d.rows) == 17
+    assert sorted({r[2] for r in d.rows}) == [5, 15]
+    assert len(hl.conditions()) == 14
+    assert abs(hl.boat_area_ratio() - 1.504) < 0.01
+    g = hl.geometry(5)
+    assert abs(g.wafer_pitch_m - 0.005) < 1e-12 and g.tube_radius_m == 0.060
+
+
+def test_fig9_spacing_ratio_stats_in_preregistration():
+    """사전 등록 4절의 데이터 비(82, 92, 103, 108 Pa)를 읽은 값으로 다시 계산해 문서와 맞춘다."""
+    d = _ds("holleman1993_fig9")
+    groups = {82: (82.0, 83.0), 92: (91.5, 93.0), 103: (102.5, 103.5), 108: (108.0, 109.0)}
+    got = {}
+    for k, (lo, hi) in groups.items():
+        m = {s: np.mean([r[4] for r in d.rows if r[2] == s and lo <= r[0] <= hi]) for s in (5, 15)}
+        got[k] = m[15] / m[5]
+    assert [round(got[k], 2) for k in (82, 92, 103, 108)] == [1.19, 1.51, 1.72, 1.71]

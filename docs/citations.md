@@ -5,7 +5,7 @@
 어느 출처에서 어떤 값을 가져왔고, 원문 어디에 있으며, 어디에 쓰는지 정리한 표입니다.
 
 - 출처 128개 중 값을 가져온 출처 76개
-- 파라미터 497개, 실측 표 47개 (원문 대조 완료 432개)
+- 파라미터 497개, 실측 표 50개 (원문 대조 완료 435개)
 - 2차 인용 74개 (다른 문헌이 인용한 값을 가져온 것. 원 출처를 따로 적음)
 
 쓰임새: `model_input` 엔진 입력, `validation` 검증, `scale_check` 규모 확인, `spec` 장치 사양, `literature_fit` 문헌 맞춤값(비교용), `reference` 참고(수치 없음)
@@ -505,8 +505,11 @@ Holleman, Verweij (1993). Extraction of Kinetic Parameters for the Chemical Vapo
 
 | id | 종류 | 값 | 단위 | 쓰임새 | 원문 위치 | 원문 대조 |
 |---|---|---|---|---|---|---|
+| `holleman1993_fig10` | 실측 표 (28행) | sih4_partial_pressure, total_pressure, wafer_spacing, area_per_volume, growth_rate | 열별 | 검증 | J. Electrochem. Soc. 140(7) 그림 10, p.2094 (PDF p6, 400 dpi 디지타이징) | 예 |
+| `holleman1993_fig11` | 실측 표 (13행) | sih4_partial_pressure, total_pressure, wafer_spacing, area_per_volume, growth_rate | 열별 | 검증 | J. Electrochem. Soc. 140(7) 그림 11, p.2094 (PDF p6, 400 dpi 디지타이징) | 예 |
 | `holleman1993_fig5_region1` | 실측 표 (11행) | sih4_partial_pressure, h2_partial_pressure, growth_rate | 열별 | 검증 | J. Electrochem. Soc. 140(7) 그림 5, p.2091 (PDF p3, 400 dpi 로 렌더링해 디지타이징) | 예 |
 | `holleman1993_fig7` | 실측 표 (17행) | temperature, h2_partial_pressure, delta_inverse_growth_rate | 열별 | 검증 | J. Electrochem. Soc. 140(7) 그림 7, p.2093 (PDF p5, 400 dpi 로 렌더링해 디지타이징) | 예 |
+| `holleman1993_fig9` | 실측 표 (17행) | sih4_partial_pressure, total_pressure, wafer_spacing, area_per_volume, growth_rate | 열별 | 검증 | J. Electrochem. Soc. 140(7) 그림 9, p.2094 (PDF p6, 400 dpi 디지타이징) | 예 |
 
 ### `iec_60584_1`
 
