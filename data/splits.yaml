@@ -164,3 +164,36 @@ splits:
         rows: all
         reason: >-
           같은 실행에서 5 mm 와 15 mm 간격 웨이퍼가 섞여 있고 캐리어 적재 순서를 읽지 못했다. 균일 피치만 지원하는 현재 엔진으로는 이 조건을 정직하게 재현할 수 없어 계산하지 않는다. 적재 순서를 확인하거나 엔진이 불균일 피치를 지원하게 되면(모델 변경) 그 모델의 검증 데이터로 쓴다. 아직 어떤 모델과도 비교하지 않았다.
+  - dataset: vandenbrekel1981_fig5_h2
+    key: point
+    groups:
+      - role: validation_holdout
+        rows: [3, 4, 5]
+        reason: >-
+          H2 캐리어, 포화 영역(500 scc/min 이상). 판정 전용(docs/phase2_preregistration_vandenbrekel1981.md). 우리 모델 보정에 쓴 적이 없다.
+      - role: shape_only
+        rows: [1, 2]
+        reason: >-
+          낮은 유량 점은 관 입구 가열 구간의 소모가 첫 웨이퍼 속도를 낮춘다(저자 설명). 웨이퍼 구간만 있는 모델로는 재현되지 않으므로 절대값 비교를 하지 않는다.
+  - dataset: vandenbrekel1981_fig5_n2
+    key: point
+    groups:
+      - role: validation_holdout
+        rows: [3, 4, 5]
+        reason: >-
+          N2 캐리어. 엔진에 N2 종이 없어 지금은 계산하지 않는다. N2 를 모델에 넣게 되면(모델 변경) 그 모델의 검증 데이터로 쓴다. H2 곡선과의 비(실측)는 H2 억제 시험(M2)의 기준으로만 쓴다.
+      - role: shape_only
+        rows: [1, 2]
+        reason: >-
+          낮은 유량(포화 아님). 위 H2 와 같은 이유.
+  - dataset: vandenbrekel1981_fig6
+    key: point
+    groups:
+      - role: validation_holdout
+        rows: [1, 2, 3, 6, 7, 8, 12, 13, 17, 18, 19, 20]
+        reason: >-
+          캐리어 N2 라서 지금은 계산하지 않는다. N2 를 넣은 모델의 검증 데이터로 남긴다.
+      - role: shape_only
+        rows: [4, 5, 9, 10, 11, 14, 15, 16]
+        reason: >-
+          저자가 기상 중합으로 표면 반응 논의 범위 밖이라고 한 점(몰분율 0.15 이상, 총압 0.5·0.75 Torr 곡선). 모양 확인에만 쓴다.

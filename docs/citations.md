@@ -4,8 +4,8 @@
 
 어느 출처에서 어떤 값을 가져왔고, 원문 어디에 있으며, 어디에 쓰는지 정리한 표입니다.
 
-- 출처 140개 중 값을 가져온 출처 81개
-- 파라미터 517개, 실측 표 51개 (원문 대조 완료 436개)
+- 출처 140개 중 값을 가져온 출처 82개
+- 파라미터 517개, 실측 표 54개 (원문 대조 완료 439개)
 - 2차 인용 74개 (다른 문헌이 인용한 값을 가져온 것. 원 출처를 따로 적음)
 
 쓰임새: `model_input` 엔진 입력, `validation` 검증, `scale_check` 규모 확인, `spec` 장치 사양, `literature_fit` 문헌 맞춤값(비교용), `reference` 참고(수치 없음)
@@ -1294,6 +1294,20 @@ Schoof, Kleijn, Van den Akker, Oosterlaken, Terhorst, Huussen (2002). Simulation
 |---|---|---|---|---|---|---|
 | `us9105591_sidewall_heater_zones` | heater_zone_count | 5 | 1 | 규모 확인 | US9105591 배경 기술, 그림 1 설명 | 아니오 |
 
+### `vandenbrekel_bollen_jcg_1981`
+
+van den Brekel, Bollen (1981). Low pressure deposition of polycrystalline silicon from silane. Journal of Crystal Growth 54(2), 310-322. `doi:10.1016/0022-0248(81)90475-9`
+
+- 접근: 유료
+- 받는 방법: 2026-12-13 사용자가 PDF 를 줌(원문 대조 완료). PDF 는 저장소에 넣지 않는다
+- 장치: Applied Materials LPCVD 석영관 안지름 12 cm, 3구역 로, 보트 길이 50 cm, 3인치 웨이퍼 50장 1 cm 간격(연마면이 하류 쪽), 보트 구간 온도 편차 1 °C 이내, Roots 블로어 + 회전 펌프, 시료는 500 Å Si3N4 위 다결정 규소(반사율 두께)
+
+| id | 종류 | 값 | 단위 | 쓰임새 | 원문 위치 | 원문 대조 |
+|---|---|---|---|---|---|---|
+| `vandenbrekel1981_fig5_h2` | 실측 표 (5행) | point, total_flow, growth_rate, saturated_region | 열별 | 검증 | J. Cryst. Growth 54(2) 그림 5, p.313 (PDF p4, 400 dpi 디지타이징) | 예 |
+| `vandenbrekel1981_fig5_n2` | 실측 표 (5행) | point, total_flow, growth_rate, saturated_region | 열별 | 검증 | J. Cryst. Growth 54(2) 그림 5, p.313 (PDF p4, 400 dpi 디지타이징) | 예 |
+| `vandenbrekel1981_fig6` | 실측 표 (20행) | point, total_pressure, total_flow, sih4_mole_fraction, growth_rate, beyond_author_scope | 열별 | 검증 | J. Cryst. Growth 54(2) 그림 6, p.313 (PDF p4, 400 dpi 디지타이징) | 예 |
+
 ### `vuori_jpca_2022`
 
 Vuori, Rautiainen, Kolehmainen, Tuononen (2022). High-Level Ab Initio Predictions of Thermochemical Properties of Organosilicon Species - Critical Evaluation of Experimental Data and a Reliable Benchmark Database for Extending Group Additivity Approaches. Journal of Physical Chemistry A 126, 1729-1742. `10.1021/acs.jpca.1c09980` — 서지 미확인
@@ -1532,7 +1546,6 @@ Wray, Connolly (1959). Thermal Conductivity of Clear Fused Silica at High Temper
 | `snu_1996_sih4_decomposition` | 저자 미상 (1996). Si 및 BST 박막 제조를 위한 화학 증착 공정에서 반응물의 분해 특성에 관한 연구. 서울대학교 대학원 (박사, 지도교수 문상흡). `hdl:10371/59490` — 서지 미확인 | 확인 필요 | RISS 학위논문에서 제목 검색 → '원문보기' | 엔진 입력 |
 | `twente_osti_6154972` | 저자 미상 (연도 미상). Extraction of Kinetic Parameters for the Chemical Vapor Deposition of Polycrystalline Silicon at Medium and Low Pressures. Journal of the Electrochemical Society. `OSTI 6154972` — 서지 미확인 | 확인 필요 | OSTI 서지 페이지만 공개. 본문은 JES 유료 → IOPscience(ECS) 유료. 건국대 도서관 → 전자저널에서 'Journal of the Electrochemical Society' 제공 연도에 출판 연도가 들어가는지 확인. 없으면 RISS 해외학술논문 → 원문복사 신청 또는 도서관 상호대차 | 엔진 입력 |
 | `vandenabeele_maex_jap_1992` | Vandenabeele, Maex (1992). (제목 확인 필요). Journal of Applied Physics 72, 5867. — 서지 미확인 | 유료 | AIP Publishing (J. Appl. Phys. 72, 5867). Timans 1993 참고문헌 12 로만 확인. 제목은 원문 확인 필요 | — |
-| `vandenbrekel_bollen_jcg_1981` | van den Brekel, Bollen (1981). Low pressure deposition of polycrystalline silicon from silane. Journal of Crystal Growth 54(2), 310-322. `doi:10.1016/0022-0248(81)90475-9` | 유료 | 2026-12-13 사용자가 PDF 를 줌(원문 대조 완료). PDF 는 저장소에 넣지 않는다 | 검증 |
 | `vdi_heat_atlas_2010` | 저자 미상 (2010). VDI Heat Atlas, 2nd ed. (PPDS gas property polynomials). Springer. — 서지 미확인 | 유료 | 책은 유료. 다항식 계수는 chemicals 패키지에 무료로 실려 있음 | — |
 | `view3d_walton` | Walton (2002). View3D view factor program (adaptive integration, NISTIR 6925). NIST (public domain); maintained ports at NREL GitHub and SourceForge. `NISTIR 6925` | 무료 | 무료: GitHub NREL/View3D-3.2 | 참고(수치 없음) |
 | `vuye_tsf_1993` | Vuye, Fisson, Nguyen Van, Wang, Rivory, Abelès (1993). Temperature dependence of the dielectric function of silicon using in situ spectroscopic ellipsometry. Thin Solid Films 233, 166-170. `doi:10.1016/0040-6090(93)90082-Z` | 유료 | 값은 refractiveindex.info 데이터베이스에서 무료 | — |
