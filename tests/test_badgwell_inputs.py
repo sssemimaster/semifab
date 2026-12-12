@@ -161,3 +161,16 @@ def test_ut_temperature_profile_nominal_equals_table3_and_scale_acts_on_deviatio
     assert np.allclose(f1(z), wt(np.array([1.0, 75.5, 150.0])))
     mid = float(f1(z[1]))
     assert float(f2(z[0])) == pytest.approx(mid + 0.5 * (float(f1(z[0])) - mid))
+
+
+def test_frozen_ut_prediction_is_consistent():
+    rows = list(csv.DictReader(open(ROOT / "results" / "phase2" / "ut1992_predictions.csv")))
+    assert len(rows) == 16
+    pos = np.array([float(r["boat_position"]) for r in rows])
+    assert pos[0] == 0.0 and pos[-1] == 1.0 and np.all(np.diff(pos) > 0)
+    nom = np.array([float(r["growth_nominal_A_min"]) for r in rows])
+    lo = np.array([float(r["growth_lo95_A_min"]) for r in rows])
+    hi = np.array([float(r["growth_hi95_A_min"]) for r in rows])
+    assert np.all(lo <= nom) and np.all(nom <= hi) and np.all(nom > 0)
+    meta = json.loads((ROOT / "results" / "phase2" / "ut1992_predictions_meta.json").read_text())
+    assert meta["working_tree_dirty_src_or_data"] is False and meta["n_samples"] == 64 and meta["grid_nominal"] == [50, 16]
