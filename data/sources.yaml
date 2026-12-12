@@ -121,7 +121,9 @@ sources:
     citation_checked: true
     reactor: industrial hot-wall multiwafer furnace (SEMATECH)
     planned_use: [validation]
-    note: 가장 중요한 검증 후보. 축·반경 방향 두께 분포 실측.
+    note: >-
+      가장 중요한 검증 후보. 축·반경 방향 두께 분포 실측. 2026-12-12 사용자가 보낸 PDF(proksche1992.pdf)에는 이 논문의 첫 쪽(초록과 서두)만
+      있다. 521-524쪽은 다른 논문(Proksche 외, BOE 에칭)이라 쓸모없고 524-532쪽 전문이 필요하다.
 
   badgwell_edgar_trachtenberg_aiche:
     kind: journal_article
@@ -135,7 +137,13 @@ sources:
     citation_checked: true
     reactor: two industrial-scale polysilicon reactors (SEMATECH 등)
     planned_use: [validation]
-    note: 웨이퍼 안 온도 실측과 결합한 축·반경 두께 예측.
+    note: >-
+      웨이퍼 안 온도 실측과 결합한 축·반경 두께 예측. 사용자 제공 PDF(건국대 경유, 13쪽 전문)를 2026-12-12 확인했다.
+      표 1(웨이퍼 온도, IEEE 표 III 와 97/99 일치), 표 2(공정 조건 FN3D·UT·FN2D), 표 4(세 반응기 치수)가 본문에 있고,
+      성장 속도·불균일 실측은 그림 5-13 에만 있다(표 없음, 디지타이징 필요). U.T. 반응기(4인치, 주입구 없음, 615 °C, 322 mTorr,
+      순수 SiH4 102 sccm)의 축 방향 온도는 재지 않았고 FN2D 프로파일로 가정했다. FN3D 희석 가스 종류(몰분율 0.2·0.6)는 본문에 없다.
+      본 논문은 Roenigk-Jensen 속도식으로 계산하고 0.5 torr·630 °C 이하에서 기상 반응을 무시할 수 있다고 결론 낸다.
+      표 4 의 첫 웨이퍼 위치 0.786 m 가 IEEE 1993 표 I 의 0.744 m 와 다르다(parameters/reference_reactors.yaml 참고).
 
   badgwell_ieee_tsm_1993:
     kind: journal_article
@@ -784,6 +792,9 @@ sources:
     reactor: horizontal tube furnace, polysilicon (MIT)
     planned_use: [validation]
     note: >-
+      사용자 제공 PDF(11쪽 전문, 2026-12-12) 확인: 치수는 표/본문에 있으나(parameters/reference_reactors.yaml sachs1992_*)
+      성장 속도는 그림 4-7·10 에만 있고 웨이퍼 적재 위치·실제 프로파일 열전대 온도(설정 625 °C 만)·주입구 위치 일부가 없어 절대 검증은 어렵다.
+      보정(9개 설계 실험)·사후 확인(3개 depletion 실험 속도식 재적합)·최적 조건 실험 구분은 본문에 있다. 속도식 상수는 이 논문의 적합값이다.
       초록(서지 사이트): 물리 모델과 통계적 실험 설계를 합친 장비 모델. 튜브 길이 방향 웨이퍼별 증착 속도 예측.
       반응·주입 매개변수를 9개 설계 실험으로 보정. 보정에 쓴 실험과 따로 남긴 실험을 구분해 받아야 검증에 쓸 수 있다.
 

@@ -670,3 +670,193 @@ parameters:
     note: >-
       냉각 중 가장자리 평균 온도를 중심보다 30 °C 낮게 유지하는 동안에만 가스를 넣는 방법을 적었다. 승온 중에는 가장자리가 더
       뜨겁다. 램프 속도와 온도차의 관계는 그림 4 에 있다(아직 디지타이징 안 함). 실레인 대신 PH3+SiH4 도핑 폴리 예시.
+
+  # ---------------------------------------------------------------- Badgwell 외 AIChE 1992: U.T. 소형 수평 반응기 (100 mm 웨이퍼, 하류 주입구 없음)
+
+  - id: aiche1992_ut_reactor_length
+    quantity: reactor_length
+    value: 1.17
+    unit: m
+    source: badgwell_edgar_trachtenberg_aiche
+    locator: "AIChE J. 38(6) 표 4, p.933 (PDF p8, 이미지로 확인)"
+    extraction: full_text
+    checked: true
+    use: spec
+    note: >-
+      U.T. 반응기. 웨이퍼 수는 표에 없다(첫·마지막 웨이퍼 위치와 간격으로 약 50장이 되지만 원문 값이 아니다).
+
+  - id: aiche1992_ut_profile_tc1_position
+    quantity: thermocouple_position
+    value: 0.33
+    unit: m
+    source: badgwell_edgar_trachtenberg_aiche
+    locator: "AIChE J. 38(6) 표 4, p.933 (PDF p8, 이미지로 확인)"
+    extraction: full_text
+    checked: true
+    use: spec
+
+  - id: aiche1992_ut_profile_tc2_position
+    quantity: thermocouple_position
+    value: 0.483
+    unit: m
+    source: badgwell_edgar_trachtenberg_aiche
+    locator: "AIChE J. 38(6) 표 4, p.933 (PDF p8, 이미지로 확인)"
+    extraction: full_text
+    checked: true
+    use: spec
+
+  - id: aiche1992_ut_profile_tc3_position
+    quantity: thermocouple_position
+    value: 0.635
+    unit: m
+    source: badgwell_edgar_trachtenberg_aiche
+    locator: "AIChE J. 38(6) 표 4, p.933 (PDF p8, 이미지로 확인)"
+    extraction: full_text
+    checked: true
+    use: spec
+
+  - id: aiche1992_ut_first_wafer_position
+    quantity: wafer_position
+    value: 0.466
+    unit: m
+    source: badgwell_edgar_trachtenberg_aiche
+    locator: "AIChE J. 38(6) 표 4, p.933 (PDF p8, 이미지로 확인)"
+    extraction: full_text
+    checked: true
+    use: spec
+
+  - id: aiche1992_ut_last_wafer_position
+    quantity: wafer_position
+    value: 0.703
+    unit: m
+    source: badgwell_edgar_trachtenberg_aiche
+    locator: "AIChE J. 38(6) 표 4, p.933 (PDF p8, 이미지로 확인)"
+    extraction: full_text
+    checked: true
+    use: spec
+
+  - id: aiche1992_ut_wafer_spacing
+    quantity: wafer_spacing
+    value: 0.00483
+    unit: m
+    source: badgwell_edgar_trachtenberg_aiche
+    locator: "AIChE J. 38(6) 표 4, p.933 (PDF p8, 이미지로 확인)"
+    extraction: full_text
+    checked: true
+    use: spec
+
+  - id: aiche1992_ut_tube_inner_radius
+    quantity: tube_inner_radius
+    value: 0.075
+    unit: m
+    source: badgwell_edgar_trachtenberg_aiche
+    locator: "AIChE J. 38(6) 표 4, p.933 (PDF p8, 이미지로 확인)"
+    extraction: full_text
+    checked: true
+    use: spec
+    note: >-
+      U.T. 반응기에는 라이너가 없다(표 4).
+
+  - id: aiche1992_ut_wafer_radius
+    quantity: wafer_radius
+    value: 0.05
+    unit: m
+    source: badgwell_edgar_trachtenberg_aiche
+    locator: "AIChE J. 38(6) 표 4, p.933 (PDF p8, 이미지로 확인)"
+    extraction: full_text
+    checked: true
+    use: spec
+
+  - id: aiche1992_ut_boat_to_tube_area_ratio
+    quantity: area_ratio
+    value: 0.0767
+    unit: "1"
+    source: badgwell_edgar_trachtenberg_aiche
+    locator: "AIChE J. 38(6) 표 4, p.933 (PDF p8, 이미지로 확인)"
+    extraction: full_text
+    checked: true
+    use: spec
+
+  # ---------- 같은 논문 표 4 의 SEMATECH 값 가운데 1993 IEEE 표 I 과 다른 것 ----------
+
+  - id: aiche1992_fn2d_first_wafer_position
+    quantity: wafer_position
+    value: 0.786
+    unit: m
+    source: badgwell_edgar_trachtenberg_aiche
+    locator: "AIChE J. 38(6) 표 4, p.933 (PDF p8, 이미지로 확인)"
+    extraction: full_text
+    checked: true
+    use: spec
+    note: >-
+      SEMATECH FN3D·FN2D 공통. Badgwell 1993 IEEE 표 I 의 첫 웨이퍼 위치 0.744 m (badgwell1993_first_wafer_position)와 다르다.
+      0.786 은 마지막 웨이퍼 1.50 m 와 150장 × 간격 0.00479 m 에 맞는다. 어느 쪽이 맞는지 원저자 확인 전에는 모른다. 그림 12 고정 예측은 0.744 로 만들었고,
+      0.786 으로 바꾸면 모델 성장 속도가 최대 0.4 % 변한다(results/phase2/badgwell1993_first_wafer_sensitivity.json).
+
+  - id: aiche1992_fn2d_last_wafer_position
+    quantity: wafer_position
+    value: 1.5
+    unit: m
+    source: badgwell_edgar_trachtenberg_aiche
+    locator: "AIChE J. 38(6) 표 4, p.933 (PDF p8, 이미지로 확인)"
+    extraction: full_text
+    checked: true
+    use: spec
+
+  # ---------------------------------------------------------------- Sachs 외 1992: MIT BTU/Bruce 7351C 수평 퍼니스 (150 mm 웨이퍼 150장)
+
+  - id: sachs1992_process_tube_inner_diameter
+    quantity: tube_inner_diameter
+    value: 230
+    unit: mm
+    source: sachs_prueger_guerrieri_1992
+    locator: "Sachs 외 IEEE TSM 5(1) 1992, II-A 장비 설명, p.4 (PDF p2)"
+    extraction: full_text
+    checked: true
+    use: spec
+
+  - id: sachs1992_liner_inner_diameter
+    quantity: tube_inner_diameter
+    value: 214
+    unit: mm
+    source: sachs_prueger_guerrieri_1992
+    locator: "Sachs 외 IEEE TSM 5(1) 1992, II-A 장비 설명, p.4 (PDF p2)"
+    extraction: full_text
+    checked: true
+    use: spec
+    note: >-
+      석영 라이너 안지름. 바깥지름 220 mm, 길이 200.5 cm.
+
+  - id: sachs1992_process_tube_length
+    quantity: tube_length
+    value: 224.8
+    unit: cm
+    source: sachs_prueger_guerrieri_1992
+    locator: "Sachs 외 IEEE TSM 5(1) 1992, II-A 장비 설명, p.4 (PDF p2)"
+    extraction: full_text
+    checked: true
+    use: spec
+
+  - id: sachs1992_wafer_spacing
+    quantity: wafer_spacing
+    value: 0.48
+    unit: cm
+    source: sachs_prueger_guerrieri_1992
+    locator: "Sachs 외 IEEE TSM 5(1) 1992, II-A 장비 설명, p.4 (PDF p2)"
+    extraction: full_text
+    checked: true
+    use: spec
+    note: >-
+      웨이퍼 중심 사이 간격. 보트 사이 간격은 더 크다(원문 각주 10).
+
+  - id: sachs1992_boat_length
+    quantity: boat_length
+    value: 15.25
+    unit: cm
+    source: sachs_prueger_guerrieri_1992
+    locator: "Sachs 외 IEEE TSM 5(1) 1992, II-A 장비 설명, p.4 (PDF p2)"
+    extraction: full_text
+    checked: true
+    use: spec
+    note: >-
+      보트 하나가 웨이퍼 25장, 6개 보트 150장(첫·마지막 보트는 더미, 생산 100장이 가운데 4개 보트).

@@ -1,0 +1,43 @@
+{
+ "injector_positions_model_coords_m": {
+  "first_wafer_0.744": [
+   0.3959999999999999,
+   0.6160000000000001
+  ],
+  "first_wafer_0.786": [
+   0.35399999999999987,
+   0.5740000000000001
+  ]
+ },
+ "injector_wafer_numbers": {
+  "first_wafer_0.744": [
+   83.67223382045927,
+   129.60125260960336
+  ],
+  "first_wafer_0.786": [
+   74.90396659707721,
+   120.83298538622131
+  ]
+ },
+ "grid": [
+  30,
+  8
+ ],
+ "model_change_rel_all_wafers": {
+  "max_abs": 0.004108371569565783,
+  "mean": 0.0026464592689055587
+ },
+ "vs_measured_descriptive": {
+  "first_wafer_0.744": {
+   "n_within_15pct": 28,
+   "max_abs_rel_interior": 0.09038318325154192,
+   "mean_rel": -0.0521928746363275
+  },
+  "first_wafer_0.786": {
+   "n_within_15pct": 28,
+   "max_abs_rel_interior": 0.09148810390144693,
+   "mean_rel": -0.04958627138130126
+  }
+ },
+ "note": "사후 관찰, 시험 아님. 판정은 첫 웨이퍼 0.744 m 로 고정한 예측으로 끝났다."
+}
