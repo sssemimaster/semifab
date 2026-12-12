@@ -254,3 +254,22 @@ def test_sematech28_profile_nominal_equals_table3_shift_and_scale():
     assert np.allclose(sematech28.z_profile(g, 15.0)(z), wt(np.array([1.0, 75.5, 150.0])) + 15.0)
     mid = float(sematech28.z_profile(g, 0.0)(z[1]))
     assert float(sematech28.z_profile(g, 0.0, 0.0, 0.5)(z[0])) == pytest.approx(mid + 0.5 * (float(wt(1.0)) - mid))
+
+
+def test_frozen_sematech28_prediction_is_consistent():
+    rows = list(csv.DictReader(open(ROOT / "results" / "phase2" / "sematech28_predictions.csv")))
+    assert len(rows) == 26 and rows[0]["runs"] == "1+2+24"
+    waf = (1, 13, 26, 51, 76, 101, 126, 138, 150)
+    n_uq = 0
+    for r in rows:
+        nom = np.array([float(r[f"nominal_w{n}_A_min"]) for n in waf])
+        assert np.all(nom > 0) and nom[3] > nom[0] and nom[3] > nom[-1]  # 끝 웨이퍼가 중간부보다 낮다
+        if r["has_uq"] == "True":
+            n_uq += 1
+            lo = np.array([float(r[f"lo95_w{n}_A_min"]) for n in waf])
+            hi = np.array([float(r[f"hi95_w{n}_A_min"]) for n in waf])
+            assert np.all(lo <= nom + 1e-9) and np.all(nom <= hi + 1e-9)
+    assert n_uq == 10
+    meta = json.loads((ROOT / "results" / "phase2" / "sematech28_predictions_meta.json").read_text())
+    assert meta["working_tree_dirty_src_or_data"] is False and meta["n_samples"] == 16 and meta["n_conditions"] == 26
+    assert meta["grid_nominal"] == [150, 16] and meta["monitor_wafers"] == list(waf)
