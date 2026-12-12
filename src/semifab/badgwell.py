@@ -88,3 +88,73 @@ def z_profile(geom: TubeGeometry, shift_K: float = T_SHIFT_NOMINAL_K, extra_K: f
     wt = wafer_temperatures().profile_K(shift_K, extra_K)
     pitch = geom.wafer_pitch_m
     return lambda z: wt(1.0 + np.asarray(z, dtype=float) / pitch)
+
+
+# ---------------------------------------------------------------- 웨이퍼 안 반경 방향 온도 (두 번째 사전 등록 문서 2절: 웨이퍼 안 두께 불균일)
+TC_RING_70MM = (0, 3, 5, 8)  # TC1, TC4, TC6, TC9 (원문이 가장자리라 부르는 것)
+TC_CENTER = 4  # TC5
+TC_RING_35MM = (1, 2, 6, 7)  # TC2, TC3, TC7, TC8: 개수 세기에서 나온 추론이며 원문 그림으로 확인하지 못함
+R_RING_M = (0.035, 0.070)
+DT_SCALE_NOMINAL = 0.95  # 설정 온도 600 → 615 °C 변환 (복사 전열 T³ 비율, 가정)
+DT_SCALE_RANGE = (0.80, 1.10)
+TC_RELATIVE_ACCURACY_K = 0.2  # 원문 p.68
+
+
+@dataclass(frozen=True)
+class RadialTemperatures:
+    wafer_number: np.ndarray  # (11,)
+    tc: np.ndarray  # (11, 9) 오식 값 자리는 NaN
+
+    def tc_with_error(self, tc_rel_error: np.ndarray | None = None) -> np.ndarray:
+        return self.tc if tc_rel_error is None else self.tc + tc_rel_error
+
+    def components(self, tc_rel_error: np.ndarray | None = None):
+        """웨이퍼마다 (T_c, ΔT35, ΔT70) [K, 섭씨 → 켈빈 차이는 같음]. T_c 는 섭씨."""
+        tc = self.tc_with_error(tc_rel_error)
+        c = tc[:, TC_CENTER]
+        d35 = np.nanmean(tc[:, TC_RING_35MM], axis=1) - c
+        d70 = np.nanmean(tc[:, TC_RING_70MM], axis=1) - c
+        return c, d35, d70
+
+
+def radial_temperatures() -> RadialTemperatures:
+    ds = {d.id: d for d in load_datasets()}[TABLE3]
+    nums, rows = [], []
+    for row in ds.rows:
+        tc = np.array([float(x) for x in row[1:]])
+        tc[tc == BAD_TC_VALUE] = np.nan
+        nums.append(float(row[0]))
+        rows.append(tc)
+    return RadialTemperatures(np.array(nums), np.array(rows))
+
+
+def radial_inputs(geom: TubeGeometry, *, shift_K: float = T_SHIFT_NOMINAL_K, extra_K: float = 0.0,
+                  dT_scale: float = DT_SCALE_NOMINAL, tc_rel_error: np.ndarray | None = None):
+    """(T_axial(z), dT(z, r)): T_axial = 중심 열전대(TC5) + 이동, dT = k (a r² + b r⁴), 세 점 (0, 35, 70 mm) 을 정확히 지남."""
+    rt = radial_temperatures()
+    c, d35, d70 = rt.components(tc_rel_error)
+    pitch = geom.wafer_pitch_m
+    r1, r2 = R_RING_M
+    det = r1**2 * r2**4 - r2**2 * r1**4
+    a = (d35 * r2**4 - d70 * r1**4) / det
+    b = (d70 * r1**2 - d35 * r2**2) / det
+    fc = PchipInterpolator(rt.wafer_number, c + 273.15 + shift_K + extra_K)
+    fa, fb = PchipInterpolator(rt.wafer_number, a), PchipInterpolator(rt.wafer_number, b)
+
+    def wafer_no(z):
+        return np.clip(1.0 + np.asarray(z, dtype=float) / pitch, rt.wafer_number[0], rt.wafer_number[-1])
+
+    def t_axial(z):
+        return fc(wafer_no(z))
+
+    def dt(z, r):
+        w = wafer_no(z)
+        r = np.asarray(r, dtype=float)
+        return dT_scale * (fa(w) * r**2 + fb(w) * r**4)
+
+    return t_axial, dt
+
+
+def nine_point_radii_m() -> np.ndarray:
+    """계측 웨이퍼 9점의 반지름: 중심 1 + 35 mm 4 + 70 mm 4."""
+    return np.array([0.0] + [R_RING_M[0]] * 4 + [R_RING_M[1]] * 4)

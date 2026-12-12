@@ -164,6 +164,8 @@ class MultiResult:
     temperature_cells_K: np.ndarray | None = None  # (nz,) 셀 중심 온도 (등온이면 모두 같은 값)
     injected_flux: np.ndarray | None = None  # (NS,) 옆 주입 합 (환형 단면 기준), 없으면 0
     temperature_field_K: np.ndarray | None = None  # (nz, nr+1) 반경 방향 온도장 (0 = 환형 구역), 없으면 None
+    growth_profile_cells_m_s: np.ndarray | None = None  # (nz, nr+2) 웨이퍼 한 면 성장 속도, 반지름 r_profile_m 위
+    r_profile_m: np.ndarray | None = None  # (nr+2,) 0, 웨이퍼 사이 셀 중심들, Rw
 
     def sih4_conversion(self) -> tuple[float, float]:
         """원문 식 (2.8) 몰 유량 기준 SiH4 전환율 (웨이퍼 구간 입구 대류 유량 기준, 출구)."""
@@ -539,6 +541,7 @@ def simulate_multi(*, temperature_K, pressure_Pa: float, feed_sccm: dict, geomet
         residual_norm=float(norm), tag=tag, sources=sources, notes=tuple(notes),
         temperature_cells_K=pb.T_cells.copy(), injected_flux=injected,
         temperature_field_K=(pb.T2.copy() if pb.radial else None),
+        growth_profile_cells_m_s=prof, r_profile_m=np.concatenate([[0.0], pb.rc, [g.wafer_radius_m]]),
     )
 
 

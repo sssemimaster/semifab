@@ -77,3 +77,33 @@ def test_frozen_verdict_numbers():
     assert v["main_pass"] is False and v["n_within_tol"] == 28 and v["n_points"] == 30
     assert v["interior_points"]["n_within_tol"] == 27 and v["interior_points"]["band_overlap_fraction"] == 1.0
     assert v["edge_points"]["n_within_tol"] == 1
+
+
+# ------------------------------------------------------------ 웨이퍼 안 온도 입력 (두 번째 사전 등록)
+def test_radial_prediction_code_does_not_read_nonuniformity_values():
+    for path in (ROOT / "src" / "semifab" / "uq_badgwell_radial.py", ROOT / "tools" / "phase2_predict_badgwell1993_radial.py"):
+        text = path.read_text(encoding="utf-8")
+        assert "thickness_nonuniformity" not in text, path.name
+    assert "fig13" not in (ROOT / "src" / "semifab" / "badgwell.py").read_text(encoding="utf-8")
+
+
+def test_radial_inputs_pass_through_table3_points():
+    rt = bw.radial_temperatures()
+    c, d35, d70 = rt.components()
+    g = bw.geometry()
+    t_ax, dt = bw.radial_inputs(g, shift_K=0.0, dT_scale=1.0)
+    for i, w in enumerate(rt.wafer_number):
+        z = (w - 1.0) * g.wafer_pitch_m
+        assert float(t_ax(z)) == pytest.approx(c[i] + 273.15, abs=1e-9)
+        assert float(dt(z, 0.035)) == pytest.approx(d35[i], abs=1e-9)
+        assert float(dt(z, 0.070)) == pytest.approx(d70[i], abs=1e-9)
+        assert float(dt(z, 0.0)) == 0.0
+
+
+def test_radial_ring_assignment_and_bad_tc_excluded():
+    assert sorted(bw.TC_RING_35MM + bw.TC_RING_70MM + (bw.TC_CENTER,)) == list(range(9))
+    rt = bw.radial_temperatures()
+    i148 = list(rt.wafer_number).index(148.0)
+    assert np.isnan(rt.tc[i148, 2]) and np.count_nonzero(np.isnan(rt.tc)) == 1
+    c, d35, d70 = rt.components()
+    assert np.all(np.isfinite(d35)) and np.all(np.isfinite(d70))
