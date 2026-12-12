@@ -192,7 +192,29 @@ sources:
     citation_checked: true
     reactor: production LPCVD furnace, undoped polysilicon
     planned_use: [validation]
-    note: 2단계 D-최적 실험계획 24회. 같은 내용 학술지판은 Lin & Spanos, IEEE Trans. Semicond. Manuf. 3(4) 216-229 (1990).
+    note: >-
+      2단계 D-최적 실험계획 24회. 같은 내용 학술지판은 Lin & Spanos, IEEE Trans. Semicond. Manuf. 3(4) 216-229 (1990) (lin_spanos_ieee_tsm_1990).
+      130쪽 전체에 반응기 치수(관·웨이퍼 지름 등)가 없다(2026-12-12 확인, 학술지판도 같음). 유효 증착 면적 4777.8 cm² 는 Lin 모델의 맞춤 상수라 치수 대신 쓸 수 없다.
+
+  lin_spanos_ieee_tsm_1990:
+    kind: journal_article
+    authors: [Lin, Spanos]
+    title: "Statistical Equipment Modeling for VLSI Manufacturing: An Application for LPCVD"
+    venue: IEEE Transactions on Semiconductor Manufacturing 3(4), 216-229
+    year: 1990
+    identifier: "IEEE Log Number 9038322"
+    url: null
+    access: paywalled
+    how_to_get: "IEEE Xplore (건국대 도서관 경유로 받음, 이 채팅에 올린 PDF 14쪽). 저장소에는 PDF 를 넣지 않는다"
+    cites: [berkeley_erl_90_44]
+    citation_checked: true
+    reactor: production LPCVD furnace (Tylan), undoped polysilicon
+    planned_use: [validation]
+    note: >-
+      박사논문(berkeley_erl_90_44)의 학술지판. 표 V(실험 워크시트)의 압력·온도·유량·시간·R0·ln R0 는 박사논문 표 5.1 과 24회 모두 같게 읽혔다(시간만 분 단위, 저장소에는 초).
+      런 1~12 의 R0 와 ln R0 불일치(최대 0.085)도 학술지판에 그대로 있어 어느 열이 맞는지는 여기서도 정할 수 없다.
+      반응기 치수(관·라이너 안지름, 웨이퍼 지름, 입구에서 첫 웨이퍼까지 거리)는 학술지판에도 없다. 있는 것은 웨이퍼 간격 1.2 cm, 보트 길이 30.0 cm, 26칸 보트 2개와 개략도(그림 1)뿐이다.
+      2026-12-12 확인: Lin 1990 은 반응기 치수가 없어 엄밀한 검증 데이터로는 쓸 수 없다.
 
   berkeley_erl_90_122:
     kind: thesis
