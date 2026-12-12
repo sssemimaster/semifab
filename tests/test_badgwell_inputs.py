@@ -225,3 +225,32 @@ def test_frozen_ut_table6_recheck_keeps_verdict():
     assert v["main_pass"] is False and v["n_within_tolerance"] == 14 and v["n_interior_within_tolerance"] == 12
     assert v["failed_positions"][0] == 0.0 and abs(v["failed_positions"][1] - 1.0) < 1e-12
     assert v["max_abs_difference_mean_digitized_vs_table_A_min"] <= 1.0
+
+
+def test_sematech28_code_reads_only_conditions_and_builds_26_conditions():
+    from semifab import sematech28
+    for path in (ROOT / "src" / "semifab" / "sematech28.py", ROOT / "src" / "semifab" / "uq_sematech28.py",
+                 ROOT / "tools" / "phase2_predict_sematech28.py"):
+        text = path.read_text(encoding="utf-8")
+        assert "wafer_1" not in text and "wafer_150" not in text and "badgwell1992_jes_table5" not in text, path.name
+    src = (ROOT / "src" / "semifab" / "sematech28.py").read_text(encoding="utf-8")
+    assert "row[1:N_CONDITION_COLUMNS]" in src and "row[N_CONDITION_COLUMNS" not in src
+    conds = sematech28.conditions()
+    assert len(conds) == 26 and sum(len(c.runs) for c in conds) == 28
+    centre = [c for c in conds if c.is_centre]
+    assert len(centre) == 1 and centre[0].runs == (1, 2, 24)
+    assert centre[0].feed_sccm == {"SiH4": pytest.approx(138.0), "H2": pytest.approx(92.0)} and centre[0].shift_nominal_K == 0.0
+    c26 = [c for c in conds if 26 in c.runs][0]
+    assert c26.feed_sccm == {"SiH4": pytest.approx(230.0)} and c26.pressure_mTorr == 325.0  # 재실행 조건
+    assert sematech28.geometry().tube_radius_m == pytest.approx(0.160) and sematech28.geometry().n_wafers == 150
+
+
+def test_sematech28_profile_nominal_equals_table3_shift_and_scale():
+    from semifab import sematech28
+    g = sematech28.geometry()
+    wt = bw.wafer_temperatures().profile_K(0.0)
+    z = np.array([0.0, 74.5 * g.wafer_pitch_m, 149.0 * g.wafer_pitch_m])
+    assert np.allclose(sematech28.z_profile(g, 0.0)(z), wt(np.array([1.0, 75.5, 150.0])))
+    assert np.allclose(sematech28.z_profile(g, 15.0)(z), wt(np.array([1.0, 75.5, 150.0])) + 15.0)
+    mid = float(sematech28.z_profile(g, 0.0)(z[1]))
+    assert float(sematech28.z_profile(g, 0.0, 0.0, 0.5)(z[0])) == pytest.approx(mid + 0.5 * (float(wt(1.0)) - mid))
