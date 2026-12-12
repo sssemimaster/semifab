@@ -122,8 +122,12 @@ sources:
     reactor: industrial hot-wall multiwafer furnace (SEMATECH)
     planned_use: [validation]
     note: >-
-      가장 중요한 검증 후보. 축·반경 방향 두께 분포 실측. 2026-12-12 사용자가 보낸 PDF(proksche1992.pdf)에는 이 논문의 첫 쪽(초록과 서두)만
-      있다. 521-524쪽은 다른 논문(Proksche 외, BOE 에칭)이라 쓸모없고 524-532쪽 전문이 필요하다.
+      2026-12-12 사용자가 보낸 PDF(badgwell1992_1.pdf, 524-532쪽 전문 9쪽)로 원문 확인 완료. SEMATECH Box-Behnken 28런(표 I·II 조건, 표 IV 성장 속도, 표 V 불균일, 모니터 웨이퍼 9장)과
+      U.T. 3런(표 VI·VII, 16장), 형상(표 III), UTCVD-P 모델 파라미터(표 VIII·IX)가 숫자 표로 들어 있다(그림 AIChE 1992 의 디지타이징보다 정확).
+      기록한 것: SEMATECH 가스는 순수 실란 또는 수소 희석 실란, 라이너 제거, 하류 주입구 사용 안 함, 증착 1 h, 49점 측정; U.T. 증착 33 min, 13점 측정.
+      본문 해석(참고): 두 반응기 모두 보트 양 끝에서 성장 속도가 떨어지며 원저자는 이를 끝 웨이퍼의 온도 하락(약 15 °C)으로 설명하는데 직접 측정한 온도가 아니라 성장 속도에 맞춘 경험식이다.
+      본문은 기상 반응이 625 °C 이상·실란 몰분율 0.6 초과에서 영향을 줄 수 있다고 추정한다.
+      쪽 이미지를 300 dpi 로 렌더링해 PDF 텍스트층과 tesseract OCR 을 대조했다. PDF 는 저작권 자료이므로 저장소에 넣지 않는다.
 
   badgwell_edgar_trachtenberg_aiche:
     kind: journal_article

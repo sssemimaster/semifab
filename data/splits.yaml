@@ -66,6 +66,29 @@ splits:
   - dataset: aiche1992_ut_fig10
     groups:
       - {role: spent_validation, rows: all, reason: 같은 U.T. 실험의 웨이퍼 안 불균일. 판정 기준 없이 보고만 했고 성장 속도 판정과 함께 소진 처리한다(원래 역할 validation_holdout).}
+  - dataset: badgwell1992_jes_table4
+    groups:
+      - role: validation_holdout
+        rows: all
+        reason: >-
+          SEMATECH 28런 웨이퍼별 성장 속도(JES 1992 표 IV). 다섯 가지 조건 변수를 바꾼 독립 자료이고 지금까지 어떤 모델 조정·판정에도 쓰지 않았다.
+          표 숫자를 읽는 과정에서 값을 보았다(모델과 비교하지는 않음). 다음 사전 등록 문서에 이 사실을 공개한다. 런 19·21·23·28 의 웨이퍼 150 은 원문이 믿을 수 없다고 한 값이다.
+  - dataset: badgwell1992_jes_table5
+    groups:
+      - role: validation_holdout
+        rows: all
+        reason: SEMATECH 28런 웨이퍼 안 불균일(표 V). 반경 방향 온도 입력이 없어 기준 설계 전에는 보고용. 위 표 IV 와 같은 공개 사항.
+  - dataset: badgwell1992_jes_table6
+    groups:
+      - role: spent_validation
+        rows: all
+        reason: >-
+          U.T. 반응기 성장 속도의 표 값(JES 1992 표 VI). 같은 실험이 AIChE 1992 그림 9 로 이미 판정되었다(docs/phase2_preregistration_ut1992.md 8절). 판정 뒤에 받은 정확한 표 값이다.
+  - dataset: badgwell1992_jes_table7
+    groups:
+      - role: spent_validation
+        rows: all
+        reason: U.T. 반응기 불균일의 표 값(표 VII). 그림 10 과 같은 실험이며 소진 처리된 자료의 정확한 값이다.
   - dataset: badgwell1993_table3
     groups:
       - role: measured_input
