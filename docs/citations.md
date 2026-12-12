@@ -4,7 +4,7 @@
 
 어느 출처에서 어떤 값을 가져왔고, 원문 어디에 있으며, 어디에 쓰는지 정리한 표입니다.
 
-- 출처 126개 중 값을 가져온 출처 74개
+- 출처 127개 중 값을 가져온 출처 74개
 - 파라미터 485개, 실측 표 41개 (원문 대조 완료 413개)
 - 2차 인용 74개 (다른 문헌이 인용한 값을 가져온 것. 원 출처를 따로 적음)
 
@@ -158,6 +158,7 @@ Lin (1990). Modeling and Characterization of Semiconductor Manufacturing Equipme
 - 받는 방법: 무료: UC Berkeley EECS 기술보고서 (받아서 원문 대조 완료)
 - 주소: https://www2.eecs.berkeley.edu/Pubs/TechRpts/1990/ERL-90-44.pdf
 - 장치: production LPCVD furnace, undoped polysilicon
+- 이 출처를 인용한 곳: `lin_spanos_ieee_tsm_1990`
 
 | id | 종류 | 값 | 단위 | 쓰임새 | 원문 위치 | 원문 대조 |
 |---|---|---|---|---|---|---|
@@ -1388,6 +1389,7 @@ Wray, Connolly (1959). Thermal Conductivity of Clear Fused Silica at High Temper
 | `kitamura_ao_2007` | Kitamura, Pilon, Jonasz (2007). Optical constants of silica glass from extreme ultraviolet to far infrared at near room temperature. Appl. Opt. 46, 8118-8133. `doi:10.1364/AO.46.008118` | 확인 필요 | 값은 refractiveindex.info 데이터베이스에서 무료 | — |
 | `kleijn_jes_1991` | Kleijn (1991). A Mathematical Model for the Hydrodynamics and Gas Phase Reactions in Silicon LPCVD in a Single-Wafer Reactor. Journal of The Electrochemical Society. `J. Electrochem. Soc. 138(7), 2190–2200` | 유료 | 2026-12 사용자가 PDF 를 구해 줌. 저장소에 넣지 않는다 | 참고(수치 없음) |
 | `li_jpcrd_1980` | Li (1980). Refractive index of silicon and germanium and its wavelength and temperature derivatives. J. Phys. Chem. Ref. Data 9, 561-658. `doi:10.1063/1.555624` — 서지 미확인 | 확인 필요 | 값은 refractiveindex.info 데이터베이스에서 무료. 원문은 NIST srd.nist.gov/jpcrdreprint 에 있을 수 있음 | — |
+| `lin_spanos_ieee_tsm_1990` | Lin, Spanos (1990). Statistical Equipment Modeling for VLSI Manufacturing: An Application for LPCVD. IEEE Transactions on Semiconductor Manufacturing 3(4), 216-229. `IEEE Log Number 9038322` | 유료 | IEEE Xplore (건국대 도서관 경유로 받음, 이 채팅에 올린 PDF 14쪽). 저장소에는 PDF 를 넣지 않는다 | 검증 |
 | `malitson_josa_1965` | Malitson (1965). Interspecimen comparison of the refractive index of fused silica. J. Opt. Soc. Am. 55, 1205-1208. `doi:10.1364/JOSA.55.001205` | 유료 | 계수는 refractiveindex.info 데이터베이스에서 무료 | — |
 | `molflow_cern` | Kersevan, Ady (2019). MolFlow+ test-particle Monte Carlo vacuum simulator. CERN (GPL v3). `doi:10.18429/JACoW-IPAC2019-TUPMP037` | 무료 | 무료: CERN 배포 (GPL) | 참고(수치 없음) |
 | `morin_maita_physrev_1954` | Morin, Maita (1954). (제목 확인 필요). Physical Review 96, 28. — 서지 미확인 | 유료 | APS(Physical Review 96, 28). Timans 1993·Sato 1967 참고문헌으로만 확인. 제목은 원문 확인 필요 | 엔진 입력 |
