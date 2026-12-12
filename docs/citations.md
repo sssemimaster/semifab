@@ -5,7 +5,7 @@
 어느 출처에서 어떤 값을 가져왔고, 원문 어디에 있으며, 어디에 쓰는지 정리한 표입니다.
 
 - 출처 133개 중 값을 가져온 출처 81개
-- 파라미터 515개, 실측 표 51개 (원문 대조 완료 436개)
+- 파라미터 517개, 실측 표 51개 (원문 대조 완료 436개)
 - 2차 인용 74개 (다른 문헌이 인용한 값을 가져온 것. 원 출처를 따로 적음)
 
 쓰임새: `model_input` 엔진 입력, `validation` 검증, `scale_check` 규모 확인, `spec` 장치 사양, `literature_fit` 문헌 맞춤값(비교용), `reference` 참고(수치 없음)
@@ -1354,6 +1354,8 @@ Weerts (1995). Low pressure CVD of polycrystalline silicon: reaction kinetics an
 
 | id | 종류 | 값 | 단위 | 쓰임새 | 원문 위치 | 원문 대조 |
 |---|---|---|---|---|---|---|
+| `si3h8_adsorption_ea_low_T_weerts_tap` | apparent_activation_energy_adsorption_insertion_low_T | 5.92 | kJ/mol | 규모 확인 | 7장 표 7.3 (p.266), Si3H8 저온 구간 (388~762 K 펄스 실험, TAP) | 아니오 |
+| `si3h8_adsorption_transition_temperature_weerts_tap` | transition_temperature_adsorption_mode | 710 | K | 규모 확인 | 7장 그림 7.15c (p.265) 및 본문 p.266, Si3H8 | 아니오 |
 | `tempress_mfc_full_scale_assumed` | mfc_full_scale | 200 | sccm | 장치 사양 | 원문에 없음 (가정) | 아니오 |
 | `weerts1995_6step_Tm` | reparameterization_temperature | 915.5 | K | 엔진 입력 | Weerts 1995 박사논문 4.3.3절 p.111 | 예 |
 | `weerts1995_6step_dH1` | activation_enthalpy | 0 | kJ/mol | 엔진 입력 | Weerts 1995 박사논문 표 4.4 (p.112, PDF p113) | 예 |

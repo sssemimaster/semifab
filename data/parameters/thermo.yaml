@@ -448,3 +448,31 @@ parameters:
     use: scale_check
     note: >-
       ± 1.00 kcal/mol. 같은 표에서 G3//B3LYP 편차(계산 − 실험)는 -2.09 kcal/mol. WebFetch 요약으로 읽음. 표 2·3 의 분자별 엔트로피·열용량은 복사본에서 깨져 읽지 못했다.
+
+  - id: si3h8_adsorption_ea_low_T_weerts_tap
+    quantity: apparent_activation_energy_adsorption_insertion_low_T
+    value: 5.92
+    unit: kJ/mol
+    source: weerts_thesis_1995
+    locator: "7장 표 7.3 (p.266), Si3H8 저온 구간 (388~762 K 펄스 실험, TAP)"
+    extraction: full_text
+    checked: false
+    use: scale_check
+    note: >-
+      ± 1.08 kJ/mol. 같은 표: SiH4 5.14 ± 2.52, Si2H6 9.77 ± 1.84 kJ/mol. 표의 A 값(Si3H8 627 ± 141)은 단위가 읽기에서 깨져 저장하지 않는다.
+      WebFetch 요약으로 읽음(원문 PDF 대조 전). 저온 흡착·삽입 속도 계수이며 900 K 증착 속도가 아니다.
+      본문 p.262 는 세 실레인의 흡착 반응성이 "거의 같다"고 한다. 저장소 Sandia 표면 반응의 Si3H8 A(=Si2H6 와 같고 SiH4 의 10배)와 방향이 다르다.
+      Gates 1988 의 Si3H8 흡착 활성화 에너지 -21 kJ/mol 은 같은 장(p.251)이 인용한 값이며 별도로 저장하지 않았다.
+
+  - id: si3h8_adsorption_transition_temperature_weerts_tap
+    quantity: transition_temperature_adsorption_mode
+    value: 710
+    unit: K
+    source: weerts_thesis_1995
+    locator: "7장 그림 7.15c (p.265) 및 본문 p.266, Si3H8"
+    extraction: full_text
+    checked: false
+    use: scale_check
+    note: >-
+      이 온도 위에서는 실레인이 생기는 더 빠른 흡착 방식이 나타난다(결론 p.273). 같은 쪽 Si2H6 전이는 650 K 인데 결론은 600 K 로 적혀 있어 요약 단계에서 서로 어긋난다 — 원문 대조 전까지 의심 항목.
+      WebFetch 요약으로 읽음.
