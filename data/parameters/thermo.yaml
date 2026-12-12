@@ -387,10 +387,10 @@ parameters:
     checked: false
     use: scale_check
     note: >-
-      SiH4 225.2, Si2H6 275.6 J/(mol K)(같은 표). Burcat & Goos 의 343.103 과 약 7 J/(mol K)(2 %) 차이. WebFetch 요약으로 읽음.
+      같은 표에서 요약기가 옮긴 SiH4 225.2 는 실제 SiH4 엔트로피(JANAF 류 표 204.65)와 20 J/(mol K) 넘게 어긋나 이 표의 SiH4 줄은 믿기 어렵다. Si2H6 275.6 은 Burcat 274.6 과 맞는다. Si3H8 350.3 은 저장소 Sandia 다항식(300 K 349.0)과 0.4 % 안에서 맞고 Burcat & Goos 의 343.103 과는 약 2 % 차이. WebFetch 요약으로 읽음.
 
   - id: si3h8_heat_capacity_298K_vuori_w1x1
-    quantity: heat_capacity_cp_298K
+    quantity: heat_capacity_298K_as_read
     value: 105.8
     unit: J/(mol*K)
     source: vuori_jpca_2022
@@ -398,10 +398,11 @@ parameters:
     extraction: full_text
     checked: false
     use: scale_check
-    note: 같은 표 Cp(500 K) = 144.0, Cp(1000 K) = 194.9 J/(mol K). WebFetch 요약으로 읽음.
+    note: >-
+      같은 표 500 K = 144.0, 1000 K = 194.9 J/(mol K). WebFetch 요약으로 읽음. **정의 의심**: 요약기는 이를 Cp 라고 했으나 같은 줄에서 옮긴 SiH4 값(298 K 34.7, 500 K 51.0, 1000 K 76.2)이 SiH4 의 Cp(JANAF 류 표 298 K 42.83, 500 K 59.15, 1000 K 84.5 J/mol/K)보다 정확히 R(8.31) 안팎만큼 낮아 Cv(= Cp − R)일 가능성이 크다. 확인 전에는 Cp 로 쓰지 않는다.
 
   - id: si3h8_heat_capacity_500K_vuori_w1x1
-    quantity: heat_capacity_cp_500K
+    quantity: heat_capacity_500K_as_read
     value: 144.0
     unit: J/(mol*K)
     source: vuori_jpca_2022
@@ -409,10 +410,11 @@ parameters:
     extraction: full_text
     checked: false
     use: scale_check
-    note: WebFetch 요약으로 읽음.
+    note: >-
+      WebFetch 요약으로 읽음. **정의 의심**: 298 K 항목 설명 참고(Cv 일 가능성, Cp − R 관계).
 
   - id: si3h8_heat_capacity_1000K_vuori_w1x1
-    quantity: heat_capacity_cp_1000K
+    quantity: heat_capacity_1000K_as_read
     value: 194.9
     unit: J/(mol*K)
     source: vuori_jpca_2022
@@ -420,7 +422,8 @@ parameters:
     extraction: full_text
     checked: false
     use: scale_check
-    note: WebFetch 요약으로 읽음. 898 K 는 이 세 점 사이(500–1000 K)에 있다.
+    note: >-
+      WebFetch 요약으로 읽음. **정의 의심**: 298 K 항목 설명 참고(Cv 일 가능성). 898 K 는 500–1000 K 사이에 있다.
 
   - id: si3h8_formation_enthalpy_298K_experimental_vuori
     quantity: standard_enthalpy_of_formation_298K

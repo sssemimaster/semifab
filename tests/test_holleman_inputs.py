@@ -176,3 +176,37 @@ def test_si3h8_thermo_entries_unchecked_and_consistent():
     w1x = ps["si3h8_formation_enthalpy_298K_vuori_w1x1"].value
     assert abs(wong - vexp) < 0.1
     assert abs(w1x - vexp) < 4.4
+
+
+def test_repo_si3h8_thermo_consistent_with_literature_and_cv_reading():
+    """저장소 Sandia 다항식의 Si3H8 값이 문헌 값과 맞고, Vuori 표의 '열용량'이 Cp 가 아니라 Cv 로 읽힌다는 점검."""
+    from semifab.thermo_nasa import sandia_species
+
+    R = 8.314462618
+    sp = sandia_species()
+    h = R * 300.0 * sp["SI3H8"].h_RT(300.0) / 1000.0  # kJ/mol
+    s = R * sp["SI3H8"].s_R(300.0)
+    assert abs(h - 120.9) < 4.4  # 실험 열량값 ± 불확도
+    assert abs(s / 350.3 - 1) < 0.01  # Vuori W1X-1 엔트로피
+    # SiH4 줄로 정의 확인: 표에서 읽은 34.7/51.0/76.2 = Cp - R (Cp 와는 8 안팎 차이)
+    for t, read in ((300.0, 34.7), (500.0, 51.0), (1000.0, 76.2)):
+        cp = R * sp["SIH4"].cp_R(t)
+        assert abs((cp - R) - read) < 1.0
+        assert abs(cp - read) > 6.0
+    # Si3H8: Cp - R 가 Vuori 값과 5 % 이내
+    for t, read in ((300.0, 105.8), (500.0, 144.0), (1000.0, 194.9)):
+        assert abs((R * sp["SI3H8"].cp_R(t) - R) / read - 1) < 0.05
+
+
+def test_detailed_balance_supports_ea_over_r_28870():
+    """500 K 세부 균형: 저장소 열역학 K_c 와 Raghunath 표의 k1/k_분해 가 한 자리 안(10배)에서 맞는다."""
+    from semifab.thermo_nasa import kc, sandia_species
+
+    na = 6.02214076e23
+    sp = sandia_species()
+    k_c = kc(500.0, {"SIH2": 1, "SI2H6": 1}, {"SI3H8": 1}, sp) * 1e6 / na  # cm3/molecule
+    ratio = 4.64e-10 / 9.89e-9
+    assert 0.1 < ratio / k_c < 10.0
+    # 요약기가 옮긴 Ea/R = 2887 K 로 만든 분해 속도는 이 균형과 20 자릿수 어긋난다
+    k_bad = 7.64e33 * 500.0**-6.23 * np.exp(-2887 / 500.0)
+    assert (4.64e-10 / k_bad) / k_c < 1e-10

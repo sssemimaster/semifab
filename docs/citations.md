@@ -1307,9 +1307,9 @@ Vuori, Rautiainen, Kolehmainen, Tuononen (2022). High-Level Ab Initio Prediction
 | `si3h8_entropy_298K_vuori_w1x1` | standard_entropy_298K | 350.3 | J/(mol*K) | 규모 확인 | 표 1, 화합물 47 (p.1732) | 아니오 |
 | `si3h8_formation_enthalpy_298K_experimental_vuori` | standard_enthalpy_of_formation_298K | 120.9 | kJ/mol | 규모 확인 | 표 2, 본문 p.1735 (열량 실험, Becerra·Walsh 편람 인용) | 아니오 |
 | `si3h8_formation_enthalpy_298K_vuori_w1x1` | standard_enthalpy_of_formation_298K | 120.4 | kJ/mol | 규모 확인 | 표 1, 화합물 47 (p.1732), W1X-1 | 아니오 |
-| `si3h8_heat_capacity_1000K_vuori_w1x1` | heat_capacity_cp_1000K | 194.9 | J/(mol*K) | 규모 확인 | 표 1, 화합물 47 (p.1732) | 아니오 |
-| `si3h8_heat_capacity_298K_vuori_w1x1` | heat_capacity_cp_298K | 105.8 | J/(mol*K) | 규모 확인 | 표 1, 화합물 47 (p.1732) | 아니오 |
-| `si3h8_heat_capacity_500K_vuori_w1x1` | heat_capacity_cp_500K | 144 | J/(mol*K) | 규모 확인 | 표 1, 화합물 47 (p.1732) | 아니오 |
+| `si3h8_heat_capacity_1000K_vuori_w1x1` | heat_capacity_1000K_as_read | 194.9 | J/(mol*K) | 규모 확인 | 표 1, 화합물 47 (p.1732) | 아니오 |
+| `si3h8_heat_capacity_298K_vuori_w1x1` | heat_capacity_298K_as_read | 105.8 | J/(mol*K) | 규모 확인 | 표 1, 화합물 47 (p.1732) | 아니오 |
+| `si3h8_heat_capacity_500K_vuori_w1x1` | heat_capacity_500K_as_read | 144 | J/(mol*K) | 규모 확인 | 표 1, 화합물 47 (p.1732) | 아니오 |
 
 ### `weerts_ces_1996`
 
