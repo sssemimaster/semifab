@@ -44,10 +44,10 @@ def test_fig7_fig8_consistency_of_100pa_points():
         assert abs(got[t] - ref) / ref < 0.08
 
 
-def test_holleman_splits_validation_holdout_until_verdict():
+def test_holleman_spent_after_verdict():
     for name in ("holleman1993_fig7", "holleman1993_fig5_region1"):
-        assert [g.role for g in load_splits() if g.dataset == name] == ["validation_holdout"]
-        assert rows_for(name, "validation_holdout") != []
+        assert [g.role for g in load_splits() if g.dataset == name] == ["spent_validation"]
+        assert rows_for(name, "validation_holdout") == []
 
 
 def test_data_stats_frozen_file_matches_formulas():
