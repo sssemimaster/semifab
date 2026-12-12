@@ -1837,17 +1837,16 @@ sources:
     kind: journal_article
     authors: [Raghunath, Lin]
     title: Ab Initio Chemical Kinetics for SiH2 + Si2H6 and SiH3 + Si2H5 Reactions and the Related Unimolecular Decomposition of Si3H8 under a-Si/H CVD Conditions
-    venue: null
-    year: null
-    identifier: null
-    url: https://ir.lib.nycu.edu.tw/handle/11536/22965
+    venue: Journal of Physical Chemistry A 117, 10811-10823
+    year: 2013
+    identifier: "10.1021/jp407553a"
+    url: https://ir.lib.nycu.edu.tw/bitstream/11536/22965/1/000326259700002.pdf
     access: open
-    how_to_get: "무료: 국립양밍교통대(NYCU) 기관 저장소 ir.lib.nycu.edu.tw 핸들 11536/22965 에서 PDF 를 받을 수 있다(검색 결과로 확인). 학술지명·연도·쪽은 아직 미확인."
+    how_to_get: "무료: 국립양밍교통대(NYCU) 기관 저장소 ir.lib.nycu.edu.tw 핸들 11536/22965 의 PDF (WebFetch 로 읽음)"
     citation_checked: false
     planned_use: [model_input]
     note: >-
-      SiH2 + Si2H6 → Si3H8 삽입과 Si3H8 분해 경로를 ab initio + RRKM 으로 계산한 논문(저장소 초록으로만 읽음). Holleman 1993 이 실란 열분해 고압에서 중요하다고 본 Si3H8 의 경로 정보 후보. 이 작업 공간에서는 초록 발췌만 읽었고 본문 표는 읽지 않았다.
-
+      SiH2 + Si2H6 → Si3H8 삽입과 Si3H8 분해 경로를 ab initio + RRKM 으로 계산한 논문. 표 4(삽입 k1, p.10816)와 표 6(Si3H8 분해, p.10821)이 변형 아레니우스 k = A·T^n·exp(-Ea/RT) 를 0.3·1·10·760 Torr 와 k∞·k0 로 준다. 이 작업 공간에서는 PDF 를 WebFetch 요약으로 읽었다(표 숫자는 요약기가 옮긴 것). 학술지·쪽·DOI 는 PDF 첫 쪽을 요약기가 읽은 값이라 citation_checked false.
   swihart_jpcb_1999:
     kind: journal_article
     authors: [Swihart, Girshick]

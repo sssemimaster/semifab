@@ -5,7 +5,7 @@
 어느 출처에서 어떤 값을 가져왔고, 원문 어디에 있으며, 어디에 쓰는지 정리한 표입니다.
 
 - 출처 131개 중 값을 가져온 출처 79개
-- 파라미터 501개, 실측 표 51개 (원문 대조 완료 436개)
+- 파라미터 504개, 실측 표 51개 (원문 대조 완료 436개)
 - 2차 인용 74개 (다른 문헌이 인용한 값을 가져온 것. 원 출처를 따로 적음)
 
 쓰임새: `model_input` 엔진 입력, `validation` 검증, `scale_check` 규모 확인, `spec` 장치 사양, `literature_fit` 문헌 맞춤값(비교용), `reference` 참고(수치 없음)
@@ -904,14 +904,17 @@ Park, Choi, Cho (2000). 저압 증기 화합물 증착 공정에서 복사열전
 
 ### `raghunath_lin_si3h8_kinetics`
 
-Raghunath, Lin (연도 미상). Ab Initio Chemical Kinetics for SiH2 + Si2H6 and SiH3 + Si2H5 Reactions and the Related Unimolecular Decomposition of Si3H8 under a-Si/H CVD Conditions. — 서지 미확인
+Raghunath, Lin (2013). Ab Initio Chemical Kinetics for SiH2 + Si2H6 and SiH3 + Si2H5 Reactions and the Related Unimolecular Decomposition of Si3H8 under a-Si/H CVD Conditions. Journal of Physical Chemistry A 117, 10811-10823. `10.1021/jp407553a` — 서지 미확인
 
 - 접근: 무료
-- 받는 방법: 무료: 국립양밍교통대(NYCU) 기관 저장소 ir.lib.nycu.edu.tw 핸들 11536/22965 에서 PDF 를 받을 수 있다(검색 결과로 확인). 학술지명·연도·쪽은 아직 미확인.
-- 주소: https://ir.lib.nycu.edu.tw/handle/11536/22965
+- 받는 방법: 무료: 국립양밍교통대(NYCU) 기관 저장소 ir.lib.nycu.edu.tw 핸들 11536/22965 의 PDF (WebFetch 로 읽음)
+- 주소: https://ir.lib.nycu.edu.tw/bitstream/11536/22965/1/000326259700002.pdf
 
 | id | 종류 | 값 | 단위 | 쓰임새 | 원문 위치 | 원문 대조 |
 |---|---|---|---|---|---|---|
+| `k1_sih2_si2h6_to_si3h8_kinf_A_raghunath_lin` | arrhenius_prefactor_high_pressure_limit | 2.55e+07 | cm^3/(molecule*s) | 규모 확인 | 표 4 k∞ 행 (p.10816), k = A·T^n·exp(-Ea/RT), 표 범위 300-600 K | 아니오 |
+| `si3h8_decomposition_to_sih2_si2h6_kinf_A_raghunath_lin` | arrhenius_prefactor_high_pressure_limit | 7.64e+33 | 1/s | 규모 확인 | 표 6 Si3H8 → SiH2 + Si2H6, k∞ 행 (p.10821), k = A·T^n·exp(-Ea/RT), 표 범위 300-1000 K | 아니오 |
+| `si3h8_heat_of_formation_0K_raghunath_lin` | standard_enthalpy_of_formation_0K | 33.5 | kcal/mol | 규모 확인 | 표 2 (p.10814) | 아니오 |
 | `sih2_plus_si2h6_to_si3h8_exothermicity_raghunath_lin` | reaction_enthalpy | -55 | kcal/mol | 규모 확인 | 초록 (저장소 페이지) | 아니오 |
 
 ### `ravindra_1998_emissivity`

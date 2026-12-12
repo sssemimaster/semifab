@@ -70,6 +70,7 @@ ALLOWED_UNITS = {
     "1/s",
     "cal/mol",
     "cm^3/(mol*s)",
+    "cm^3/(molecule*s)",
     "mol/(m^2*s*atm)",
     "atm^-0.5",
     "1/atm",

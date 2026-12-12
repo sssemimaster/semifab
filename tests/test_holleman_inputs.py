@@ -121,3 +121,19 @@ def rows_for_roles(name):
     entries = raw["splits"] if "splits" in raw else raw
     ent = next(e for e in entries if e["dataset"] == name)
     return ent["groups"]
+
+
+def test_raghunath_lin_si3h8_entries_are_unchecked_and_consistent():
+    from semifab.data import load_parameters
+
+    ps = {p.id: p for p in load_parameters()}
+    k1 = ps["k1_sih2_si2h6_to_si3h8_kinf_A_raghunath_lin"]
+    dec = ps["si3h8_decomposition_to_sih2_si2h6_kinf_A_raghunath_lin"]
+    assert k1.checked is False and dec.checked is False
+    # 표 4: 표 숫자로 다시 계산한 k(500 K) 가 표값(4.64e-10)과 5 % 안
+    k500 = 2.55e7 * 500.0 ** -5.83 * np.exp(-1141 / 500.0)
+    assert abs(k500 / 4.64e-10 - 1) < 0.05
+    # 표 6: 요약기가 옮긴 Ea/R=2887 은 표 k(500 K)=9.89e-9 와 맞지 않고, 데이터에도 넣지 않았다
+    bad = 7.64e33 * 500.0 ** -6.23 * np.exp(-2887 / 500.0)
+    assert bad > 1e10 * 9.89e-9
+    assert "Ea/R" in dec.note
