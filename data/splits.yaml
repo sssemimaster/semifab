@@ -56,6 +56,16 @@ splits:
         reason: >-
           2026-12-12 판정을 마쳤다(docs/phase2_preregistration_badgwell1993_fig13.md 9절, M1·M2 모두 실패).
           이후 모델을 바꾸면 이 데이터는 그 모델의 검증 근거가 될 수 없다. 원래 역할: validation_holdout.
+  - dataset: aiche1992_ut_fig9
+    groups:
+      - role: spent_validation
+        rows: all
+        reason: >-
+          2026-12-12 판정을 마쳤다(docs/phase2_preregistration_ut1992.md 8절, 주 기준 14/16 로 실패, 내부 12/12 통과).
+          이후 모델을 바꾸면 이 데이터는 그 모델의 검증 근거가 될 수 없다. 원래 역할: validation_holdout.
+  - dataset: aiche1992_ut_fig10
+    groups:
+      - {role: spent_validation, rows: all, reason: 같은 U.T. 실험의 웨이퍼 안 불균일. 판정 기준 없이 보고만 했고 성장 속도 판정과 함께 소진 처리한다(원래 역할 validation_holdout).}
   - dataset: badgwell1993_table3
     groups:
       - role: measured_input

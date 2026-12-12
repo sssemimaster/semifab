@@ -87,3 +87,9 @@ def test_badgwell1993_fig12_and_fig13_spent_after_verdicts():
     assert [g.role for g in load_splits() if g.dataset == "badgwell1993_fig12"] == ["spent_validation"]
     assert rows_for("badgwell1993_fig12", "validation_holdout") == []
     assert [g.role for g in load_splits() if g.dataset == "badgwell1993_fig13"] == ["spent_validation"]
+
+
+def test_ut1992_spent_after_verdict():
+    for ds in ("aiche1992_ut_fig9", "aiche1992_ut_fig10"):
+        assert [g.role for g in load_splits() if g.dataset == ds] == ["spent_validation"]
+        assert rows_for(ds, "validation_holdout") == []

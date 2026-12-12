@@ -136,3 +136,50 @@ def test_frozen_radial_verdict():
     assert v["M1"]["spearman_rho"] == pytest.approx(-0.101, abs=0.001)
     assert v["M2"]["signal_wafers"] == [1.0] and v["M2"]["ratio_model_over_meas"][0] == pytest.approx(0.411, abs=0.001)
     assert v["noise_bin"]["ratio_quartiles_25_50_75"][1] == pytest.approx(3.0, abs=0.05)
+
+
+# ------------------------------------------------------------ U.T. 반응기 입력 (네 번째 사전 등록)
+def test_ut_code_does_not_read_growth_values_and_geometry():
+    from semifab import ut1992
+    for path in (ROOT / "src" / "semifab" / "ut1992.py", ROOT / "src" / "semifab" / "uq_ut1992.py",
+                 ROOT / "tools" / "phase2_predict_ut1992.py"):
+        text = path.read_text(encoding="utf-8")
+        assert "growth_rate_mean" not in text and "growth_rate_min" not in text, path.name
+    g = ut1992.geometry()
+    assert g.n_wafers == 50 and g.tube_radius_m == pytest.approx(0.075) and g.wafer_radius_m == pytest.approx(0.050)
+    assert g.wafer_section_length_m == pytest.approx(0.237, abs=0.001)  # 표 4 의 마지막 − 첫 웨이퍼
+    assert ut1992.PRESSURE_PA == pytest.approx(42.93, abs=0.01)
+
+
+def test_ut_temperature_profile_nominal_equals_table3_and_scale_acts_on_deviation():
+    from semifab import ut1992
+    g = ut1992.geometry()
+    f1 = ut1992.z_profile(g)
+    f2 = ut1992.z_profile(g, shape_scale=0.5)
+    wt = bw.wafer_temperatures().profile_K(0.0)
+    z = np.array([0.0, g.wafer_section_length_m / 2.0, g.wafer_section_length_m])
+    assert np.allclose(f1(z), wt(np.array([1.0, 75.5, 150.0])))
+    mid = float(f1(z[1]))
+    assert float(f2(z[0])) == pytest.approx(mid + 0.5 * (float(f1(z[0])) - mid))
+
+
+def test_frozen_ut_prediction_is_consistent():
+    rows = list(csv.DictReader(open(ROOT / "results" / "phase2" / "ut1992_predictions.csv")))
+    assert len(rows) == 16
+    pos = np.array([float(r["boat_position"]) for r in rows])
+    assert pos[0] == 0.0 and pos[-1] == 1.0 and np.all(np.diff(pos) > 0)
+    nom = np.array([float(r["growth_nominal_A_min"]) for r in rows])
+    lo = np.array([float(r["growth_lo95_A_min"]) for r in rows])
+    hi = np.array([float(r["growth_hi95_A_min"]) for r in rows])
+    assert np.all(lo <= nom) and np.all(nom <= hi) and np.all(nom > 0)
+    meta = json.loads((ROOT / "results" / "phase2" / "ut1992_predictions_meta.json").read_text())
+    assert meta["working_tree_dirty_src_or_data"] is False and meta["n_samples"] == 64 and meta["grid_nominal"] == [50, 16]
+
+
+def test_frozen_ut_verdict():
+    v = json.loads((ROOT / "results" / "phase2" / "ut1992_verdict.json").read_text())
+    assert v["main_pass"] is False and v["interior_pass"] is True and v["band_overlap_pass"] is True
+    assert v["n_within_tolerance"] == 14 and v["n_interior_within_tolerance"] == 12 and v["n_band_overlap"] == 16
+    assert v["failed_positions"] == [0.0, 1.0]
+    assert -0.10 < v["level_bias_model_mean_over_meas_minus_1"] < -0.09
+    assert v["interpretation_row"].startswith("내부 통과, 끝만 실패")

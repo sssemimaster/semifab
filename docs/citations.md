@@ -5,7 +5,7 @@
 어느 출처에서 어떤 값을 가져왔고, 원문 어디에 있으며, 어디에 쓰는지 정리한 표입니다.
 
 - 출처 127개 중 값을 가져온 출처 74개
-- 파라미터 485개, 실측 표 39개 (원문 대조 완료 411개)
+- 파라미터 485개, 실측 표 41개 (원문 대조 완료 413개)
 - 2차 인용 74개 (다른 문헌이 인용한 값을 가져온 것. 원 출처를 따로 적음)
 
 쓰임새: `model_input` 엔진 입력, `validation` 검증, `scale_check` 규모 확인, `spec` 장치 사양, `literature_fit` 문헌 맞춤값(비교용), `reference` 참고(수치 없음)
@@ -102,6 +102,8 @@ Badgwell, Edgar, Trachtenberg (1992). Modeling and Scale-up of Multiwafer LPCVD 
 | `aiche1992_fn2d_first_wafer_position` | wafer_position | 0.786 | m | 장치 사양 | AIChE J. 38(6) 표 4, p.933 (PDF p8, 이미지로 확인) | 예 |
 | `aiche1992_fn2d_last_wafer_position` | wafer_position | 1.5 | m | 장치 사양 | AIChE J. 38(6) 표 4, p.933 (PDF p8, 이미지로 확인) | 예 |
 | `aiche1992_ut_boat_to_tube_area_ratio` | area_ratio | 0.0767 | 1 | 장치 사양 | AIChE J. 38(6) 표 4, p.933 (PDF p8, 이미지로 확인) | 예 |
+| `aiche1992_ut_fig10` | 실측 표 (16행) | boat_position, nonuniformity_mean_of_visible_markers, nonuniformity_min_marker, nonuniformity_max_marker, n_markers_read | 열별 | 검증 | AIChE J. 38(6) 그림 10, p.934 (PDF p9); 조건 표 2·본문 | 예 |
+| `aiche1992_ut_fig9` | 실측 표 (16행) | boat_position, growth_rate_mean_of_visible_markers, growth_rate_min_marker, growth_rate_max_marker, n_markers_read | 열별 | 검증 | AIChE J. 38(6) 그림 9, p.933 (PDF p8); 조건 표 2·본문 | 예 |
 | `aiche1992_ut_first_wafer_position` | wafer_position | 0.466 | m | 장치 사양 | AIChE J. 38(6) 표 4, p.933 (PDF p8, 이미지로 확인) | 예 |
 | `aiche1992_ut_last_wafer_position` | wafer_position | 0.703 | m | 장치 사양 | AIChE J. 38(6) 표 4, p.933 (PDF p8, 이미지로 확인) | 예 |
 | `aiche1992_ut_profile_tc1_position` | thermocouple_position | 0.33 | m | 장치 사양 | AIChE J. 38(6) 표 4, p.933 (PDF p8, 이미지로 확인) | 예 |
