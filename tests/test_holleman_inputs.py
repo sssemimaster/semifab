@@ -137,3 +137,16 @@ def test_raghunath_lin_si3h8_entries_are_unchecked_and_consistent():
     bad = 7.64e33 * 500.0 ** -6.23 * np.exp(-2887 / 500.0)
     assert bad > 1e10 * 9.89e-9
     assert "Ea/R" in dec.note
+
+
+def test_raghunath_lin_table6_channels_recomputed_k500():
+    """표 6 의 네 채널: 표 A·n·Ea/R 로 다시 계산한 k(500 K)가 표값과 맞는다(옮긴 숫자의 일관성). 어긋나는 한 곳은 알려진 의심으로 따로 둔다."""
+    rows = {
+        "sih4_sih3sih": (8.59e38, -7.68, 29126, 8.24e-8),
+        "h2_sih3sihsih": (8.86e12, 0.09, 26513, 1.45e-10),
+        "sih3_si2h5": (2.02e23, -1.83, 38031, 2.14e-15),
+    }
+    for _, (a, n, e, k) in rows.items():
+        assert abs(a * 500.0**n * np.exp(-e / 500.0) / k - 1) < 0.05
+    # 옮겨 적힌 2.72e-8 은 재계산(2.64e-9)과 10배 어긋난다: 의심 항목
+    assert abs(9.46e22 * 500.0**-2.83 * np.exp(-27534 / 500.0) / 2.72e-8 - 1) > 0.5

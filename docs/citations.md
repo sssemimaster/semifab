@@ -5,7 +5,7 @@
 어느 출처에서 어떤 값을 가져왔고, 원문 어디에 있으며, 어디에 쓰는지 정리한 표입니다.
 
 - 출처 131개 중 값을 가져온 출처 79개
-- 파라미터 504개, 실측 표 51개 (원문 대조 완료 436개)
+- 파라미터 508개, 실측 표 51개 (원문 대조 완료 436개)
 - 2차 인용 74개 (다른 문헌이 인용한 값을 가져온 것. 원 출처를 따로 적음)
 
 쓰임새: `model_input` 엔진 입력, `validation` 검증, `scale_check` 규모 확인, `spec` 장치 사양, `literature_fit` 문헌 맞춤값(비교용), `reference` 참고(수치 없음)
@@ -913,6 +913,10 @@ Raghunath, Lin (2013). Ab Initio Chemical Kinetics for SiH2 + Si2H6 and SiH3 + S
 | id | 종류 | 값 | 단위 | 쓰임새 | 원문 위치 | 원문 대조 |
 |---|---|---|---|---|---|---|
 | `k1_sih2_si2h6_to_si3h8_kinf_A_raghunath_lin` | arrhenius_prefactor_high_pressure_limit | 2.55e+07 | cm^3/(molecule*s) | 규모 확인 | 표 4 k∞ 행 (p.10816), k = A·T^n·exp(-Ea/RT), 표 범위 300-600 K | 아니오 |
+| `si3h8_decomposition_h2_sih3sihsih_kinf_A_raghunath_lin` | arrhenius_prefactor_high_pressure_limit | 8.86e+12 | 1/s | 규모 확인 | 표 6 Si3H8 → H2 + SiH3SiH2SiH, k∞ 행 (p.10821), k = A·T^n·exp(-Ea/RT), 표 범위 300-1000 K | 아니오 |
+| `si3h8_decomposition_h2_sisih32_kinf_A_raghunath_lin` | arrhenius_prefactor_high_pressure_limit | 9.46e+22 | 1/s | 규모 확인 | 표 6 Si3H8 → H2 + Si(SiH3)2, k∞ 행 (p.10821), k = A·T^n·exp(-Ea/RT), 표 범위 300-1000 K | 아니오 |
+| `si3h8_decomposition_sih3_si2h5_kinf_A_raghunath_lin` | arrhenius_prefactor_high_pressure_limit | 2.02e+23 | 1/s | 규모 확인 | 표 6 Si3H8 → SiH3 + Si2H5, k∞ 행 (p.10821), k = A·T^n·exp(-Ea/RT), 표 범위 300-1000 K | 아니오 |
+| `si3h8_decomposition_sih4_sih3sih_kinf_A_raghunath_lin` | arrhenius_prefactor_high_pressure_limit | 8.59e+38 | 1/s | 규모 확인 | 표 6 Si3H8 → SiH4 + SiH3SiH, k∞ 행 (p.10821), k = A·T^n·exp(-Ea/RT), 표 범위 300-1000 K | 아니오 |
 | `si3h8_decomposition_to_sih2_si2h6_kinf_A_raghunath_lin` | arrhenius_prefactor_high_pressure_limit | 7.64e+33 | 1/s | 규모 확인 | 표 6 Si3H8 → SiH2 + Si2H6, k∞ 행 (p.10821), k = A·T^n·exp(-Ea/RT), 표 범위 300-1000 K | 아니오 |
 | `si3h8_heat_of_formation_0K_raghunath_lin` | standard_enthalpy_of_formation_0K | 33.5 | kcal/mol | 규모 확인 | 표 2 (p.10814) | 아니오 |
 | `sih2_plus_si2h6_to_si3h8_exothermicity_raghunath_lin` | reaction_enthalpy | -55 | kcal/mol | 규모 확인 | 초록 (저장소 페이지) | 아니오 |

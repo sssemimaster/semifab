@@ -316,3 +316,51 @@ parameters:
     use: scale_check
     note: >-
       같은 행: n = -6.23, k(500 K) = 9.89e-9 1/s. Ea/R 은 요약기가 2887 K 로 옮겼는데 이 값은 앞뒤가 맞지 않는다: 표 숫자로 계산한 k(500 K) 가 3.6e14 가 되어 표값 9.89e-9 와 맞지 않고, 같은 반응의 다른 압력 행 Ea/R 은 28942-31263 K 이다. Ea/R = 28870 K 로 두면 9.8e-9 로 표값과 1 % 안에서 맞는다(이 산술 점검으로 만든 추정이며 원문 확인 전, 값으로 적지 않음). 그래서 Ea/R 은 이 항목에 넣지 않았다.
+
+  - id: si3h8_decomposition_sih4_sih3sih_kinf_A_raghunath_lin
+    quantity: arrhenius_prefactor_high_pressure_limit
+    value: 8.59e+38
+    unit: 1/s
+    source: raghunath_lin_si3h8_kinetics
+    locator: "표 6 Si3H8 → SiH4 + SiH3SiH, k∞ 행 (p.10821), k = A·T^n·exp(-Ea/RT), 표 범위 300-1000 K"
+    extraction: full_text
+    checked: false
+    use: scale_check
+    note: >-
+      같은 행: n = -7.68, Ea/R = 29126 K, 표 k(500 K) = 8.24e-8 1/s. k(500 K) 재계산 8.08e-8(2 % 안). 760 Torr 행: A = 4.87e+39, n = -7.93, Ea/R = 29231 K. 요약기를 거쳐 읽은 값이라 원문 표 직접 확인 전.
+
+  - id: si3h8_decomposition_h2_sisih32_kinf_A_raghunath_lin
+    quantity: arrhenius_prefactor_high_pressure_limit
+    value: 9.46e+22
+    unit: 1/s
+    source: raghunath_lin_si3h8_kinetics
+    locator: "표 6 Si3H8 → H2 + Si(SiH3)2, k∞ 행 (p.10821), k = A·T^n·exp(-Ea/RT), 표 범위 300-1000 K"
+    extraction: full_text
+    checked: false
+    use: scale_check
+    note: >-
+      같은 행: n = -2.83, Ea/R = 27534 K, 표 k(500 K) = 2.72e-8(요약기가 옮긴 값) 1/s. 표 숫자로 재계산한 k(500 K) 는 2.64e-9 로 옮긴 2.72e-8 과 10배 어긋난다. 같은 채널 760 Torr 행(A = 7.24e+23, n = -3.12, Ea/R = 27659 K)의 표값 2.72e-9 는 재계산 2.6e-9 와 맞는다. 옮기는 과정의 오류인지 표 자체인지 모르므로 원문 확인 전. 요약기를 거쳐 읽은 값이라 원문 표 직접 확인 전.
+
+  - id: si3h8_decomposition_h2_sih3sihsih_kinf_A_raghunath_lin
+    quantity: arrhenius_prefactor_high_pressure_limit
+    value: 8.86e+12
+    unit: 1/s
+    source: raghunath_lin_si3h8_kinetics
+    locator: "표 6 Si3H8 → H2 + SiH3SiH2SiH, k∞ 행 (p.10821), k = A·T^n·exp(-Ea/RT), 표 범위 300-1000 K"
+    extraction: full_text
+    checked: false
+    use: scale_check
+    note: >-
+      같은 행: n = 0.09, Ea/R = 26513 K, 표 k(500 K) = 1.45e-10 1/s. 재계산 1.45e-10 으로 일치. 요약기를 거쳐 읽은 값이라 원문 표 직접 확인 전.
+
+  - id: si3h8_decomposition_sih3_si2h5_kinf_A_raghunath_lin
+    quantity: arrhenius_prefactor_high_pressure_limit
+    value: 2.02e+23
+    unit: 1/s
+    source: raghunath_lin_si3h8_kinetics
+    locator: "표 6 Si3H8 → SiH3 + Si2H5, k∞ 행 (p.10821), k = A·T^n·exp(-Ea/RT), 표 범위 300-1000 K"
+    extraction: full_text
+    checked: false
+    use: scale_check
+    note: >-
+      같은 행: n = -1.83, Ea/R = 38031 K, 표 k(500 K) = 2.14e-15 1/s. 재계산 2.15e-15 로 일치. 요약기를 거쳐 읽은 값이라 원문 표 직접 확인 전.
