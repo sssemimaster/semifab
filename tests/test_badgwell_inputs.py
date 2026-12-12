@@ -273,3 +273,17 @@ def test_frozen_sematech28_prediction_is_consistent():
     meta = json.loads((ROOT / "results" / "phase2" / "sematech28_predictions_meta.json").read_text())
     assert meta["working_tree_dirty_src_or_data"] is False and meta["n_samples"] == 16 and meta["n_conditions"] == 26
     assert meta["grid_nominal"] == [150, 16] and meta["monitor_wafers"] == list(waf)
+
+
+def test_frozen_sematech28_verdict():
+    v = json.loads((ROOT / "results" / "phase2" / "sematech28_verdict.json").read_text())
+    assert v["overall_pass"] is False and not v["M1"]["pass"] and not v["M2"]["pass"] and not v["M3"]["pass"]
+    assert v["M2"]["n_total"] == 182 and v["M2"]["n_within"] == 13
+    assert all(-0.35 < e < -0.28 for e in v["M1"]["rel_error_centre_interior"])
+    eff = v["M3"]["factor_effect_ln_ratio_low_to_high"]
+    assert eff["temperature"] > v["M3"]["limit"] and eff["composition"] > v["M3"]["limit"]
+    assert abs(eff["flow"]) < v["M3"]["limit"] and abs(eff["pressure"]) < v["M3"]["limit"]
+    assert v["rel_error_interior_min_max"][1] < 0.0  # 모든 조건·웨이퍼에서 모델이 낮다
+    assert v["uq_band_coverage"] == 0.0
+    d = json.loads((ROOT / "results" / "phase2" / "sematech28_diagnosis.json").read_text())
+    assert d["pearson_error_vs_h2_feed_fraction"] < -0.8 and d["gas_phase_off_worse_in_conditions"] == 26

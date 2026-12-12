@@ -93,3 +93,9 @@ def test_ut1992_spent_after_verdict():
     for ds in ("aiche1992_ut_fig9", "aiche1992_ut_fig10"):
         assert [g.role for g in load_splits() if g.dataset == ds] == ["spent_validation"]
         assert rows_for(ds, "validation_holdout") == []
+
+
+def test_sematech28_spent_after_verdict():
+    for ds in ("badgwell1992_jes_table4", "badgwell1992_jes_table5"):
+        assert [g.role for g in load_splits() if g.dataset == ds] == ["spent_validation"]
+        assert rows_for(ds, "validation_holdout") == []
