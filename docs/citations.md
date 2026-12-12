@@ -4,8 +4,8 @@
 
 어느 출처에서 어떤 값을 가져왔고, 원문 어디에 있으며, 어디에 쓰는지 정리한 표입니다.
 
-- 출처 131개 중 값을 가져온 출처 79개
-- 파라미터 508개, 실측 표 51개 (원문 대조 완료 436개)
+- 출처 133개 중 값을 가져온 출처 81개
+- 파라미터 515개, 실측 표 51개 (원문 대조 완료 436개)
 - 2차 인용 74개 (다른 문헌이 인용한 값을 가져온 것. 원 출처를 따로 적음)
 
 쓰임새: `model_input` 엔진 입력, `validation` 검증, `scale_check` 규모 확인, `spec` 장치 사양, `literature_fit` 문헌 맞춤값(비교용), `reference` 참고(수치 없음)
@@ -1294,6 +1294,23 @@ Schoof, Kleijn, Van den Akker, Oosterlaken, Terhorst, Huussen (2002). Simulation
 |---|---|---|---|---|---|---|
 | `us9105591_sidewall_heater_zones` | heater_zone_count | 5 | 1 | 규모 확인 | US9105591 배경 기술, 그림 1 설명 | 아니오 |
 
+### `vuori_jpca_2022`
+
+Vuori, Rautiainen, Kolehmainen, Tuononen (2022). High-Level Ab Initio Predictions of Thermochemical Properties of Organosilicon Species - Critical Evaluation of Experimental Data and a Reliable Benchmark Database for Extending Group Additivity Approaches. Journal of Physical Chemistry A 126, 1729-1742. `10.1021/acs.jpca.1c09980` — 서지 미확인
+
+- 접근: 무료
+- 받는 방법: 무료: 유바스퀼레대 JYX 저장소의 출판본 PDF
+- 주소: https://jyx.jyu.fi/bitstream/123456789/80227/2/acs.jpca.1c09980.pdf
+
+| id | 종류 | 값 | 단위 | 쓰임새 | 원문 위치 | 원문 대조 |
+|---|---|---|---|---|---|---|
+| `si3h8_entropy_298K_vuori_w1x1` | standard_entropy_298K | 350.3 | J/(mol*K) | 규모 확인 | 표 1, 화합물 47 (p.1732) | 아니오 |
+| `si3h8_formation_enthalpy_298K_experimental_vuori` | standard_enthalpy_of_formation_298K | 120.9 | kJ/mol | 규모 확인 | 표 2, 본문 p.1735 (열량 실험, Becerra·Walsh 편람 인용) | 아니오 |
+| `si3h8_formation_enthalpy_298K_vuori_w1x1` | standard_enthalpy_of_formation_298K | 120.4 | kJ/mol | 규모 확인 | 표 1, 화합물 47 (p.1732), W1X-1 | 아니오 |
+| `si3h8_heat_capacity_1000K_vuori_w1x1` | heat_capacity_cp_1000K | 194.9 | J/(mol*K) | 규모 확인 | 표 1, 화합물 47 (p.1732) | 아니오 |
+| `si3h8_heat_capacity_298K_vuori_w1x1` | heat_capacity_cp_298K | 105.8 | J/(mol*K) | 규모 확인 | 표 1, 화합물 47 (p.1732) | 아니오 |
+| `si3h8_heat_capacity_500K_vuori_w1x1` | heat_capacity_cp_500K | 144 | J/(mol*K) | 규모 확인 | 표 1, 화합물 47 (p.1732) | 아니오 |
+
 ### `weerts_ces_1996`
 
 Weerts, de Croon, Marin (1996). Low Pressure Chemical Vapour Deposition of Polycrystalline Silicon: Validation and Assessment of Reactor Models. Chemical Engineering Science 51(10), 2109-2118. `doi:10.1016/0009-2509(96)00068-1`
@@ -1433,6 +1450,18 @@ Weerts (1995). Low pressure CVD of polycrystalline silicon: reaction kinetics an
 | `weerts1995_tab56_dHH_ci95` | adsorption_enthalpy_uncertainty | 23 | kJ/mol | 엔진 입력 | 표 5.6 (p.145, PDF p146) | 예 |
 | `weerts1995_table6_4_model` | 실측 표 (3행) | temperature, conversion_entrance, conversion_exit | 열별 | 문헌 맞춤값(비교용) | 표 6.4, 인쇄 p.202 (PDF p.203) | 예 |
 | `weerts1995_tempress_tube_inner_diameter_text` | tube_inner_diameter | 0.132 | m | 장치 사양 | 6.2절 본문, 인쇄 p.179 (PDF p.180) | 예 |
+
+### `wong_jpca_2004`
+
+Wong, Alva Nieto, Swihart, Broadbelt (2004). Thermochemistry of Silicon-Hydrogen Compounds Generalized from Quantum Chemical Calculations. Journal of Physical Chemistry A 108, 874-897. — 서지 미확인
+
+- 접근: 무료
+- 받는 방법: 무료: Swihart 연구실 홈페이지 재인쇄본 PDF
+- 주소: https://www.eng.buffalo.edu/~swihart/Reprints/Wong_JPhysChemA_2004b.pdf
+
+| id | 종류 | 값 | 단위 | 쓰임새 | 원문 위치 | 원문 대조 |
+|---|---|---|---|---|---|---|
+| `si3h8_formation_enthalpy_298K_experimental_wong` | standard_enthalpy_of_formation_298K | 28.9 | kcal/mol | 규모 확인 | 표 1 (p.875), H3SiSiH2SiH3 실험값 | 아니오 |
 
 ### `wray_connolly_jap_1959`
 

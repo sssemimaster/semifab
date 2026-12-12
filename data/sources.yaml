@@ -1876,3 +1876,33 @@ sources:
     planned_use: [model_input]
     note: >-
       Si3H8·Si2H6·SiH2·Si2H4 이성질체의 표준 생성열·엔트로피 표(저자 G3B3 계산 포함). 이 작업 공간에서는 WebFetch 요약으로만 읽었다. 식별자는 같은 제목의 core.ac.uk 사본 검색 발췌에서 읽었다.
+
+  vuori_jpca_2022:
+    kind: journal_article
+    authors: [Vuori, Rautiainen, Kolehmainen, Tuononen]
+    title: High-Level Ab Initio Predictions of Thermochemical Properties of Organosilicon Species - Critical Evaluation of Experimental Data and a Reliable Benchmark Database for Extending Group Additivity Approaches
+    venue: Journal of Physical Chemistry A 126, 1729-1742
+    year: 2022
+    identifier: "10.1021/acs.jpca.1c09980"
+    url: https://jyx.jyu.fi/bitstream/123456789/80227/2/acs.jpca.1c09980.pdf
+    access: open
+    how_to_get: "무료: 유바스퀼레대 JYX 저장소의 출판본 PDF"
+    citation_checked: false
+    planned_use: [model_input]
+    note: >-
+      SiH4·Si2H6·Si3H8 등의 W1X-1 계산 생성열·엔트로피·열용량(표 1)과 실험 열량값 비교(표 2). 이 작업 공간에서는 PDF 를 WebFetch 요약으로 읽었고 표 숫자는 요약기가 옮긴 것이다. 서지 정보는 요약기·검색 발췌에서 읽었다.
+
+  wong_jpca_2004:
+    kind: journal_article
+    authors: [Wong, Alva Nieto, Swihart, Broadbelt]
+    title: Thermochemistry of Silicon-Hydrogen Compounds Generalized from Quantum Chemical Calculations
+    venue: Journal of Physical Chemistry A 108, 874-897
+    year: 2004
+    identifier: null
+    url: https://www.eng.buffalo.edu/~swihart/Reprints/Wong_JPhysChemA_2004b.pdf
+    access: open
+    how_to_get: "무료: Swihart 연구실 홈페이지 재인쇄본 PDF"
+    citation_checked: false
+    planned_use: [model_input]
+    note: >-
+      G3//B3LYP 로 계산한 규소 수소화물 열화학과 그룹 가산 값(표 7·8). 이 작업 공간에서는 WebFetch 요약으로 읽었고 표 2·3(분자별 값)은 복사본에서 깨져 읽지 못했다. 표 1 의 Si3H8 실험 생성열을 읽었다.

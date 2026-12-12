@@ -364,3 +364,84 @@ parameters:
     use: scale_check
     note: >-
       같은 행: n = -1.83, Ea/R = 38031 K, 표 k(500 K) = 2.14e-15 1/s. 재계산 2.15e-15 로 일치. 요약기를 거쳐 읽은 값이라 원문 표 직접 확인 전.
+
+  - id: si3h8_formation_enthalpy_298K_vuori_w1x1
+    quantity: standard_enthalpy_of_formation_298K
+    value: 120.4
+    unit: kJ/mol
+    source: vuori_jpca_2022
+    locator: "표 1, 화합물 47 (p.1732), W1X-1"
+    extraction: full_text
+    checked: false
+    use: scale_check
+    note: >-
+      같은 표의 CBS-QB3 값은 113.7 kJ/mol. SiH4 35.9, Si2H6 81.1 (W1X-1). WebFetch 요약으로 읽음.
+
+  - id: si3h8_entropy_298K_vuori_w1x1
+    quantity: standard_entropy_298K
+    value: 350.3
+    unit: J/(mol*K)
+    source: vuori_jpca_2022
+    locator: "표 1, 화합물 47 (p.1732)"
+    extraction: full_text
+    checked: false
+    use: scale_check
+    note: >-
+      SiH4 225.2, Si2H6 275.6 J/(mol K)(같은 표). Burcat & Goos 의 343.103 과 약 7 J/(mol K)(2 %) 차이. WebFetch 요약으로 읽음.
+
+  - id: si3h8_heat_capacity_298K_vuori_w1x1
+    quantity: heat_capacity_cp_298K
+    value: 105.8
+    unit: J/(mol*K)
+    source: vuori_jpca_2022
+    locator: "표 1, 화합물 47 (p.1732)"
+    extraction: full_text
+    checked: false
+    use: scale_check
+    note: 같은 표 Cp(500 K) = 144.0, Cp(1000 K) = 194.9 J/(mol K). WebFetch 요약으로 읽음.
+
+  - id: si3h8_heat_capacity_500K_vuori_w1x1
+    quantity: heat_capacity_cp_500K
+    value: 144.0
+    unit: J/(mol*K)
+    source: vuori_jpca_2022
+    locator: "표 1, 화합물 47 (p.1732)"
+    extraction: full_text
+    checked: false
+    use: scale_check
+    note: WebFetch 요약으로 읽음.
+
+  - id: si3h8_heat_capacity_1000K_vuori_w1x1
+    quantity: heat_capacity_cp_1000K
+    value: 194.9
+    unit: J/(mol*K)
+    source: vuori_jpca_2022
+    locator: "표 1, 화합물 47 (p.1732)"
+    extraction: full_text
+    checked: false
+    use: scale_check
+    note: WebFetch 요약으로 읽음. 898 K 는 이 세 점 사이(500–1000 K)에 있다.
+
+  - id: si3h8_formation_enthalpy_298K_experimental_vuori
+    quantity: standard_enthalpy_of_formation_298K
+    value: 120.9
+    unit: kJ/mol
+    source: vuori_jpca_2022
+    locator: "표 2, 본문 p.1735 (열량 실험, Becerra·Walsh 편람 인용)"
+    extraction: full_text
+    checked: false
+    use: scale_check
+    note: >-
+      ±4.4 kJ/mol. 표 2 의 표기는 Si3H6 오타이고 본문은 Si3H8 로 적는다고 요약기가 전한다. Wong 2004 표 1 의 실험값 28.90 ± 1.00 kcal/mol(= 120.9 kJ/mol)과 같은 수.
+
+  - id: si3h8_formation_enthalpy_298K_experimental_wong
+    quantity: standard_enthalpy_of_formation_298K
+    value: 28.90
+    unit: kcal/mol
+    source: wong_jpca_2004
+    locator: "표 1 (p.875), H3SiSiH2SiH3 실험값"
+    extraction: full_text
+    checked: false
+    use: scale_check
+    note: >-
+      ± 1.00 kcal/mol. 같은 표에서 G3//B3LYP 편차(계산 − 실험)는 -2.09 kcal/mol. WebFetch 요약으로 읽음. 표 2·3 의 분자별 엔트로피·열용량은 복사본에서 깨져 읽지 못했다.

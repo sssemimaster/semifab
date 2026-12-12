@@ -150,3 +150,29 @@ def test_raghunath_lin_table6_channels_recomputed_k500():
         assert abs(a * 500.0**n * np.exp(-e / 500.0) / k - 1) < 0.05
     # 옮겨 적힌 2.72e-8 은 재계산(2.64e-9)과 10배 어긋난다: 의심 항목
     assert abs(9.46e22 * 500.0**-2.83 * np.exp(-27534 / 500.0) / 2.72e-8 - 1) > 0.5
+
+
+def test_si3h8_thermo_entries_unchecked_and_consistent():
+    from semifab.data import load_parameters
+
+    ps = {p.id: p for p in load_parameters()}
+    want = [
+        "si3h8_formation_enthalpy_298K_vuori_w1x1",
+        "si3h8_entropy_298K_vuori_w1x1",
+        "si3h8_heat_capacity_298K_vuori_w1x1",
+        "si3h8_heat_capacity_500K_vuori_w1x1",
+        "si3h8_heat_capacity_1000K_vuori_w1x1",
+        "si3h8_formation_enthalpy_298K_experimental_vuori",
+        "si3h8_formation_enthalpy_298K_experimental_wong",
+    ]
+    for k in want:
+        assert ps[k].checked is False
+    # 열용량은 온도에 대해 단조 증가
+    cp = [ps[f"si3h8_heat_capacity_{t}K_vuori_w1x1"].value for t in (298, 500, 1000)]
+    assert cp == sorted(cp)
+    # 실험 두 값은 같은 수(kcal → kJ), 계산 W1X-1 은 실험 불확도(4.4 kJ/mol) 안
+    wong = ps["si3h8_formation_enthalpy_298K_experimental_wong"].value * 4.184
+    vexp = ps["si3h8_formation_enthalpy_298K_experimental_vuori"].value
+    w1x = ps["si3h8_formation_enthalpy_298K_vuori_w1x1"].value
+    assert abs(wong - vexp) < 0.1
+    assert abs(w1x - vexp) < 4.4
