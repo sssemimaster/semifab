@@ -4,7 +4,7 @@
 
 어느 출처에서 어떤 값을 가져왔고, 원문 어디에 있으며, 어디에 쓰는지 정리한 표입니다.
 
-- 출처 139개 중 값을 가져온 출처 81개
+- 출처 140개 중 값을 가져온 출처 81개
 - 파라미터 517개, 실측 표 51개 (원문 대조 완료 436개)
 - 2차 인용 74개 (다른 문헌이 인용한 값을 가져온 것. 원 출처를 따로 적음)
 
@@ -1491,7 +1491,7 @@ Wray, Connolly (1959). Thermal Conductivity of Clear Fused Silica at High Temper
 | `buss_jap_1988` | Buss, Ho, Breiland, Coltrin (1988). Reactive Sticking Coefficients for Silane and Disilane on Polycrystalline Silicon. Journal of Applied Physics 63(8), 2808-2819. | 유료 | AIP Publishing (J. Appl. Phys.). 건국대 AIP 구독과 1988년 백파일 포함 여부 확인. 안 되면 원문복사 | 엔진 입력 |
 | `buss_osti_6014713` | Buss, Ho, Breiland, Coltrin (연도 미상). Reactive Sticking Coefficients of Silane on Silicon. Sandia National Laboratories (학회 발표 원고). `OSTI 6014713` | 무료 | 무료: OSTI 서지 페이지의 'Full Text' 버튼 (스캔본일 수 있음) | 엔진 입력 |
 | `cantera_silane_yaml` | Goodwin (연도 미상). silane.yaml in early Cantera data directory. Cantera (copies on GitHub, e.g. DENG-MIT/reactorch data/silane.yaml). | 무료 | 무료: GitHub 검색 'silane.yaml' | 참고(수치 없음) |
-| `claassen_jcg_1982` | Claassen, Bloem, Valkenburg, van den Brekel (1982). The deposition of silicon from silane in a low-pressure hot-wall system. Journal of Crystal Growth 57(2), 259-266. `doi:10.1016/0022-0248(82)90481-x` — 서지 미확인 | 유료 | Elsevier 유료. 건국대 도서관 전자저널 또는 RISS 원문복사. 아직 원문을 보지 못함 | 검증 |
+| `claassen_jcg_1982` | Claassen, Bloem, Valkenburg, van den Brekel (1982). The deposition of silicon from silane in a low-pressure hot-wall system. Journal of Crystal Growth 57(2), 259-266. `doi:10.1016/0022-0248(82)90481-x` | 유료 | 2026-12-13 사용자가 PDF 를 줌(원문 대조 완료). PDF 는 저장소에 넣지 않는다 | 검증 |
 | `coltrin_kee_evans_1989` | Coltrin, Kee, Evans (1989). A Mathematical Model of the Fluid Mechanics and Gas-Phase Chemistry in a Rotating Disk Chemical Vapor Deposition Reactor. Journal of the Electrochemical Society 136, 819-829. — 서지 미확인 | 유료 | IOPscience(ECS) 유료. 건국대 도서관 → 전자저널에서 'Journal of the Electrochemical Society' 제공 연도에 출판 연도가 들어가는지 확인. 없으면 RISS 해외학술논문 → 원문복사 신청 또는 도서관 상호대차 | 엔진 입력 |
 | `coltrin_kee_miller_1984` | Coltrin, Kee, Miller (1984). (제목 확인 필요). Journal of the Electrochemical Society 131, 425. — 서지 미확인 | 유료 | IOPscience(ECS) 유료. 건국대 도서관 → 전자저널에서 'Journal of the Electrochemical Society' 제공 연도에 출판 연도가 들어가는지 확인. 없으면 RISS 해외학술논문 → 원문복사 신청 또는 도서관 상호대차 | 엔진 입력 |
 | `coltrin_kee_miller_1986` | Coltrin, Kee, Miller (1986). (제목 확인 필요). Journal of the Electrochemical Society 133, 1206. — 서지 미확인 | 유료 | IOPscience(ECS) 유료. 건국대 도서관 → 전자저널에서 'Journal of the Electrochemical Society' 제공 연도에 출판 연도가 들어가는지 확인. 없으면 RISS 해외학술논문 → 원문복사 신청 또는 도서관 상호대차 | 엔진 입력 |
@@ -1532,6 +1532,7 @@ Wray, Connolly (1959). Thermal Conductivity of Clear Fused Silica at High Temper
 | `snu_1996_sih4_decomposition` | 저자 미상 (1996). Si 및 BST 박막 제조를 위한 화학 증착 공정에서 반응물의 분해 특성에 관한 연구. 서울대학교 대학원 (박사, 지도교수 문상흡). `hdl:10371/59490` — 서지 미확인 | 확인 필요 | RISS 학위논문에서 제목 검색 → '원문보기' | 엔진 입력 |
 | `twente_osti_6154972` | 저자 미상 (연도 미상). Extraction of Kinetic Parameters for the Chemical Vapor Deposition of Polycrystalline Silicon at Medium and Low Pressures. Journal of the Electrochemical Society. `OSTI 6154972` — 서지 미확인 | 확인 필요 | OSTI 서지 페이지만 공개. 본문은 JES 유료 → IOPscience(ECS) 유료. 건국대 도서관 → 전자저널에서 'Journal of the Electrochemical Society' 제공 연도에 출판 연도가 들어가는지 확인. 없으면 RISS 해외학술논문 → 원문복사 신청 또는 도서관 상호대차 | 엔진 입력 |
 | `vandenabeele_maex_jap_1992` | Vandenabeele, Maex (1992). (제목 확인 필요). Journal of Applied Physics 72, 5867. — 서지 미확인 | 유료 | AIP Publishing (J. Appl. Phys. 72, 5867). Timans 1993 참고문헌 12 로만 확인. 제목은 원문 확인 필요 | — |
+| `vandenbrekel_bollen_jcg_1981` | van den Brekel, Bollen (1981). Low pressure deposition of polycrystalline silicon from silane. Journal of Crystal Growth 54(2), 310-322. `doi:10.1016/0022-0248(81)90475-9` — 서지 미확인 | 유료 | Elsevier 유료. 서지·DOI 는 scilit 검색 결과로 봄. 원문 미확인 | 검증 |
 | `vdi_heat_atlas_2010` | 저자 미상 (2010). VDI Heat Atlas, 2nd ed. (PPDS gas property polynomials). Springer. — 서지 미확인 | 유료 | 책은 유료. 다항식 계수는 chemicals 패키지에 무료로 실려 있음 | — |
 | `view3d_walton` | Walton (2002). View3D view factor program (adaptive integration, NISTIR 6925). NIST (public domain); maintained ports at NREL GitHub and SourceForge. `NISTIR 6925` | 무료 | 무료: GitHub NREL/View3D-3.2 | 참고(수치 없음) |
 | `vuye_tsf_1993` | Vuye, Fisson, Nguyen Van, Wang, Rivory, Abelès (1993). Temperature dependence of the dielectric function of silicon using in situ spectroscopic ellipsometry. Thin Solid Films 233, 166-170. `doi:10.1016/0040-6090(93)90082-Z` | 유료 | 값은 refractiveindex.info 데이터베이스에서 무료 | — |

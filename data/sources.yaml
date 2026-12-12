@@ -1964,15 +1964,32 @@ sources:
     year: 1982
     identifier: "doi:10.1016/0022-0248(82)90481-x"
     access: paywalled
-    how_to_get: "Elsevier 유료. 건국대 도서관 전자저널 또는 RISS 원문복사. 아직 원문을 보지 못함"
-    citation_checked: false
-    reactor: hot-wall tube, 76.2 mm 웨이퍼 50장 10 mm 간격(Jensen·Graves 1983 의 설명), 등온 625 °C
+    how_to_get: "2026-12-13 사용자가 PDF 를 줌(원문 대조 완료). PDF 는 저장소에 넣지 않는다"
+    citation_checked: true
+    reactor: Philips 저압 hot-wall 관, 3인치 웨이퍼 50장 1 cm 간격(Si3N4 위 규소 씨앗층 약 20 nm), 보트 온도차 1 °C 미만(내부 열전대로 보정), 7e-4 bar, 1000 scc/min
     planned_use: [validation]
     note: >-
-      Jensen·Graves 1983 그림 2·3 과 Kühne 1993 그림 3 이 이 자료를 인용한다(2차). 조건: 0.53 Torr, 625 °C, SiH4 몰분율 0.0047,
-      H2 몰분율 0·0.25·0.995(나머지 N2), 5장 대 50장. 유량은 2차 자료끼리 어긋난다(1000 sccm 대 1 l/min 대 4.333 l/min).
-      Jensen·Graves 는 속도 상수 k, K1, K2 를 이 자료에 맞췄다 → 그 값을 저장소가 쓰고 있다면 독립 자료가 아니다.
-      N2 가 섞여 있어 엔진에 불활성 N2 가 있어야 한다(모델 변경).
+      원문 확인. 그림 1(H2 캐리어, 575·625·700 °C, p_SiH4 1.64e-5 / 8.2e-6 bar, 웨이퍼 위치 z 5~45 cm), 그림 2(N2 캐리어), 그림 3(625 °C, p_SiH4 3.3e-6 bar,
+      H2 분율 X = 0 / 0.25 / 0.50 / 0.996), 그림 4(5장 대 50장, 총 표면적 3000 대 7500 cm²: H2 700 °C 와 N2 625 °C), 그림 5(첫 웨이퍼 속도 대 p_SiH4, 625 °C),
+      그림 6~8(H2 분율, 온도 의존). 값은 그림뿐, 속도 단위 nm/min. 압력·총유량·간격·웨이퍼 수·표면적은 본문에 있다.
+      없는 것: 관 안지름·가열 구역 길이·주입 구조(참고문헌 2 = van den Brekel & Bollen 1981 에 있을 가능성). 실란 원료는 1 % N2 중, 5 % H2 중, 순수 세 가지이고 어느 실험에 무엇을 썼는지 적혀 있지 않다.
+      H2 캐리어 그림(1, 4 왼쪽, 7)은 엔진에 N2 없이 비교 가능해 보이나, 확인 전이다. 실란 분압이 매우 낮고(1.6 Pa 이하) H2 가 실란의 수십~200배라
+      저장소 모델의 H2 억제 검증 범위(Weerts 의 H2:SiH4 0~2)를 크게 벗어난다 → [문헌 외삽] 영역.
+      Kühne 1993 이 이 자료를 인용하며 적은 전체 유량 4.333 l/min 은 오기이고 원문은 1000 scc/min 이다. Jensen·Graves 1983 은 속도 상수를 이 자료에 맞췄다(저장소 매개변수에는 그 값이 없음을 검색으로 확인).
+
+  vandenbrekel_bollen_jcg_1981:
+    kind: journal_article
+    authors: [van den Brekel, Bollen]
+    title: Low pressure deposition of polycrystalline silicon from silane
+    venue: Journal of Crystal Growth 54(2), 310-322
+    year: 1981
+    identifier: "doi:10.1016/0022-0248(81)90475-9"
+    access: paywalled
+    how_to_get: "Elsevier 유료. 서지·DOI 는 scilit 검색 결과로 봄. 원문 미확인"
+    citation_checked: false
+    planned_use: [validation]
+    note: >-
+      Claassen 1982 가 "높은 실란 입력 분압으로 625 °C 에서 성장과 균일도를 본 같은 연구실 선행 연구"이자 장치 세부의 참고처로 인용(참고문헌 2). 관 크기·열 구역을 확인할 후보. 내용은 아직 모른다.
 
   rosler_sst_1977:
     kind: journal_article
