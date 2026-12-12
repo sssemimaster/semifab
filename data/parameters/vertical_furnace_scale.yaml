@@ -96,3 +96,464 @@ parameters:
     checked: false
     use: scale_check
     note: 이 논문이 선행 연구를 인용해 적은 값(2차 인용). 원 출처는 원문의 참고문헌 번호를 확인해 original_source 로 연결해야 한다.
+
+  # ---------------------------------------------------------------- 300 mm 종형로 규모 (특허·제조사 공개 페이지)
+  - id: us7575431_wafers_per_boat_300mm
+    quantity: wafer_count
+    value: [50, 100]
+    unit: "1"
+    source: us7575431_patent
+    locator: "US7575431 본문 (실시예: 300 mm 웨이퍼 약 50–100장, 거의 일정한 간격)"
+    extraction: web_page
+    checked: false
+    use: scale_check
+    note: 보트는 투명 석영, 석영 보온통 위 회전대에 놓인다. 200 mm 도 가능하다고 적혀 있다.
+
+  - id: us11450542_wafer_pitch_vertical
+    quantity: wafer_spacing
+    value: [6, 10]
+    unit: mm
+    source: us11450542_patent
+    locator: "US11450542 본문 ('typical vertical spacing ... about 6 mm to about 10 mm')"
+    extraction: web_page
+    checked: false
+    use: scale_check
+    note: 같은 계열 특허(US11908719, US12438023)는 보트 한 대에 약 50–125장, 300 mm 이하 웨이퍼를 적었다.
+
+  - id: us9105591_sidewall_heater_zones
+    quantity: heater_zone_count
+    value: 5
+    unit: "1"
+    source: us9105591_patent
+    locator: "US9105591 배경 기술, 그림 1 설명"
+    extraction: web_page
+    checked: false
+    use: scale_check
+    note: 다른 통상 배치(그림 2)는 측벽 3구역 + 상부 1 + 하부 1. 두 배치 모두 300 mm 이하 웨이퍼용 기존 퍼니스로 설명된다.
+
+  - id: asm_sonora_max_batch_300mm
+    quantity: wafer_count
+    value: 150
+    unit: "1"
+    source: asm_sonora_product_page
+    locator: "ASM SONORA 제품 페이지 Major features"
+    extraction: web_page
+    checked: false
+    use: scale_check
+    note: 300 mm 종형 배치로, LPCVD 폴리·질화막·산화막. 이중 반응관·이중 보트.
+
+  # ---------------------------------------------------------------- ASM A412 300 mm 종형로 (Schoof 2002, TEOS SiO2)
+  - id: a412_wafer_count
+    quantity: wafer_count
+    value: 120
+    unit: "1"
+    source: ul_vertical_300mm_teos
+    locator: "ASME PVP2002-1541 p.101 초록·p.104"
+    extraction: full_text
+    checked: true
+    use: scale_check
+    note: >-
+      한 배치 웨이퍼 수(300 mm).
+
+  - id: a412_wafer_thickness
+    quantity: wafer_thickness
+    value: 0.775
+    unit: "mm"
+    source: ul_vertical_300mm_teos
+    locator: "ASME PVP2002-1541 p.104"
+    extraction: full_text
+    checked: true
+    use: scale_check
+
+  - id: a412_wafer_spacing
+    quantity: wafer_spacing
+    value: 6.86
+    unit: "mm"
+    source: ul_vertical_300mm_teos
+    locator: "ASME PVP2002-1541 p.104"
+    extraction: full_text
+    checked: true
+    use: scale_check
+    note: >-
+      웨이퍼 사이 거리. 웨이퍼 두께 0.775 mm 를 더하면 피치 7.635 mm.
+
+  - id: a412_liner_diameter
+    quantity: liner_inner_diameter
+    value: 372
+    unit: "mm"
+    source: ul_vertical_300mm_teos
+    locator: "ASME PVP2002-1541 p.104"
+    extraction: full_text
+    checked: true
+    use: scale_check
+    note: >-
+      현재 설계의 라이너 지름. 논문은 310–392 mm 로 바꿔 계산.
+
+  - id: a412_heater_zone_count
+    quantity: heater_zone_count
+    value: 5
+    unit: "1"
+    source: ul_vertical_300mm_teos
+    locator: "ASME PVP2002-1541 p.104"
+    extraction: full_text
+    checked: true
+    use: scale_check
+    note: >-
+      축 방향 온도 균일을 위한 독립 원통 저항 히터 5개.
+
+  - id: a412_model_domain_height
+    quantity: model_domain_height
+    value: 1219
+    unit: "mm"
+    source: ul_vertical_300mm_teos
+    locator: "ASME PVP2002-1541 그림 2 (p.102)"
+    extraction: digitized_figure
+    checked: false
+    use: scale_check
+    note: >-
+      2차원 모델 그림 왼쪽 세로 치수선의 값(mm). 120 장 × 피치 7.635 mm = 916 mm 보다 길어 상·하부 빈 영역을 포함한다.
+      치수선의 정확한 시작·끝은 그림만으로 확정할 수 없어 미확인으로 둔다. 같은 그림의 가로 치수 150 mm 는 웨이퍼 반지름.
+
+  - id: a412_base_pressure
+    quantity: process_pressure
+    value: 500
+    unit: "mTorr"
+    source: ul_vertical_300mm_teos
+    locator: "ASME PVP2002-1541 p.106"
+    extraction: full_text
+    checked: true
+    use: scale_check
+    note: >-
+      기준 조건: 500 mTorr, TEOS 200 sccm + N2 20 sccm, 928 K.
+
+  - id: a412_base_temperature
+    quantity: process_temperature
+    value: 928
+    unit: "K"
+    source: ul_vertical_300mm_teos
+    locator: "ASME PVP2002-1541 p.106"
+    extraction: full_text
+    checked: true
+    use: scale_check
+
+  - id: a412_base_teos_flow
+    quantity: precursor_flow
+    value: 200
+    unit: "sccm"
+    source: ul_vertical_300mm_teos
+    locator: "ASME PVP2002-1541 p.106"
+    extraction: full_text
+    checked: true
+    use: scale_check
+    note: >-
+      N2 20 sccm 을 따로 더한다. 주입은 세로 다공 석영관으로 높이 방향 균일 공급, 보트는 천천히 회전.
+
+  - id: a412_thickness_sd_p250
+    quantity: within_wafer_thickness_std
+    value: 2.0
+    unit: "percent"
+    conditions:
+      pressure_mTorr: 250
+    source: ul_vertical_300mm_teos
+    locator: "ASME PVP2002-1541 p.107–109"
+    extraction: full_text
+    checked: true
+    use: scale_check
+    note: >-
+      웨이퍼 66 실측 두께 표준편차. 1500 mTorr 에서 2.5%. 같은 조건 2차원 모델은 3%→4.5% 로 과대 예측.
+
+  - id: a412_thickness_sd_p1500
+    quantity: within_wafer_thickness_std
+    value: 2.5
+    unit: "percent"
+    conditions:
+      pressure_mTorr: 1500
+    source: ul_vertical_300mm_teos
+    locator: "ASME PVP2002-1541 p.107–109"
+    extraction: full_text
+    checked: true
+    use: scale_check
+
+  - id: a412_thickness_sd_T903
+    quantity: within_wafer_thickness_std
+    value: 2.0
+    unit: "percent"
+    conditions:
+      temperature_K: 903
+    source: ul_vertical_300mm_teos
+    locator: "ASME PVP2002-1541 p.107–109"
+    extraction: full_text
+    checked: true
+    use: scale_check
+    note: >-
+      웨이퍼 66 실측. 978 K 에서 4%. 모델은 3.5%→6%.
+
+  - id: a412_thickness_sd_T978
+    quantity: within_wafer_thickness_std
+    value: 4.0
+    unit: "percent"
+    conditions:
+      temperature_K: 978
+    source: ul_vertical_300mm_teos
+    locator: "ASME PVP2002-1541 p.107–109"
+    extraction: full_text
+    checked: true
+    use: scale_check
+
+  - id: a412_teos_apparent_Ea
+    quantity: apparent_activation_energy
+    value: 146
+    unit: "kJ/mol"
+    source: ul_vertical_300mm_teos
+    locator: "ASME PVP2002-1541 p.108"
+    extraction: full_text
+    checked: true
+    use: literature_fit
+    note: >-
+      TEOS SiO2 모델의 겉보기 활성화 에너지(903–978 K). 폴리 공정과 무관, 종형로 모델 구조 확인용.
+
+  - id: a412_s8_reverse_dG
+    quantity: gibbs_energy_adjustment
+    value: 11
+    unit: "kJ/mol"
+    source: schoof_jp4_2002
+    locator: "J. Phys. IV 12, Pr4-51, 반응식 절 (Pr4-53)"
+    extraction: full_text
+    checked: true
+    use: literature_fit
+    note: >-
+      S8 역반응 속도를 1/4 로 줄인 조정이 반응 깁스 에너지 11 kJ 변화에 해당한다는 서술. 반응식 조정이 열역학 불확도 안이라는 근거 사례.
+
+
+  # ---------------------------------------------------------------- 박영진 외 1991 (현대전자, 종형 LPCVD, 100% SiH4)
+  - id: park1991_ea_1000mtorr
+    quantity: apparent_activation_energy
+    value: 16.34
+    unit: "kcal/mol"
+    conditions:
+      pressure_mTorr: 1000
+    source: park_kjmr_1991
+    locator: "한국재료학회지 1(2) 1991, 그림 3·본문 p.79"
+    extraction: full_text
+    checked: true
+    use: literature_fit
+    note: >-
+      1000 mTorr, SiH4 100 sccm 증착 속도의 아레니우스 맞춤으로 그림 3 에 적힌 값. 그런데 같은 그림의 점과 그려진 직선 기울기로 다시 계산하면 약 32 kcal/mol(500 mTorr 는 약 38)로 표기값의 약 2배다(tests/test_uploads3.py). 그림 축 눈금이 고르게 찍혀 읽기 오차(약 5%)로는 설명되지 않는다. 어느 쪽이 맞는지 원문만으로 정할 수 없어 표기값을 그대로 두고, 엔진 입력으로 쓰지 않는다.
+
+  - id: park1991_ea_500mtorr
+    quantity: apparent_activation_energy
+    value: 19.05
+    unit: "kcal/mol"
+    conditions:
+      pressure_mTorr: 500
+    source: park_kjmr_1991
+    locator: "한국재료학회지 1(2) 1991, 그림 3·본문 p.79"
+    extraction: full_text
+    checked: true
+    use: literature_fit
+    note: >-
+      park1991_ea_1000mtorr 와 같은 문제. 그림 점으로 다시 계산하면 약 38 kcal/mol.
+
+  - id: park1991_hsg_temperature_100mtorr
+    quantity: hsg_transition_temperature
+    value: 580
+    unit: "degC"
+    conditions:
+      pressure_mTorr: 100
+      sih4_flow_sccm: 100
+    source: park_kjmr_1991
+    locator: "한국재료학회지 1(2) 1991, 본문 p.79, 그림 4 (p.80)"
+    extraction: full_text
+    checked: true
+    use: validation
+    note: >-
+      반구형 결정립(HSG)이 고르게 생기는 증착 온도. SiH4 100 sccm. 이보다 낮으면 평탄면과 둥근 결정립이 섞이고, 높으면 결정립이 서로 뭉친다. 압력이 높을수록 이 온도가 오른다.
+
+  - id: park1991_hsg_temperature_300mtorr
+    quantity: hsg_transition_temperature
+    value: 595
+    unit: "degC"
+    conditions:
+      pressure_mTorr: 300
+      sih4_flow_sccm: 100
+    source: park_kjmr_1991
+    locator: "한국재료학회지 1(2) 1991, 본문 p.79, 그림 4 (p.80)"
+    extraction: full_text
+    checked: true
+    use: validation
+
+  - id: park1991_hsg_temperature_500mtorr
+    quantity: hsg_transition_temperature
+    value: 600
+    unit: "degC"
+    conditions:
+      pressure_mTorr: 500
+      sih4_flow_sccm: 100
+    source: park_kjmr_1991
+    locator: "한국재료학회지 1(2) 1991, 본문 p.79, 그림 4 (p.80)"
+    extraction: full_text
+    checked: true
+    use: validation
+
+  - id: park1991_hsg_temperature_1000mtorr
+    quantity: hsg_transition_temperature
+    value: 610
+    unit: "degC"
+    conditions:
+      pressure_mTorr: 1000
+      sih4_flow_sccm: 100
+    source: park_kjmr_1991
+    locator: "한국재료학회지 1(2) 1991, 본문 p.79, 그림 4 (p.80)"
+    extraction: full_text
+    checked: true
+    use: validation
+
+  - id: park1991_hsg_area_gain
+    quantity: surface_area_ratio
+    value: 2
+    unit: "1"
+    source: park_kjmr_1991
+    locator: "한국재료학회지 1(2) 1991, 그림 6·본문 p.81"
+    extraction: full_text
+    checked: true
+    use: validation
+    note: >-
+      HSG 조건에서 평탄막 대비 표면적이 약 2배(커패시턴스로 측정한 면적).
+
+  - id: park1991_amorphous_crystalline_570C
+    quantity: structure_observation_temperature
+    value: 570
+    unit: "degC"
+    conditions:
+      pressure_mTorr: 100
+    source: park_kjmr_1991
+    locator: "한국재료학회지 1(2) 1991, 그림 7·8, 본문 p.82"
+    extraction: full_text
+    checked: true
+    use: validation
+    note: >-
+      100 mTorr, 570 °C 막: XRD 로는 비정질로 보이지만 단면 TEM 에서 증착 초기 부분은 다결정, 위로 갈수록 비정질이 넓어진다. 580 °C HSG 막은 모두 다결정.
+
+  # ---------------------------------------------------------------- 이승호 2015 (성균관대 석사논문) 실제 종형 LPCVD 열 조건
+  - id: lee2015_sic_heater_zone_U
+    quantity: heater_zone_temperature
+    value: 730
+    unit: "degC"
+    source: lee_skku_thesis_2015
+    locator: "성균관대 석사논문 2015, 표 3.3 (p.26)"
+    extraction: full_text
+    checked: true
+    use: scale_check
+    note: >-
+      SiC 증착 공정 CFD 에 준 히터 구역 온도. 열이 빠지는 위(U)·아래(L) 구역을 높게 둔다. 이 조건으로 계산한 다섯 열전대 위치 온도가 실측 710 °C 와 2% 안(그림 3.9). 냉각부(cooler)는 100 °C.
+
+  - id: lee2015_sic_heater_zone_CU
+    quantity: heater_zone_temperature
+    value: 727
+    unit: "degC"
+    source: lee_skku_thesis_2015
+    locator: "성균관대 석사논문 2015, 표 3.3 (p.26)"
+    extraction: full_text
+    checked: true
+    use: scale_check
+
+  - id: lee2015_sic_heater_zone_C
+    quantity: heater_zone_temperature
+    value: 727
+    unit: "degC"
+    source: lee_skku_thesis_2015
+    locator: "성균관대 석사논문 2015, 표 3.3 (p.26)"
+    extraction: full_text
+    checked: true
+    use: scale_check
+
+  - id: lee2015_sic_heater_zone_CL
+    quantity: heater_zone_temperature
+    value: 700
+    unit: "degC"
+    source: lee_skku_thesis_2015
+    locator: "성균관대 석사논문 2015, 표 3.3 (p.26)"
+    extraction: full_text
+    checked: true
+    use: scale_check
+
+  - id: lee2015_sic_heater_zone_L
+    quantity: heater_zone_temperature
+    value: 827
+    unit: "degC"
+    source: lee_skku_thesis_2015
+    locator: "성균관대 석사논문 2015, 표 3.3 (p.26)"
+    extraction: full_text
+    checked: true
+    use: scale_check
+
+  - id: lee2015_sic_tc_setpoint
+    quantity: thermocouple_temperature
+    value: 710
+    unit: "degC"
+    source: lee_skku_thesis_2015
+    locator: "성균관대 석사논문 2015, 본문 p.28"
+    extraction: full_text
+    checked: true
+    use: scale_check
+    note: >-
+      SiC 공정 반응로의 다섯 열전대(웨이퍼 범위 밖 2, 웨이퍼 근처 3)가 모두 710 °C. 히터가 열전대 710 °C 에 맞춰 피드백 제어되기 때문이라고 원문이 설명.
+
+  - id: lee2015_si3n4_measured_air
+    quantity: measured_temperature
+    value: 690
+    unit: "degC"
+    source: lee_skku_thesis_2015
+    locator: "성균관대 석사논문 2015, 본문 p.52"
+    extraction: full_text
+    checked: true
+    use: scale_check
+    note: >-
+      Si3N4 공정 반응로 실측 두 지점 중 공기 영역 690 °C, N2 기체 710 °C. CFD 는 히터 720–730 °C 에서 이 두 값에 가장 가깝고, 히터가 720 °C 를 넘어야 웨이퍼가 710 °C 에 이른다는 결론.
+
+  - id: lee2015_si3n4_measured_n2
+    quantity: measured_temperature
+    value: 710
+    unit: "degC"
+    source: lee_skku_thesis_2015
+    locator: "성균관대 석사논문 2015, 본문 p.52"
+    extraction: full_text
+    checked: true
+    use: scale_check
+
+  - id: lee2015_si3n4_cfd_edge_center
+    quantity: wafer_edge_to_center_temperature_difference
+    value: [4, 5]
+    unit: "K"
+    source: lee_skku_thesis_2015
+    locator: "성균관대 석사논문 2015, 표 3.4 (p.58)"
+    extraction: full_text
+    checked: true
+    use: scale_check
+    note: >-
+      Si3N4 공정 CFD 의 10번째 웨이퍼 가장자리-중심 차(히터 730·720·710 °C 에서 5·4·4 K). 계산값이라 검증 자료가 아니다.
+
+  - id: lee2015_sio2_ringboat_pressure
+    quantity: process_pressure
+    value: 70
+    unit: "Pa"
+    source: lee_skku_thesis_2015
+    locator: "성균관대 석사논문 2015, 본문 p.38"
+    extraction: full_text
+    checked: true
+    use: scale_check
+    note: >-
+      SiO2 링 보트 공정 CFD 경계 조건: 내부 70 Pa, 양옆 히터 750 °C, N2.
+
+  - id: kang2016_cap_outer_convection_assumed
+    quantity: convection_coefficient
+    value: 20
+    unit: "W/(m^2*K)"
+    source: kang_jksv_2016
+    locator: "한국가시화정보학회지 14(2), 2.3절 p.28"
+    extraction: full_text
+    checked: true
+    use: literature_fit
+    note: >-
+      열차단 캡 바깥면을 대기와 닿는 방열면으로 보고 가정한 대류 계수. 측정값이 아니라 계산 가정이다.
+

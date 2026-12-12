@@ -364,8 +364,9 @@ parameters:
     checked: false
     use: model_input
     note: >-
-      원문에 '521E + 29' 로 소수점 없이 인쇄되어 있다(다른 행은 모두 x.xxE 형식). 5.21E+29 로 읽었지만 짐작이므로
-      Ho·Coltrin·Breiland 1994 원문과 대조하기 전에는 checked: false. 저압 극한. T^-3.54 와 함께 쓴다.
+      원문에 '521E + 29' 로 소수점 없이 인쇄되어 있다(다른 행은 모두 x.xxE 형식). 5.21E+29 라는 읽기는 Sandia 메커니즘
+      전자 파일의 LOW 값 0.5214E30 (sih4_decomp_k0_A_sandia) 과 맞는다. 다만 이 항목의 원문 인쇄 자체는 모호하므로
+      checked 는 false 로 두고, 계산에는 sih4_decomp_k0_A_sandia 를 쓴다.
 
   - id: sih4_decomp_k0_beta_ho
     quantity: temperature_exponent
@@ -566,8 +567,7 @@ parameters:
     use: model_input
     note: >-
       채프먼-엔스코그 확산계수·점성 계산용. 표에 원 출처 표기는 없다(참고문헌 12 Curtiss·Hirschfelder 1949 를 식에 인용).
-      H2 값(2.827 Å, 59.7 K)은 Svehla 1962 표 I(a) 와 같다(요약 도구로 읽음, 미대조). SiH4 의 Svehla 값은 스캔 글자가
-      깨져(σ '·084', ε/k '20Z 6') 4.084 Å·207.6 K 와 같은지 확인하지 못했다. 엔진 입력으로 쓰기 전에 Svehla PDF(무료)로 대조.
+      Svehla 1962 표 I(a) 원표(PDF p24, p26)와 대조해 SiH4·H2 모두 같은 값임을 확인했다. 엔진은 sih4_lj_*_svehla 를 쓴다.
 
   - id: sih4_lj_epsilon_park
     quantity: lennard_jones_epsilon_over_k
@@ -642,3 +642,1326 @@ parameters:
     checked: true
     use: scale_check
     note: H2·N2 를 서로 바꿔도(열전도 6배 차이) 웨이퍼 온도가 통계적으로 변하지 않았다 → 이 조건에서 기체 전도는 중요하지 않고 복사가 지배(p.69).
+
+  # ---------------------------------------------------------------- Sandia 실레인 메커니즘 파일 (ansys/pychemkin, MIT)
+  # 숫자를 전자 파일에서 그대로 옮겼다. locator 의 줄 번호는 커밋 5e7d8c8 기준.
+
+  - id: sih4_decomp_kinf_A_sandia
+    quantity: arrhenius_prefactor
+    value: 3.119e+9
+    unit: 1/s
+    source: sandia_silane_mechanism_pychemkin
+    original_source: ho_1994_jpc
+    locator: "examples/data/SICH4_CVD/sih4_cvd_chem.inp 69행"
+    extraction: data_file
+    checked: true
+    use: model_input
+    note: >-
+      SIH4(+M)=SIH2+H2(+M) 고압 극한 A. k = A T^beta exp(-Ea/RT). Girshick 2000 표 I 의 3.12E+9 는 이 값을 반올림한 것.
+
+  - id: sih4_decomp_kinf_beta_sandia
+    quantity: temperature_exponent
+    value: 1.669
+    unit: "1"
+    source: sandia_silane_mechanism_pychemkin
+    original_source: ho_1994_jpc
+    locator: "examples/data/SICH4_CVD/sih4_cvd_chem.inp 69행"
+    extraction: data_file
+    checked: true
+    use: model_input
+    note: >-
+      Girshick 2000 표 I 은 1.7 로 반올림해 인쇄했다. 계산에는 이 값을 쓴다.
+
+  - id: sih4_decomp_kinf_Ea_sandia
+    quantity: activation_energy
+    value: 54710
+    unit: cal/mol
+    source: sandia_silane_mechanism_pychemkin
+    original_source: ho_1994_jpc
+    locator: "examples/data/SICH4_CVD/sih4_cvd_chem.inp 69행"
+    extraction: data_file
+    checked: true
+    use: model_input
+    note: >-
+      고압 극한 활성화 에너지.
+
+  - id: sih4_decomp_k0_A_sandia
+    quantity: arrhenius_prefactor
+    value: 5.214e+29
+    unit: cm^3/(mol*s)
+    source: sandia_silane_mechanism_pychemkin
+    original_source: ho_1994_jpc
+    locator: "examples/data/SICH4_CVD/sih4_cvd_chem.inp 70행 (LOW)"
+    extraction: data_file
+    checked: true
+    use: model_input
+    note: >-
+      저압 극한 A. Girshick 2000 표 I 에 '521E + 29' 로 인쇄된 값이 5.21E+29 라는 것을 이 파일이 확인해 준다.
+
+  - id: sih4_decomp_k0_beta_sandia
+    quantity: temperature_exponent
+    value: -3.545
+    unit: "1"
+    source: sandia_silane_mechanism_pychemkin
+    original_source: ho_1994_jpc
+    locator: "examples/data/SICH4_CVD/sih4_cvd_chem.inp 70행 (LOW)"
+    extraction: data_file
+    checked: true
+    use: model_input
+    note: >-
+      Girshick 표 I 은 -3.54.
+
+  - id: sih4_decomp_k0_Ea_sandia
+    quantity: activation_energy
+    value: 57550
+    unit: cal/mol
+    source: sandia_silane_mechanism_pychemkin
+    original_source: ho_1994_jpc
+    locator: "examples/data/SICH4_CVD/sih4_cvd_chem.inp 70행 (LOW)"
+    extraction: data_file
+    checked: true
+    use: model_input
+    note: >-
+      저압 극한 활성화 에너지.
+
+  - id: sih4_decomp_troe_a_sandia
+    quantity: troe_parameter
+    value: -0.4984
+    unit: "1"
+    source: sandia_silane_mechanism_pychemkin
+    original_source: ho_1994_jpc
+    locator: "examples/data/SICH4_CVD/sih4_cvd_chem.inp 71행 (TROE)"
+    extraction: data_file
+    checked: true
+    use: model_input
+    note: >-
+      TROE 네 값: a, T***, T*, T** 순서 (CHEMKIN 규약).
+
+  - id: sih4_decomp_troe_T3_sandia
+    quantity: troe_parameter
+    value: 888.3
+    unit: K
+    source: sandia_silane_mechanism_pychemkin
+    original_source: ho_1994_jpc
+    locator: "examples/data/SICH4_CVD/sih4_cvd_chem.inp 71행 (TROE)"
+    extraction: data_file
+    checked: true
+    use: model_input
+    note: >-
+      T*** .
+
+  - id: sih4_decomp_troe_T1_sandia
+    quantity: troe_parameter
+    value: 209.4
+    unit: K
+    source: sandia_silane_mechanism_pychemkin
+    original_source: ho_1994_jpc
+    locator: "examples/data/SICH4_CVD/sih4_cvd_chem.inp 71행 (TROE)"
+    extraction: data_file
+    checked: true
+    use: model_input
+    note: >-
+      T* .
+
+  - id: sih4_decomp_troe_T2_sandia
+    quantity: troe_parameter
+    value: 2760
+    unit: K
+    source: sandia_silane_mechanism_pychemkin
+    original_source: ho_1994_jpc
+    locator: "examples/data/SICH4_CVD/sih4_cvd_chem.inp 71행 (TROE)"
+    extraction: data_file
+    checked: true
+    use: model_input
+    note: >-
+      T** .
+
+  - id: sih4_decomp_eff_sih4_sandia
+    quantity: third_body_efficiency
+    value: 4.0
+    unit: "1"
+    source: sandia_silane_mechanism_pychemkin
+    original_source: ho_1994_jpc
+    locator: "examples/data/SICH4_CVD/sih4_cvd_chem.inp 72행"
+    extraction: data_file
+    checked: true
+    use: model_input
+    note: >-
+      제3체 효율. 파일에 SIH4/4./ SI2H6/4./ 만 적혀 있어 나머지 종(H2, He, N2 등)은 기본값 1 이다. N2 희석이나 H2 의 실제 효율은 따로 근거가 필요하다.
+
+  - id: si2h6_to_sih4_sih2_kinf_A_sandia
+    quantity: arrhenius_prefactor
+    value: 1.81e+10
+    unit: 1/s
+    source: sandia_silane_mechanism_pychemkin
+    original_source: ho_1994_jpc
+    locator: "examples/data/SICH4_CVD/sih4_cvd_chem.inp 95행 (주석 A3)"
+    extraction: data_file
+    checked: true
+    use: model_input
+    note: >-
+      SI2H6(+M)=SIH4+SIH2(+M) 고압 극한.
+
+  - id: si2h6_to_sih4_sih2_kinf_beta_sandia
+    quantity: temperature_exponent
+    value: 1.747
+    unit: "1"
+    source: sandia_silane_mechanism_pychemkin
+    original_source: ho_1994_jpc
+    locator: "examples/data/SICH4_CVD/sih4_cvd_chem.inp 95행"
+    extraction: data_file
+    checked: true
+    use: model_input
+    note: >-
+      Girshick 2000 표 I 은 이 반응의 지수를 1.7 로 인쇄했다. 파일 값 1.747.
+
+  - id: si2h6_to_sih4_sih2_kinf_Ea_sandia
+    quantity: activation_energy
+    value: 50203
+    unit: cal/mol
+    source: sandia_silane_mechanism_pychemkin
+    original_source: ho_1994_jpc
+    locator: "examples/data/SICH4_CVD/sih4_cvd_chem.inp 95행"
+    extraction: data_file
+    checked: true
+    use: model_input
+    note: >-
+      
+
+  - id: si2h6_to_sih4_sih2_k0_A_sandia
+    quantity: arrhenius_prefactor
+    value: 5.09e+53
+    unit: cm^3/(mol*s)
+    source: sandia_silane_mechanism_pychemkin
+    original_source: ho_1994_jpc
+    locator: "examples/data/SICH4_CVD/sih4_cvd_chem.inp 96행 (LOW)"
+    extraction: data_file
+    checked: true
+    use: model_input
+    note: >-
+      저압 극한.
+
+  - id: si2h6_to_sih4_sih2_k0_beta_sandia
+    quantity: temperature_exponent
+    value: -10.37
+    unit: "1"
+    source: sandia_silane_mechanism_pychemkin
+    original_source: ho_1994_jpc
+    locator: "examples/data/SICH4_CVD/sih4_cvd_chem.inp 96행 (LOW)"
+    extraction: data_file
+    checked: true
+    use: model_input
+    note: >-
+      
+
+  - id: si2h6_to_sih4_sih2_k0_Ea_sandia
+    quantity: activation_energy
+    value: 56034
+    unit: cal/mol
+    source: sandia_silane_mechanism_pychemkin
+    original_source: ho_1994_jpc
+    locator: "examples/data/SICH4_CVD/sih4_cvd_chem.inp 96행 (LOW)"
+    extraction: data_file
+    checked: true
+    use: model_input
+    note: >-
+      
+
+  - id: si_surface_site_density_sandia
+    quantity: surface_site_density
+    value: 2.2524e-9
+    unit: mol/cm^2
+    source: sandia_silane_mechanism_pychemkin
+    original_source: ho_1994_jpc
+    locator: "examples/data/SICH4_CVD/sih4_cvd_surf.inp 11행 (SDEN)"
+    extraction: data_file
+    checked: true
+    use: model_input
+    note: >-
+      Sandia 표면 메커니즘의 자리 밀도. 같은 파일 주석상 이 메커니즘은 Sandia 의 RSC 실측에 맞춘 것이다(7행). 기존 si_surface_site_density_chemkin(1.66e-9, Chemkin 예제)과 다르므로 어느 메커니즘을 쓰는지에 맞춰 짝을 지어 써야 한다.
+
+  - id: sih4_dissociative_adsorption_A_sandia
+    quantity: arrhenius_prefactor
+    value: 8.39e+26
+    unit: cm^5/(mol^2*s)
+    source: sandia_silane_mechanism_pychemkin
+    original_source: ho_1994_jpc
+    locator: "examples/data/SICH4_CVD/sih4_cvd_surf.inp 34행"
+    extraction: data_file
+    checked: true
+    use: model_input
+    note: >-
+      SIH4 + 2SI(S) => 2SIH(S) + SI(D) + H2. 빈 자리 두 개에 대해 2차. 주석(7행): Sandia 반응 흡착 확률(RSC) 실측에 맞춘 값(1991).
+
+  - id: sih4_dissociative_adsorption_Ea_sandia
+    quantity: activation_energy
+    value: 37450
+    unit: cal/mol
+    source: sandia_silane_mechanism_pychemkin
+    original_source: ho_1994_jpc
+    locator: "examples/data/SICH4_CVD/sih4_cvd_surf.inp 34행"
+    extraction: data_file
+    checked: true
+    use: model_input
+    note: >-
+      
+
+  - id: h2_desorption_A_sandia
+    quantity: arrhenius_prefactor
+    value: 1.754e+20
+    unit: cm^2/(mol*s)
+    source: sandia_silane_mechanism_pychemkin
+    original_source: ho_1994_jpc
+    locator: "examples/data/SICH4_CVD/sih4_cvd_surf.inp 35–36행"
+    extraction: data_file
+    checked: true
+    use: model_input
+    note: >-
+      2SIH(S) => 2SI(S) + H2, COV/SIH(S) 0 -1 0/ 로 1차 반응을 흉내 낸다(9행 주석). 10행 주석: 1.754E20 = 7.9e11/(2*SDEN), 즉 1차 탈착 빈도 7.9e11 1/s 에 해당. 출처 주석(8행)은 PRL 62 (1989) 567 이지만 그 논문은 아직 확인하지 않았다.
+
+  - id: h2_desorption_Ea_sandia
+    quantity: activation_energy
+    value: 47000
+    unit: cal/mol
+    source: sandia_silane_mechanism_pychemkin
+    original_source: ho_1994_jpc
+    locator: "examples/data/SICH4_CVD/sih4_cvd_surf.inp 35행"
+    extraction: data_file
+    checked: true
+    use: model_input
+    note: >-
+      
+
+  - id: si2h6_dissociative_adsorption_A_sandia
+    quantity: arrhenius_prefactor
+    value: 8.39e+27
+    unit: cm^5/(mol^2*s)
+    source: sandia_silane_mechanism_pychemkin
+    original_source: ho_1994_jpc
+    locator: "examples/data/SICH4_CVD/sih4_cvd_surf.inp 41행"
+    extraction: data_file
+    checked: true
+    use: model_input
+    note: >-
+      SI2H6 + 2SI(S). SIH4 의 10배로 놓았다. 활성화 에너지는 SIH4 와 같은 37450 cal/mol (같은 행).
+
+  - id: sihx_unsaturated_sticking_sandia
+    quantity: sticking_coefficient
+    value: 1.0
+    unit: "1"
+    source: sandia_silane_mechanism_pychemkin
+    original_source: ho_1994_jpc
+    locator: "examples/data/SICH4_CVD/sih4_cvd_surf.inp 37–45행 (STICK)"
+    extraction: data_file
+    checked: true
+    use: model_input
+    note: >-
+      SIH2, SI, H2SISIH2, H3SISIH 의 표면 부착 확률을 모두 1.0 으로 놓았다. 측정값이 아니라 메커니즘의 가정이다.
+
+  # ---------------------------------------------------------------- Si(100) 수소 탈착 (표면 수소 덮임을 정하는 속도)
+  # 같은 반응에 대한 문헌 값이 넓게 퍼져 있다. 하나를 고르지 않고 모두 남겨 불확도 계산에 쓴다.
+  - id: h2_desorption_Ea_sinniah
+    quantity: activation_energy
+    value: 45
+    unit: kcal/mol
+    conditions:
+      temperature_K: [685, 790]
+    source: sinniah_1989_h2_desorption
+    locator: "초록 (scilit), 레이저 유도 열탈착, 덮임 0.006–1.0 단층"
+    extraction: abstract
+    checked: false
+    use: model_input
+    note: Si(100) 일수소화물(monohydride) 상. 수소 원자 덮임에 대해 1차. 초록에 지수 앞 인자가 없다. Sandia 파일은 이 논문을 인용하면서 47 kcal/mol 을 썼다.
+
+  - id: h2_desorption_Ea_hofer
+    quantity: activation_energy
+    value: 2.48
+    unit: eV
+    source: hofer_li_heinz_1992
+    locator: "초록 (IBM Research 출판 목록), 2차 고조파 발생으로 잰 등온 탈착"
+    extraction: abstract
+    checked: false
+    use: model_input
+    note: 오차 ±0.1 eV. 덮임 0.1 단층 이상에서 대략 1차.
+
+  - id: h2_desorption_A_hofer
+    quantity: arrhenius_prefactor
+    value: 2.0e+15
+    unit: 1/s
+    source: hofer_li_heinz_1992
+    locator: "초록 (IBM Research 출판 목록)"
+    extraction: abstract
+    checked: false
+    use: model_input
+    note: 1차 지수 앞 인자.
+
+  - id: h2_desorption_Ea_greenlief
+    quantity: activation_energy
+    value: 49
+    unit: kcal/mol
+    source: greenlief_liehr_apl_1994
+    locator: "APL 64(5) 601 초록"
+    extraction: abstract
+    checked: false
+    use: model_input
+    note: 오차 ±3 kcal/mol. SiH4 급속 열 CVD 로 에피 성장하며 생긴 수소를 탈착시킨 측정.
+
+  - id: h2_desorption_A_greenlief
+    quantity: arrhenius_prefactor
+    value: 8.0e+13
+    unit: 1/s
+    source: greenlief_liehr_apl_1994
+    locator: "APL 64(5) 601 초록"
+    extraction: abstract
+    checked: false
+    use: model_input
+    note: 초록 표기 '8×10^(13±1) s^-1', 즉 10배 단위 불확도.
+
+  # ---------------------------------------------------------------- Weerts 1995 박사논문 표 6.3 (반응기 계산에 쓴 전체 반응식)
+  # 기상 4단계 + 표면 10단계. 실험실 반응기(25–125 Pa, 863–963 K) 210 실험에서 얻었고 TEMPRESS 실측에는 맞추지 않았다.
+  - id: weerts1995_gas1_A
+    quantity: arrhenius_prefactor
+    value: 1.28e+10
+    unit: "1/s"
+    conditions:
+      pressure_Pa: [25, 125]
+      temperature_K: [863, 963]
+    source: weerts_thesis_1995
+    locator: "Weerts 1995 박사논문 표 6.3 (p.198, PDF p199)"
+    extraction: full_text
+    checked: true
+    use: model_input
+    note: >-
+      SiH4 -> SiH2 + H2 (정방향). 단분자 반응, 표 값은 고압 한계가 아니다. 실제 속도 상수는 식 (5.30)에 충돌 효율(H2 0.3, 나머지 1.0)과 표 5.4 압력 보정 상수를 넣어 구한다(표 6.3 각주). 역방향은 열역학(식 5.31)으로 계산.
+
+  - id: weerts1995_gas1_Ea
+    quantity: activation_energy
+    value: 215.8
+    unit: "kJ/mol"
+    conditions:
+      pressure_Pa: [25, 125]
+      temperature_K: [863, 963]
+    source: weerts_thesis_1995
+    locator: "Weerts 1995 박사논문 표 6.3 (p.198, PDF p199)"
+    extraction: full_text
+    checked: true
+    use: model_input
+
+  - id: weerts1995_gas2r_A
+    quantity: arrhenius_prefactor
+    value: 3.53e+9
+    unit: "1/s"
+    conditions:
+      pressure_Pa: [25, 125]
+      temperature_K: [863, 963]
+    source: weerts_thesis_1995
+    locator: "Weerts 1995 박사논문 표 6.3 (p.198, PDF p199)"
+    extraction: full_text
+    checked: true
+    use: model_input
+    note: >-
+      Si2H6 -> SiH4 + SiH2 (반응 2 의 역방향). 단분자 반응, 표 값은 고압 한계가 아니다. 실제 속도 상수는 식 (5.30)에 충돌 효율(H2 0.3, 나머지 1.0)과 표 5.4 압력 보정 상수를 넣어 구한다(표 6.3 각주). 역방향은 열역학(식 5.31)으로 계산.
+
+  - id: weerts1995_gas2r_Ea
+    quantity: activation_energy
+    value: 163.3
+    unit: "kJ/mol"
+    conditions:
+      pressure_Pa: [25, 125]
+      temperature_K: [863, 963]
+    source: weerts_thesis_1995
+    locator: "Weerts 1995 박사논문 표 6.3 (p.198, PDF p199)"
+    extraction: full_text
+    checked: true
+    use: model_input
+
+  - id: weerts1995_gas3_A
+    quantity: arrhenius_prefactor
+    value: 9.68e+9
+    unit: "1/s"
+    conditions:
+      pressure_Pa: [25, 125]
+      temperature_K: [863, 963]
+    source: weerts_thesis_1995
+    locator: "Weerts 1995 박사논문 표 6.3 (p.198, PDF p199)"
+    extraction: full_text
+    checked: true
+    use: model_input
+    note: >-
+      Si2H6 -> H3SiSiH + H2 (정방향). 단분자 반응, 표 값은 고압 한계가 아니다. 실제 속도 상수는 식 (5.30)에 충돌 효율(H2 0.3, 나머지 1.0)과 표 5.4 압력 보정 상수를 넣어 구한다(표 6.3 각주). 역방향은 열역학(식 5.31)으로 계산.
+
+  - id: weerts1995_gas3_Ea
+    quantity: activation_energy
+    value: 180.6
+    unit: "kJ/mol"
+    conditions:
+      pressure_Pa: [25, 125]
+      temperature_K: [863, 963]
+    source: weerts_thesis_1995
+    locator: "Weerts 1995 박사논문 표 6.3 (p.198, PDF p199)"
+    extraction: full_text
+    checked: true
+    use: model_input
+
+  - id: weerts1995_gas4_A
+    quantity: arrhenius_prefactor
+    value: 6.02e+4
+    unit: "1/s"
+    conditions:
+      pressure_Pa: [25, 125]
+      temperature_K: [863, 963]
+    source: weerts_thesis_1995
+    locator: "Weerts 1995 박사논문 표 6.3 (p.198, PDF p199)"
+    extraction: full_text
+    checked: true
+    use: model_input
+    note: >-
+      H3SiSiH -> H2SiSiH2 (정방향). 단분자 반응, 표 값은 고압 한계가 아니다. 실제 속도 상수는 식 (5.30)에 충돌 효율(H2 0.3, 나머지 1.0)과 표 5.4 압력 보정 상수를 넣어 구한다(표 6.3 각주). 역방향은 열역학(식 5.31)으로 계산.
+
+  - id: weerts1995_gas4_Ea
+    quantity: activation_energy
+    value: 4.2
+    unit: "kJ/mol"
+    conditions:
+      pressure_Pa: [25, 125]
+      temperature_K: [863, 963]
+    source: weerts_thesis_1995
+    locator: "Weerts 1995 박사논문 표 6.3 (p.198, PDF p199)"
+    extraction: full_text
+    checked: true
+    use: model_input
+
+  - id: weerts1995_surf5_A
+    quantity: arrhenius_prefactor
+    value: 3.89e+4
+    unit: "m^3/(mol*s)"
+    conditions:
+      pressure_Pa: [25, 125]
+      temperature_K: [863, 963]
+    source: weerts_thesis_1995
+    locator: "Weerts 1995 박사논문 표 6.3 (p.198, PDF p199)"
+    extraction: full_text
+    checked: true
+    use: model_input
+    note: >-
+      SiH4 + 2* -> SiH3* + H*. 활성화 에너지 0 (표 6.3). 단위는 표 머리의 's^-1, m3 mol^-1 s^-1 or m3 mol^-1' 중 흡착 속도 상수 단위로 적었다(4장 식 4.13 앞 본문이 흡착 속도 상수 k1 을 m3 mol^-1 s^-1 로 정의, p.109). 반응 10–12 는 표에 '거의 즉시'로 적혀 값이 없다.
+
+  - id: weerts1995_surf6_A
+    quantity: arrhenius_prefactor
+    value: 1.76e+7
+    unit: "m^3/(mol*s)"
+    conditions:
+      pressure_Pa: [25, 125]
+      temperature_K: [863, 963]
+    source: weerts_thesis_1995
+    locator: "Weerts 1995 박사논문 표 6.3 (p.198, PDF p199)"
+    extraction: full_text
+    checked: true
+    use: model_input
+    note: >-
+      SiH2 + * -> SiH2*. 활성화 에너지 0 (표 6.3).
+
+  - id: weerts1995_surf7_A
+    quantity: arrhenius_prefactor
+    value: 1.23e+6
+    unit: "m^3/(mol*s)"
+    conditions:
+      pressure_Pa: [25, 125]
+      temperature_K: [863, 963]
+    source: weerts_thesis_1995
+    locator: "Weerts 1995 박사논문 표 6.3 (p.198, PDF p199)"
+    extraction: full_text
+    checked: true
+    use: model_input
+    note: >-
+      Si2H6 + * -> SiH4 + SiH2*. 활성화 에너지 0 (표 6.3).
+
+  - id: weerts1995_surf8_A
+    quantity: arrhenius_prefactor
+    value: 1.25e+7
+    unit: "m^3/(mol*s)"
+    conditions:
+      pressure_Pa: [25, 125]
+      temperature_K: [863, 963]
+    source: weerts_thesis_1995
+    locator: "Weerts 1995 박사논문 표 6.3 (p.198, PDF p199)"
+    extraction: full_text
+    checked: true
+    use: model_input
+    note: >-
+      H3SiSiH + 2* -> 2SiH2*. 활성화 에너지 0 (표 6.3).
+
+  - id: weerts1995_surf9_A
+    quantity: arrhenius_prefactor
+    value: 1.25e+7
+    unit: "m^3/(mol*s)"
+    conditions:
+      pressure_Pa: [25, 125]
+      temperature_K: [863, 963]
+    source: weerts_thesis_1995
+    locator: "Weerts 1995 박사논문 표 6.3 (p.198, PDF p199)"
+    extraction: full_text
+    checked: true
+    use: model_input
+    note: >-
+      H2SiSiH2 + 2* -> 2SiH2*. 활성화 에너지 0 (표 6.3).
+
+  - id: weerts1995_surf13_A
+    quantity: arrhenius_prefactor
+    value: 4.47e+11
+    unit: "1/s"
+    conditions:
+      pressure_Pa: [25, 125]
+      temperature_K: [863, 963]
+    source: weerts_thesis_1995
+    locator: "Weerts 1995 박사논문 표 6.3 (p.198, PDF p199)"
+    extraction: full_text
+    checked: true
+    use: model_input
+    note: >-
+      H* -> H° + * (흡착 수소의 들뜸, 1차 탈착 경로의 속도 결정 단계). 표 6.3 각주: 이 값은 수소 원자 들뜸 단계의 아레니우스 매개변수.
+
+  - id: weerts1995_surf13_Ea
+    quantity: activation_energy
+    value: 188.4
+    unit: "kJ/mol"
+    conditions:
+      pressure_Pa: [25, 125]
+      temperature_K: [863, 963]
+    source: weerts_thesis_1995
+    locator: "Weerts 1995 박사논문 표 6.3 (p.198, PDF p199)"
+    extraction: full_text
+    checked: true
+    use: model_input
+    note: >-
+      표 5.6 회귀값 188±10 kJ/mol 의 반올림 전 값. 1차 H2 탈착 문헌값(Sinniah 188±8 kJ/mol)과 같은 크기.
+
+  - id: weerts1995_surf14_KH_prefactor
+    quantity: equilibrium_prefactor
+    value: 8.99e-18
+    unit: "m^3/mol"
+    conditions:
+      pressure_Pa: [25, 125]
+      temperature_K: [863, 963]
+    source: weerts_thesis_1995
+    locator: "Weerts 1995 박사논문 표 6.3 (p.198, PDF p199)"
+    extraction: full_text
+    checked: true
+    use: model_input
+    note: >-
+      H2 해리 흡착 평형 상수 K_H 의 반트호프 앞 인자(표 6.3 각주). 표면 반응 14 (H* + H° = H2 + *)의 역방향과 묶인 평형.
+
+  - id: weerts1995_surf14_dH
+    quantity: adsorption_enthalpy
+    value: -360.6
+    unit: "kJ/mol"
+    conditions:
+      pressure_Pa: [25, 125]
+      temperature_K: [863, 963]
+    source: weerts_thesis_1995
+    locator: "Weerts 1995 박사논문 표 6.3 (p.198, PDF p199)"
+    extraction: full_text
+    checked: true
+    use: model_input
+    note: >-
+      H2 해리 흡착 표준 엔탈피 변화. 표 5.6 회귀값 -361±23.
+
+  # ---------------------------------------------------------------- Weerts 1995 회귀 불확도와 기상 반응이 없는 영역의 6단계 모형
+  - id: weerts1995_gas1_A_ci95
+    quantity: arrhenius_prefactor_uncertainty
+    value: 3.0e+8
+    unit: "1/s"
+    conditions:
+      pressure_Pa: [25, 125]
+      temperature_K: [863, 963]
+    source: weerts_thesis_1995
+    locator: "Weerts 1995 박사논문 표 5.6 (p.145, PDF p146)"
+    extraction: full_text
+    checked: true
+    use: model_input
+    note: >-
+      반응 1 앞 인자의 95% 신뢰 구간 반폭 (1.28±0.03)e10. 회귀 210 실험. 저자는 이 값이 RRKM 값(표 5.4)과 약 40배 차이가 난다고 따로 적었다(p.146).
+
+  - id: weerts1995_6step_dS1
+    quantity: activation_entropy
+    value: -172
+    unit: "J/(mol*K)"
+    conditions:
+      pressure_Pa: [25, 50]
+      temperature_K: [863, 963]
+    source: weerts_thesis_1995
+    locator: "Weerts 1995 박사논문 표 4.4 (p.112, PDF p113)"
+    extraction: full_text
+    checked: true
+    use: model_input
+    note: >-
+      SiH4 이중 자리 해리 흡착의 표준 활성화 엔트로피, 95% 구간 ±3. 표준 상태 1 mol/m3, θ = 0.5. 기상 반응이 무시되는 영역(표 4.3) 150 실험 회귀.
+
+  - id: weerts1995_6step_dH1
+    quantity: activation_enthalpy
+    value: 0
+    unit: "kJ/mol"
+    conditions:
+      pressure_Pa: [25, 50]
+      temperature_K: [863, 963]
+    source: weerts_thesis_1995
+    locator: "Weerts 1995 박사논문 표 4.4 (p.112, PDF p113)"
+    extraction: full_text
+    checked: true
+    use: model_input
+    note: >-
+      회귀에서 0 으로 고정한 값(문헌상 0–17 kJ/mol).
+
+  - id: weerts1995_6step_dS5
+    quantity: activation_entropy
+    value: -33
+    unit: "J/(mol*K)"
+    conditions:
+      pressure_Pa: [25, 50]
+      temperature_K: [863, 963]
+    source: weerts_thesis_1995
+    locator: "Weerts 1995 박사논문 표 4.4 (p.112, PDF p113)"
+    extraction: full_text
+    checked: true
+    use: model_input
+    note: >-
+      흡착 수소 들뜸(반응 5)의 표준 활성화 엔트로피, ±16.
+
+  - id: weerts1995_6step_dH5
+    quantity: activation_enthalpy
+    value: 186
+    unit: "kJ/mol"
+    conditions:
+      pressure_Pa: [25, 50]
+      temperature_K: [863, 963]
+    source: weerts_thesis_1995
+    locator: "Weerts 1995 박사논문 표 4.4 (p.112, PDF p113)"
+    extraction: full_text
+    checked: true
+    use: model_input
+    note: >-
+      흡착 수소 들뜸의 표준 활성화 엔탈피, ±14.
+
+  - id: weerts1995_6step_dSH
+    quantity: adsorption_entropy
+    value: -336
+    unit: "J/(mol*K)"
+    conditions:
+      pressure_Pa: [25, 50]
+      temperature_K: [863, 963]
+    source: weerts_thesis_1995
+    locator: "Weerts 1995 박사논문 표 4.4 (p.112, PDF p113)"
+    extraction: full_text
+    checked: true
+    use: model_input
+    note: >-
+      H2 해리 흡착 표준 엔트로피 변화, ±55. 앞의 활성화 엔트로피 dS1 과 상관 계수 0.90 (p.111).
+
+  - id: weerts1995_6step_dHH
+    quantity: adsorption_enthalpy
+    value: -369
+    unit: "kJ/mol"
+    conditions:
+      pressure_Pa: [25, 50]
+      temperature_K: [863, 963]
+    source: weerts_thesis_1995
+    locator: "Weerts 1995 박사논문 표 4.4 (p.112, PDF p113)"
+    extraction: full_text
+    checked: true
+    use: model_input
+    note: >-
+      H2 해리 흡착 표준 엔탈피 변화, ±50.
+
+  - id: weerts1995_site_density
+    quantity: surface_site_density
+    value: 1.13e-5
+    unit: "mol/m^2"
+    source: weerts_thesis_1995
+    locator: "Weerts 1995 박사논문 4.3.2절 p.108"
+    extraction: full_text
+    checked: true
+    use: model_input
+    note: >-
+      활성 자리 총 농도 L_t. Si(100) 댕글링 본드 6.8e18 m^-2 에 해당.
+
+  - id: weerts1995_6step_Tm
+    quantity: reparameterization_temperature
+    value: 915.5
+    unit: "K"
+    source: weerts_thesis_1995
+    locator: "Weerts 1995 박사논문 4.3.3절 p.111"
+    extraction: full_text
+    checked: true
+    use: model_input
+    note: >-
+      식 4.20–4.21 재매개변수화에 쓴 실험 평균 온도. 표 5.6 의 '재매개변수화' 값도 이 꼴.
+
+  - id: weerts1995_apparent_Ea
+    quantity: apparent_activation_energy
+    value: 155.5
+    unit: "kJ/mol"
+    conditions:
+      pressure_Pa: [25, 50]
+      temperature_K: [863, 963]
+    source: weerts_thesis_1995
+    locator: "Weerts 1995 박사논문 요약 p.4"
+    extraction: full_text
+    checked: true
+    use: literature_fit
+    note: >-
+      기상 반응이 무시되는 영역의 겉보기 활성화 에너지. 저자 해석: 수소 탈착이 중요한 영역.
+
+  - id: weerts1995_6step_fit_error
+    quantity: model_fit_deviation
+    value: 15
+    unit: "percent"
+    conditions:
+      pressure_Pa: [25, 50]
+      temperature_K: [863, 963]
+    source: weerts_thesis_1995
+    locator: "Weerts 1995 박사논문 4.3.3절 p.111"
+    extraction: full_text
+    checked: true
+    use: validation
+    note: >-
+      6단계 모형 계산값과 실측 성장 속도의 차이가 대개 15% 미만. 모형 구조 불확도의 하한으로 본다.
+
+  # ---------------------------------------------------------------- Weerts 1995 표 5.4 RRKM 압력 낙하 상관식 (식 5.19)
+  # k_uni = A p^B1 exp(-(Ea + B2 ln p + B3 (ln p)^2)/RT), p 는 Pa, 실레인 충돌 상대. 반응기 계산(표 6.3)은 A·Ea 는 6.3, B 는 이 표를 쓴다.
+  - id: weerts1995_rrkm_gas1_A
+    quantity: arrhenius_prefactor
+    value: 3.53e+8
+    unit: "1/s"
+    conditions:
+      pressure_Pa: [1, 1000]
+      temperature_K: [800, 1000]
+    source: weerts_thesis_1995
+    locator: "Weerts 1995 박사논문 표 5.4 (p.136, PDF p137)"
+    extraction: full_text
+    checked: true
+    use: literature_fit
+    note: >-
+      SiH4 -> SiH2 + H2 의 RRKM 앞 인자. 회귀값(표 5.6, 1.28e10)과 약 40배 다르다고 저자가 직접 적었다(p.146). 비교용.
+
+  - id: weerts1995_rrkm_gas1_B1
+    quantity: pressure_exponent
+    value: 1.0013
+    unit: "1"
+    conditions:
+      pressure_Pa: [1, 1000]
+      temperature_K: [800, 1000]
+    source: weerts_thesis_1995
+    locator: "Weerts 1995 박사논문 표 5.4 (p.136, PDF p137)"
+    extraction: full_text
+    checked: true
+    use: model_input
+    note: >-
+      100 Pa, 900 K 에서 k1 = 1.0e-2 s^-1 이라는 본문 값(p.146)을 이 행 값으로 다시 계산해 확인(tests/test_uploads3.py).
+
+  - id: weerts1995_rrkm_gas1_B2
+    quantity: activation_energy_pressure_coefficient
+    value: -35.5
+    unit: "J/mol"
+    conditions:
+      pressure_Pa: [1, 1000]
+      temperature_K: [800, 1000]
+    source: weerts_thesis_1995
+    locator: "Weerts 1995 박사논문 표 5.4 (p.136, PDF p137)"
+    extraction: full_text
+    checked: true
+    use: model_input
+
+  - id: weerts1995_rrkm_gas1_B3
+    quantity: activation_energy_pressure_coefficient
+    value: 12.3
+    unit: "J/mol"
+    conditions:
+      pressure_Pa: [1, 1000]
+      temperature_K: [800, 1000]
+    source: weerts_thesis_1995
+    locator: "Weerts 1995 박사논문 표 5.4 (p.136, PDF p137)"
+    extraction: full_text
+    checked: true
+    use: model_input
+
+  - id: weerts1995_rrkm_gas2r_B1
+    quantity: pressure_exponent
+    value: 1.0953
+    unit: "1"
+    conditions:
+      pressure_Pa: [1, 1000]
+      temperature_K: [800, 1000]
+    source: weerts_thesis_1995
+    locator: "Weerts 1995 박사논문 표 5.4 (p.136, PDF p137)"
+    extraction: full_text
+    checked: true
+    use: model_input
+    note: >-
+      Si2H6 -> SiH4 + SiH2.
+
+  - id: weerts1995_rrkm_gas2r_B2
+    quantity: activation_energy_pressure_coefficient
+    value: 1.21e+3
+    unit: "J/mol"
+    conditions:
+      pressure_Pa: [1, 1000]
+      temperature_K: [800, 1000]
+    source: weerts_thesis_1995
+    locator: "Weerts 1995 박사논문 표 5.4 (p.136, PDF p137)"
+    extraction: full_text
+    checked: false
+    use: model_input
+    note: >-
+      Si2H6 -> SiH4 + SiH2. 스캔에서 위 첨자 지수가 흐려 직접 읽을 수 없다. 본문(p.136)의 '100 Pa 에서 다이실레인·트라이실레인 분해 활성화 에너지가 5–15% 바뀐다'는 조건을 B2 는 10^3, B3 는 10^2 로 읽을 때만 만족해 그렇게 적었다(B3 를 10^3 으로 읽으면 20% 이상). 원문 고해상도 확인 전까지 미확인.
+
+  - id: weerts1995_rrkm_gas2r_B3
+    quantity: activation_energy_pressure_coefficient
+    value: 1.80e+2
+    unit: "J/mol"
+    conditions:
+      pressure_Pa: [1, 1000]
+      temperature_K: [800, 1000]
+    source: weerts_thesis_1995
+    locator: "Weerts 1995 박사논문 표 5.4 (p.136, PDF p137)"
+    extraction: full_text
+    checked: false
+    use: model_input
+    note: >-
+      B2 와 같은 이유로 미확인.
+
+  - id: weerts1995_rrkm_gas3_B1
+    quantity: pressure_exponent
+    value: 1.1076
+    unit: "1"
+    conditions:
+      pressure_Pa: [1, 1000]
+      temperature_K: [800, 1000]
+    source: weerts_thesis_1995
+    locator: "Weerts 1995 박사논문 표 5.4 (p.136, PDF p137)"
+    extraction: full_text
+    checked: true
+    use: model_input
+    note: >-
+      Si2H6 -> H3SiSiH + H2.
+
+  - id: weerts1995_rrkm_gas3_B2
+    quantity: activation_energy_pressure_coefficient
+    value: 1.97e+3
+    unit: "J/mol"
+    conditions:
+      pressure_Pa: [1, 1000]
+      temperature_K: [800, 1000]
+    source: weerts_thesis_1995
+    locator: "Weerts 1995 박사논문 표 5.4 (p.136, PDF p137)"
+    extraction: full_text
+    checked: false
+    use: model_input
+    note: >-
+      Si2H6 -> H3SiSiH + H2. 스캔에서 위 첨자 지수가 흐려 직접 읽을 수 없다. 본문(p.136)의 '100 Pa 에서 다이실레인·트라이실레인 분해 활성화 에너지가 5–15% 바뀐다'는 조건을 B2 는 10^3, B3 는 10^2 로 읽을 때만 만족해 그렇게 적었다(B3 를 10^3 으로 읽으면 20% 이상). 원문 고해상도 확인 전까지 미확인.
+
+  - id: weerts1995_rrkm_gas3_B3
+    quantity: activation_energy_pressure_coefficient
+    value: 1.55e+2
+    unit: "J/mol"
+    conditions:
+      pressure_Pa: [1, 1000]
+      temperature_K: [800, 1000]
+    source: weerts_thesis_1995
+    locator: "Weerts 1995 박사논문 표 5.4 (p.136, PDF p137)"
+    extraction: full_text
+    checked: false
+    use: model_input
+    note: >-
+      B2 와 같은 이유로 미확인.
+
+
+  # ---------------------------------------------------------------- Weerts 1995 6단계 모델 보조 값 (반응 속도 모듈용, 쪽 이미지 대조)
+  - id: weerts1995_6step_dS1_ci95
+    quantity: activation_entropy_ci95_halfwidth
+    value: 3
+    unit: "J/(mol*K)"
+    source: weerts_thesis_1995
+    locator: "Weerts 1995 박사논문 표 4.4 (p.112, PDF p113)"
+    extraction: full_text
+    checked: true
+    use: model_input
+    note: 근사 개별 95% 신뢰 구간 반폭(t 값 기반, 식 4.19). 매개변수 사이 상관은 표에 없고 본문에 최대 상관 계수 0.90(ΔS1 과 재매개변수화한 ΔS_H) 만 있다(p.111).
+
+  - id: weerts1995_6step_dS5_ci95
+    quantity: activation_entropy_ci95_halfwidth
+    value: 16
+    unit: "J/(mol*K)"
+    source: weerts_thesis_1995
+    locator: "Weerts 1995 박사논문 표 4.4 (p.112, PDF p113)"
+    extraction: full_text
+    checked: true
+    use: model_input
+
+  - id: weerts1995_6step_dH5_ci95
+    quantity: activation_enthalpy_ci95_halfwidth
+    value: 14
+    unit: kJ/mol
+    source: weerts_thesis_1995
+    locator: "Weerts 1995 박사논문 표 4.4 (p.112, PDF p113)"
+    extraction: full_text
+    checked: true
+    use: model_input
+
+  - id: weerts1995_6step_dSH_ci95
+    quantity: adsorption_entropy_ci95_halfwidth
+    value: 55
+    unit: "J/(mol*K)"
+    source: weerts_thesis_1995
+    locator: "Weerts 1995 박사논문 표 4.4 (p.112, PDF p113)"
+    extraction: full_text
+    checked: true
+    use: model_input
+
+  - id: weerts1995_6step_dHH_ci95
+    quantity: adsorption_enthalpy_ci95_halfwidth
+    value: 50
+    unit: kJ/mol
+    source: weerts_thesis_1995
+    locator: "Weerts 1995 박사논문 표 4.4 (p.112, PDF p113)"
+    extraction: full_text
+    checked: true
+    use: model_input
+
+  - id: weerts1995_6step_z
+    quantity: surface_coordination_number
+    value: 4
+    unit: "1"
+    source: weerts_thesis_1995
+    locator: "Weerts 1995 박사논문 4.3.3절 식 (4.13) 아래, p.109–110"
+    extraction: full_text
+    checked: true
+    use: model_input
+    note: 활성 자리의 최근접 이웃 수. k1 = (z/2)(kT/h) exp(ΔS1/R) exp(-ΔH1/RT).
+
+  - id: weerts1995_si_molar_mass
+    quantity: molar_mass
+    value: 28.086
+    unit: g/mol
+    source: weerts_thesis_1995
+    locator: "Weerts 1995 박사논문 식 (4.12) 아래, p.109"
+    extraction: full_text
+    checked: true
+    use: model_input
+    note: 성장 속도 환산 R_Si = Gr_Si M_Si / ρ_Si 에 쓴 값. 회귀에 같은 값을 썼으므로 모델 재현에는 이 값을 쓴다.
+
+  - id: weerts1995_si_density
+    quantity: density
+    value: 2.33e+3
+    unit: kg/m^3
+    source: weerts_thesis_1995
+    locator: "Weerts 1995 박사논문 식 (4.12) 아래, p.109"
+    extraction: full_text
+    checked: true
+    use: model_input
+    note: 고체 실리콘 밀도. 다결정 막 밀도와 같다고 본 값(원문 가정).
+
+  - id: weerts1995_6step_range_pressure
+    quantity: fit_range_total_pressure
+    value: [25, 50]
+    unit: Pa
+    source: weerts_thesis_1995
+    locator: "Weerts 1995 박사논문 표 4.3 (p.106, PDF p107)"
+    extraction: full_text
+    checked: true
+    use: spec
+    note: 기상 반응을 무시할 수 있는 실험 범위. 6단계 모델은 이 범위의 150 실험으로 회귀했다.
+
+  - id: weerts1995_6step_range_temperature
+    quantity: fit_range_temperature
+    value: [863, 963]
+    unit: K
+    source: weerts_thesis_1995
+    locator: "Weerts 1995 박사논문 표 4.3 (p.106, PDF p107)"
+    extraction: full_text
+    checked: true
+    use: spec
+
+  - id: weerts1995_6step_range_h2_sih4_inlet
+    quantity: fit_range_inlet_h2_to_sih4_ratio
+    value: [0, 2]
+    unit: "1"
+    source: weerts_thesis_1995
+    locator: "Weerts 1995 박사논문 표 4.3 (p.106, PDF p107)"
+    extraction: full_text
+    checked: true
+    use: spec
+    note: 입구 H2/SiH4 몰비. 그 밖에 입구 SiH4/Ar 0.7–9, SiH4 전환율 0.4–64%, 공간 시간 22–91 m3 s/mol.
+
+  # ---------------------------------------------------------------- Weerts 1995 5장 전체 반응망 보조 값 (PR #13)
+
+  - id: weerts1995_rrkm_gas4_B1
+    quantity: rrkm_pressure_exponent
+    value: 1.0001
+    unit: "1"
+    conditions:
+      pressure_Pa: [1, 1000]
+      temperature_K: [800, 1000]
+    source: weerts_thesis_1995
+    locator: "표 5.4 (p.136, PDF p137)"
+    extraction: full_text
+    checked: true
+    use: model_input
+    note: >-
+      H3SiSiH -> H2SiSiH2. 600 dpi 이미지에서 확인.
+
+  - id: weerts1995_rrkm_gas4_B2
+    quantity: rrkm_activation_energy_pressure_coefficient
+    value: [7.86e-2, 7.86e+2]
+    unit: "J/mol"
+    conditions:
+      pressure_Pa: [1, 1000]
+      temperature_K: [800, 1000]
+    source: weerts_thesis_1995
+    locator: "표 5.4 (p.136, PDF p137)"
+    extraction: full_text
+    checked: false
+    use: model_input
+    note: >-
+      가수 7.86 은 읽히지만 위 첨자 지수가 600 dpi 이미지에서도 '2' 와 '-2' 중 무엇인지 구별되지 않아 두 읽기를 범위로 둔다. 결과가 이 범위에 둔감한지 tests/test_gas_kinetics.py 에서 확인.
+
+  - id: weerts1995_rrkm_gas4_B3
+    quantity: rrkm_activation_energy_pressure_coefficient
+    value: [8.37e-2, 8.37e+2]
+    unit: "J/mol"
+    conditions:
+      pressure_Pa: [1, 1000]
+      temperature_K: [800, 1000]
+    source: weerts_thesis_1995
+    locator: "표 5.4 (p.136, PDF p137)"
+    extraction: full_text
+    checked: false
+    use: model_input
+    note: >-
+      B2 와 같은 이유로 지수 미확인, 범위로 둔다.
+
+  - id: weerts1995_collision_efficiency_h2
+    quantity: collision_deactivation_efficiency
+    value: 0.3
+    unit: "1"
+    source: weerts_thesis_1995
+    locator: "5.4.3절 p.141 (식 5.30 아래)"
+    extraction: full_text
+    checked: true
+    use: model_input
+    note: >-
+      p_eff = Σ λ_i p_i (식 5.20). H2·Ar 은 0.3, 나머지 성분은 1.0 으로 두었다고 본문에 적혀 있다.
+
+  - id: weerts1995_collision_efficiency_ar
+    quantity: collision_deactivation_efficiency
+    value: 0.3
+    unit: "1"
+    source: weerts_thesis_1995
+    locator: "5.4.3절 p.141"
+    extraction: full_text
+    checked: true
+    use: model_input
+
+  - id: weerts1995_collision_efficiency_other
+    quantity: collision_deactivation_efficiency
+    value: 1.0
+    unit: "1"
+    source: weerts_thesis_1995
+    locator: "5.4.3절 p.141"
+    extraction: full_text
+    checked: true
+    use: model_input
+    note: >-
+      SiH4 를 비롯한 H2·Ar 이외 성분.
+
+  - id: weerts1995_sticking_si2h6
+    quantity: initial_sticking_probability
+    value: 0.1
+    unit: "1"
+    source: weerts_thesis_1995
+    locator: "5.4.3절 p.142 (식 5.33 아래)"
+    extraction: full_text
+    checked: true
+    use: model_input
+    note: >-
+      k7 = s0 (1/4) sqrt(8RT/(πM)) / L_t 를 900 K 에서 계산해 고정. 표 6.3 의 A7 = 1.23e6 과 맞는지 테스트에서 다시 계산.
+
+  - id: weerts1995_sticking_silylene_si2h4
+    quantity: initial_sticking_probability
+    value: 1.0
+    unit: "1"
+    source: weerts_thesis_1995
+    locator: "5.4.3절 p.142"
+    extraction: full_text
+    checked: true
+    use: model_input
+    note: >-
+      SiH2, H3SiSiH, H2SiSiH2.
+
+  - id: weerts1995_tab56_A13_reparam
+    quantity: reparameterized_rate_constant
+    value: 7.8
+    unit: "1/s"
+    conditions:
+      pressure_Pa: [25, 125]
+      temperature_K: [863, 963]
+    source: weerts_thesis_1995
+    locator: "표 5.6 (p.145, PDF p146)"
+    extraction: full_text
+    checked: true
+    use: model_input
+    note: >-
+      재매개변수화(T_m = 915.5 K) 값. 95% 구간 ±0.4.
+
+  - id: weerts1995_tab56_A13_reparam_ci95
+    quantity: reparameterized_rate_constant_uncertainty
+    value: 0.4
+    unit: "1/s"
+    conditions:
+      pressure_Pa: [25, 125]
+      temperature_K: [863, 963]
+    source: weerts_thesis_1995
+    locator: "표 5.6 (p.145, PDF p146)"
+    extraction: full_text
+    checked: true
+    use: model_input
+
+  - id: weerts1995_tab56_Ea13
+    quantity: activation_energy
+    value: 188
+    unit: "kJ/mol"
+    conditions:
+      pressure_Pa: [25, 125]
+      temperature_K: [863, 963]
+    source: weerts_thesis_1995
+    locator: "표 5.6 (p.145, PDF p146)"
+    extraction: full_text
+    checked: true
+    use: model_input
+    note: >-
+      95% 구간 ±10. 표 6.3 의 188.4 와 같은 값의 반올림.
+
+  - id: weerts1995_tab56_Ea13_ci95
+    quantity: activation_energy_uncertainty
+    value: 10
+    unit: "kJ/mol"
+    conditions:
+      pressure_Pa: [25, 125]
+      temperature_K: [863, 963]
+    source: weerts_thesis_1995
+    locator: "표 5.6 (p.145, PDF p146)"
+    extraction: full_text
+    checked: true
+    use: model_input
+
+  - id: weerts1995_tab56_AH_reparam
+    quantity: reparameterized_equilibrium_constant
+    value: 3500.0
+    unit: "m^3/mol"
+    conditions:
+      pressure_Pa: [25, 125]
+      temperature_K: [863, 963]
+    source: weerts_thesis_1995
+    locator: "표 5.6 (p.145, PDF p146)"
+    extraction: full_text
+    checked: true
+    use: model_input
+    note: >-
+      재매개변수화 값. 95% 구간 ±0.5e3.
+
+  - id: weerts1995_tab56_AH_reparam_ci95
+    quantity: reparameterized_equilibrium_constant_uncertainty
+    value: 500.0
+    unit: "m^3/mol"
+    conditions:
+      pressure_Pa: [25, 125]
+      temperature_K: [863, 963]
+    source: weerts_thesis_1995
+    locator: "표 5.6 (p.145, PDF p146)"
+    extraction: full_text
+    checked: true
+    use: model_input
+
+  - id: weerts1995_tab56_dHH_ci95
+    quantity: adsorption_enthalpy_uncertainty
+    value: 23
+    unit: "kJ/mol"
+    conditions:
+      pressure_Pa: [25, 125]
+      temperature_K: [863, 963]
+    source: weerts_thesis_1995
+    locator: "표 5.6 (p.145, PDF p146)"
+    extraction: full_text
+    checked: true
+    use: model_input
+    note: >-
+      ΔH_H = -361 ± 23 kJ/mol.
+
+  - id: weerts1995_k1_rrkm_100Pa_900K
+    quantity: unimolecular_rate_constant
+    value: 0.01
+    unit: "1/s"
+    source: weerts_thesis_1995
+    locator: "5.5절 p.146"
+    extraction: full_text
+    checked: true
+    use: scale_check
+    note: >-
+      표 5.4 값과 식 (5.19)로 p_eff = 100 Pa, 900 K 에서 계산한 k1 (저자 계산값).
+
+  - id: weerts1995_k1_fit_100Pa_900K
+    quantity: unimolecular_rate_constant
+    value: 0.38
+    unit: "1/s"
+    source: weerts_thesis_1995
+    locator: "5.5절 p.146"
+    extraction: full_text
+    checked: true
+    use: scale_check
+    note: >-
+      같은 조건에서 표 5.6 회귀 앞 인자로 계산한 k1 (저자 계산값).
+
+  # ---------------------------------------------------------------- Weerts 2장 미세 혼합 분석의 정·역 속도 상수 (900 K, 100 Pa)
+  # 역방향은 원저자가 Coltrin 1986·1989 열역학 자료로 계산한 값 → 원저자가 쓴 평형 상수를 거꾸로 구할 수 있다.
+  - id: weerts1995_ch2_k1_900K_100Pa
+    quantity: rate_constant_sih4_decomposition
+    value: 8.7e-3
+    unit: 1/s
+    source: weerts_thesis_1995
+    locator: "2장 미세 혼합 분석, 식 (2.12)–(2.13) 아래 본문, 인쇄 p.44 (PDF p.45)"
+    extraction: full_text
+    checked: true
+    use: scale_check
+    note: SiH4 → SiH2 + H2. 원저자는 Kleijn 1991 에서 가져왔다고 적음.
+
+  - id: weerts1995_ch2_km2_900K_100Pa
+    quantity: rate_constant_si2h6_decomposition
+    value: 15.7
+    unit: 1/s
+    source: weerts_thesis_1995
+    locator: "2장 미세 혼합 분석, 인쇄 p.44 (PDF p.45)"
+    extraction: full_text
+    checked: true
+    use: scale_check
+    note: Si2H6 → SiH4 + SiH2 (k−2). Kleijn 1991 값.
+
+  - id: weerts1995_ch2_km1_900K_100Pa
+    quantity: rate_constant_sih2_h2_insertion
+    value: 1523
+    unit: m^3/(mol*s)
+    source: weerts_thesis_1995
+    locator: "2장 미세 혼합 분석, 인쇄 p.44 (PDF p.45)"
+    extraction: full_text
+    checked: true
+    use: scale_check
+    note: SiH2 + H2 → SiH4. 원문 "calculated from the chemical reaction equilibrium constants", 열역학 자료는 Coltrin 1986·1989.
+
+  - id: weerts1995_ch2_k2_900K_100Pa
+    quantity: rate_constant_sih2_sih4_insertion
+    value: 1.05e+6
+    unit: m^3/(mol*s)
+    source: weerts_thesis_1995
+    locator: "2장 미세 혼합 분석, 인쇄 p.44 (PDF p.45)"
+    extraction: full_text
+    checked: true
+    use: scale_check
+    note: SiH4 + SiH2 → Si2H6. 위와 같이 평형 상수로 계산한 값.

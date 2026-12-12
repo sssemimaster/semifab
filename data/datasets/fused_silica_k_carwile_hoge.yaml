@@ -1,0 +1,24 @@
+dataset:
+  id: fused_silica_k_carwile_hoge
+  description: 투명 용융 석영(유리질 실리카)의 열전도율 선정값, 복사 전달을 뺀 전도 성분. 80–660 K.
+  source: carwile_hoge_1966
+  locator: "U.S. Army Natick Labs, Thermal Conductivity of Vitreous Silica: Selected Values (1966), 표 1"
+  extraction: full_text
+  checked: false
+  use: model_input
+  columns:
+    - {name: temperature, unit: K}
+    - {name: k, unit: cal/(cm*s*K)}
+  rows:
+    - [80, 1.31e-3]
+    - [100, 1.61e-3]
+    - [200, 2.69e-3]
+    - [300, 3.28e-3]
+    - [400, 3.61e-3]
+    - [500, 3.88e-3]
+    - [600, 4.15e-3]
+    - [660, 4.28e-3]
+  note: >-
+    DTIC 공개 PDF 의 글자 인식(OCR)이 깨져 있어 WebFetch 요약으로 읽었다. 원문 표 단위는 millical/(cm s K). 저자는 중간 온도에서
+    ±7%, 저온 ±12%, 고온 끝 ±15% 를 제시했다. 660 K 위 값은 글자 인식이 의심스러워 옮기지 않았다. 600 °C 석영관에서는 복사
+    성분이 따로 더해진다.

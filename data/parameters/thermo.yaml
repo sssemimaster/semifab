@@ -1,0 +1,235 @@
+# 기체 열역학 물성. 계수 표 자체는 datasets/nasa7_sih4_mcbride.yaml 에 있다.
+
+parameters:
+  - id: sih4_cp_298_janaf
+    quantity: heat_capacity_molar
+    value: 42.827
+    unit: J/(mol*K)
+    conditions:
+      temperature_K: 298.15
+    source: chemicals_py_package
+    original_source: nist_janaf_sih4
+    locator: "chemicals 1.5.2 휠, chemicals/Reactions/JANAF_1998.tsv 282행(CAS 7803-62-5) Cpg 열"
+    extraction: data_file
+    checked: true
+    use: scale_check
+    note: JANAF H-093 의 298.15 K 값. NASA 7계수식(McBride 1993)과의 일치 확인용.
+
+  - id: sih4_dHf_298_janaf
+    quantity: enthalpy_of_formation
+    value: 34.309
+    unit: kJ/mol
+    conditions:
+      temperature_K: 298.15
+    source: chemicals_py_package
+    original_source: nist_janaf_sih4
+    locator: "chemicals 1.5.2 휠, chemicals/Reactions/JANAF_1998.tsv 282행 Hfg 열 (34309.0 J/mol)"
+    extraction: data_file
+    checked: true
+    use: scale_check
+    note: NASA 7계수식에서 계산한 H(298.15) 와 비교한다.
+
+  - id: sih4_S0_298_janaf
+    quantity: standard_entropy
+    value: 204.653
+    unit: J/(mol*K)
+    conditions:
+      temperature_K: 298.15
+    source: chemicals_py_package
+    original_source: nist_janaf_sih4
+    locator: "chemicals 1.5.2 휠, chemicals/Reactions/JANAF_1998.tsv 282행 S0g 열"
+    extraction: data_file
+    checked: true
+    use: scale_check
+    note: NASA 7계수식 S(298.15) 와 비교한다.
+
+  # ---------------------------------------------------------------- 임계 물성 (실제 기체 보정 크기 확인용)
+  - id: sih4_critical_temperature_yaws
+    quantity: critical_temperature
+    value: 269.7
+    unit: K
+    source: chemicals_py_package
+    original_source: yaws_critical_properties
+    locator: "chemicals 1.5.2, Critical Properties/Yaws Collection.tsv 4207행 (silane)"
+    extraction: data_file
+    checked: true
+    use: scale_check
+    note: 공정 온도(약 900 K)가 임계 온도의 3배가 넘고 압력이 수십 Pa 라 이상기체 가정 오차는 무시할 만하다는 근거.
+
+  - id: sih4_critical_pressure_yaws
+    quantity: critical_pressure
+    value: 4.84
+    unit: MPa
+    source: chemicals_py_package
+    original_source: yaws_critical_properties
+    locator: "chemicals 1.5.2, Critical Properties/Yaws Collection.tsv 4207행 (4840000 Pa)"
+    extraction: data_file
+    checked: true
+    use: scale_check
+
+  - id: si2h6_critical_temperature_yaws
+    quantity: critical_temperature
+    value: 432
+    unit: K
+    source: chemicals_py_package
+    original_source: yaws_critical_properties
+    locator: "chemicals 1.5.2, Critical Properties/Yaws Collection.tsv 2545행 (disilane)"
+    extraction: data_file
+    checked: true
+    use: scale_check
+
+  - id: si2h6_critical_pressure_yaws
+    quantity: critical_pressure
+    value: 5.13
+    unit: MPa
+    source: chemicals_py_package
+    original_source: yaws_critical_properties
+    locator: "chemicals 1.5.2, Critical Properties/Yaws Collection.tsv 2545행 (5130000 Pa)"
+    extraction: data_file
+    checked: true
+    use: scale_check
+
+  # ---------------------------------------------------------------- Lennard-Jones 상수 (확산·점도 계산)
+
+  - id: sih4_lj_sigma_poling
+    quantity: lennard_jones_sigma
+    value: 4.084
+    unit: angstrom
+    source: chemicals_py_package
+    original_source: poling_properties_gases_liquids
+    locator: "chemicals 1.5.2, Viscosity/PolingLJ.tsv 70행"
+    extraction: data_file
+    checked: true
+    use: model_input
+    note: "Park 2000 이 쓴 값(sih4_lj_sigma_park)과 같다. 서로 다른 두 경로(논문, 핸드북 표)가 같은 숫자를 준다."
+
+  - id: sih4_lj_epsilon_poling
+    quantity: lennard_jones_epsilon_over_k
+    value: 207.6
+    unit: K
+    source: chemicals_py_package
+    original_source: poling_properties_gases_liquids
+    locator: "chemicals 1.5.2, Viscosity/PolingLJ.tsv 70행"
+    extraction: data_file
+    checked: true
+    use: model_input
+
+  - id: h2_lj_sigma_poling
+    quantity: lennard_jones_sigma
+    value: 2.827
+    unit: angstrom
+    source: chemicals_py_package
+    original_source: poling_properties_gases_liquids
+    locator: "chemicals 1.5.2, Viscosity/PolingLJ.tsv 39행"
+    extraction: data_file
+    checked: true
+    use: model_input
+    note: "Poling 표 값."
+
+  - id: h2_lj_epsilon_poling
+    quantity: lennard_jones_epsilon_over_k
+    value: 59.7
+    unit: K
+    source: chemicals_py_package
+    original_source: poling_properties_gases_liquids
+    locator: "chemicals 1.5.2, Viscosity/PolingLJ.tsv 39행"
+    extraction: data_file
+    checked: true
+    use: model_input
+
+  - id: n2_lj_sigma_poling
+    quantity: lennard_jones_sigma
+    value: 3.798
+    unit: angstrom
+    source: chemicals_py_package
+    original_source: poling_properties_gases_liquids
+    locator: "chemicals 1.5.2, Viscosity/PolingLJ.tsv 57행"
+    extraction: data_file
+    checked: true
+    use: model_input
+    note: "Poling 표 값."
+
+  - id: n2_lj_epsilon_poling
+    quantity: lennard_jones_epsilon_over_k
+    value: 71.4
+    unit: K
+    source: chemicals_py_package
+    original_source: poling_properties_gases_liquids
+    locator: "chemicals 1.5.2, Viscosity/PolingLJ.tsv 57행"
+    extraction: data_file
+    checked: true
+    use: model_input
+
+  - id: he_lj_sigma_poling
+    quantity: lennard_jones_sigma
+    value: 2.551
+    unit: angstrom
+    source: chemicals_py_package
+    original_source: poling_properties_gases_liquids
+    locator: "chemicals 1.5.2, Viscosity/PolingLJ.tsv 46행"
+    extraction: data_file
+    checked: true
+    use: model_input
+    note: "Poling 표 값."
+
+  - id: he_lj_epsilon_poling
+    quantity: lennard_jones_epsilon_over_k
+    value: 10.22
+    unit: K
+    source: chemicals_py_package
+    original_source: poling_properties_gases_liquids
+    locator: "chemicals 1.5.2, Viscosity/PolingLJ.tsv 46행"
+    extraction: data_file
+    checked: true
+    use: model_input
+
+  # ---------------------------------------------------------------- 실레인 기체 기준값·안전 한계 (Air Liquide 기체 백과)
+  - id: sih4_viscosity_0c_airliquide
+    quantity: dynamic_viscosity
+    value: 1.0704e-5
+    unit: Pa*s
+    conditions:
+      temperature_degC: 0
+      pressure_bar: 1.013
+    source: airliquide_gas_encyclopedia_silane
+    locator: "Air Liquide Gas Encyclopedia, Silane, Gas phase (1.0704E-4 Po)"
+    extraction: web_page
+    checked: false
+    use: scale_check
+    note: VDI 다항식 값과 견준다(tests/test_free_resources3.py).
+
+  - id: sih4_thermal_conductivity_0c_airliquide
+    quantity: thermal_conductivity
+    value: 20.345
+    unit: mW/(m*K)
+    conditions:
+      temperature_degC: 0
+      pressure_bar: 1.013
+    source: airliquide_gas_encyclopedia_silane
+    locator: "Air Liquide Gas Encyclopedia, Silane, Gas phase"
+    extraction: web_page
+    checked: false
+    use: scale_check
+
+  - id: sih4_lower_flammability_limit
+    quantity: lower_flammability_limit
+    value: 1.4
+    unit: percent
+    source: airliquide_gas_encyclopedia_silane
+    locator: "Air Liquide Gas Encyclopedia, Silane, Safety (NFPA 325, IEC 80079-20-1)"
+    extraction: web_page
+    checked: false
+    use: spec
+    note: >-
+      공기 중 부피 %. 상한 96% (추정, NFPA 325). 자연 발화성(pyrophoric). 운전 시뮬레이터의 배기·퍼지·누설 인터록 조건에 쓴다.
+
+  - id: sih4_critical_temperature_airliquide
+    quantity: critical_temperature
+    value: -3.45
+    unit: degC
+    source: airliquide_gas_encyclopedia_silane
+    locator: "Air Liquide Gas Encyclopedia, Silane, Critical point (48.4 bar)"
+    extraction: web_page
+    checked: false
+    use: scale_check
+    note: Yaws 값(269.7 K, 4.84 MPa)과 같다.

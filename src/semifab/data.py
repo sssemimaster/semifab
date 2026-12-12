@@ -15,6 +15,22 @@ DATA_DIR = Path(__file__).resolve().parents[2] / "data"
 
 ALLOWED_UNITS = {
     "1",
+    "g/mol",
+    "atm*cm^2/(s*K^s)",
+    "K^2",
+    "m^3*Pa/(K*s*sccm)",
+    "1e-6 P",
+    "1e-6 cal/(cm*s*K)",
+    "1/cm",
+    "W/(m^2*K)",
+    "eV/K",
+    "eV^0.5/cm",
+    "1/(eV*cm)",
+    "cm^2/(um^2*K)",
+    "1/(cm*um^2*K^1.5)",
+    "m^3/(mol*s)",
+    "m^3/mol",
+    "mol/m^2",
     "J/mol",
     "eV",
     "mol/cm^2",
@@ -42,6 +58,7 @@ ALLOWED_UNITS = {
     "1e9 dyn/cm^2",
     "log10(percent)",
     "Pa",
+    "1/m",
     "1/sccm",
     "cm/angstrom",
     "angstrom/(min*mTorr^alpha)",
@@ -56,6 +73,38 @@ ALLOWED_UNITS = {
     "atm^-0.5",
     "1/atm",
     "cal/(cm*s*K)",
+    "cm^5/(mol^2*s)",
+    "ohm*mm^2/m",
+    "W/(m*K)",
+    "J/(mol*K)",
+    "mTorr/min",
+    "K^-1",
+    "K^-2",
+    "K^-3",
+    "K^-4",
+    "cm^2/(mol*s)",
+    "Pa*s",
+    "Pa*s/K",
+    "Pa*s/K^2",
+    "Pa*s/K^3",
+    "Pa*s/K^4",
+    "W/(m*K^2)",
+    "W/(m*K^3)",
+    "W/(m*K^4)",
+    "W/(m*K^5)",
+    "J/(g*K)",
+    "kJ/(kg*K)",
+    "MPa",
+    "1e-6/K",
+    "1e-6",  # 무차원 비율 (ppm, 길이 변화 ΔL/L)
+    "1e-3",  # 무차원 비율 (‰)
+    "W/(cm*K)",
+    "mW/(m*K)",
+    "cal/(g*K)",
+    "J/(kg*K)",
+    "g/L",
+    "kg/m^3",
+    "nm",
 }
 
 # 쓰임새. 엔진 입력과 검증 데이터는 절대 겹치지 않는다.
@@ -76,6 +125,7 @@ ALLOWED_EXTRACTIONS = {
     "web_page",  # 대학 장비 페이지 등
     "software_example",  # 소프트웨어 예제 입력값 (측정값 아님)
     "handbook",  # 교과서·핸드북의 표준 물성
+    "data_file",  # 공개 기계 판독 데이터 파일(반응 메커니즘·열역학 계수)을 줄 단위로 읽음
 }
 
 ALLOWED_ACCESS = {"open", "paywalled", "unknown"}

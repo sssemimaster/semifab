@@ -24,6 +24,7 @@
 | `data/` | 출처가 붙은 파라미터·검증 데이터 ([규칙](data/README.md)) |
 | `docs/` | 단계별 기록과 조사 결과 |
 | `tools/pyodide_check/` | 브라우저(Pyodide)에서 라이브러리가 도는지 점검 |
+| `tools/check_env.py` | 내 컴퓨터 개발 환경 점검 (`python tools/check_env.py`) |
 
 화면은 웹(Three.js 3D 장면 + HTML/CSS 조작 화면)으로 만들 예정입니다.
 
@@ -32,21 +33,21 @@
 | 단계 | 내용 | 통과 기준 |
 |---|---|---|
 | 0 | 자료 조사, 개발 환경 | 출처 데이터 정리, 라이브러리 호환성 확인 |
-| 1 | 1차원 반응기 물리 | 해석해 극한 일치, MATLAB 독립 구현과 일치, Jensen & Graves (1983) 모델 결과 재현 |
+| 1 | 1차원 반응기 물리 | 해석해 극한 일치, MATLAB 독립 구현과 일치, 문헌 모델 결과 재현 (Weerts 1995 6장, Jensen & Graves 1983 은 원문 확보 시) |
 | 2 | 물리 정교화 | 보정에 쓰지 않은 실측 대비 축 방향 증착 속도 ±15%, 웨이퍼 안 분포 경향 일치 |
 | 3 | 하드웨어·제어기 (화면 없이) | 상태 기계와 하드웨어 동특성 시험 |
 | 4 | 2D 조작 화면, 첫 데모 | |
 | 5 | 3D 장비 장면 | |
 
 마감일은 두지 않고, 단계마다 통과 기준을 넘어야 다음으로 갑니다.
-현재 단계는 **0단계**입니다. 진행 상황은 [docs/phase0.md](docs/phase0.md)에 있습니다.
+현재 단계는 **2단계(준비)**입니다. 1단계는 2026-12-12 통과 기준을 모두 넘어 마감했습니다([docs/phase1.md](docs/phase1.md) 5절). 2단계 판정 절차는 실측을 열기 전에 [docs/phase2_preregistration.md](docs/phase2_preregistration.md)에 고정했고, Weerts TEMPRESS 첫 판정은 **실패**했습니다(같은 문서 3절). 두 번째 검증 데이터(Badgwell 1993 산업 퍼니스)도 같은 방식으로 고정한 뒤 판정했고, 주 기준(30점 모두 ±15 %)은 **28점 통과로 실패**했습니다. 중간부 27점은 모두 ±10 % 안이고 실패한 두 점은 가장자리 웨이퍼입니다([8절](docs/phase2_preregistration_badgwell1993.md)). 850 K 불일치 조사는 [docs/phase2_investigation_weerts1996.md](docs/phase2_investigation_weerts1996.md)입니다. 0단계 기록은 [docs/phase0.md](docs/phase0.md)에 있습니다.
 
 ## 개발 환경
 
 ```bash
 python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
 pip install -e ".[dev]"
-pytest
+python tools/check_env.py   # 환경 점검 + 테스트 전체
 ```
 
 ## 라이선스

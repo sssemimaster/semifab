@@ -1,0 +1,19 @@
+dataset:
+  id: fused_silica_sellmeier_malitson
+  description: >-
+    용융 석영 굴절률 Sellmeier 계수, 20 °C, 0.21–6.7 um. n^2 - 1 = sum_i B_i λ^2 / (λ^2 - C_i^2), λ 는 um.
+    석영관 표면 반사(프레넬)와 석영 안의 굴절을 계산할 때 쓴다.
+  source: refractiveindex_info_database
+  original_source: malitson_josa_1965
+  locator: "refractiveindex.info-database database/data/main/SiO2/nk/Malitson.yml, DATA formula 1 coefficients (CC0)"
+  extraction: data_file
+  checked: true
+  use: model_input
+  columns:
+    - {name: B, unit: "1"}
+    - {name: C, unit: um}
+  rows:
+    - [0.6961663, 0.0684043]
+    - [0.4079426, 0.1162414]
+    - [0.8974794, 9.896161]
+  note: 데이터베이스 formula 1 의 첫 계수(0)는 상수항이라 뺐다. 600 °C 에서의 굴절률 변화(dn/dT)는 포함하지 않는다.

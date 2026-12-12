@@ -38,8 +38,8 @@
 |---|---|---|---|---|
 | 1 | Badgwell 등 1992, JES 139(2) 524 | J. Electrochem. Soc. / IOPscience | `Experimental Verification of a Fundamental Model for Multiwafer Low-Pressure Chemical Vapor Deposition of Polysilicon` | **표면 반응식 k₃ 의 지수 확인 (박경순 등 표 4 스캔이 흐림)**, 산업 퍼니스 축·반경 두께 실측 |
 | 2 | Ho, Coltrin, Breiland 1994, J. Phys. Chem. 98 10138 | ACS | 저자명 + 권호 | **SiH₄ 분해 저압 극한 A 확인 (Girshick 표에 '521E + 29' 로 인쇄)** |
-| 3 | Weerts 등, 완전 혼합 반응기 속도론 | J. Electrochem. Soc. 추정 | `Weerts de Croon Marin kinetics polycrystalline silicon silane microbalance` | H₂ 억제를 포함한 기초 반응망 상수 (Weerts 1996 이 반응기와 독립이라고 쓴 바로 그 값) |
-| 4 | Timans 1993, J. Appl. Phys. 74(10) 6353 | AIP | `10.1063/1.355159` | **실리콘 전반구 방사율의 온도 의존** — 복사 열전달의 핵심 입력 |
+| 3 | ~~Weerts 등, 완전 혼합 반응기 속도론~~ | — | — | **받음(2026-12)**: 같은 값이 Weerts 1995 박사논문 표 4.4·5.4·5.6·6.3 에 있어 학위논문에서 옮김 |
+| 4 | ~~Timans 1993, J. Appl. Phys. 74(10) 6353~~ | — | — | **받음(2026-12)**: `optics.yaml`, `si_optics.py` |
 | 5 | Roenigk & Jensen 1985, JES 132(2) 448 | IOPscience | `10.1149/1.2113863` | 표면 반응식 원 상수 (박경순 등 표 4 의 원 출처) |
 | 6 | Jensen & Graves 1983, JES 130(9) 1950 | IOPscience | `Modeling and Analysis of Low Pressure CVD Reactors` | 1단계 재현 대상 모델 |
 | 7 | Badgwell 등 1994, JES 141(1) 161 | IOPscience | `10.1149/1.2054678` | 웨이퍼 온도 모델 상수 (방사율 등) |
@@ -74,6 +74,15 @@ RISS 다운로드가 안 되므로, 각 대학 도서관 원문 서비스(서울
 | 박경순·최만수·조형주 2000, KSME B 24(1) 9 | `kinetics.yaml` (sih4_surface_*, LJ 상수), `reference_reactors.yaml` (park2000_*) |
 | Ravindra 등 1998, IEEE TSM 11(1) 30 | `materials.yaml` (분광 방사율 0.7, Sato 1967 2차 인용) |
 | Characterization of Materials 2판 1권 | 목차뿐이라 수치 없음 |
+| Weerts 1995 박사논문 (TU/e) | `kinetics.yaml` (weerts1995_* : 표 4.4·5.4·5.6·6.3) |
+| Timans 1993, J. Appl. Phys. 74 6353 | `optics.yaml` (식 6–11·13·14·24·25, 방사율 결과), `src/semifab/si_optics.py` |
+| Sato 1967, Jpn. J. Appl. Phys. 6 339 (스캔본) | `datasets/si_fc_absorption_sato1967.yaml` (그림 9), `optics.yaml` (sato1967) |
+| Shanks 등 1963, Phys. Rev. 130 1743 | `datasets/si_k_shanks1963.yaml`, `datasets/si_cp_shanks1963.yaml` |
+| Ho·Powell·Liley 1972, Swenson 1983 (NIST 재인쇄) | 기존 `si_k_ho1972`·`si_thermal_expansion_swenson1983` 를 원문 대조로 확인(checked) |
+| Schoof 등 2002 (ASME PVP2002-1541, J. Phys. IV 12 Pr4-51) | `vertical_furnace_scale.yaml` (a412_*) |
+| 박영진 등 1991, 한국재료학회지 1(2) 77 (스캔본) | `datasets/park1991_fig3.yaml`, `vertical_furnace_scale.yaml` (park1991_*) |
+| 이승호 2015, 성균관대 석사논문 | `datasets/lee2015_mockup_*.yaml`, `vertical_furnace_scale.yaml` (lee2015_*) |
+| 강승환 등 2016, 한국가시화정보학회지 14(2) 25 | `vertical_furnace_scale.yaml` (kang2016_*; 계산 논문이라 가정값 하나) |
 
 남은 무료 자료: Lin 1990 그림 6.2~6.4 (런별 웨이퍼 위치별 속도, 디지타이징 가능).
 
@@ -88,3 +97,8 @@ RISS 다운로드가 안 되므로, 각 대학 도서관 원문 서비스(서울
 - Badgwell 1993 표 III 의 148번 TC3 은 **695.9 °C 로 인쇄**되어 있습니다(같은 행 나머지 596~599 °C). 오식으로 보이지만 원문대로 두고 비교에서 뺍니다.
 - 박경순 등 표 4 의 Badgwell k₃ 지수는 스캔에서 10⁵ 와 10³ 이 구별되지 않습니다. Weerts 실측과 견주면 10⁵ 쪽만 말이 되지만(10³ 이면 20배 넘게 빗나감), 원문 대조 전까지 `checked: false` 로 둡니다.
 - Weerts 1996 본문은 모니터 웨이퍼가 많아야 7장이라고 적지만, 그림 2 에는 조건마다 점이 8개 있습니다. 그림 그대로 옮겼습니다.
+- **박영진 등 1991 그림 3** 에 적힌 겉보기 활성화 에너지(16.34·19.05 kcal/mol)는 같은 그림의 점과 직선 기울기로 다시 계산한 값(약 32·38 kcal/mol)의 약 절반입니다. 다시 계산한 값은 원문이 "종형이라 다르다"며 비교한 수평로 문헌값(32–39.9)과 같은 범위입니다. 표기값은 엔진에 쓰지 않습니다.
+- Shanks 1963 과 Ho 1972 추천값은 1000 K 이하에서 Shanks 가 1–9% 낮고 1100 K 이상에서 4–22% 높습니다. 고온 실리콘 열전도 불확도 폭으로 둡니다.
+- Timans 식 24(λ² 외삽)는 원문대로 λ>5 µm 용입니다. Sato 3·4 µm 점과는 0.5–0.8배로 맞지 않고, 같은 논문의 식 25(Vandenabeele & Maex, 1.5–5 µm)가 0.7–1.3배로 더 가깝습니다.
+- Timans 식 11 의 Eg(300 K) 는 1.109 eV 로 흔히 쓰는 1.12 eV 와 0.011 eV 다릅니다. 흡수 모형 안에서만 씁니다.
+- Weerts 표 5.4 의 다이실레인 행 B2·B3 지수는 스캔에서 흐립니다. 본문의 '100 Pa 에서 5–15%' 조건을 만족하는 읽기(10³·10²)로 두되 `checked: false` 입니다.

@@ -1,0 +1,28 @@
+dataset:
+  id: nasa7_sih4_mcbride
+  description: >-
+    SiH4 이상기체 NASA 7계수 다항식. 1행은 300–1000 K, 2행은 1000–5000 K.
+    Cp/R = a1 + a2 T + a3 T^2 + a4 T^3 + a5 T^4,
+    H/(RT) = a1 + a2 T/2 + a3 T^2/3 + a4 T^3/4 + a5 T^4/5 + a6/T,
+    S/R = a1 ln T + a2 T + a3 T^2/2 + a4 T^3/3 + a5 T^4/4 + a7.
+  source: mcbride_nasa_tm4513
+  locator: "Cantera 3.2.0 휠 cantera/data/nasa_gas.yaml, species SiH4 (note 'J 6/76')"
+  extraction: data_file
+  checked: true
+  use: model_input
+  columns:
+    - {name: T_min, unit: K}
+    - {name: T_max, unit: K}
+    - {name: a1, unit: "1"}
+    - {name: a2, unit: K^-1}
+    - {name: a3, unit: K^-2}
+    - {name: a4, unit: K^-3}
+    - {name: a5, unit: K^-4}
+    - {name: a6, unit: K}
+    - {name: a7, unit: "1"}
+  rows:
+    - [300, 1000, 1.5922639, 0.012841093, -1.9456278e-06, -4.3106372e-09, 1.987488e-12, 3105.5942, 11.8336025]
+    - [1000, 5000, 4.2092038, 9.0822628e-03, -3.7905396e-06, 7.1369888e-10, -5.0046286e-14, 2134.4627, -2.72768704]
+  note: >-
+    Cantera 가 배포하는 NASA 데이터베이스 사본에서 옮겼다. 열역학 기준은 원소 기준 생성 엔탈피(H(298.15) = ΔfH).
+    JANAF H-093 과의 일치는 tests/test_free_resources.py 에서 확인한다.

@@ -342,22 +342,29 @@ sources:
   mit_mtl_poly_recipe:
     kind: web_page
     authors: []
+    title: "tube6B-thickpoly - Standard Operating Procedure (Thermco LPCVD polysilicon reactor)"
     year: null
     publisher: MIT Microsystems Technology Laboratories
     identifier: null
+    url: https://mtlsites.mit.edu/fabrication/sops/tube6b-thickpoly.html
     access: open
-    how_to_get: "MIT MTL 웹 페이지"
-    citation_checked: false
+    how_to_get: "무료: MIT MTL SOP 페이지 (더 이상 갱신하지 않는다고 적혀 있음)"
+    citation_checked: true
+    note: >-
+      수평 튜브(Intel 기증 Thermco). 실레인은 load 영역에서 넣고 진공 포트는 source 쪽 끝. 온도 분포를 source 쪽이 높게 기울여
+      고갈을 보상한다고 적혀 있으나 영역별 값은 없다.
 
   gatech_poly_recipe:
     kind: web_page
     authors: []
+    title: "Tystar Poly 4 - PolySilicon (recipe page)"
     year: null
-    publisher: Georgia Tech
+    publisher: Georgia Tech Institute for Electronics and Nanotechnology cleanroom
     identifier: null
+    url: https://cleanroom.gatech.edu/articles/210
     access: open
-    how_to_get: "Georgia Tech 클린룸 웹 페이지"
-    citation_checked: false
+    how_to_get: "무료: Georgia Tech 클린룸 레시피 페이지"
+    citation_checked: true
 
   # ---------- 2026-12-11 추가: 원문 대조·인용 추적으로 찾은 출처 ----------
   # how_to_get: 건국대 학생 기준으로 받는 방법. 구독 범위는 학교가 해마다 바꾸므로 도서관 전자저널 목록에서 연도를 꼭 확인.
@@ -706,10 +713,11 @@ sources:
     year: 1991
     identifier: null
     access: unknown
-    how_to_get: "TU Delft repository 에서 제목 검색 (오래된 학위논문은 스캔본이 공개된 경우가 많음)"
+    how_to_get: "2026-12 사용자가 스캔본 PDF(271쪽, 150 dpi 이미지)를 구해 줌. 저장소에 넣지 않는다. 글자층이 없어 OCR 후 페이지 이미지로 대조"
     citation_checked: true
-    planned_use: [reference]
-    note: CVD 반응기 수송 현상 박사논문. 실레인 화학과 수송을 함께 다룸.
+    note: >-
+      CVD 반응기 수송 현상 박사논문. Weerts 1995 가 전송 물성(Chapman–Enskog, 혼합 규칙)을 인용한 자료.
+      부록 C LJ 표(SiH2·Si2H4·Si2H6 는 Coltrin 1986), 부록 D 충돌 적분 3차 다항식.
 
   svehla_nasa_tr_r132:
     kind: report
@@ -720,10 +728,11 @@ sources:
     identifier: null
     access: open
     url: https://ntrs.nasa.gov/citations/19630012982
-    how_to_get: "무료: NASA NTRS 19630012982 페이지의 PDF (미국 정부 저작물, 공개). 스캔본이라 표 I(a) 를 이미지로 확인해야 함"
+    how_to_get: "무료: NASA NTRS 19630012982 페이지의 PDF (미국 정부 저작물, 공개). 사용자가 받아 줌, 표 I(a)·III 를 이미지로 대조"
     citation_checked: true
-    planned_use: [model_input]
-    note: Badgwell 1993 참고문헌 14. 기체 점성·열전도·레너드-존스 매개변수 표. 엔진의 기체 수송 물성 출처 후보.
+    note: >-
+      Badgwell 1993 참고문헌 14. 기체 점성·열전도·레너드-존스 매개변수 표. 표 I(b) 결정 방법 목록(1: 점성 실측 최소제곱,
+      15·16: ε_AB = sqrt(ε_A ε_B), σ_AB = (σ_A+σ_B)/2 혼합 규칙).
 
   sato_jjap_1967:
     kind: journal_article
@@ -733,10 +742,12 @@ sources:
     year: 1967
     identifier: null
     access: paywalled
-    how_to_get: "IOPscience(JJAP). 건국대 IOP 구독 범위에 1967년이 들어가는지 확인"
+    how_to_get: "IOPscience(JJAP). 2026-12 사용자가 PDF 를 받아 줌(스캔본, 글자 층 없음). PDF 는 저장소에 넣지 않는다"
     citation_checked: true
-    planned_use: [model_input]
-    note: Ravindra 1998 참고문헌 4. 실리콘 분광 방사율의 온도·파장 의존 고전 측정.
+    note: >-
+      Ravindra 1998 참고문헌 4. n형(P) 15 Ω·cm·7e-3 Ω·cm 단결정 원판(지름 23 mm, 두께 1.77·3.71 mm),
+      0.4–15 µm, 340–1070 K, 진공 1e-4 mmHg, 흑연 V홈 흑체(방사율 약 0.97) 기준 측정.
+      그림 9(자유 운반자 흡수 계수)는 Timans 1993 식 24 의 맞춤 대상이다.
 
   sachs_prueger_guerrieri_1992:
     kind: journal_article
@@ -776,9 +787,986 @@ sources:
     year: 1993
     identifier: "doi:10.1063/1.355159"
     access: paywalled
-    how_to_get: "AIP Publishing (J. Appl. Phys.). 건국대 도서관 전자저널에서 'Journal of Applied Physics' 제공 연도 확인"
+    how_to_get: "AIP Publishing (J. Appl. Phys.). 2026-12 사용자가 PDF 를 받아 줌. PDF 는 저장소에 넣지 않는다"
+    citation_checked: true
+    cites: [sato_jjap_1967]
+    note: >-
+      (111) 양면 연마 390 µm 시편, P 도핑 78 Ω·cm 와 0.012 Ω·cm. 1.1–1.6 µm 흡수를 330–800 °C 에서 측정하고,
+      띠간격 흡수(포논 4가지) + 자유 운반자 흡수 모형(식 6–15)을 세워 전반구 방사율을 계산.
+      퍼니스 복사 계산에 필요한 실리콘 흡수 계수의 1차 모형.
+
+  vandenabeele_maex_jap_1992:
+    kind: journal_article
+    authors: [Vandenabeele, Maex]
+    title: null
+    venue: Journal of Applied Physics 72, 5867
+    year: 1992
+    identifier: null
+    url: null
+    access: paywalled
+    how_to_get: "AIP Publishing (J. Appl. Phys. 72, 5867). Timans 1993 참고문헌 12 로만 확인. 제목은 원문 확인 필요"
+    citation_checked: false
+    note: 1.5–5 µm 실리콘 자유 운반자 흡수 경험식(Timans 1993 식 25 로 재인용). RTP 웨이퍼 온도 측정 맥락.
+
+  morin_maita_physrev_1954:
+    kind: journal_article
+    authors: [Morin, Maita]
+    title: null
+    venue: Physical Review 96, 28
+    year: 1954
+    identifier: null
+    url: null
+    access: paywalled
+    how_to_get: "APS(Physical Review 96, 28). Timans 1993·Sato 1967 참고문헌으로만 확인. 제목은 원문 확인 필요"
+    citation_checked: false
+    planned_use: [model_input]
+    note: >-
+      실리콘 고유 운반자 농도 식. Timans 1993 자유 운반자 흡수(식 12–15)와 Sato 1967 운반자 계산이 모두 이 식을 썼다.
+      이 식이 있어야 Timans 모형 전체(띠간격 + 자유 운반자)를 계산할 수 있다.
+
+  park_kjmr_1991:
+    kind: journal_article
+    authors: [박영진, 전하웅, 이승석, 이석희, 우상호, 김종철, 박헌섭, 천희곤, 오계환]
+    title: 반구형 LPCVD 다결정 실리콘 박막의 구조 및 특성 (Structure and Properties of Hemispherical Grain LPCVD Polycrystalline Silicon Films)
+    venue: 한국재료학회지 (Korean Journal of Materials Research) 1(2), 77-85
+    year: 1991
+    identifier: null
+    url: null
+    access: unknown
+    how_to_get: "2026-12 사용자가 국내 학술 DB 에서 받아 줌(스캔본). PDF 는 저장소에 넣지 않는다"
+    citation_checked: true
+    reactor: Anicon vertical LPCVD, 100% SiH4, 6 inch, 570-615 °C, <=1000 mTorr, <=300 sccm
+    note: >-
+      현대전자 반도체연구소. 산화막 1000 Å 위에 실리콘을 증착해 증착 속도(그림 3, 500·1000 mTorr, SiH4 100 sccm)와
+      반구형 결정립(HSG)이 생기는 온도를 압력·유량별로 보고. 두께는 Rudolph Auto EL IV, Nanospec, α-step, SEM 으로 측정.
+
+  lee_skku_thesis_2015:
+    kind: thesis
+    authors: [이승호]
+    title: LPCVD 공정 적용을 위한 복합 열전달 메커니즘에 대한 연구 (Study on Combined Heat Transfer Mechanism for LPCVD Process)
+    publisher: 성균관대학교 일반대학원 기계공학과 (석사학위논문, 지도교수 고한서)
+    year: 2015
+    identifier: null
+    url: null
+    access: open
+    how_to_get: "무료: 국내 학위논문 원문(저작자표시-비영리-변경금지 2.0). 2026-12 사용자가 받아 줌. PDF 는 저장소에 넣지 않는다"
+    citation_checked: true
+    reactor: industrial vertical LPCVD (SiC, SiO2, Si3N4 boats, CFD) and a 300 °C atmospheric mock-up with 4 inch wafers
+    note: >-
+      실제 종형 LPCVD 의 CFD(히터 구역 온도, 열전대 비교)와, 300 °C 대기압 목업에서 반사판 크기별로 잰 웨이퍼 가장자리·중심 온도.
+      목업은 대기압이라 기체 전도·대류가 LPCVD 와 다르다. 반사판은 알루미늄 호일(방사율 0.07), 흡수 영역은 검정 페인트(0.98).
+
+  kang_jksv_2016:
+    kind: journal_article
+    authors: [강승환, 김병훈, 공병환, 이재원, 고한서]
+    title: 두께 균일도 향상을 위한 LPCVD 챔버 내 웨이퍼 온도 분포 분석
+    venue: 한국가시화정보학회지 (Journal of the Korean Society of Visualization) 14(2), 25-30
+    year: 2016
+    identifier: "doi:10.5407/JKSV.2016.14.2.025"
+    url: http://dx.doi.org/10.5407/JKSV.2016.14.2.025
+    access: unknown
+    how_to_get: "2026-12 사용자가 받아 줌. PDF 는 저장소에 넣지 않는다"
+    citation_checked: true
+    cites: [badgwell_jes_wafer_temperature]
+    note: >-
+      성균관대·삼성전자 메모리. 웨이퍼 로드 윗부분과 열차단 캡의 복사·전도를 유한차분법(Matlab)으로 계산한 모델 연구. 실측은 없다.
+      불균일도 U = 웨이퍼 온도 표준편차/평균. 캡을 얇게 할수록 균일도가 나빠진다는 결론. 엔진 복사 모듈 구조 참고용.
+
+  # ---------- 무료 공개 자료: 소프트웨어·데이터베이스·장비 운영 문서·특허 ----------
+  sandia_silane_mechanism_pychemkin:
+    kind: software_data
+    authors: [Ho, Coltrin, Breiland]
+    title: Sandia silane CVD gas and surface mechanism (CHEMKIN format), as shipped in ansys/pychemkin examples/data/SICH4_CVD
+    publisher: GitHub ansys/pychemkin (MIT License), commit 5e7d8c8240015c6256353ce16813765d559d83c2
+    year: 1994
+    identifier: null
+    url: https://github.com/ansys/pychemkin/tree/main/examples/data/SICH4_CVD
+    access: open
+    how_to_get: "무료: GitHub 에서 저장소를 받거나 폴더의 sih4_cvd_chem.inp, sih4_cvd_surf.inp 두 파일을 받음 (MIT 라이선스)"
+    citation_checked: true
+    cites: [ho_1994_jpc]
+    note: >-
+      파일 머리말이 Ho·Coltrin·Breiland 1994 J. Phys. Chem. 98, 10138 을 출처로 적는다. 기상 반응 12개(Troe 낙하 포함)와
+      표면 반응 8개. 표면 메커니즘 주석: '수소 탈착은 PRL 62(89)567', '우리 RSC 실측에 맞춤(1991)'. 논문 원문을 대신하지는 않지만
+      전자 파일이라 숫자를 옮겨 적는 실수가 없다. pychemkin 자체는 Ansys Chemkin 라이선스가 있어야 돌지만 입력 파일은 그냥 읽을 수 있다.
+
+  cantera_silane_yaml:
+    kind: software_data
+    authors: [Goodwin]
+    title: silane.yaml in early Cantera data directory
+    publisher: Cantera (copies on GitHub, e.g. DENG-MIT/reactorch data/silane.yaml)
+    year: null
+    identifier: null
+    access: open
+    how_to_get: "무료: GitHub 검색 'silane.yaml'"
+    citation_checked: true
+    planned_use: [reference]
+    note: >-
+      파일 설명이 스스로 'Source unknown' 이라 적는다. 출처를 댈 수 없으므로 이 프로젝트에서는 값을 쓰지 않는다. 같은 이름의 파일을
+      다시 찾았을 때 헷갈리지 않도록 기록만 남긴다.
+
+  mcbride_nasa_tm4513:
+    kind: report
+    authors: [McBride, Gordon, Reno]
+    title: Coefficients for Calculating Thermodynamic and Transport Properties of Individual Species
+    publisher: NASA TM-4513
+    year: 1993
+    identifier: "NASA TM-4513 (NTRS 19940013151)"
+    url: https://ntrs.nasa.gov/citations/19940013151
+    access: open
+    how_to_get: "무료: NASA NTRS 에서 TM-4513 검색. 같은 계수가 Cantera 의 cantera/data/nasa_gas.yaml 에 들어 있음 (pip install cantera)"
+    citation_checked: true
+    note: >-
+      NASA 7계수 다항식. SiH4 항목의 note 는 'J 6/76'. Cantera 3.2.0 휠의 cantera/data/nasa_gas.yaml 에서 읽었고, 그 파일 머리말이
+      원 출처를 이 보고서(NTRS 주소 포함)로, 내려받은 곳을 Caltech Shepherd 그룹 SDT 열역학 페이지로 적는다.
+
+  nist_janaf_sih4:
+    kind: database
+    authors: [Chase]
+    title: NIST-JANAF Thermochemical Tables, Silane (SiH4) ideal gas, table H-093
+    publisher: NIST
+    year: 1998
+    identifier: "JANAF H-093"
+    url: https://janaf.nist.gov/tables/H-093.txt
+    access: open
+    how_to_get: "무료: janaf.nist.gov 에서 'H-093' (탭 구분 텍스트 다운로드 가능)"
+    citation_checked: true
+    note: "4판(1998) 표. 이 작업 공간에서는 검색 결과 발췌로만 읽었으므로 여기서 뽑은 값은 checked false."
+
+  burcat_thermo_database:
+    kind: database
+    authors: [Burcat, Ruscic, Goos]
+    title: Third Millennium Ideal Gas and Condensed Phase Thermochemical Database (incl. silicon compounds, Burcat & Goos 2018)
+    publisher: Technion / Argonne ANL-05/20; mirror at respecth.elte.hu/burcat.php
+    year: 2023
+    identifier: "ANL-05/20"
+    access: open
+    how_to_get: "무료: respecth.elte.hu/burcat.php 의 BURCAT.THR (2023-07 판). 규소 화합물 논문은 elib.dlr.de 저자본"
+    citation_checked: true
+    planned_use: [model_input]
+    note: SiH2, Si2H6, H2SiSiH2, H3SiSiH 등 실레인 중간체 NASA 다항식. NASA McBride 에 없는 종을 채우는 1차 후보.
+
+
+
+  berkeley_tystar15_manual:
+    kind: web_page
+    authors: []
+    title: "Chapter 5.15 Tystar15 non-MOS 200mm Poly-Si LPCVD Furnace (equipment manual)"
+    publisher: UC Berkeley Marvell NanoLab
+    year: null
+    identifier: null
+    url: https://nanolab.berkeley.edu/public/capabilities/thermal.shtml
+    access: open
+    how_to_get: "무료: Berkeley NanoLab 장비 매뉴얼 목록 → 5.15 Tystar15 (Google 문서 PDF 내보내기)"
+    citation_checked: true
+    planned_use: [spec]
+    note: 200 mm 수평 폴리 퍼니스 운용 절차. 같은 목록에 Tystar10(MOS 폴리) 등 18대 매뉴얼이 있다.
+
+  berkeley_nanolab_process_specs:
+    kind: web_page
+    authors: []
+    title: "Process specifications 5.9 10SUPLYB (Tystar10) and 5.15.1 15POLY.002 (Tystar15), undoped polysilicon"
+    publisher: UC Berkeley Marvell NanoLab (Google Sheets linked from process_specifications page)
+    year: null
+    identifier: null
+    url: https://nanolab.berkeley.edu/public/manuals/process_specifications.shtml
+    access: open
+    how_to_get: "무료: 페이지에서 5.9 와 5.15.1 링크(구글 시트)를 연다"
+    citation_checked: true
+    note: >-
+      장비별 표준 레시피 사양(목표 두께·시간·온도·압력·유량, 측정 슬롯 L/C/S, 불균일도 정의). 성능 칸은 비어 있다.
+      두께를 시간으로 나눈 값은 목표에서 나온 숫자라 측정값이 아니다.
+
+  mit_mtl_tubeb4_fom:
+    kind: web_page
+    authors: []
+    title: "MV.B4-Poly equipment page (MRL 718) and TubeB4-Poly SOP"
+    publisher: MIT (scholvin equipment export; MTL SOP)
+    year: null
+    identifier: null
+    url: https://web.mit.edu/scholvin/www/mq753/Export/MV.B4-Poly.html
+    access: open
+    how_to_get: "무료: MIT 장비 페이지와 mtlsites.mit.edu/fabrication/sops/tubeb4-poly.html"
+    citation_checked: true
+    note: 장비 성능 칸에 '증착 속도 100 A/min, 증착 압력 250 mTorr'. 온도는 560–630 °C 범위만 적혀 있다.
+
+  us4897360_patent:
+    kind: patent
+    authors: []
+    title: Polysilicon thin film process (US 4,897,360)
+    publisher: USPTO
+    year: null
+    identifier: "US4897360"
+    url: null
+    access: open
+    how_to_get: "무료: Google Patents 또는 USPTO 에서 US4897360"
+    citation_checked: true
+    note: 수평 퍼니스 단계별 운전 절차(누설 점검, 실레인 저유량·고유량 단계, 유량계 보정 계수, 압력 기록)가 그대로 적혀 있다.
+
+  us6498082_patent:
+    kind: patent
+    authors: []
+    title: Method of forming a polysilicon layer (US 6,498,082)
+    publisher: USPTO
+    year: null
+    identifier: "US6498082"
+    url: null
+    access: open
+    how_to_get: "무료: Google Patents 또는 USPTO 에서 US6498082"
+    citation_checked: true
+    note: 종형 LPCVD 반응기(내관·보트·노즐 분기) 폴리 증착 조건.
+
+  kanthal_apm_datasheet:
+    kind: datasheet
+    authors: []
+    title: Kanthal APM resistance heating wire datasheet
+    publisher: Kanthal (Sandvik)
+    year: null
+    identifier: null
+    url: https://kanthal.com/en/products/material-datasheets/strip/kanthal-apm
+    access: open
+    how_to_get: "무료: kanthal.com 재료 데이터시트 (확산로 히터 대표 재질)"
+    citation_checked: true
+    note: 확산로·전자산업 퍼니스 히터 재질. 저항률, 온도에 따른 저항률 계수, 비열, 열전도, 최고 사용 온도.
+
+  goodfellow_fused_quartz_tube:
+    kind: datasheet
+    authors: []
+    title: Fused Quartz Tube technical data
+    publisher: Goodfellow
+    year: null
+    identifier: null
+    url: https://www.goodfellow.com/usa/fused-quartz-tube-group
+    access: open
+    how_to_get: "무료: Goodfellow 제품 페이지 (Heraeus 반도체용 석영 HSQ 시리즈 데이터시트도 heraeus-conamic.com 에서 무료)"
+    citation_checked: true
+    note: 석영관 물성(열전도, 비열, 열팽창, 사용 온도).
+
+  howell_view_factor_catalog:
+    kind: database
+    authors: [Howell]
+    title: A Catalog of Radiation Heat Transfer Configuration Factors (web edition)
+    publisher: University of Texas at Austin
+    year: null
+    identifier: null
+    url: https://thermalradiation.net/indexCat.html
+    access: open
+    how_to_get: "무료: thermalradiation.net"
     citation_checked: true
     planned_use: [model_input]
     note: >-
-      실리콘의 분광·전반구 방사율 온도 의존 실측(초록). 퍼니스 복사 계산에 필요한 '전반구' 방사율의 1차 후보.
-      Ravindra 1998 은 분광값 위주라 이 논문이 엔진 입력에 더 맞다.
+      웨이퍼 적층의 복사 해석에 필요한 형태계수(평행 동축 원판, 원판-원통 내벽, 동축 원통 사이) 해석식. 엔진 복사 계산의
+      해석해 검증 기준으로 쓴다.
+
+  # ---------- 2026-12-11 둘째 묶음: 공개 데이터베이스·패키지·도구 ----------
+  refractiveindex_info_database:
+    kind: database
+    authors: [Polyanskiy]
+    title: refractiveindex.info database (YAML data files)
+    publisher: GitHub polyanskiy/refractiveindex.info-database (CC0 1.0)
+    year: 2024
+    identifier: "Polyanskiy, Sci. Data 11, 94 (2024)"
+    url: https://github.com/polyanskiy/refractiveindex.info-database
+    access: open
+    how_to_get: "무료: GitHub 저장소 (CC0, 저작권 포기). database/data/main/Si, SiO2 폴더"
+    citation_checked: true
+    cites: [sik_jap_1998, li_jpcrd_1980, kitamura_ao_2007, malitson_josa_1965]
+    note: 파일마다 원 논문이 적혀 있다. 파일 설명에 오타가 있는 곳이 있어(Li-750K 온도, Kitamura 권수) 데이터셋 note 에 적었다.
+
+  sik_jap_1998:
+    kind: journal_article
+    authors: [Šik, Hora, Humlíček]
+    title: Optical functions of silicon at high temperatures
+    venue: J. Appl. Phys. 84, 6291-6298
+    year: 1998
+    identifier: "doi:10.1063/1.368951"
+    access: paywalled
+    how_to_get: "값은 refractiveindex.info 데이터베이스에서 무료"
+    citation_checked: true
+
+  li_jpcrd_1980:
+    kind: journal_article
+    authors: [Li]
+    title: Refractive index of silicon and germanium and its wavelength and temperature derivatives
+    venue: J. Phys. Chem. Ref. Data 9, 561-658
+    year: 1980
+    identifier: "doi:10.1063/1.555624"
+    access: unknown
+    how_to_get: "값은 refractiveindex.info 데이터베이스에서 무료. 원문은 NIST srd.nist.gov/jpcrdreprint 에 있을 수 있음"
+    citation_checked: false
+    note: 데이터베이스는 연도를 1993 으로 적었다. 9권은 1980년이라 1980 으로 적었지만 원문으로 확인하지 않았다.
+
+  kitamura_ao_2007:
+    kind: journal_article
+    authors: [Kitamura, Pilon, Jonasz]
+    title: Optical constants of silica glass from extreme ultraviolet to far infrared at near room temperature
+    venue: Appl. Opt. 46, 8118-8133
+    year: 2007
+    identifier: "doi:10.1364/AO.46.008118"
+    access: unknown
+    how_to_get: "값은 refractiveindex.info 데이터베이스에서 무료"
+    citation_checked: true
+    note: Popova 1972 등 실측을 모아 맞춘 모델.
+
+  malitson_josa_1965:
+    kind: journal_article
+    authors: [Malitson]
+    title: Interspecimen comparison of the refractive index of fused silica
+    venue: J. Opt. Soc. Am. 55, 1205-1208
+    year: 1965
+    identifier: "doi:10.1364/JOSA.55.001205"
+    access: paywalled
+    how_to_get: "계수는 refractiveindex.info 데이터베이스에서 무료"
+    citation_checked: true
+
+  chemicals_py_package:
+    kind: software_data
+    authors: [Bell]
+    title: chemicals (Python package) 1.5.2 data files
+    publisher: PyPI / GitHub CalebBell/chemicals (MIT License)
+    year: 2024
+    identifier: null
+    url: https://github.com/CalebBell/chemicals
+    access: open
+    how_to_get: "무료: pip download chemicals (MIT). 데이터는 휠 안의 .tsv 파일"
+    citation_checked: true
+    cites: [vdi_heat_atlas_2010, poling_properties_gases_liquids, nist_janaf_sih4, yaws_critical_properties]
+    note: >-
+      화학공학 물성 데이터베이스를 모은 패키지. 각 표의 원 출처는 파일 이름과 모듈 문서에 적혀 있다. 실레인 VDI 행의 CAS 번호
+      오기(7440-21-3)를 발견했다.
+
+  vdi_heat_atlas_2010:
+    kind: book
+    authors: []
+    title: VDI Heat Atlas, 2nd ed. (PPDS gas property polynomials)
+    publisher: Springer
+    year: 2010
+    identifier: null
+    access: paywalled
+    how_to_get: "책은 유료. 다항식 계수는 chemicals 패키지에 무료로 실려 있음"
+    citation_checked: false
+
+  poling_properties_gases_liquids:
+    kind: book
+    authors: [Poling, Prausnitz, O'Connell]
+    title: The Properties of Gases and Liquids, 5th ed. (Lennard-Jones parameters table)
+    publisher: McGraw-Hill
+    year: 2001
+    identifier: null
+    access: paywalled
+    how_to_get: "책은 유료. 표 값은 chemicals 패키지 Viscosity/PolingLJ.tsv 에 무료"
+    citation_checked: false
+    cites: [svehla_nasa_tr_r132]
+    note: SiH4 값(4.084 A, 207.6 K)은 Svehla 1962 표와 같다. cites 는 값이 같다는 데서 나온 연결이며 책 본문으로 확인하지 않았다.
+
+  yaws_critical_properties:
+    kind: book
+    authors: [Yaws]
+    title: Yaws' Critical Property Data for Chemical Engineers and Chemists
+    publisher: Knovel
+    year: 2014
+    identifier: null
+    access: paywalled
+    how_to_get: "책은 유료. 값은 chemicals 패키지 Critical Properties/Yaws Collection.tsv 에 무료"
+    citation_checked: false
+
+  nist_janaf_si:
+    kind: database
+    authors: [Chase]
+    title: NIST-JANAF Thermochemical Tables, Silicon (reference state), table Si-001
+    publisher: NIST
+    year: 1998
+    identifier: "JANAF Si-001"
+    url: https://janaf.nist.gov/tables/Si-001.txt
+    access: open
+    how_to_get: "무료: janaf.nist.gov 에서 'Si-001'"
+    citation_checked: true
+
+  emis_properties_crystalline_si:
+    kind: book
+    authors: [Hull]
+    title: Properties of Crystalline Silicon (EMIS Datareviews Series No. 20), ch. 4.1 Specific heats (Kagaya, Soma; updated Brozel)
+    publisher: INSPEC/IET
+    year: 1999
+    identifier: null
+    access: paywalled
+    how_to_get: "책은 유료. 4.1 표 1 은 GlobalSpec 미리보기 페이지에 보임"
+    citation_checked: false
+
+  desai_jpcrd_1986:
+    kind: journal_article
+    authors: [Desai]
+    title: Thermodynamic Properties of Iron and Silicon
+    venue: J. Phys. Chem. Ref. Data 15, 967-983
+    year: 1986
+    identifier: "doi:10.1063/1.555761"
+    url: https://srd.nist.gov/jpcrdreprint/1.555761.pdf
+    access: open
+    how_to_get: "무료: NIST JPCRD 재인쇄 PDF"
+    citation_checked: true
+    note: 실리콘 열용량 1–3600 K 추천값, 불확도 ±1.5–5%. 298.15 K 값과 불확도만 넣었다. 표 5 는 스캔이 깨져 옮기지 않았다.
+
+  carwile_hoge_1966:
+    kind: report
+    authors: [Carwile, Hoge]
+    title: "Thermal Conductivity of Vitreous Silica: Selected Values"
+    publisher: U.S. Army Natick Laboratories (DTIC AD0636276)
+    year: 1966
+    identifier: "DTIC AD0636276"
+    url: https://apps.dtic.mil/sti/pdfs/AD0636276.pdf
+    access: open
+    how_to_get: "무료: DTIC PDF"
+    citation_checked: true
+
+  wray_connolly_jap_1959:
+    kind: journal_article
+    authors: [Wray, Connolly]
+    title: Thermal Conductivity of Clear Fused Silica at High Temperatures
+    venue: J. Appl. Phys. 30, 1702-1705
+    year: 1959
+    identifier: "doi:10.1063/1.1735040"
+    access: paywalled
+    how_to_get: "IEEE 아님. AIP 구독 확인 필요. 초록은 무료"
+    citation_checked: true
+
+  agarwal_1971_si_emissivity:
+    kind: journal_article
+    authors: [Agarwal, Tata, Jain, Borle]
+    title: Total emissivity of silicon at high temperatures
+    venue: J. Phys. D (1971)
+    year: 1971
+    identifier: null
+    access: paywalled
+    how_to_get: "초록 무료. 원문은 IOP 구독 확인"
+    citation_checked: false
+
+  sinniah_1989_h2_desorption:
+    kind: journal_article
+    authors: [Sinniah, Sherman, Lewis, Weinberg, Yates, Janda]
+    title: Hydrogen desorption from the monohydride phase on Si(100)
+    venue: Phys. Rev. Lett. 62, 567 (1989); J. Chem. Phys. 92, 5700 (1990)
+    year: 1989
+    identifier: null
+    access: open
+    how_to_get: "무료: 같은 내용의 ONR 기술 보고서 27호 PDF (typeset.io 등). 초록은 scilit"
+    citation_checked: true
+    note: Sandia 표면 메커니즘 주석이 가리키는 'PRL 62(89)567' 이 이 논문이다.
+
+  hofer_li_heinz_1992:
+    kind: journal_article
+    authors: [Höfer, Li, Heinz]
+    title: Desorption of hydrogen from Si(100)2x1 at low coverages; the influence of pi-bonded dimers on the kinetics
+    venue: Phys. Rev. B 45, 9485
+    year: 1992
+    identifier: null
+    access: paywalled
+    how_to_get: "초록은 IBM Research 출판 목록 페이지에서 무료"
+    citation_checked: false
+
+  greenlief_liehr_apl_1994:
+    kind: journal_article
+    authors: [Greenlief, Liehr]
+    title: Hydrogen desorption kinetics from epitaxially grown Si(100)
+    venue: Appl. Phys. Lett. 64, 601-603
+    year: 1994
+    identifier: "doi:10.1063/1.111062"
+    access: paywalled
+    how_to_get: "초록 무료"
+    citation_checked: true
+    note: SiH4 로 에피 성장하면서 생긴 수소 덮임을 잰 값이라 CVD 조건에 가장 가깝다.
+
+  ansys_chemkin_lpcvd_sample:
+    kind: software_documentation
+    authors: []
+    title: "Chemkin CVD Manual, ch. 5 LPCVD Thermal Analyzer sample and ch. 6 LPCVD Furnace Model sample (lpcvd_furnace__poly_si_deposition)"
+    publisher: Ansys public help (ansyshelp.ansys.com, v261)
+    year: 2026
+    identifier: null
+    url: https://ansyshelp.ansys.com/public/views/secured/corp/v261/en/chemkin_cvd/pgfId-1037966.html
+    access: open
+    how_to_get: "무료: Ansys 공개 도움말. 5.1, 5.2, 6.1, 6.2 절"
+    citation_checked: true
+    note: >-
+      상용 코드의 예제 입력과 계산 결과. 실측이 아니므로 결과는 규모 확인에만 쓴다. 형상 숫자가 Badgwell 1993 반응기와 같다.
+
+  rinaldi_jp4_1999:
+    kind: proceedings
+    authors: [Rinaldi, Carrà, Rampoldi, Martignoni, Masi]
+    title: LPCVD vertical furnace optimization for undoped polysilicon film deposition
+    venue: J. Phys. IV France 09, Pr8-189-Pr8-196 (EuroCVD 12)
+    year: 1999
+    identifier: "doi:10.1051/jp4:1999823"
+    url: https://jp4.journaldephysique.org/10.1051/jp4:1999823
+    access: unknown
+    how_to_get: "초록 무료. PDF 링크가 있으나 유료 표시도 있음 — 사용자에게 검색어로 요청"
+    citation_checked: true
+    planned_use: [validation]
+    note: 종형 폴리 퍼니스(MEMC) 성장 속도·응력 실측과 웨이퍼 사이/고리 영역 1차원 모델. 종형로 검증 데이터 1순위 후보.
+
+  ul_vertical_300mm_teos:
+    kind: proceedings
+    authors: [Schoof, Kleijn, Van den Akker, Oosterlaken, Terhorst, Huussen]
+    title: Simulation of silicon dioxide deposition in a vertical 300 mm LPCVD furnace
+    venue: "Proc. ASME PVP2002 (Vol. 448-1, Computational Technologies for Fluid/Thermal/Structural/Chemical Systems), paper PVP2002-1541, pp.101-111"
+    publisher: ASME
+    year: 2002
+    identifier: "PVP2002-1541"
+    url: https://pure.ul.ie/en/publications/simulation-of-silicon-dioxide-deposition-in-a-vertical-300-mm-lpc/
+    access: paywalled
+    how_to_get: "ASME Digital Collection. 2026-12 사용자가 PDF 를 받아 줌. PDF 는 저장소에 넣지 않는다"
+    citation_checked: true
+    reactor: ASM A412 vertical hot-wall LPCVD, 300 mm x 120 wafers, TEOS SiO2
+    cites: [schoof_jp4_2002]
+    note: >-
+      Delft 대학과 ASM International 공동. 2차원·3차원 CFD-ACE+ 모델(Coltrin 2000 TEOS 반응식, S8 역반응 1/4 조정)과
+      웨이퍼 66 실측(압력 200–1500 mTorr, TEOS 50–300 sccm, 903–978 K) 비교. 막은 SiO2 라 폴리 검증에는 쓰지 않고,
+      300 mm 종형로 형상·조건 규모 확인용.
+
+  schoof_jp4_2002:
+    kind: journal_article
+    authors: [Schoof, Kleijn, Van den Akker, Oosterlaken, Terhorst, Huussen]
+    title: Simulation and validation of SiO2 LPCVD from TEOS in a vertical 300 mm multi-wafer reactor
+    venue: "J. Phys. IV France 12, Pr4-51 (EUROCVD 13)"
+    year: 2002
+    identifier: null
+    url: null
+    access: paywalled
+    how_to_get: "EDP Sciences(Journal de Physique IV). 2026-12 사용자가 PDF 를 받아 줌. PDF 는 저장소에 넣지 않는다"
+    citation_checked: true
+    reactor: ASM A412 vertical hot-wall LPCVD, 300 mm x 120 wafers, TEOS SiO2
+    note: >-
+      같은 연구진의 PVP2002-1541 와 같은 반응기·반응식. 웨이퍼 41·66·91 의 압력·유량·온도 변화 조건표(표 1)와
+      S8 역반응 조정이 깁스 에너지 11 kJ 변화에 해당한다는 서술이 있다.
+
+  shanks_physrev_1963:
+    kind: journal_article
+    authors: [Shanks, Maycock, Sidles, Danielson]
+    title: "Thermal Conductivity of Silicon from 300 to 1400 K"
+    venue: Physical Review 130(5), 1743-1748 (1 June 1963)
+    year: 1963
+    identifier: null
+    url: null
+    access: paywalled
+    how_to_get: "APS(Physical Review). 2026-12 사용자가 PDF 를 받아 줌. PDF 는 저장소에 넣지 않는다"
+    citation_checked: true
+    note: >-
+      단결정 3개(33·1010·107 Ω·cm)의 열확산율을 보호 원통 방식으로 재고, 같은 재료의 비열(Bunsen 열량계, ±0.5%)과
+      밀도 2.32902 g/cm³(25 °C)로 열전도도를 냈다. Ho 1972 추천값의 바탕 자료 중 하나.
+
+  weerts_thesis_1995:
+    kind: thesis
+    authors: [Weerts]
+    title: "Low pressure CVD of polycrystalline silicon: reaction kinetics and reactor modelling"
+    publisher: Technische Universiteit Eindhoven (PhD thesis)
+    year: 1995
+    identifier: "doi:10.6100/IR450953"
+    url: https://doi.org/10.6100/IR450953
+    access: open
+    how_to_get: "무료: TU/e 연구 포털 공개 PDF(Taverne). 2026-12 사용자가 받아 줌. PDF 는 저장소에 넣지 않는다"
+    citation_checked: true
+    reactor: jet-agitated laboratory reactor (kinetics) and TEMPRESS hot-wall LPCVD (validation)
+    note: >-
+      weerts_kinetics·weerts_ces_1996·weerts_decroon_marin 의 바탕 학위논문. 4장 6단계 표면 반응(150 실험),
+      5장 기상 4단계 + 표면 10단계(210 실험, RRKM 낙하), 6장 TEMPRESS 반응기 계산에 쓴 반응식·속도 상수 표 6.3.
+      반응 속도 상수는 실험실 반응기에서 얻었고 TEMPRESS 실측에는 맞추지 않았다(6장).
+
+  us5561087_patent:
+    kind: patent
+    authors: []
+    title: Method of forming a uniform thin film by cooling wafers during CVD (US 5,561,087)
+    publisher: USPTO
+    year: null
+    identifier: "US5561087"
+    url: null
+    access: open
+    how_to_get: "무료: Google Patents 에서 US5561087 (같은 계열 US5702531)"
+    citation_checked: true
+    note: 종형 LPCVD 에서 히터 승온·냉각 속도와 웨이퍼 중심-가장자리 평균 온도차의 관계를 그림 4 로 보인다.
+
+  molflow_cern:
+    kind: software
+    authors: [Kersevan, Ady]
+    title: MolFlow+ test-particle Monte Carlo vacuum simulator
+    publisher: CERN (GPL v3)
+    year: 2019
+    identifier: "doi:10.18429/JACoW-IPAC2019-TUPMP037"
+    url: https://molflow.docs.cern.ch
+    access: open
+    how_to_get: "무료: CERN 배포 (GPL)"
+    citation_checked: true
+    planned_use: [reference]
+    note: >-
+      분자 흐름(충돌 없는 영역) 전용. 공정 압력 0.2–0.3 Torr 의 퍼니스 내부는 분자 흐름이 아니라 맞지 않는다. 펌프다운 후반
+      바탕 압력, 누설 점검 단계의 배기 라인 해석에만 쓸 수 있다.
+
+  view3d_walton:
+    kind: software
+    authors: [Walton]
+    title: View3D view factor program (adaptive integration, NISTIR 6925)
+    publisher: NIST (public domain); maintained ports at NREL GitHub and SourceForge
+    year: 2002
+    identifier: "NISTIR 6925"
+    url: https://github.com/NREL/View3D-3.2
+    access: open
+    how_to_get: "무료: GitHub NREL/View3D-3.2"
+    citation_checked: true
+    planned_use: [reference]
+    note: 가려짐이 있는 3차원 형태계수 계산. 보트 기둥·노즐이 웨이퍼를 가리는 효과의 교차 확인용.
+
+  # ---------- 2026-12-11 셋째 묶음 ----------
+  vuye_tsf_1993:
+    kind: journal_article
+    authors: [Vuye, Fisson, Nguyen Van, Wang, Rivory, Abelès]
+    title: Temperature dependence of the dielectric function of silicon using in situ spectroscopic ellipsometry
+    venue: Thin Solid Films 233, 166-170
+    year: 1993
+    identifier: "doi:10.1016/0040-6090(93)90082-Z"
+    access: paywalled
+    how_to_get: "값은 refractiveindex.info 데이터베이스에서 무료"
+    citation_checked: true
+
+  pierce_spicer_prb_1972:
+    kind: journal_article
+    authors: [Pierce, Spicer]
+    title: Electronic structure of amorphous Si from photoemission and optical studies
+    venue: Phys. Rev. B 5, 3017-3029
+    year: 1972
+    identifier: "doi:10.1103/PhysRevB.5.3017"
+    access: paywalled
+    how_to_get: "값은 refractiveindex.info 데이터베이스에서 무료"
+    citation_checked: true
+
+  green_semsc_2008:
+    kind: journal_article
+    authors: [Green]
+    title: Self-consistent optical parameters of intrinsic silicon at 300K including temperature coefficients
+    venue: Sol. Energy Mater. Sol. Cells 92, 1305-1310
+    year: 2008
+    identifier: "doi:10.1016/j.solmat.2008.06.009"
+    access: paywalled
+    how_to_get: "값은 refractiveindex.info 데이터베이스에서 무료"
+    citation_checked: true
+
+  ho_powell_liley_jpcrd_1972:
+    kind: journal_article
+    authors: [Ho, Powell, Liley]
+    title: Thermal Conductivity of the Elements
+    venue: J. Phys. Chem. Ref. Data 1, 279
+    year: 1972
+    identifier: "doi:10.1063/1.3253100"
+    url: https://srd.nist.gov/jpcrdreprint/1.3253100.pdf
+    access: open
+    how_to_get: "무료: NIST JPCRD 재인쇄 PDF"
+    citation_checked: true
+
+  swenson_jpcrd_1983:
+    kind: journal_article
+    authors: [Swenson]
+    title: Recommended Values for the Thermal Expansivity of Silicon from 0 to 1000 K
+    venue: J. Phys. Chem. Ref. Data 12, 179-182
+    year: 1983
+    identifier: "doi:10.1063/1.555681"
+    url: https://srd.nist.gov/jpcrdreprint/1.555681.pdf
+    access: open
+    how_to_get: "무료: NIST JPCRD 재인쇄 PDF"
+    citation_checked: true
+
+  heraeus_quartz_optics_2007:
+    kind: datasheet
+    authors: []
+    title: "Quartz Glass for Optics – Data and Properties (HQS-SO 05.2007)"
+    publisher: Heraeus Quarzglas
+    year: 2007
+    identifier: null
+    url: "https://www-eng.lbl.gov/~shuman/NEXT/MATERIALS&COMPONENTS/Quartz/Heraeus_Quartz_Properties.pdf"
+    access: open
+    how_to_get: "무료: LBNL 연구자 페이지에 올라온 제조사 PDF"
+    citation_checked: true
+    note: 광학용 등급(합성 Suprasil, 천연 Herasil/HOQ) 문서다. 반도체 퍼니스 관 등급(HSQ 계열) 표와는 다를 수 있다.
+
+  heraeus_om100_datasheet:
+    kind: datasheet
+    authors: []
+    title: "OM 100 opaque high purity quartz glass (data sheet)"
+    publisher: Heraeus
+    year: 2022
+    identifier: null
+    url: https://www.heraeus-conamic.com/media/Media/Documents/Products_and_Solutions/SEMI/EN/OM100_EN.pdf
+    access: open
+    how_to_get: "무료: 제조사 PDF (heraeus-covantics.com 으로 넘겨짐)"
+    citation_checked: true
+
+  momentive_quartz_properties:
+    kind: web_page
+    authors: []
+    title: Quartz Properties (fused quartz typical properties)
+    publisher: Momentive Technologies
+    year: null
+    identifier: null
+    url: https://momentivetech.com/?p=13612
+    access: open
+    how_to_get: "무료 웹 페이지"
+    citation_checked: true
+
+  kanthal_fibrothal_brochure:
+    kind: datasheet
+    authors: []
+    title: Fibrothal heating modules and insulation systems
+    publisher: Kanthal
+    year: null
+    identifier: null
+    url: https://prodshop.kanthal.com/globalassets/kanthal-global/downloads/fibrothal-heating-modules-and-insulation-systems_b_eng_ca.pdf
+    access: open
+    how_to_get: "무료: Kanthal 제품 PDF"
+    citation_checked: true
+    note: Kanthal 은 같은 계열 모듈을 반도체·태양전지 확산로 카세트로 판매한다(Kanthal 확산로 응용 페이지).
+
+  mks_gas_correction_factors:
+    kind: web_page
+    authors: []
+    title: Gas Correction Factors for Thermal-based Mass Flow Controllers
+    publisher: MKS Instruments (사본 Univ. of Arizona 클린룸)
+    year: 2012
+    identifier: null
+    url: https://nfc.arizona.edu/sites/default/files/2022-02/mfc_correction.pdf
+    access: open
+    how_to_get: "무료: MKS 웹 페이지(mks.com Gas Correction Factors) 또는 대학 사본"
+    citation_checked: true
+
+  airliquide_gas_encyclopedia_silane:
+    kind: database
+    authors: []
+    title: Gas Encyclopedia — Silane
+    publisher: Air Liquide
+    year: null
+    identifier: null
+    url: https://encyclopedia.airliquide.com/silane
+    access: open
+    how_to_get: "무료 웹 페이지"
+    citation_checked: true
+
+  krulevitch_mrs_1990:
+    kind: proceedings
+    authors: [Krulevitch, Nguyen, Johnson, Howe, Wenk, Gronsky]
+    title: "LPCVD Polycrystalline Silicon Thin Films: The Evolution of Structure, Texture and Stress"
+    venue: MRS Proc. 202, 167
+    year: 1990
+    identifier: "doi:10.1557/PROC-202-167"
+    access: paywalled
+    how_to_get: "초록 무료 (Cambridge Core)"
+    citation_checked: true
+
+  hangas_mrs_1991:
+    kind: proceedings
+    authors: [Hangas, Liu, Oei, McCarthy, Peters]
+    title: The Effect of Deposition Temperature on the Microstructure of LPCVD Polysilicon Films
+    venue: MRS Proc. 239, 93
+    year: 1991
+    identifier: "doi:10.1557/PROC-239-93"
+    access: paywalled
+    how_to_get: "초록 무료 (Cambridge Core)"
+    citation_checked: true
+
+  us7575431_patent:
+    kind: patent
+    authors: []
+    title: Vertical heat processing apparatus and method for using the same (US 7,575,431)
+    publisher: USPTO
+    year: null
+    identifier: "US7575431"
+    url: null
+    access: open
+    how_to_get: "무료: Google Patents 에서 US7575431"
+    citation_checked: true
+
+  us11450542_patent:
+    kind: patent
+    authors: []
+    title: Rounded vertical wafer vessel rods (US 11,450,542)
+    publisher: USPTO
+    year: null
+    identifier: "US11450542"
+    url: null
+    access: open
+    how_to_get: "무료: Google Patents 에서 US11450542 (같은 계열 US11908719, US12438023)"
+    citation_checked: true
+
+  us9105591_patent:
+    kind: patent
+    authors: []
+    title: Rotatable and tunable heaters for semiconductor furnace (US 9,105,591)
+    publisher: USPTO
+    year: null
+    identifier: "US9105591"
+    url: null
+    access: open
+    how_to_get: "무료: Google Patents 에서 US9105591 (같은 계열 US8536491)"
+    citation_checked: true
+
+  asm_sonora_product_page:
+    kind: web_page
+    authors: []
+    title: SONORA 300 mm batch vertical furnace
+    publisher: ASM International
+    year: null
+    identifier: null
+    url: https://www.asm.com/our-technology-products/vertical-furnace/sonora
+    access: open
+    how_to_get: "무료 웹 페이지"
+    citation_checked: true
+
+  # ---------- 기체 수송 이론 ----------
+  neufeld_jcp_1972:
+    kind: journal_article
+    authors: [Neufeld, Janzen, Aziz]
+    title: "Empirical Equations to Calculate 16 of the Transport Collision Integrals Omega(l,s)* for the Lennard-Jones (12-6) Potential"
+    venue: Journal of Chemical Physics 57(3), 1100-1102
+    year: 1972
+    identifier: "doi:10.1063/1.1678363"
+    access: paywalled
+    how_to_get: "AIP Publishing(pubs.aip.org) 유료. 사용자가 PDF 를 받아 줌(저장소에는 넣지 않음)"
+    citation_checked: true
+    note: >-
+      레너드-존스(12-6) 충돌 적분 16개의 경험식. 표 I 계수, 표 II 표 대비 편차. 적용 범위 0.3 <= T* <= 100.
+      원문 PDF 받아 표 I 을 400 dpi 이미지로 대조. 우리 수치 적분(semifab.transport.collision_integral_quadrature)과도 교차 확인.
+
+  ciaaw_abridged_atomic_weights:
+    kind: web_page
+    authors: []
+    title: Abridged Standard Atomic Weights
+    publisher: IUPAC Commission on Isotopic Abundances and Atomic Weights (CIAAW)
+    year: null
+    identifier: null
+    url: https://ciaaw.org/abridged-atomic-weights.htm
+    access: open
+    how_to_get: "무료 웹 페이지"
+    citation_checked: true
+    note: 다섯 자리 표준 원자량. 검색 결과 요약으로 읽어 값은 checked false.
+
+  marrero_mason_jpcrd_1972:
+    kind: journal_article
+    authors: [Marrero, Mason]
+    title: Gaseous Diffusion Coefficients
+    venue: Journal of Physical and Chemical Reference Data 1(1), 3-118
+    year: 1972
+    identifier: "doi:10.1063/1.3253094"
+    url: https://srd.nist.gov/jpcrdreprint/1.3253094.pdf
+    access: open
+    how_to_get: "무료: NIST SRD 재인쇄 PDF. 사용자가 받아 줌(스캔본, 글자층 없음 → 쪽 이미지로 대조)"
+    citation_checked: true
+    note: >-
+      2성분 기체 확산 계수 실측을 평가해 모은 추천 상관식. 식 (4.3-1) p.32, 표 12 p.35, 불확도 그림 4·표 10 p.34
+      (Group I 300 K ±1%, 500 K ±2%, 1000 K ±5%; Group II ±2, ±3, ±7%). 등몰 조성, 1 atm 기준.
+
+  nist_slowflows_page:
+    kind: web_page
+    authors: []
+    title: "Gas Flow Standard for Calibrating and Modeling Meters Used to Measure Semiconductor Process Gases - SlowFlowS"
+    publisher: NIST Fluid Metrology Group
+    year: null
+    identifier: null
+    url: https://www.nist.gov/node/1818941
+    access: open
+    how_to_get: "무료 웹 페이지"
+    citation_checked: true
+    note: >-
+      sccm 정의를 적은 미국 표준 기관 페이지. 웹 요약 도구로 읽어 값은 checked false.
+
+  mks_mass_flow_technote:
+    kind: web_page
+    authors: []
+    title: Mass Flow Technology
+    publisher: MKS Instruments
+    year: null
+    identifier: null
+    url: https://www.mks.com/mass-flow-technology-technote
+    access: open
+    how_to_get: "무료 웹 페이지"
+    citation_checked: true
+    note: >-
+      MFC 제조사 기술 문서. 표준 상태(STP) 정의. 웹 요약 도구로 읽어 값은 checked false.
+
+  semi_e12:
+    kind: report
+    authors: []
+    title: "SEMI E12 - Guide for Standardized Pressure, Temperature, Density, and Flow Units Used in Mass Flow Meters and Mass Flow Controllers"
+    publisher: SEMI
+    year: null
+    identifier: "SEMI E12-0421"
+    url: null
+    access: paywalled
+    how_to_get: "유료 표준 (SEMI 스토어). 원문 커밋 금지"
+    citation_checked: false
+    planned_use: [spec]
+    note: >-
+      반도체 MFC 의 표준 온도·압력을 정하는 표준. 원문을 보지 못해 값은 쓰지 않는다. 판매 페이지 초록에는 목적(표준 부피 단위의
+      표준 온도·압력 기준 통일)만 있다.
+
+  ansys_chemkin_tran_dat:
+    kind: web_page
+    authors: []
+    title: "Chemkin Input Manual, Table 5.1: Species in Transport Database (tran.dat)"
+    publisher: Ansys Help (Chemkin 2025 R1)
+    year: 2025
+    identifier: null
+    url: https://ansyshelp.ansys.com/public/Views/Secured/corp/v251/en/chemkin_in/marker-1084831.html
+    access: open
+    how_to_get: "무료 공개 도움말 페이지"
+    citation_checked: true
+    note: >-
+      Chemkin 표준 전송 물성 데이터베이스 전체 표. 같은 매뉴얼(Getting Started 3.3.4)은 일부 값이 점성 실측 맞춤이고 일부는 추정치라고
+      적는다. 웹 요약 도구로 읽어 값은 checked false. 실리콘 수소화물 값은 Weerts 1995 부록 5B 의 SiH4 기준 충돌 지름과 맞는다(테스트).
+
+  kleijn_jes_1991:
+    kind: journal_article
+    authors: [Kleijn]
+    title: "A Mathematical Model for the Hydrodynamics and Gas Phase Reactions in Silicon LPCVD in a Single-Wafer Reactor"
+    publisher: Journal of The Electrochemical Society
+    year: 1991
+    identifier: "J. Electrochem. Soc. 138(7), 2190–2200"
+    access: paywalled
+    how_to_get: "2026-12 사용자가 PDF 를 구해 줌. 저장소에 넣지 않는다"
+    citation_checked: true
+    planned_use: [reference]
+    note: >-
+      전송 물성 단락(p.2191): LJ 값은 Coltrin et al. 1986 과 Svehla 에서, 혼합 물성은 반경험 규칙. 학위논문 부록 C 와 같은 계열임을 확인하는 데만 썼다.
+
+  # ---------- 2단계 불확도 근거 (장비 사양·표준) ----------
+  brooks_5850e_web:
+    kind: datasheet
+    authors: []
+    title: "5850E Series Thermal Mass Flow Controllers & Meters (제품 페이지)"
+    publisher: Brooks Instrument
+    year: null
+    identifier: null
+    url: https://www.brooksinstrument.com/product/5850e-series
+    access: open
+    how_to_get: "제조사 제품 페이지"
+    citation_checked: false
+    note: Weerts TEMPRESS 반응기의 유량계 모델. 현재 사양이라 당시 사양과 같은지 미확인.
+
+  iec_60584_1:
+    kind: book
+    authors: []
+    title: "IEC 60584-1:2013 Thermocouples - Part 1: EMF specifications and tolerances"
+    publisher: International Electrotechnical Commission
+    year: 2013
+    identifier: "IEC 60584-1:2013"
+    url: https://webstore.iec.ch/publication/2521
+    access: paywalled
+    how_to_get: "유료 표준. 허용차 값은 열전대 업체 공개 표(tcdirect.co.uk 'How accurate is a thermocouple?')로 읽음. 표준 PDF 는 저장소에 넣지 않는다"
+    citation_checked: false
+    note: K형 열전대 허용차 등급. 1995판과 2013판의 K형 등급 1·2 값은 같은 것으로 알려져 있으나 미확인.
+
+  mks_722c_datasheet:
+    kind: datasheet
+    authors: []
+    title: "722C General Purpose Absolute Baratron Capacitance Manometer"
+    publisher: MKS Instruments
+    year: null
+    identifier: null
+    url: https://www.mks.com/mam/celum/celum_assets/mks/resources/722C-DS.pdf
+    access: open
+    how_to_get: "제조사 사양서 PDF"
+    citation_checked: false
+    note: Weerts 가 쓴 Baratron 222 사양서를 못 찾아 같은 계열 범용 모델 값을 빌림(외삽).

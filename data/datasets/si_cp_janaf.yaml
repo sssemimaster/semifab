@@ -1,0 +1,30 @@
+dataset:
+  id: si_cp_janaf
+  description: 결정 실리콘(기준 상) 정압 열용량 Cp, 298.15–1600 K. 웨이퍼·보트 열용량(승온·냉각 시간)에 쓴다.
+  source: nist_janaf_si
+  locator: "JANAF 표 Si-001 (Si1(ref)), T, Cp 열"
+  extraction: handbook
+  checked: false
+  use: model_input
+  columns:
+    - {name: temperature, unit: K}
+    - {name: cp, unit: J/(mol*K)}
+  rows:
+    - [298.15, 20.000]
+    - [300, 20.050]
+    - [400, 22.142]
+    - [500, 23.330]
+    - [600, 24.154]
+    - [700, 24.803]
+    - [800, 25.359]
+    - [900, 25.874]
+    - [1000, 26.338]
+    - [1100, 26.778]
+    - [1200, 27.196]
+    - [1300, 27.614]
+    - [1400, 28.033]
+    - [1500, 28.451]
+    - [1600, 28.870]
+  note: >-
+    검색 결과에 보인 janaf.nist.gov/tables/Si-001.txt 본문에서 옮겼다. 표 파일을 직접 내려받아 대조하기 전이라 checked: false.
+    chemicals 패키지의 JANAF_1998.tsv 에는 298.15 K 값만 있다.

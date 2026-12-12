@@ -1,0 +1,33 @@
+dataset:
+  id: svehla1962_sih4_transport
+  description: >-
+    Svehla 1962 표 III 의 SiH4 이상 기체 비열과 저압 수송 물성. 측정값이 아니라 LJ(σ 4.084 Å, ε/k 207.6 K)로 계산한 값이다.
+    우리 점성 계산(semifab.transport.viscosity)이 같은 LJ 값에서 같은 결과를 내는지 확인하는 데 쓴다.
+  source: svehla_nasa_tr_r132
+  locator: "NASA TR R-132 표 III, p.109 (PDF p111) 오른쪽 SiH4 칸"
+  extraction: full_text
+  checked: true
+  use: scale_check
+  columns:
+    - {name: temperature, unit: K}
+    - {name: cp_over_R, unit: "1"}
+    - {name: viscosity, unit: "1e-6 P"}
+    - {name: thermal_conductivity_translational, unit: "1e-6 cal/(cm*s*K)"}
+    - {name: thermal_conductivity_internal, unit: "1e-6 cal/(cm*s*K)"}
+    - {name: thermal_conductivity_total, unit: "1e-6 cal/(cm*s*K)"}
+  rows:
+    - [100, 4.001, 39.5, 9.2, 4.8, 14.0]
+    - [200, 4.272, 79.3, 18.4, 11.5, 29.9]
+    - [300, 5.170, 117.8, 27.3, 25.7, 53.0]
+    - [400, 6.191, 152.6, 35.4, 46.0, 81.4]
+    - [500, 7.115, 183.8, 42.6, 69.3, 111.9]
+    - [600, 7.926, 212.4, 49.3, 94.1, 143.4]
+    - [700, 8.629, 238.8, 55.4, 119.5, 175.0]
+    - [800, 9.231, 263.6, 61.1, 144.9, 206.0]
+    - [900, 9.740, 286.9, 66.6, 169.7, 236.2]
+    - [1000, 10.169, 309.0, 71.7, 193.5, 265.2]
+    - [1100, 10.529, 330.1, 76.6, 216.4, 293.0]
+    - [1200, 10.832, 350.4, 81.3, 238.4, 319.7]
+    - [1300, 11.087, 370.0, 85.8, 259.5, 345.3]
+    - [1400, 11.302, 389.0, 90.3, 279.7, 369.9]
+    - [1500, 11.486, 407.5, 94.5, 299.0, 393.6]

@@ -1,0 +1,89 @@
+# 보정용과 검증용 데이터 나누기 (0단계에서 확정, 2026-12-11)
+#
+# 원칙
+#   1. 반응 속도 상수는 어떤 반응기 실측에도 맞추지 않는다. 엔진의 반응식은 반응기와 독립인 실험실 측정
+#      (Weerts 1995 박사논문, 완전 혼합 반응기)에서만 가져온다.
+#   2. 맞춰도 되는 것은 반응기마다 다르고 원문에 없는 값 하나뿐이다: 열전대와 웨이퍼 실제 온도의 차이(wafer_temperature_offset).
+#      이 값도 아래 calibration_allowed 로 지정한 런에서만 맞춘다.
+#   3. validation_holdout 런은 단계 통과 판정에만 쓴다. 결과를 보고 모델이나 파라미터를 고치면 그 런은 검증 자격을 잃는다
+#      (고친 경우 이 파일에서 holdout 을 빼고 이유를 적는다).
+#
+# 역할
+#   validation_holdout   : 판정 전용
+#   calibration_allowed  : calibrate_only 에 적은 반응기 고유값만 맞출 수 있음
+#   shape_only           : 모양(상대 분포)만 비교. 절대값 비교 금지
+#   measured_input       : 측정된 경계 조건으로 엔진에 넣을 수 있음(맞추지 않음). 해당 모듈을 검증할 때는 판정 전용
+#   property_crosscheck  : 물성끼리 교차 확인용. 엔진 계산 검증에는 쓰지 않음
+#   spent_validation     : 첫 판정을 마친 검증 데이터(판정 결과는 docs 에 기록). 원인 조사에 쓸 수 있으나 이후 모델의 검증 근거로는 쓰지 않는다
+
+allowed_calibration_parameters:
+  - wafer_temperature_offset
+
+splits:
+  - dataset: lin1990_table5_1
+    key: run
+    groups:
+      - role: calibration_allowed
+        rows: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+        calibrate_only: [wafer_temperature_offset]
+        reason: >-
+          온도가 히터 근처 열전대 값이라(원문 4장) 웨이퍼 온도 차이가 원문에 없다. 1~12회는 원문 R0 열과 ln R0 열이 최대 9% 어긋나
+          판정에 쓰기에는 불확실성이 크므로 이쪽을 보정용으로 둔다. 압력 296–549 mTorr, 881–927 K, 100–250 sccm 으로
+          13~24회와 같은 범위를 덮는다.
+      - role: validation_holdout
+        rows: [13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24]
+        reason: 원문 안에서 R0 와 ln R0 가 0.005 안으로 맞는 런. 압력 294–552 mTorr, 879–927 K, 100–250 sccm.
+
+  - dataset: weerts1996_fig2
+    groups:
+      - role: spent_validation
+        rows: all
+        reason: >-
+          2026-12-12 첫 판정에서 ±15 % 기준 실패(docs/phase2_preregistration.md 3절). 이날부터 원인 조사에 쓰며,
+          조사 결과로 모델을 바꾸면 이 데이터는 그 모델의 검증 근거가 될 수 없다. 원래 역할: validation_holdout.
+
+  - dataset: badgwell1993_fig12
+    groups:
+      - role: spent_validation
+        rows: all
+        reason: >-
+          2026-12-12 판정을 마쳤다(docs/phase2_preregistration_badgwell1993.md 8절, 주 기준 30점 중 28점 통과로 실패).
+          이후 모델을 바꾸면 이 데이터는 그 모델의 검증 근거가 될 수 없다. 원래 역할: validation_holdout.
+  - dataset: badgwell1993_fig13
+    groups:
+      - {role: validation_holdout, rows: all, reason: 같은 퍼니스의 웨이퍼 안 불균일.}
+  - dataset: badgwell1993_table3
+    groups:
+      - role: measured_input
+        rows: all
+        reason: >-
+          웨이퍼에 붙인 열전대 실측 온도. 증착 속도 검증(그림 12·13)에서는 측정된 온도 경계 조건으로 넣고, 열 모듈을 검증할 때는 판정 전용.
+
+  - dataset: gieske1977_fig7
+    groups:
+      - role: shape_only
+        rows: all
+        reason: SiH4 유량이 원문에 없고, Gieske 식 (4) 가 같은 반응기 자료에서 나와 절대값 비교는 독립 검증이 아니다.
+
+  - dataset: shimizu_ecs203_fig1
+    groups:
+      - {role: validation_holdout, rows: all, reason: 종형 웨이퍼 안 상대 분포. 인 도핑 조건이라 비교 시 그 차이를 적는다.}
+  - dataset: park1991_fig3
+    groups:
+      - role: validation_holdout
+        rows: all
+        reason: 종형 LPCVD 온도·압력 의존. 반응기 치수가 원문에 없어 겉보기 활성화 에너지와 압력 비만 판정한다.
+
+  - dataset: lee2015_mockup_edge_center
+    groups:
+      - {role: validation_holdout, rows: all, reason: 복사 모듈 판정용(대기압 목업, 기체 전도 포함).}
+  - dataset: lee2015_mockup_reflector_rise
+    groups:
+      - {role: validation_holdout, rows: all, reason: 복사 모듈 판정용.}
+
+  - dataset: si_cp_shanks1963
+    groups:
+      - {role: property_crosscheck, rows: all, reason: JANAF 비열과 교차 확인.}
+  - dataset: si_fc_absorption_sato1967
+    groups:
+      - {role: property_crosscheck, rows: all, reason: Timans 흡수식과 교차 확인.}

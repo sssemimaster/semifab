@@ -1,0 +1,220 @@
+{
+ "generated_from_commit": "a0bb74792f96fbff2b645f3eca11e0bb1e862e6d",
+ "working_tree_dirty_src_or_data": true,
+ "n_samples": 64,
+ "seed": 20261212,
+ "model": "semifab.reactor_multi.simulate_multi, gas_kinetics.weerts_full() (gas4 판독 0)",
+ "grid_nominal": [
+  60,
+  20
+ ],
+ "grid_samples": [
+  30,
+  12
+ ],
+ "band": "2.5–97.5 백분위, 공칭값을 포함하도록 넓힘",
+ "numpy": "2.5.3",
+ "python": "3.13.18",
+ "cases": [
+  {
+   "case": "T850_P50",
+   "temperature_K": 850.0,
+   "pressure_Pa": 50.0,
+   "sih4_sccm": 90.0,
+   "inputs": {
+    "temperature_uniformity_K": 1.0,
+    "thermocouple_class1_K": 2.3074000000000003,
+    "pressure_rel": 0.005,
+    "flow_rel": 0.022222222222222223,
+    "tube_radius_range_m": [
+     0.066,
+     0.0675
+    ]
+   },
+   "sensitivity_mean_growth_rel": {
+    "temperature": [
+     -0.09495896902849355,
+     0.10358151833773643
+    ],
+    "pressure": [
+     -0.0012720431050371461,
+     0.0012771934163715581
+    ],
+    "flow": [
+     -0.003561972313089745,
+     0.0034409511642492507
+    ],
+    "tube_radius": [
+     -0.0016166345928781967,
+     0.0008474783817349341
+    ],
+    "diffusivity": [
+     0.00030351043819853984,
+     -0.0016748418835688117
+    ],
+    "kinetics": [
+     -0.05755780654754883,
+     0.046188464720112066
+    ]
+   },
+   "thermocouple_class2": {
+    "temperature_halfwidth_K": 5.326375,
+    "mean_growth_rel": [
+     -0.14893852590445333,
+     0.1713084458154286
+    ]
+   },
+   "grid_rel_diff_max": 0.0005356892651533496
+  },
+  {
+   "case": "T900_P50",
+   "temperature_K": 900.0,
+   "pressure_Pa": 50.0,
+   "sih4_sccm": 90.0,
+   "inputs": {
+    "temperature_uniformity_K": 1.0,
+    "thermocouple_class1_K": 2.5074,
+    "pressure_rel": 0.005,
+    "flow_rel": 0.022222222222222223,
+    "tube_radius_range_m": [
+     0.066,
+     0.0675
+    ]
+   },
+   "sensitivity_mean_growth_rel": {
+    "temperature": [
+     -0.08022971823369529,
+     0.08522710441956916
+    ],
+    "pressure": [
+     -0.001116552461725262,
+     0.0011184876812406763
+    ],
+    "flow": [
+     -0.005850002196689519,
+     0.0056668243493547266
+    ],
+    "tube_radius": [
+     0.00011578090527519791,
+     -9.758135118720368e-06
+    ],
+    "diffusivity": [
+     0.0005342323052348608,
+     -0.002961982033412691
+    ],
+    "kinetics": [
+     -0.027789921775181692,
+     0.03298891400117521
+    ]
+   },
+   "thermocouple_class2": {
+    "temperature_halfwidth_K": 5.701375,
+    "mean_growth_rel": [
+     -0.12790802783791722,
+     0.14109880175113587
+    ]
+   },
+   "grid_rel_diff_max": 0.000522668979482388
+  },
+  {
+   "case": "T950_P50",
+   "temperature_K": 950.0,
+   "pressure_Pa": 50.0,
+   "sih4_sccm": 90.0,
+   "inputs": {
+    "temperature_uniformity_K": 1.0,
+    "thermocouple_class1_K": 2.7074000000000003,
+    "pressure_rel": 0.005,
+    "flow_rel": 0.022222222222222223,
+    "tube_radius_range_m": [
+     0.066,
+     0.0675
+    ]
+   },
+   "sensitivity_mean_growth_rel": {
+    "temperature": [
+     -0.05202196771778289,
+     0.051334278694793456
+    ],
+    "pressure": [
+     -0.0007946444726080193,
+     0.0007921278160667455
+    ],
+    "flow": [
+     -0.011294554357338504,
+     0.0110090905591127
+    ],
+    "tube_radius": [
+     0.0039055001329397765,
+     -0.001866267536459354
+    ],
+    "diffusivity": [
+     0.0011035786969104677,
+     -0.006204860527614375
+    ],
+    "kinetics": [
+     -0.024964391825999077,
+     0.03033846582894051
+    ]
+   },
+   "thermocouple_class2": {
+    "temperature_halfwidth_K": 6.076375,
+    "mean_growth_rel": [
+     -0.08541103547317119,
+     0.08356210491150273
+    ]
+   },
+   "grid_rel_diff_max": 0.0002947025785113855
+  },
+  {
+   "case": "T900_P25",
+   "temperature_K": 900.0,
+   "pressure_Pa": 25.0,
+   "sih4_sccm": 90.0,
+   "inputs": {
+    "temperature_uniformity_K": 1.0,
+    "thermocouple_class1_K": 2.5074,
+    "pressure_rel": 0.005,
+    "flow_rel": 0.022222222222222223,
+    "tube_radius_range_m": [
+     0.066,
+     0.0675
+    ]
+   },
+   "sensitivity_mean_growth_rel": {
+    "temperature": [
+     -0.0806831685696604,
+     0.0858092233218457
+    ],
+    "pressure": [
+     -0.000614067384164696,
+     0.0006129043142151236
+    ],
+    "flow": [
+     -0.005189752841127326,
+     0.005019274568452303
+    ],
+    "tube_radius": [
+     0.0013765871727275947,
+     -0.0006439574169261331
+    ],
+    "diffusivity": [
+     0.0005070433365914617,
+     -0.0028096534279087315
+    ],
+    "kinetics": [
+     -0.030331228349960382,
+     0.03595053739932408
+    ]
+   },
+   "thermocouple_class2": {
+    "temperature_halfwidth_K": 5.701375,
+    "mean_growth_rel": [
+     -0.12858108785099776,
+     0.1421097106991136
+    ]
+   },
+   "grid_rel_diff_max": 0.00010520430932614566
+  }
+ ]
+}

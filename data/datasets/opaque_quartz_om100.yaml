@@ -1,0 +1,25 @@
+dataset:
+  id: opaque_quartz_om100
+  description: 불투명 고순도 석영(Heraeus OM 100) 열전도·열팽창·비열 20–1100 °C.
+  source: heraeus_om100_datasheet
+  locator: "OM 100 데이터시트 (Heraeus, 2022), 열물성 표"
+  extraction: datasheet
+  checked: false
+  use: scale_check
+  note: >-
+    검색 결과 발췌로 읽어 미확인. 데이터시트 설명은 미세 기공이 빛을 확산 반사하고 투과가 낮다는 것이다. 이 재질이 실제 장비의
+    어느 부품에 쓰이는지는 장비마다 달라 여기 적지 않는다. 열팽창은 (L_T − L_20)/L_20, 단위 ‰.
+  columns:
+    - {name: temperature, unit: degC}
+    - {name: k, unit: W/(m*K)}
+    - {name: dL_over_L20, unit: "1e-3"}
+    - {name: cp, unit: J/(g*K)}
+  rows:
+    - [20, 1.24, 0, 0.7]
+    - [100, 1.35, 0.05, 0.83]
+    - [200, 1.47, 0.12, 0.92]
+    - [400, 1.7, 0.23, 1.02]
+    - [600, 1.83, 0.32, 1.07]
+    - [800, 1.96, 0.4, 1.08]
+    - [1000, 2.1, 0.47, 1.11]
+    - [1100, 2.17, 0.5, 1.12]

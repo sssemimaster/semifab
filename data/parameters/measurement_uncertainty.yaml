@@ -1,0 +1,112 @@
+# 실험 조건·측정의 불확도 근거 (2단계 판정용 불확도 전파, docs/phase2_preregistration.md)
+#
+# 원칙
+#   - 원문에 적힌 값(checked: true)과 같은 종류 장비·표준에서 빌린 값(checked: false, note 에 [문헌 외삽])을 구분한다.
+#   - 원문에 없는 값(유량계 최대 눈금 등)은 가정으로 적고 note 에 [미규명 가설] 을 단다. 판정 기준은 이 가정에 기대지 않는다.
+#   - 사양 한계(±)는 GUM 관례대로 구간 안 균등 분포로 해석한다(이 해석도 가정).
+
+parameters:
+  # ---------------------------------------------------------------- TEMPRESS (Weerts 원문)
+  - id: weerts1996_tempress_temperature_uniformity
+    quantity: temperature_uniformity_halfwidth
+    value: 1
+    unit: K
+    source: weerts_ces_1996
+    locator: "Chem. Eng. Sci. 51(10) p.2111 (실험 절). 학위논문 6.2절 인쇄 p.179–180 (PDF p.180–181) 에 같은 진술"
+    extraction: full_text
+    checked: true
+    use: spec
+    note: >-
+      웨이퍼 구간 전체가 증착 온도에서 1 K 안으로 균일(반경·축 방향). 빈 반응기 안에서 K형 열전대를 축 방향으로 움직여 잰 분포
+      (학위논문 p.179). 공간 균일도이며 열전대의 절대 정확도는 원문에 없다.
+
+  - id: weerts1996_thickness_method_deviation
+    quantity: thickness_measurement_relative_deviation
+    value: 5
+    unit: percent
+    source: weerts_ces_1996
+    locator: "Chem. Eng. Sci. 51(10) p.2111"
+    extraction: full_text
+    checked: true
+    use: spec
+    note: >-
+      두께는 간섭계와 타원계로 쟀고 두 방법의 차이가 5 % 안. 웨이퍼 안 반경 변화는 이 정확도보다 작았다.
+      판정에서 실측 쪽 불확도로 쓴다(모델 쪽 불확도가 아님).
+
+  - id: weerts1995_tempress_tube_inner_diameter_text
+    quantity: tube_inner_diameter
+    value: 0.132
+    unit: m
+    source: weerts_thesis_1995
+    locator: "6.2절 본문, 인쇄 p.179 (PDF p.180)"
+    extraction: full_text
+    checked: true
+    use: spec
+    note: >-
+      본문은 내경 0.132 m(반경 0.066 m), 같은 쪽 표 6.1 과 CES 1996 표 1 은 반경 0.067 m. 원문 안의 불일치로 기록하고,
+      공칭값은 원저자 모델 계산에 쓰인 표 값 0.067 m 로 두며 0.066 m 는 불확도 범위에 넣는다.
+
+  # ---------------------------------------------------------------- 장비 사양 (같은 모델 또는 같은 계열)
+  - id: brooks5850e_accuracy_full_scale
+    quantity: mfc_accuracy_full_scale
+    value: 1
+    unit: percent
+    source: brooks_5850e_web
+    locator: "제품 페이지 사양 'Accuracy Range' (20 slpm 이하)"
+    extraction: web_page
+    checked: false
+    use: spec
+    note: >-
+      Weerts 학위논문 p.180 이 TEMPRESS 유량계로 Brooks 5850E 를 적었다. 현재 제품 페이지 값이라 1990년대 제품 사양과 같은지는 미확인.
+      검색 결과 요약으로 읽음.
+
+  - id: tempress_mfc_full_scale_assumed
+    quantity: mfc_full_scale
+    value: 200
+    unit: sccm
+    source: weerts_thesis_1995
+    locator: "원문에 없음 (가정)"
+    extraction: full_text
+    checked: false
+    use: spec
+    note: >-
+      [미규명 가설] 90 sccm 를 흘리는 유량계의 최대 눈금은 원문에 없다. 흔한 눈금(100·200·500 sccm) 가운데 가운데 값을 가정.
+      이 값으로 유량 오차는 ±2.2 % 가 된다(100 sccm 이면 ±1.1 %, 500 sccm 이면 ±5.6 %). 판정 기준은 이 가정에 기대지 않고
+      불확도 띠에만 쓴다.
+
+  - id: iec60584_type_k_class1_relative
+    quantity: thermocouple_tolerance_relative
+    value: 0.4
+    unit: percent
+    source: iec_60584_1
+    locator: "IEC 60584-1 K형 허용차 등급 1, 375–1000 °C 에서 ±0.004·|t| (t 는 °C)"
+    extraction: web_page
+    checked: false
+    use: spec
+    note: >-
+      표준 원문은 유료라 열전대 업체 공개 표(tcdirect, IEC 60584-1 인용)로 읽음. 850–950 K(577–677 °C)에서 ±2.3–2.7 K.
+      [문헌 외삽] Weerts 열전대의 등급과 교정 여부는 원문에 없다. 등급 1 을 기본으로, 등급 2(±0.0075·|t|) 는 민감도로만 보고한다.
+
+  - id: iec60584_type_k_class2_relative
+    quantity: thermocouple_tolerance_relative
+    value: 0.75
+    unit: percent
+    source: iec_60584_1
+    locator: "IEC 60584-1 K형 허용차 등급 2, 333–1200 °C 에서 ±0.0075·|t|"
+    extraction: web_page
+    checked: false
+    use: spec
+    note: "민감도 보고용. 표준 원문 미확인(업체 공개 표로 읽음)."
+
+  - id: mks_baratron_general_accuracy_reading
+    quantity: pressure_gauge_accuracy_reading
+    value: 0.5
+    unit: percent
+    source: mks_722c_datasheet
+    locator: "722C 사양서 'Accuracy 0.5% of Reading'"
+    extraction: datasheet
+    checked: false
+    use: spec
+    note: >-
+      [문헌 외삽] Weerts 가 쓴 Baratron 222 의 사양서는 찾지 못했다. 현재 MKS 범용 절대압 Baratron(722C) 값을 빌렸다.
+      MKS 고성능 모델은 0.12–0.25 % 라 0.5 % 는 범용 계열의 넉넉한 쪽이다. 검색 결과 요약으로 읽음.

@@ -1,0 +1,4 @@
+engine: MATLAB 26.2.0.3468271 (R2026b) Update 2
+date: 2026-12-11 14:37:08
+selftest_bessel_center_rel_err: 2.442e-15
+selftest_bessel_mean_rel_err: 1.776e-15
