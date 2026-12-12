@@ -45,6 +45,7 @@ def test_prediction_code_does_not_read_growth_measurements():
 
 # ------------------------------------------------------------ 고정 예측 (성장 속도 실측은 읽지 않음)
 import csv
+import json
 
 PRED = ROOT / "results" / "phase2" / "badgwell1993_predictions.csv"
 COARSE = ROOT / "results" / "phase2" / "badgwell1993_nominal_coarse.csv"
@@ -107,3 +108,23 @@ def test_radial_ring_assignment_and_bad_tc_excluded():
     assert np.isnan(rt.tc[i148, 2]) and np.count_nonzero(np.isnan(rt.tc)) == 1
     c, d35, d70 = rt.components()
     assert np.all(np.isfinite(d35)) and np.all(np.isfinite(d70))
+
+
+RPRED = ROOT / "results" / "phase2" / "badgwell1993_radial_predictions.csv"
+RMETA = ROOT / "results" / "phase2" / "badgwell1993_radial_predictions_meta.json"
+
+
+def test_frozen_radial_prediction_is_consistent():
+    rows = list(csv.DictReader(open(RPRED)))
+    assert len(rows) == 30
+    wn = np.array([float(r["wafer_number"]) for r in rows])
+    assert wn[0] == pytest.approx(1.0) and np.all(np.diff(wn) > 0) and wn[-1] < 150.0
+    n = np.array([float(r["N_model_pct"]) for r in rows])
+    lo = np.array([float(r["N_lo95_pct"]) for r in rows])
+    hi = np.array([float(r["N_hi95_pct"]) for r in rows])
+    assert np.all(lo <= n) and np.all(n <= hi) and np.all(n > 0)
+    sig = np.array([float(r["sigma_T_model_K"]) for r in rows])
+    assert list(wn[sig >= 0.6]) == [1.0]  # 사전 등록 8절: M2 에 해당하는 웨이퍼는 하나뿐
+    meta = json.loads(RMETA.read_text())
+    assert meta["working_tree_dirty_src_or_data"] is False and meta["n_samples"] == 64
+    assert meta["grid_nominal"] == [150, 16]
