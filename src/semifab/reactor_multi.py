@@ -84,6 +84,32 @@ def diffusivity_matrix(T: float, p: float) -> tuple[np.ndarray, Confidence, tupl
     return D, Confidence.weakest(*tags), sources
 
 
+_D_GRID_K = np.arange(700.0, 1000.1, 10.0)
+
+
+@lru_cache(maxsize=8)
+def _diffusivity_table(p: float):
+    """반경 방향 온도장용: D_ij 를 (700–1000 K, 10 K 간격) 격자에서 한 번 계산해 log–log 3차 스플라인으로 보간한다.
+    diffusivity_matrix 한 번이 0.4 s 라 셀마다 부르면 느리다. 보간 오차는 테스트에서 직접 호출과 비교한다."""
+    from scipy.interpolate import CubicSpline
+    mats, tag, srcs = [], [], ()
+    for t in _D_GRID_K:
+        D, tg, srcs = diffusivity_matrix(float(t), p)
+        mats.append(D)
+        tag.append(tg)
+    lnD = np.log(np.array(mats))  # (nT, NS, NS)
+    return CubicSpline(np.log(_D_GRID_K), lnD, axis=0), Confidence.weakest(*tag), srcs
+
+
+def diffusivity_matrix_array(T: np.ndarray, p: float):
+    """T 배열 (임의 모양) → D (…, NS, NS). 온도는 700–1000 K 안이어야 한다."""
+    T = np.asarray(T, dtype=float)
+    if np.any(T < _D_GRID_K[0]) or np.any(T > _D_GRID_K[-1]):
+        raise ValueError(f"온도 {T.min():.1f}–{T.max():.1f} K 가 확산 계수 격자 범위 밖")
+    cs, tag, srcs = _diffusivity_table(float(p))
+    return np.exp(cs(np.log(T))), tag, srcs
+
+
 def stefan_maxwell_fluxes(y_face: np.ndarray, grad: np.ndarray, n_tot: np.ndarray, C: float, D: np.ndarray):
     """면마다 Σ_j (y_i N_j − y_j N_i)/D_ij = C dy_i/dx (i = 1..NS−1), Σ N_i = N_tot 을 푼다.
 
@@ -137,6 +163,7 @@ class MultiResult:
     notes: tuple[str, ...]
     temperature_cells_K: np.ndarray | None = None  # (nz,) 셀 중심 온도 (등온이면 모두 같은 값)
     injected_flux: np.ndarray | None = None  # (NS,) 옆 주입 합 (환형 단면 기준), 없으면 0
+    temperature_field_K: np.ndarray | None = None  # (nz, nr+1) 반경 방향 온도장 (0 = 환형 구역), 없으면 None
 
     def sih4_conversion(self) -> tuple[float, float]:
         """원문 식 (2.8) 몰 유량 기준 SiH4 전환율 (웨이퍼 구간 입구 대류 유량 기준, 출구)."""
@@ -157,9 +184,11 @@ class MultiResult:
 class MultiReactorProblem:
     def __init__(self, *, geometry: TubeGeometry, temperature_K, pressure_Pa: float, feed_sccm: dict,
                  flow_reference: FlowReference, params: gk.FullParams | None = None, nz: int = 48, nr: int = 16,
-                 diffusivity_factor: float = 1.0, injectors: tuple = ()):
+                 diffusivity_factor: float = 1.0, injectors: tuple = (), radial_dT_K=None):
         """temperature_K: 숫자(등온, 기존 경로 그대로) 또는 z[m] → T[K] 호출 가능 객체(셀 중심에서 계산).
-        injectors: ((z_m, {성분: sccm}), …) 웨이퍼 구간 좌표 z 의 환형 구역 셀에 더해지는 옆 주입."""
+        injectors: ((z_m, {성분: sccm}), …) 웨이퍼 구간 좌표 z 의 환형 구역 셀에 더해지는 옆 주입.
+        radial_dT_K: 선택. (z[m], r[m]) → ΔT[K] (두 인자는 방송되는 배열). 웨이퍼 사이 온도 = temperature_K(z) + ΔT(z, r),
+        환형 구역 기체 온도 = temperature_K(z) + ΔT(z, Rw). None 이면 기존 경로(반경 방향 균일) 그대로."""
         g = geometry
         self.g, self.p = g, pressure_Pa
         self.prm = params or gk.weerts_full()
@@ -167,8 +196,11 @@ class MultiReactorProblem:
         self.L = g.wafer_section_length_m
         self.dz = self.L / nz
         self.zc = (np.arange(nz) + 0.5) * self.dz
-        self.uniform = not callable(temperature_K)
-        if self.uniform:
+        self.radial = radial_dT_K is not None
+        self.uniform = not callable(temperature_K) and not self.radial
+        if self.radial:
+            self._init_radial(temperature_K, radial_dT_K, pressure_Pa, diffusivity_factor)
+        elif self.uniform:
             self.T = float(temperature_K)
             self.T_cells = np.full(nz, self.T)
             self.C = pressure_Pa / (R_GAS * self.T)
@@ -225,14 +257,60 @@ class MultiReactorProblem:
                 self.inj[k, i] += sccm_to_mol_s(comp.get(sp_name, 0.0), flow_reference) / g.annulus_area_m2
         self._build_sparsity()
 
-    def C_for(self, y):
-        """y (nz, …, NS) 에 곱할 전체 몰 농도: 등온이면 숫자, 아니면 셀별 값을 방송 모양으로."""
+    def _init_radial(self, temperature_K, dT_fn, pressure_Pa, diffusivity_factor):
+        """반경 방향 온도장: T2 (nz, nr+1) (0 = 환형 구역 = r=Rw, 1..nr = 웨이퍼 사이 셀 중심), 면 온도는 직접 계산."""
+        g, nz, nr = self.g, self.nz, self.nr
+        Ta = (np.full(nz, float(temperature_K)) if not callable(temperature_K)
+              else np.asarray(temperature_K(self.zc), dtype=float))
+        if Ta.shape != (nz,):
+            raise ValueError("축 방향 온도는 셀마다 하나여야 합니다")
+        dr = g.wafer_radius_m / nr
+        rf = np.arange(nr + 1) * dr
+        rc = 0.5 * (rf[1:] + rf[:-1])
+        zz = self.zc[:, None]
+
+        def field(r):
+            d = np.asarray(dT_fn(zz, np.asarray(r, dtype=float)[None, :]), dtype=float)
+            return np.broadcast_to(d, (nz, len(r))).copy()
+
+        self.T_cells = Ta
+        self.T2 = np.empty((nz, nr + 1))
+        self.T2[:, 0] = Ta + field([g.wafer_radius_m])[:, 0]
+        self.T2[:, 1:] = Ta[:, None] + field(rc)
+        self.T_ctr = Ta + field([0.0])[:, 0]
+        Tface_r = Ta[:, None] + field(rf[1:])  # (nz, nr): 면 j+1/2 의 온도 (마지막 = r=Rw)
+        Tface_z = 0.5 * (self.T2[:-1, 0] + self.T2[1:, 0])  # 환형 구역 면
+        for name, arr in (("T2", self.T2), ("T_ctr", self.T_ctr), ("Tface_r", Tface_r)):
+            if not np.all(np.isfinite(arr)) or np.any(arr <= 0):
+                raise ValueError(f"온도장 {name} 은 양의 유한한 값이어야 합니다")
+        self.T = None
+        self.C = None
+        Dw, tag1, src = diffusivity_matrix_array(Tface_r, pressure_Pa)
+        Df, tag2, _ = diffusivity_matrix_array(Tface_z, pressure_Pa)
+        self.d_tag = Confidence.weakest(tag1, tag2)
+        self.d_sources = src
+        self.D_wafer = Dw * diffusivity_factor  # (nz, nr, NS, NS)
+        self.C_wafer = pressure_Pa / (R_GAS * Tface_r)  # (nz, nr)
+        self.D_face = Df * diffusivity_factor
+        self.C_face = pressure_Pa / (R_GAS * Tface_z)
+        self.D = None
+
+    def _radial_T(self, which):
+        return {"all": self.T2, "wafer": self.T2[:, 1:], "center": self.T_ctr, "edge": self.T2[:, 0]}[which]
+
+    def C_for(self, y, which="all"):
+        """y (nz, …, NS) 에 곱할 전체 몰 농도: 등온이면 숫자, 아니면 셀별 값을 방송 모양으로.
+        반경 방향 온도장이면 which ('all' | 'wafer' | 'center' | 'edge') 가 y 의 위치를 알려 준다."""
+        if self.radial:
+            return (self.p / (R_GAS * self._radial_T(which)))[..., None]
         if self.uniform:
             return self.C
         return self.C_cells.reshape((self.nz,) + (1,) * (np.ndim(y) - 1))
 
-    def T_for(self, ndim_trailing: int):
+    def T_for(self, ndim_trailing: int, which="all"):
         """gk 함수에 넘길 온도: 등온이면 숫자, 아니면 (nz, 1, …) 로 방송되는 배열 (뒤쪽 차원 수만큼)."""
+        if self.radial:
+            return self._radial_T(which)
         if self.uniform:
             return self.T
         return self.T_cells.reshape((self.nz,) + (1,) * ndim_trailing)
@@ -391,11 +469,12 @@ class MultiReactorProblem:
 
 def simulate_multi(*, temperature_K, pressure_Pa: float, feed_sccm: dict, geometry: TubeGeometry,
                    flow_reference: FlowReference, params: gk.FullParams | None = None, nz: int = 48, nr: int = 16,
-                   diffusivity_factor: float = 1.0, injectors: tuple = ()) -> MultiResult:
-    """temperature_K: 숫자(등온) 또는 z[m] → T[K] 호출 가능 객체. injectors: ((z_m, {성분: sccm}), …)."""
+                   diffusivity_factor: float = 1.0, injectors: tuple = (), radial_dT_K=None) -> MultiResult:
+    """temperature_K: 숫자(등온) 또는 z[m] → T[K] 호출 가능 객체. injectors: ((z_m, {성분: sccm}), …).
+    radial_dT_K: 선택, (z[m], r[m]) → ΔT[K] 웨이퍼 안 온도 차이 (MultiReactorProblem 참고)."""
     pb = MultiReactorProblem(geometry=geometry, temperature_K=temperature_K, pressure_Pa=pressure_Pa,
                              feed_sccm=feed_sccm, flow_reference=flow_reference, params=params, nz=nz, nr=nr,
-                             diffusivity_factor=diffusivity_factor, injectors=injectors)
+                             diffusivity_factor=diffusivity_factor, injectors=injectors, radial_dT_K=radial_dT_K)
     x, it, norm = pb.solve()
     g, prm = geometry, pb.prm
     y, Nt = pb.unpack(x)
@@ -403,15 +482,15 @@ def simulate_multi(*, temperature_K, pressure_Pa: float, feed_sccm: dict, geomet
     m_over_rho = prm.m_si / prm.rho_si
     area = 0.5 * g.wafer_radius_m**2
     growth = np.sum(si[:, 1:] * pb.ring, axis=1) / area * m_over_rho
-    conc = np.moveaxis(np.clip(y[:, 1:], 0, None) * pb.C_for(y[:, 1:]), -1, 0)
-    ga = gk.surface_rates(pb.T_for(1), conc, prm).global_rates  # (5, nz, nr)
+    conc = np.moveaxis(np.clip(y[:, 1:], 0, None) * pb.C_for(y[:, 1:], "wafer"), -1, 0)
+    ga = gk.surface_rates(pb.T_for(1, "wafer"), conc, prm).global_rates  # (5, nz, nr)
     per = np.stack([ga[0], ga[1], ga[2], 2 * ga[3] + 2 * ga[4]], axis=-1)  # (nz, nr, 4)
     paths = np.einsum("kjp,j->kp", per, pb.ring) / area * m_over_rho
     yw = y[:, 1:]
     y_center = (9.0 * yw[:, 0] - yw[:, 1]) / 8.0  # y = a + b r² 를 첫 두 셀에 맞춘 r = 0 값
     y_edge = y[:, 0]  # 경계 조건
-    rate = lambda yy: gk.surface_rates(pb.T_for(0), np.moveaxis(np.clip(yy, 0, None) * pb.C_for(yy), -1, 0), prm).si_growth  # noqa: E731
-    g_center, g_edge = rate(y_center) * m_over_rho, rate(y_edge) * m_over_rho
+    rate = lambda yy, wh: gk.surface_rates(pb.T_for(0, wh), np.moveaxis(np.clip(yy, 0, None) * pb.C_for(yy, wh), -1, 0), prm).si_growth  # noqa: E731
+    g_center, g_edge = rate(y_center, "center") * m_over_rho, rate(y_edge, "edge") * m_over_rho
     prof = np.concatenate([g_center[:, None], si[:, 1:] * m_over_rho, g_edge[:, None]], axis=1)
     hi, lo = prof.max(axis=1), prof.min(axis=1)
     nonu = (hi - lo) / (hi + lo)
@@ -435,13 +514,14 @@ def simulate_multi(*, temperature_K, pressure_Pa: float, feed_sccm: dict, geomet
     from scipy.interpolate import CubicSpline
     cs = CubicSpline(pb.zc, growth, bc_type="natural", extrapolate=True)
     cn = CubicSpline(pb.zc, nonu, bc_type="natural", extrapolate=True)
-    k_tag = Confidence.weakest(*{gk.fit_range_tag(float(t), pressure_Pa) for t in (pb.T_cells.min(), pb.T_cells.max())})
+    Tmin, Tmax = (float(pb.T2.min()), float(pb.T2.max())) if pb.radial else (float(pb.T_cells.min()), float(pb.T_cells.max()))
+    k_tag = Confidence.weakest(*{gk.fit_range_tag(t, pressure_Pa) for t in (Tmin, Tmax)})
     tag = Confidence.weakest(Confidence.LITERATURE_EXTRAPOLATION, k_tag, pb.d_tag)
     notes = [
         f"유량 기준: {flow_reference.label}",
         "평형 상수: Sandia 1994 NASA 다항식 (원문은 Coltrin 1986·1989)",
         "실리콘 중간체 LJ 값: Chemkin tran.dat (일부 추정치)",
-        ("등온" if pb.uniform else f"축 방향 온도 분포 {pb.T_cells.min():.1f}–{pb.T_cells.max():.1f} K")
+        ("등온" if pb.uniform else f"온도 분포 {Tmin:.1f}–{Tmax:.1f} K" + (" (웨이퍼 안 반경 방향 포함)" if pb.radial else ""))
         + ", 기상 반응 포함, 웨이퍼 구간 밖 반응 무시 (Weerts 6.3.1)",
     ]
     if np.any(pb.inj):
@@ -458,6 +538,7 @@ def simulate_multi(*, temperature_K, pressure_Pa: float, feed_sccm: dict, geomet
         si_balance_rel_error=float(si_err), h_balance_rel_error=float(h_err), newton_iterations=it,
         residual_norm=float(norm), tag=tag, sources=sources, notes=tuple(notes),
         temperature_cells_K=pb.T_cells.copy(), injected_flux=injected,
+        temperature_field_K=(pb.T2.copy() if pb.radial else None),
     )
 
 
