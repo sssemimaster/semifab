@@ -807,6 +807,26 @@ sources:
       2026-12-12 확인: 본문이 'the current work was conducted with undiluted reactant gases'라고 밝혀 순수 실란 실험이다(Roenigk 와 Jensen 은 질소 희석).
       따라서 수소 희석(수소 분율·실란 분압 의존성) 시험에는 쓸 수 없다. 순수 실란 영역의 보조 자료일 뿐이다.
 
+  holleman_verweij_jes_1993:
+    kind: journal_article
+    authors: [Holleman, Verweij]
+    title: Extraction of Kinetic Parameters for the Chemical Vapor Deposition of Polycrystalline Silicon at Medium and Low Pressures
+    venue: Journal of the Electrochemical Society 140(7), 2089-2099
+    year: 1993
+    identifier: null
+    access: paywalled
+    how_to_get: "사용자가 2026-12-12 PDF(9쪽 전문)를 보냄. 저장소에 넣지 않는다"
+    citation_checked: true
+    reactor: horizontal three-zone hot-wall tube, 12 cm ID, 3 in. wafers, 5 mm slot spacing (U. Twente), flat temperature zone
+    planned_use: [validation, literature_fit]
+    note: >-
+      2026-12-12 원문 확인(9쪽). 625 °C, 온도 평탄 구간 30 cm(열전대와 고상 에피 온도 모니터로 보정, 웨이퍼 온도는 압력에 무관하다고 보고), 웨이퍼 간격 5·15 mm 를 같은 실행에서 번갈아 바꿈,
+      순수 실란 또는 N2·He 운반 가스, 실란 분압 0.5~100 Pa, 총압 10~1000 Pa. 성장 속도는 그림에만 있다(그림 1–5, 9–11 위치·분압 곡선, 그림 7·8 수소 분압·온도에 따른 성장 속도 변화).
+      표 I(충돌 매개변수), 표 II(문헌 속도 상수), 표 III(맞춘 상수)은 숫자로 있다. 표 III 은 이미지로 확인함: 898 K 에서 수소 흡착 평형 상수 K_H2 = 470 m3/mol (±15 %), 수소 탈착 속도 상수 k2 = 5.2e-5 mol m-2 s-1,
+      SiH4 반응 고착 계수 8e-4, 겉보기 활성화 에너지 180 kJ/mol(550–650 °C), H2 화학 흡착 엔탈피 160–190 kJ/mol, 단분자 분해 속도 상수 k6(SiH4) = 3.5e-1 s-1 (100 Pa 총압, 압력에 선형), 충돌 효율 N2 0.8, He 0.3.
+      본문 결론: 실란 분압 10 Pa 미만(영역 1)에서 수소가 성장을 중간 정도 억제하고, 10 Pa 이상(영역 2·3)에서는 수소 영향을 못 봤다. 영역 3(고압)은 기상 반응이 지배한다.
+      주의: 속도식은 이 논문의 적합값이다(표 III). 검증에 쓸 때는 보정 부분(수소 효과 그림 7·8)과 검증 부분(그림 9–11)을 사전에 나눠야 한다. 우리 모델(Weerts 표면 기구)에도 수소 흡착 평형 상수 K_H 가 있으나 표면 평형식의 정의가 달라(Weerts 는 θ²/(1−θ) 꼴, 이 논문은 식 [3]) 값을 직접 비교하지 않는다. SEMATECH 판정에서 실란 몰분율이 낮을수록 모델이 더 낮았던 것(수소 분율 상관 −0.85)과의 관계는 시험하지 않았다.
+
   praturi_lutwack_hsu_jpl_1977:
     kind: report
     authors: [Praturi, Lutwack, Hsu]
@@ -1812,3 +1832,47 @@ sources:
     how_to_get: "제조사 사양서 PDF"
     citation_checked: false
     note: Weerts 가 쓴 Baratron 222 사양서를 못 찾아 같은 계열 범용 모델 값을 빌림(외삽).
+
+  raghunath_lin_si3h8_kinetics:
+    kind: journal_article
+    authors: [Raghunath, Lin]
+    title: Ab Initio Chemical Kinetics for SiH2 + Si2H6 and SiH3 + Si2H5 Reactions and the Related Unimolecular Decomposition of Si3H8 under a-Si/H CVD Conditions
+    venue: Journal of Physical Chemistry A 117, 10811-10823
+    year: 2013
+    identifier: "10.1021/jp407553a"
+    url: https://ir.lib.nycu.edu.tw/bitstream/11536/22965/1/000326259700002.pdf
+    access: open
+    how_to_get: "무료: 국립양밍교통대(NYCU) 기관 저장소 ir.lib.nycu.edu.tw 핸들 11536/22965 의 PDF (WebFetch 로 읽음)"
+    citation_checked: false
+    planned_use: [model_input]
+    note: >-
+      SiH2 + Si2H6 → Si3H8 삽입과 Si3H8 분해 경로를 ab initio + RRKM 으로 계산한 논문. 표 4(삽입 k1, p.10816)와 표 6(Si3H8 분해, p.10821)이 변형 아레니우스 k = A·T^n·exp(-Ea/RT) 를 0.3·1·10·760 Torr 와 k∞·k0 로 준다. 이 작업 공간에서는 PDF 를 WebFetch 요약으로 읽었다(표 숫자는 요약기가 옮긴 것). 학술지·쪽·DOI 는 PDF 첫 쪽을 요약기가 읽은 값이라 citation_checked false.
+  swihart_jpcb_1999:
+    kind: journal_article
+    authors: [Swihart, Girshick]
+    title: Thermochemistry and kinetics of silicon hydride cluster formation during thermal decomposition of silane
+    venue: Journal of Physical Chemistry B
+    year: 1999
+    identifier: null
+    url: https://www.eng.buffalo.edu/~swihart/Reprints/Swihart_JPhysChemB_1999.pdf
+    access: open
+    how_to_get: "무료: 저자 홈페이지 재인쇄본 PDF"
+    citation_checked: false
+    planned_use: [model_input]
+    note: >-
+      규소 수소화물 클러스터 형성 메커니즘(실레인 열분해, 표면 반응 없음). 저자명·제목은 검색 발췌와 파일명으로 추정했으므로 citation_checked false. 이 작업 공간에서는 WebFetch 요약으로만 읽어 본문 표·식 번호는 확인하지 못했다.
+
+  burcat_goos_ijck_2018:
+    kind: journal_article
+    authors: [Burcat, Goos]
+    title: Ideal gas thermochemical properties of silicon containing inorganic, organic compounds, radicals, and ions
+    venue: International Journal of Chemical Kinetics
+    year: 2018
+    identifier: "10.1002/kin.21188"
+    url: https://elib.dlr.de/123629/1/2018_Burcat_Goos_IJCK_author_final.pdf
+    access: open
+    how_to_get: "무료: DLR elib 저자본 PDF"
+    citation_checked: false
+    planned_use: [model_input]
+    note: >-
+      Si3H8·Si2H6·SiH2·Si2H4 이성질체의 표준 생성열·엔트로피 표(저자 G3B3 계산 포함). 이 작업 공간에서는 WebFetch 요약으로만 읽었다. 식별자는 같은 제목의 core.ac.uk 사본 검색 발췌에서 읽었다.

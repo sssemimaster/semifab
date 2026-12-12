@@ -4,8 +4,8 @@
 
 어느 출처에서 어떤 값을 가져왔고, 원문 어디에 있으며, 어디에 쓰는지 정리한 표입니다.
 
-- 출처 127개 중 값을 가져온 출처 75개
-- 파라미터 497개, 실측 표 45개 (원문 대조 완료 430개)
+- 출처 131개 중 값을 가져온 출처 79개
+- 파라미터 504개, 실측 표 51개 (원문 대조 완료 436개)
 - 2차 인용 74개 (다른 문헌이 인용한 값을 가져온 것. 원 출처를 따로 적음)
 
 쓰임새: `model_input` 엔진 입력, `validation` 검증, `scale_check` 규모 확인, `spec` 장치 사양, `literature_fit` 문헌 맞춤값(비교용), `reference` 참고(수치 없음)
@@ -241,6 +241,19 @@ Lin (1990). Modeling and Characterization of Semiconductor Manufacturing Equipme
 |---|---|---|---|---|---|---|
 | `brooks_gf100_accuracy` | flow_accuracy | 0.15 | percent_of_setpoint | 장치 사양 | — | 아니오 |
 | `brooks_gf100_response_time` | settling_time | 0.3–1 | s | 장치 사양 | — | 아니오 |
+
+### `burcat_goos_ijck_2018`
+
+Burcat, Goos (2018). Ideal gas thermochemical properties of silicon containing inorganic, organic compounds, radicals, and ions. International Journal of Chemical Kinetics. `10.1002/kin.21188` — 서지 미확인
+
+- 접근: 무료
+- 받는 방법: 무료: DLR elib 저자본 PDF
+- 주소: https://elib.dlr.de/123629/1/2018_Burcat_Goos_IJCK_author_final.pdf
+
+| id | 종류 | 값 | 단위 | 쓰임새 | 원문 위치 | 원문 대조 |
+|---|---|---|---|---|---|---|
+| `si3h8_entropy_burcat_goos` | standard_entropy_298K | 343.103 | J/(mol*K) | 규모 확인 | 표 1 Si3H8 행 | 아니오 |
+| `si3h8_formation_enthalpy_burcat_goos_g3b3` | standard_enthalpy_of_formation_298K | 109.228 | kJ/mol | 규모 확인 | 표 1 Si3H8 행 (본문 p.19 에서는 109.2 ± 8 kJ/mol) | 아니오 |
 
 ### `carwile_hoge_1966`
 
@@ -494,6 +507,23 @@ Höfer, Li, Heinz (1992). Desorption of hydrogen from Si(100)2x1 at low coverage
 |---|---|---|---|---|---|---|
 | `h2_desorption_A_hofer` | arrhenius_prefactor | 2e+15 | 1/s | 엔진 입력 | 초록 (IBM Research 출판 목록) | 아니오 |
 | `h2_desorption_Ea_hofer` | activation_energy | 2.48 | eV | 엔진 입력 | 초록 (IBM Research 출판 목록), 2차 고조파 발생으로 잰 등온 탈착 | 아니오 |
+
+### `holleman_verweij_jes_1993`
+
+Holleman, Verweij (1993). Extraction of Kinetic Parameters for the Chemical Vapor Deposition of Polycrystalline Silicon at Medium and Low Pressures. Journal of the Electrochemical Society 140(7), 2089-2099.
+
+- 접근: 유료
+- 받는 방법: 사용자가 2026-12-12 PDF(9쪽 전문)를 보냄. 저장소에 넣지 않는다
+- 장치: horizontal three-zone hot-wall tube, 12 cm ID, 3 in. wafers, 5 mm slot spacing (U. Twente), flat temperature zone
+
+| id | 종류 | 값 | 단위 | 쓰임새 | 원문 위치 | 원문 대조 |
+|---|---|---|---|---|---|---|
+| `holleman1993_fig10` | 실측 표 (28행) | sih4_partial_pressure, total_pressure, wafer_spacing, area_per_volume, growth_rate | 열별 | 검증 | J. Electrochem. Soc. 140(7) 그림 10, p.2094 (PDF p6, 400 dpi 디지타이징) | 예 |
+| `holleman1993_fig11` | 실측 표 (13행) | sih4_partial_pressure, total_pressure, wafer_spacing, area_per_volume, growth_rate | 열별 | 검증 | J. Electrochem. Soc. 140(7) 그림 11, p.2094 (PDF p6, 400 dpi 디지타이징) | 예 |
+| `holleman1993_fig2` | 실측 표 (27행) | sih4_input_pressure, total_pressure, wafer_spacing, area_per_volume, slot_position, growth_rate | 열별 | 검증 | J. Electrochem. Soc. 140(7) 그림 2, p.2090 (PDF p2, 400 dpi 디지타이징) | 예 |
+| `holleman1993_fig5_region1` | 실측 표 (11행) | sih4_partial_pressure, h2_partial_pressure, growth_rate | 열별 | 검증 | J. Electrochem. Soc. 140(7) 그림 5, p.2091 (PDF p3, 400 dpi 로 렌더링해 디지타이징) | 예 |
+| `holleman1993_fig7` | 실측 표 (17행) | temperature, h2_partial_pressure, delta_inverse_growth_rate | 열별 | 검증 | J. Electrochem. Soc. 140(7) 그림 7, p.2093 (PDF p5, 400 dpi 로 렌더링해 디지타이징) | 예 |
+| `holleman1993_fig9` | 실측 표 (17행) | sih4_partial_pressure, total_pressure, wafer_spacing, area_per_volume, growth_rate | 열별 | 검증 | J. Electrochem. Soc. 140(7) 그림 9, p.2094 (PDF p6, 400 dpi 디지타이징) | 예 |
 
 ### `iec_60584_1`
 
@@ -872,6 +902,21 @@ Park, Choi, Cho (2000). 저압 증기 화합물 증착 공정에서 복사열전
 | `park1991_hsg_temperature_300mtorr` | hsg_transition_temperature | 595 | degC | 검증 | 한국재료학회지 1(2) 1991, 본문 p.79, 그림 4 (p.80) | 예 |
 | `park1991_hsg_temperature_500mtorr` | hsg_transition_temperature | 600 | degC | 검증 | 한국재료학회지 1(2) 1991, 본문 p.79, 그림 4 (p.80) | 예 |
 
+### `raghunath_lin_si3h8_kinetics`
+
+Raghunath, Lin (2013). Ab Initio Chemical Kinetics for SiH2 + Si2H6 and SiH3 + Si2H5 Reactions and the Related Unimolecular Decomposition of Si3H8 under a-Si/H CVD Conditions. Journal of Physical Chemistry A 117, 10811-10823. `10.1021/jp407553a` — 서지 미확인
+
+- 접근: 무료
+- 받는 방법: 무료: 국립양밍교통대(NYCU) 기관 저장소 ir.lib.nycu.edu.tw 핸들 11536/22965 의 PDF (WebFetch 로 읽음)
+- 주소: https://ir.lib.nycu.edu.tw/bitstream/11536/22965/1/000326259700002.pdf
+
+| id | 종류 | 값 | 단위 | 쓰임새 | 원문 위치 | 원문 대조 |
+|---|---|---|---|---|---|---|
+| `k1_sih2_si2h6_to_si3h8_kinf_A_raghunath_lin` | arrhenius_prefactor_high_pressure_limit | 2.55e+07 | cm^3/(molecule*s) | 규모 확인 | 표 4 k∞ 행 (p.10816), k = A·T^n·exp(-Ea/RT), 표 범위 300-600 K | 아니오 |
+| `si3h8_decomposition_to_sih2_si2h6_kinf_A_raghunath_lin` | arrhenius_prefactor_high_pressure_limit | 7.64e+33 | 1/s | 규모 확인 | 표 6 Si3H8 → SiH2 + Si2H6, k∞ 행 (p.10821), k = A·T^n·exp(-Ea/RT), 표 범위 300-1000 K | 아니오 |
+| `si3h8_heat_of_formation_0K_raghunath_lin` | standard_enthalpy_of_formation_0K | 33.5 | kcal/mol | 규모 확인 | 표 2 (p.10814) | 아니오 |
+| `sih2_plus_si2h6_to_si3h8_exothermicity_raghunath_lin` | reaction_enthalpy | -55 | kcal/mol | 규모 확인 | 초록 (저장소 페이지) | 아니오 |
+
 ### `ravindra_1998_emissivity`
 
 Ravindra, Abedrabbo, Chen, Tong, Nanda, Speranza (1998). Temperature-Dependent Emissivity of Silicon-Related Materials and Structures. IEEE Transactions on Semiconductor Manufacturing 11(1), 30-39. `doi:10.1109/66.661282`
@@ -1101,6 +1146,18 @@ Swenson (1983). Recommended Values for the Thermal Expansivity of Silicon from 0
 | id | 종류 | 값 | 단위 | 쓰임새 | 원문 위치 | 원문 대조 |
 |---|---|---|---|---|---|---|
 | `si_thermal_expansion_swenson1983` | 실측 표 (19행) | temperature, alpha, dL_over_L20 | 열별 | 엔진 입력 | J. Phys. Chem. Ref. Data 12, 179 (1983), 표 2 (p.181) | 예 |
+
+### `swihart_jpcb_1999`
+
+Swihart, Girshick (1999). Thermochemistry and kinetics of silicon hydride cluster formation during thermal decomposition of silane. Journal of Physical Chemistry B. — 서지 미확인
+
+- 접근: 무료
+- 받는 방법: 무료: 저자 홈페이지 재인쇄본 PDF
+- 주소: https://www.eng.buffalo.edu/~swihart/Reprints/Swihart_JPhysChemB_1999.pdf
+
+| id | 종류 | 값 | 단위 | 쓰임새 | 원문 위치 | 원문 대조 |
+|---|---|---|---|---|---|---|
+| `si3h8_silylene_elimination_prefactor_swihart` | arrhenius_prefactor | 2e+15 | 1/s | 규모 확인 | 표 3 (WebFetch 요약이 p.68 로 적음) | 아니오 |
 
 ### `timans_jap_1993`
 
