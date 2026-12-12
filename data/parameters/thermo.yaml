@@ -233,3 +233,134 @@ parameters:
     checked: false
     use: scale_check
     note: Yaws 값(269.7 K, 4.84 MPa)과 같다.
+
+  - id: si3h8_formation_enthalpy_burcat_goos_g3b3
+    quantity: standard_enthalpy_of_formation_298K
+    value: 109.228
+    unit: kJ/mol
+    source: burcat_goos_ijck_2018
+    locator: "표 1 Si3H8 행 (본문 p.19 에서는 109.2 ± 8 kJ/mol)"
+    extraction: full_text
+    checked: false
+    use: scale_check
+    note: >-
+      저자 자신의 G3B3 계산값이지 문헌 추천 실험값이 아니다. WebFetch 요약으로 읽었다(원문 표 직접 확인 전). 같은 표에서 Si2H6 은 80.3 ± 1.5 kJ/mol 을 다항식에 썼다고 했다.
+
+  - id: si3h8_entropy_burcat_goos
+    quantity: standard_entropy_298K
+    value: 343.103
+    unit: J/(mol*K)
+    source: burcat_goos_ijck_2018
+    locator: "표 1 Si3H8 행"
+    extraction: full_text
+    checked: false
+    use: scale_check
+    note: WebFetch 요약으로 읽었다(원문 표 직접 확인 전).
+
+  - id: sih2_plus_si2h6_to_si3h8_exothermicity_raghunath_lin
+    quantity: reaction_enthalpy
+    value: -55.0
+    unit: kcal/mol
+    source: raghunath_lin_si3h8_kinetics
+    locator: "초록 (저장소 페이지)"
+    extraction: abstract
+    checked: false
+    use: scale_check
+    note: >-
+      SiH2 + Si2H6 → Si3H8 삽입의 발열량. 같은 초록은 느슨한 수소결합 착물의 결합 에너지를 8.3 kcal/mol 로 적는다. 속도상수 표는 읽지 못했다.
+
+  - id: si3h8_silylene_elimination_prefactor_swihart
+    quantity: arrhenius_prefactor
+    value: 2.0e+15
+    unit: 1/s
+    source: swihart_jpcb_1999
+    locator: "표 3 (WebFetch 요약이 p.68 로 적음)"
+    extraction: full_text
+    checked: false
+    use: scale_check
+    note: >-
+      SinH2m → SilH2k + Sin-lH2(m-k) 형 실릴렌 제거의 일반 규칙(Ea = 1000 K 반응 엔탈피). Si3H8 전용 값이 아니다. 논문이 Si3H8 전용 속도상수·열화학 값을 따로 주는지는 읽지 못했다. 이 항목은 일반 규칙의 선행인자만 옮긴 것이다.
+
+  - id: si3h8_heat_of_formation_0K_raghunath_lin
+    quantity: standard_enthalpy_of_formation_0K
+    value: 33.5
+    unit: kcal/mol
+    source: raghunath_lin_si3h8_kinetics
+    locator: "표 2 (p.10814)"
+    extraction: full_text
+    checked: false
+    use: scale_check
+    note: >-
+      계산한 반응 엔탈피 ΔrH0 = -55.0 kcal/mol 에 실험 ΔfH0(SiH2) 65.6 과 ΔfH0(Si2H6) 22.9 를 합쳐 얻은 값이라고 요약기가 전한다(문헌값 33.5 ± 1.0 과 일치). 표 머리말은 QCISD/6-311++G(d,p)/CBS, 본문은 QCISD(T)/CBS 라 계산 수준 표기가 엇갈린다(원문 확인 필요). Burcat & Goos 의 G3B3 값(109.228 kJ/mol, 298 K)과 기준 온도가 달라 직접 비교하지 않는다.
+
+  - id: k1_sih2_si2h6_to_si3h8_kinf_A_raghunath_lin
+    quantity: arrhenius_prefactor_high_pressure_limit
+    value: 2.55e+7
+    unit: cm^3/(molecule*s)
+    source: raghunath_lin_si3h8_kinetics
+    locator: "표 4 k∞ 행 (p.10816), k = A·T^n·exp(-Ea/RT), 표 범위 300-600 K"
+    extraction: full_text
+    checked: false
+    use: scale_check
+    note: >-
+      같은 행: n = -5.83, Ea/R = 1141 K, k(500 K) = 4.64e-10 cm3/(molecule s). 표 숫자로 직접 계산한 k(500 K) 는 4.79e-10 으로 표값과 3 % 안에서 맞는다(반올림 범위). 이 식을 표 범위(600 K) 밖인 898 K 로 늘이면 4.3e-11 이 되는데 외삽이라 쓰지 않는다.
+
+  - id: si3h8_decomposition_to_sih2_si2h6_kinf_A_raghunath_lin
+    quantity: arrhenius_prefactor_high_pressure_limit
+    value: 7.64e+33
+    unit: 1/s
+    source: raghunath_lin_si3h8_kinetics
+    locator: "표 6 Si3H8 → SiH2 + Si2H6, k∞ 행 (p.10821), k = A·T^n·exp(-Ea/RT), 표 범위 300-1000 K"
+    extraction: full_text
+    checked: false
+    use: scale_check
+    note: >-
+      같은 행: n = -6.23, k(500 K) = 9.89e-9 1/s. Ea/R 은 요약기가 2887 K 로 옮겼는데 이 값은 앞뒤가 맞지 않는다: 표 숫자로 계산한 k(500 K) 가 3.6e14 가 되어 표값 9.89e-9 와 맞지 않고, 같은 반응의 다른 압력 행 Ea/R 은 28942-31263 K 이다. Ea/R = 28870 K 로 두면 9.8e-9 로 표값과 1 % 안에서 맞는다(이 산술 점검으로 만든 추정이며 원문 확인 전, 값으로 적지 않음). 그래서 Ea/R 은 이 항목에 넣지 않았다.
+
+  - id: si3h8_decomposition_sih4_sih3sih_kinf_A_raghunath_lin
+    quantity: arrhenius_prefactor_high_pressure_limit
+    value: 8.59e+38
+    unit: 1/s
+    source: raghunath_lin_si3h8_kinetics
+    locator: "표 6 Si3H8 → SiH4 + SiH3SiH, k∞ 행 (p.10821), k = A·T^n·exp(-Ea/RT), 표 범위 300-1000 K"
+    extraction: full_text
+    checked: false
+    use: scale_check
+    note: >-
+      같은 행: n = -7.68, Ea/R = 29126 K, 표 k(500 K) = 8.24e-8 1/s. k(500 K) 재계산 8.08e-8(2 % 안). 760 Torr 행: A = 4.87e+39, n = -7.93, Ea/R = 29231 K. 요약기를 거쳐 읽은 값이라 원문 표 직접 확인 전.
+
+  - id: si3h8_decomposition_h2_sisih32_kinf_A_raghunath_lin
+    quantity: arrhenius_prefactor_high_pressure_limit
+    value: 9.46e+22
+    unit: 1/s
+    source: raghunath_lin_si3h8_kinetics
+    locator: "표 6 Si3H8 → H2 + Si(SiH3)2, k∞ 행 (p.10821), k = A·T^n·exp(-Ea/RT), 표 범위 300-1000 K"
+    extraction: full_text
+    checked: false
+    use: scale_check
+    note: >-
+      같은 행: n = -2.83, Ea/R = 27534 K, 표 k(500 K) = 2.72e-8(요약기가 옮긴 값) 1/s. 표 숫자로 재계산한 k(500 K) 는 2.64e-9 로 옮긴 2.72e-8 과 10배 어긋난다. 같은 채널 760 Torr 행(A = 7.24e+23, n = -3.12, Ea/R = 27659 K)의 표값 2.72e-9 는 재계산 2.6e-9 와 맞는다. 옮기는 과정의 오류인지 표 자체인지 모르므로 원문 확인 전. 요약기를 거쳐 읽은 값이라 원문 표 직접 확인 전.
+
+  - id: si3h8_decomposition_h2_sih3sihsih_kinf_A_raghunath_lin
+    quantity: arrhenius_prefactor_high_pressure_limit
+    value: 8.86e+12
+    unit: 1/s
+    source: raghunath_lin_si3h8_kinetics
+    locator: "표 6 Si3H8 → H2 + SiH3SiH2SiH, k∞ 행 (p.10821), k = A·T^n·exp(-Ea/RT), 표 범위 300-1000 K"
+    extraction: full_text
+    checked: false
+    use: scale_check
+    note: >-
+      같은 행: n = 0.09, Ea/R = 26513 K, 표 k(500 K) = 1.45e-10 1/s. 재계산 1.45e-10 으로 일치. 요약기를 거쳐 읽은 값이라 원문 표 직접 확인 전.
+
+  - id: si3h8_decomposition_sih3_si2h5_kinf_A_raghunath_lin
+    quantity: arrhenius_prefactor_high_pressure_limit
+    value: 2.02e+23
+    unit: 1/s
+    source: raghunath_lin_si3h8_kinetics
+    locator: "표 6 Si3H8 → SiH3 + Si2H5, k∞ 행 (p.10821), k = A·T^n·exp(-Ea/RT), 표 범위 300-1000 K"
+    extraction: full_text
+    checked: false
+    use: scale_check
+    note: >-
+      같은 행: n = -1.83, Ea/R = 38031 K, 표 k(500 K) = 2.14e-15 1/s. 재계산 2.15e-15 로 일치. 요약기를 거쳐 읽은 값이라 원문 표 직접 확인 전.

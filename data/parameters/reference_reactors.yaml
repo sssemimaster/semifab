@@ -860,3 +860,44 @@ parameters:
     use: spec
     note: >-
       보트 하나가 웨이퍼 25장, 6개 보트 150장(첫·마지막 보트는 더미, 생산 100장이 가운데 4개 보트).
+
+  # ---------- Badgwell 외 JES 1992 표 III (SEMATECH·U.T. 형상). 다른 판본과 다른 값만 별도 항목 ----------
+
+  - id: jes1992_ut_reactor_length
+    quantity: reactor_length
+    value: 1.186
+    unit: m
+    source: badgwell_jes_1992
+    locator: "J. Electrochem. Soc. 139(2) 표 III, p.527 (PDF p4, 이미지로 확인)"
+    extraction: full_text
+    checked: true
+    use: spec
+    note: >-
+      AIChE 1992 표 4 의 U.T. 반응기 길이 1.17 m (aiche1992_ut_reactor_length)와 다르다. 웨이퍼 구간만 푸는 현재 엔진은 이 길이를 쓰지 않는다.
+      나머지 U.T. 형상(TC 위치 0.330/0.483/0.635, 첫·끝 웨이퍼 0.466/0.703, 간격 0.00483, 관 반지름 0.075, 웨이퍼 반지름 0.050, 면적비 0.0767)은 AIChE 표 4 와 같다.
+
+  - id: jes1992_sematech_first_wafer_position
+    quantity: wafer_position
+    value: 0.744
+    unit: m
+    source: badgwell_jes_1992
+    locator: "J. Electrochem. Soc. 139(2) 표 III, p.527 (PDF p4, 이미지로 확인)"
+    extraction: full_text
+    checked: true
+    use: spec
+    note: >-
+      IEEE TSM 1993 표 I (0.744)과 같고 AIChE 1992 표 4 (0.786)와 다르다. IEEE 와 JES 두 판본이 0.744 이고 AIChE 한 판본이 0.786 이다. 같은 저자 그룹이라 다수결로 정하지 않는다.
+      JES 표 III 은 첫 웨이퍼 0.744 와 끝 웨이퍼 1.47 을 같이 주는데, 간격 0.00479 m × 149 = 0.714 m 와 맞지 않고(0.744 + 0.714 = 1.458, 차 0.012 m), AIChE 의 0.786 + 0.714 = 1.500 은 맞는다.
+      보트 사이 틈이 있을 수 있어 어느 쪽이 틀렸다고 단정하지 않는다. 성장 속도에 미치는 영향은 최대 0.4 %(results/phase2/badgwell1993_first_wafer_sensitivity.json).
+
+  - id: jes1992_sematech_last_wafer_position
+    quantity: wafer_position
+    value: 1.47
+    unit: m
+    source: badgwell_jes_1992
+    locator: "J. Electrochem. Soc. 139(2) 표 III, p.527 (PDF p4, 이미지로 확인)"
+    extraction: full_text
+    checked: true
+    use: spec
+    note: IEEE TSM 1993 표 I 과 같고 AIChE 1992 표 4 (1.50)와 다르다. jes1992_sematech_first_wafer_position 의 설명 참고.
+

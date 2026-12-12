@@ -4,8 +4,8 @@
 
 어느 출처에서 어떤 값을 가져왔고, 원문 어디에 있으며, 어디에 쓰는지 정리한 표입니다.
 
-- 출처 127개 중 값을 가져온 출처 74개
-- 파라미터 485개, 실측 표 39개 (원문 대조 완료 411개)
+- 출처 131개 중 값을 가져온 출처 79개
+- 파라미터 508개, 실측 표 51개 (원문 대조 완료 436개)
 - 2차 인용 74개 (다른 문헌이 인용한 값을 가져온 것. 원 출처를 따로 적음)
 
 쓰임새: `model_input` 엔진 입력, `validation` 검증, `scale_check` 규모 확인, `spec` 장치 사양, `literature_fit` 문헌 맞춤값(비교용), `reference` 참고(수치 없음)
@@ -102,6 +102,8 @@ Badgwell, Edgar, Trachtenberg (1992). Modeling and Scale-up of Multiwafer LPCVD 
 | `aiche1992_fn2d_first_wafer_position` | wafer_position | 0.786 | m | 장치 사양 | AIChE J. 38(6) 표 4, p.933 (PDF p8, 이미지로 확인) | 예 |
 | `aiche1992_fn2d_last_wafer_position` | wafer_position | 1.5 | m | 장치 사양 | AIChE J. 38(6) 표 4, p.933 (PDF p8, 이미지로 확인) | 예 |
 | `aiche1992_ut_boat_to_tube_area_ratio` | area_ratio | 0.0767 | 1 | 장치 사양 | AIChE J. 38(6) 표 4, p.933 (PDF p8, 이미지로 확인) | 예 |
+| `aiche1992_ut_fig10` | 실측 표 (16행) | boat_position, nonuniformity_mean_of_visible_markers, nonuniformity_min_marker, nonuniformity_max_marker, n_markers_read | 열별 | 검증 | AIChE J. 38(6) 그림 10, p.934 (PDF p9); 조건 표 2·본문 | 예 |
+| `aiche1992_ut_fig9` | 실측 표 (16행) | boat_position, growth_rate_mean_of_visible_markers, growth_rate_min_marker, growth_rate_max_marker, n_markers_read | 열별 | 검증 | AIChE J. 38(6) 그림 9, p.933 (PDF p8); 조건 표 2·본문 | 예 |
 | `aiche1992_ut_first_wafer_position` | wafer_position | 0.466 | m | 장치 사양 | AIChE J. 38(6) 표 4, p.933 (PDF p8, 이미지로 확인) | 예 |
 | `aiche1992_ut_last_wafer_position` | wafer_position | 0.703 | m | 장치 사양 | AIChE J. 38(6) 표 4, p.933 (PDF p8, 이미지로 확인) | 예 |
 | `aiche1992_ut_profile_tc1_position` | thermocouple_position | 0.33 | m | 장치 사양 | AIChE J. 38(6) 표 4, p.933 (PDF p8, 이미지로 확인) | 예 |
@@ -147,6 +149,34 @@ Badgwell, Edgar, Trachtenberg, Yetter, Elliott, Anderson (1993). In Situ Measure
 | `h2_thermal_conductivity_badgwell` | thermal_conductivity | 0.00094 | cal/(cm*s*K) | 규모 확인 | IEEE TSM 6(1) p.69 본문 (PDF p5) (원 출처 `svehla_nasa_tr_r132`) | 예 |
 | `n2_thermal_conductivity_badgwell` | thermal_conductivity | 0.00015 | cal/(cm*s*K) | 규모 확인 | IEEE TSM 6(1) p.69 본문 (PDF p5) (원 출처 `svehla_nasa_tr_r132`) | 예 |
 | `sih4_thermal_conductivity_badgwell` | thermal_conductivity | 0.0002 | cal/(cm*s*K) | 규모 확인 | IEEE TSM 6(1) p.69 본문 (PDF p5) (원 출처 `svehla_nasa_tr_r132`) | 예 |
+
+### `badgwell_jes_1992`
+
+Badgwell, Edgar, Trachtenberg, Elliott (1992). Experimental Verification of a Fundamental Model for Multiwafer Low-Pressure Chemical Vapor Deposition of Polysilicon. Journal of the Electrochemical Society 139(2), 524-532.
+
+- 접근: 유료
+- 받는 방법: IOPscience(ECS) 유료. 건국대 도서관 → 전자저널에서 'Journal of the Electrochemical Society' 제공 연도에 출판 연도가 들어가는지 확인. 없으면 RISS 해외학술논문 → 원문복사 신청 또는 도서관 상호대차
+- 장치: industrial hot-wall multiwafer furnace (SEMATECH)
+- 이 출처를 인용한 곳: `badgwell_ieee_tsm_1993`, `badgwell_jes_wafer_temperature`, `park_choi_cho_ksme_2000`, `park_choi_cho_ksme_2000 (sih4_surface_k1_badgwell)`, `park_choi_cho_ksme_2000 (sih4_surface_k2_badgwell)`, `park_choi_cho_ksme_2000 (sih4_surface_k3_badgwell)`, `sandia_sand94_0033`, `weerts_ces_1996`
+
+| id | 종류 | 값 | 단위 | 쓰임새 | 원문 위치 | 원문 대조 |
+|---|---|---|---|---|---|---|
+| `badgwell1992_jes_table4` | 실측 표 (28행) | run, temperature_setpoint, sih4_mole_fraction, total_inlet_flow, pressure, wafer_1, wafer_13, wafer_26, wafer_51, wafer_76, wafer_101, wafer_126, wafer_138, wafer_150 | 열별 | 검증 | J. Electrochem. Soc. 139(2) 표 IV, p.527 (PDF p4, 이미지로 확인); 조건 표 I·II p.526-527 | 예 |
+| `badgwell1992_jes_table5` | 실측 표 (28행) | run, temperature_setpoint, sih4_mole_fraction, total_inlet_flow, pressure, wafer_1, wafer_13, wafer_26, wafer_51, wafer_76, wafer_101, wafer_126, wafer_138, wafer_150 | 열별 | 검증 | J. Electrochem. Soc. 139(2) 표 V, p.528 (PDF p5, 이미지로 확인); 조건 표 I·II p.526-527 | 예 |
+| `badgwell1992_jes_table6` | 실측 표 (16행) | wafer, run1, run2, run3 | 열별 | 검증 | J. Electrochem. Soc. 139(2) 표 VI, p.529 (PDF p6, 이미지로 확인) | 예 |
+| `badgwell1992_jes_table7` | 실측 표 (16행) | wafer, run1, run2, run3 | 열별 | 검증 | J. Electrochem. Soc. 139(2) 표 VII, p.530 (PDF p7, 이미지로 확인) | 예 |
+| `badgwell_jes1992_k1_isothermal` | arrhenius_prefactor | 3.7e+08 | mol/(m^2*s*atm) | 문헌 맞춤값(비교용) | J. Electrochem. Soc. 139(2) 표 VIII, p.530 (PDF p7, 이미지로 확인) | 예 |
+| `badgwell_jes1992_k1_thermal` | arrhenius_prefactor | 2e+09 | mol/(m^2*s*atm) | 문헌 맞춤값(비교용) | J. Electrochem. Soc. 139(2) 표 IX, p.530 (PDF p7, 이미지로 확인) | 예 |
+| `badgwell_jes1992_k2_isothermal` | h2_inhibition_constant | 41 | atm^-0.5 | 문헌 맞춤값(비교용) | J. Electrochem. Soc. 139(2) 표 VIII, p.530 (PDF p7, 이미지로 확인) | 예 |
+| `badgwell_jes1992_k2_thermal` | h2_inhibition_constant | 370 | atm^-0.5 | 문헌 맞춤값(비교용) | J. Electrochem. Soc. 139(2) 표 IX, p.530 (PDF p7, 이미지로 확인) | 예 |
+| `badgwell_jes1992_k3_isothermal` | sih4_inhibition_constant | 15000 | 1/atm | 문헌 맞춤값(비교용) | J. Electrochem. Soc. 139(2) 표 VIII, p.530 (PDF p7, 이미지로 확인) | 예 |
+| `badgwell_jes1992_k3_thermal` | sih4_inhibition_constant | 110000 | 1/atm | 문헌 맞춤값(비교용) | J. Electrochem. Soc. 139(2) 표 IX, p.530 (PDF p7, 이미지로 확인) | 예 |
+| `badgwell_jes1992_thermal_a1` | axial_end_temperature_drop_coefficient | 240 | K | 문헌 맞춤값(비교용) | J. Electrochem. Soc. 139(2) 표 IX와 식 [2], p.525·530 | 예 |
+| `badgwell_jes1992_thermal_b0` | wafer_center_edge_temperature_drop_mid_load | 1.1 | K | 문헌 맞춤값(비교용) | J. Electrochem. Soc. 139(2) 표 IX와 식 [3]-[4], p.525·530 | 예 |
+| `badgwell_jes1992_thermal_b1` | wafer_center_edge_temperature_drop_end_coefficient | 3900 | K | 문헌 맞춤값(비교용) | J. Electrochem. Soc. 139(2) 표 IX와 식 [4], p.525·530 | 예 |
+| `jes1992_sematech_first_wafer_position` | wafer_position | 0.744 | m | 장치 사양 | J. Electrochem. Soc. 139(2) 표 III, p.527 (PDF p4, 이미지로 확인) | 예 |
+| `jes1992_sematech_last_wafer_position` | wafer_position | 1.47 | m | 장치 사양 | J. Electrochem. Soc. 139(2) 표 III, p.527 (PDF p4, 이미지로 확인) | 예 |
+| `jes1992_ut_reactor_length` | reactor_length | 1.186 | m | 장치 사양 | J. Electrochem. Soc. 139(2) 표 III, p.527 (PDF p4, 이미지로 확인) | 예 |
 
 ### `berkeley_erl_90_44`
 
@@ -211,6 +241,19 @@ Lin (1990). Modeling and Characterization of Semiconductor Manufacturing Equipme
 |---|---|---|---|---|---|---|
 | `brooks_gf100_accuracy` | flow_accuracy | 0.15 | percent_of_setpoint | 장치 사양 | — | 아니오 |
 | `brooks_gf100_response_time` | settling_time | 0.3–1 | s | 장치 사양 | — | 아니오 |
+
+### `burcat_goos_ijck_2018`
+
+Burcat, Goos (2018). Ideal gas thermochemical properties of silicon containing inorganic, organic compounds, radicals, and ions. International Journal of Chemical Kinetics. `10.1002/kin.21188` — 서지 미확인
+
+- 접근: 무료
+- 받는 방법: 무료: DLR elib 저자본 PDF
+- 주소: https://elib.dlr.de/123629/1/2018_Burcat_Goos_IJCK_author_final.pdf
+
+| id | 종류 | 값 | 단위 | 쓰임새 | 원문 위치 | 원문 대조 |
+|---|---|---|---|---|---|---|
+| `si3h8_entropy_burcat_goos` | standard_entropy_298K | 343.103 | J/(mol*K) | 규모 확인 | 표 1 Si3H8 행 | 아니오 |
+| `si3h8_formation_enthalpy_burcat_goos_g3b3` | standard_enthalpy_of_formation_298K | 109.228 | kJ/mol | 규모 확인 | 표 1 Si3H8 행 (본문 p.19 에서는 109.2 ± 8 kJ/mol) | 아니오 |
 
 ### `carwile_hoge_1966`
 
@@ -464,6 +507,23 @@ Höfer, Li, Heinz (1992). Desorption of hydrogen from Si(100)2x1 at low coverage
 |---|---|---|---|---|---|---|
 | `h2_desorption_A_hofer` | arrhenius_prefactor | 2e+15 | 1/s | 엔진 입력 | 초록 (IBM Research 출판 목록) | 아니오 |
 | `h2_desorption_Ea_hofer` | activation_energy | 2.48 | eV | 엔진 입력 | 초록 (IBM Research 출판 목록), 2차 고조파 발생으로 잰 등온 탈착 | 아니오 |
+
+### `holleman_verweij_jes_1993`
+
+Holleman, Verweij (1993). Extraction of Kinetic Parameters for the Chemical Vapor Deposition of Polycrystalline Silicon at Medium and Low Pressures. Journal of the Electrochemical Society 140(7), 2089-2099.
+
+- 접근: 유료
+- 받는 방법: 사용자가 2026-12-12 PDF(9쪽 전문)를 보냄. 저장소에 넣지 않는다
+- 장치: horizontal three-zone hot-wall tube, 12 cm ID, 3 in. wafers, 5 mm slot spacing (U. Twente), flat temperature zone
+
+| id | 종류 | 값 | 단위 | 쓰임새 | 원문 위치 | 원문 대조 |
+|---|---|---|---|---|---|---|
+| `holleman1993_fig10` | 실측 표 (28행) | sih4_partial_pressure, total_pressure, wafer_spacing, area_per_volume, growth_rate | 열별 | 검증 | J. Electrochem. Soc. 140(7) 그림 10, p.2094 (PDF p6, 400 dpi 디지타이징) | 예 |
+| `holleman1993_fig11` | 실측 표 (13행) | sih4_partial_pressure, total_pressure, wafer_spacing, area_per_volume, growth_rate | 열별 | 검증 | J. Electrochem. Soc. 140(7) 그림 11, p.2094 (PDF p6, 400 dpi 디지타이징) | 예 |
+| `holleman1993_fig2` | 실측 표 (27행) | sih4_input_pressure, total_pressure, wafer_spacing, area_per_volume, slot_position, growth_rate | 열별 | 검증 | J. Electrochem. Soc. 140(7) 그림 2, p.2090 (PDF p2, 400 dpi 디지타이징) | 예 |
+| `holleman1993_fig5_region1` | 실측 표 (11행) | sih4_partial_pressure, h2_partial_pressure, growth_rate | 열별 | 검증 | J. Electrochem. Soc. 140(7) 그림 5, p.2091 (PDF p3, 400 dpi 로 렌더링해 디지타이징) | 예 |
+| `holleman1993_fig7` | 실측 표 (17행) | temperature, h2_partial_pressure, delta_inverse_growth_rate | 열별 | 검증 | J. Electrochem. Soc. 140(7) 그림 7, p.2093 (PDF p5, 400 dpi 로 렌더링해 디지타이징) | 예 |
+| `holleman1993_fig9` | 실측 표 (17행) | sih4_partial_pressure, total_pressure, wafer_spacing, area_per_volume, growth_rate | 열별 | 검증 | J. Electrochem. Soc. 140(7) 그림 9, p.2094 (PDF p6, 400 dpi 디지타이징) | 예 |
 
 ### `iec_60584_1`
 
@@ -819,7 +879,7 @@ Park, Choi, Cho (2000). 저압 증기 화합물 증착 공정에서 복사열전
 | `sih4_surface_k1_roenigk_jensen` | arrhenius_prefactor | 1.6e+09 | mol/(m^2*s*atm) | 문헌 맞춤값(비교용) | 대한기계학회논문집 B 24(1) 표 4, p.16 (PDF p8) (원 출처 `roenigk_jensen_1985`) | 예 |
 | `sih4_surface_k2_badgwell` | h2_inhibition_constant | 370 | atm^-0.5 | 문헌 맞춤값(비교용) | 대한기계학회논문집 B 24(1) 표 4, p.16 (PDF p8) (원 출처 `badgwell_jes_1992`) | 예 |
 | `sih4_surface_k2_roenigk_jensen` | h2_inhibition_constant | 60 | atm^-0.5 | 문헌 맞춤값(비교용) | 대한기계학회논문집 B 24(1) 표 4, p.16 (PDF p8) (원 출처 `roenigk_jensen_1985`) | 예 |
-| `sih4_surface_k3_badgwell` | sih4_inhibition_constant | 110000 | 1/atm | 문헌 맞춤값(비교용) | 대한기계학회논문집 B 24(1) 표 4, p.16 (PDF p8) (원 출처 `badgwell_jes_1992`) | 아니오 |
+| `sih4_surface_k3_badgwell` | sih4_inhibition_constant | 110000 | 1/atm | 문헌 맞춤값(비교용) | 대한기계학회논문집 B 24(1) 표 4, p.16 (PDF p8) (원 출처 `badgwell_jes_1992`) | 예 |
 | `sih4_surface_k3_roenigk_jensen` | sih4_inhibition_constant | 70000 | 1/atm | 문헌 맞춤값(비교용) | 대한기계학회논문집 B 24(1) 표 4, p.16 (PDF p8) (원 출처 `roenigk_jensen_1985`) | 예 |
 
 ### `park_kjmr_1991`
@@ -841,6 +901,25 @@ Park, Choi, Cho (2000). 저압 증기 화합물 증착 공정에서 복사열전
 | `park1991_hsg_temperature_100mtorr` | hsg_transition_temperature | 580 | degC | 검증 | 한국재료학회지 1(2) 1991, 본문 p.79, 그림 4 (p.80) | 예 |
 | `park1991_hsg_temperature_300mtorr` | hsg_transition_temperature | 595 | degC | 검증 | 한국재료학회지 1(2) 1991, 본문 p.79, 그림 4 (p.80) | 예 |
 | `park1991_hsg_temperature_500mtorr` | hsg_transition_temperature | 600 | degC | 검증 | 한국재료학회지 1(2) 1991, 본문 p.79, 그림 4 (p.80) | 예 |
+
+### `raghunath_lin_si3h8_kinetics`
+
+Raghunath, Lin (2013). Ab Initio Chemical Kinetics for SiH2 + Si2H6 and SiH3 + Si2H5 Reactions and the Related Unimolecular Decomposition of Si3H8 under a-Si/H CVD Conditions. Journal of Physical Chemistry A 117, 10811-10823. `10.1021/jp407553a` — 서지 미확인
+
+- 접근: 무료
+- 받는 방법: 무료: 국립양밍교통대(NYCU) 기관 저장소 ir.lib.nycu.edu.tw 핸들 11536/22965 의 PDF (WebFetch 로 읽음)
+- 주소: https://ir.lib.nycu.edu.tw/bitstream/11536/22965/1/000326259700002.pdf
+
+| id | 종류 | 값 | 단위 | 쓰임새 | 원문 위치 | 원문 대조 |
+|---|---|---|---|---|---|---|
+| `k1_sih2_si2h6_to_si3h8_kinf_A_raghunath_lin` | arrhenius_prefactor_high_pressure_limit | 2.55e+07 | cm^3/(molecule*s) | 규모 확인 | 표 4 k∞ 행 (p.10816), k = A·T^n·exp(-Ea/RT), 표 범위 300-600 K | 아니오 |
+| `si3h8_decomposition_h2_sih3sihsih_kinf_A_raghunath_lin` | arrhenius_prefactor_high_pressure_limit | 8.86e+12 | 1/s | 규모 확인 | 표 6 Si3H8 → H2 + SiH3SiH2SiH, k∞ 행 (p.10821), k = A·T^n·exp(-Ea/RT), 표 범위 300-1000 K | 아니오 |
+| `si3h8_decomposition_h2_sisih32_kinf_A_raghunath_lin` | arrhenius_prefactor_high_pressure_limit | 9.46e+22 | 1/s | 규모 확인 | 표 6 Si3H8 → H2 + Si(SiH3)2, k∞ 행 (p.10821), k = A·T^n·exp(-Ea/RT), 표 범위 300-1000 K | 아니오 |
+| `si3h8_decomposition_sih3_si2h5_kinf_A_raghunath_lin` | arrhenius_prefactor_high_pressure_limit | 2.02e+23 | 1/s | 규모 확인 | 표 6 Si3H8 → SiH3 + Si2H5, k∞ 행 (p.10821), k = A·T^n·exp(-Ea/RT), 표 범위 300-1000 K | 아니오 |
+| `si3h8_decomposition_sih4_sih3sih_kinf_A_raghunath_lin` | arrhenius_prefactor_high_pressure_limit | 8.59e+38 | 1/s | 규모 확인 | 표 6 Si3H8 → SiH4 + SiH3SiH, k∞ 행 (p.10821), k = A·T^n·exp(-Ea/RT), 표 범위 300-1000 K | 아니오 |
+| `si3h8_decomposition_to_sih2_si2h6_kinf_A_raghunath_lin` | arrhenius_prefactor_high_pressure_limit | 7.64e+33 | 1/s | 규모 확인 | 표 6 Si3H8 → SiH2 + Si2H6, k∞ 행 (p.10821), k = A·T^n·exp(-Ea/RT), 표 범위 300-1000 K | 아니오 |
+| `si3h8_heat_of_formation_0K_raghunath_lin` | standard_enthalpy_of_formation_0K | 33.5 | kcal/mol | 규모 확인 | 표 2 (p.10814) | 아니오 |
+| `sih2_plus_si2h6_to_si3h8_exothermicity_raghunath_lin` | reaction_enthalpy | -55 | kcal/mol | 규모 확인 | 초록 (저장소 페이지) | 아니오 |
 
 ### `ravindra_1998_emissivity`
 
@@ -1071,6 +1150,18 @@ Swenson (1983). Recommended Values for the Thermal Expansivity of Silicon from 0
 | id | 종류 | 값 | 단위 | 쓰임새 | 원문 위치 | 원문 대조 |
 |---|---|---|---|---|---|---|
 | `si_thermal_expansion_swenson1983` | 실측 표 (19행) | temperature, alpha, dL_over_L20 | 열별 | 엔진 입력 | J. Phys. Chem. Ref. Data 12, 179 (1983), 표 2 (p.181) | 예 |
+
+### `swihart_jpcb_1999`
+
+Swihart, Girshick (1999). Thermochemistry and kinetics of silicon hydride cluster formation during thermal decomposition of silane. Journal of Physical Chemistry B. — 서지 미확인
+
+- 접근: 무료
+- 받는 방법: 무료: 저자 홈페이지 재인쇄본 PDF
+- 주소: https://www.eng.buffalo.edu/~swihart/Reprints/Swihart_JPhysChemB_1999.pdf
+
+| id | 종류 | 값 | 단위 | 쓰임새 | 원문 위치 | 원문 대조 |
+|---|---|---|---|---|---|---|
+| `si3h8_silylene_elimination_prefactor_swihart` | arrhenius_prefactor | 2e+15 | 1/s | 규모 확인 | 표 3 (WebFetch 요약이 p.68 로 적음) | 아니오 |
 
 ### `timans_jap_1993`
 
@@ -1360,7 +1451,6 @@ Wray, Connolly (1959). Thermal Conductivity of Clear Fused Silica at High Temper
 | 출처 | 서지 | 접근 | 받는 방법 | 쓸 예정 |
 |---|---|---|---|---|
 | `badgwell_acc_1991` | Badgwell, Edgar, Trachtenberg, Elliott (1991). Development of an Improved Fundamental Model for the Multiwafer LPCVD Reactor. Proceedings of the 1991 American Control Conference, 2858-2865. | 유료 | IEEE Xplore (American Control Conference 학회지는 IEEE Xplore 수록). 건국대 IEL 로 받을 가능성 높음 | 검증 |
-| `badgwell_jes_1992` | Badgwell, Edgar, Trachtenberg, Elliott (1992). Experimental Verification of a Fundamental Model for Multiwafer Low-Pressure Chemical Vapor Deposition of Polysilicon. Journal of the Electrochemical Society 139(2), 524-532. | 유료 | IOPscience(ECS) 유료. 건국대 도서관 → 전자저널에서 'Journal of the Electrochemical Society' 제공 연도에 출판 연도가 들어가는지 확인. 없으면 RISS 해외학술논문 → 원문복사 신청 또는 도서관 상호대차 | 검증 |
 | `badgwell_jes_wafer_temperature` | Badgwell, Trachtenberg, Edgar (1994). Modeling the Wafer Temperature Profile in a Multiwafer LPCVD Furnace. Journal of the Electrochemical Society 141(1), 161-172. `doi:10.1149/1.2054678` | 유료 | IOPscience(ECS) 유료. 건국대 도서관 → 전자저널에서 'Journal of the Electrochemical Society' 제공 연도에 출판 연도가 들어가는지 확인. 없으면 RISS 해외학술논문 → 원문복사 신청 또는 도서관 상호대차 | 엔진 입력 |
 | `badgwell_phd_1992` | Badgwell (1992). (제목 확인 필요). University of Texas at Austin (PhD). — 서지 미확인 | 유료 | ProQuest Dissertations. RISS → 해외학위논문(해외박사) 메뉴에서 'Badgwell' 검색 (KERIS 공동 구매분이면 회원 기관 무료). 없으면 건국대 ProQuest 구독 확인 | 검증 |
 | `berkeley_erl_90_122` | Galewski (1990). Hot-Wall Silicon Epitaxy. UC Berkeley ERL. `UCB/ERL M90/122` | 무료 | 무료: UC Berkeley EECS 기술보고서 | 엔진 입력 |

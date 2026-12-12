@@ -1,0 +1,32 @@
+{
+ "generated_from_commit": "a1bada138f6066ddcbc6342d9363e7f869576338",
+ "working_tree_dirty_src_or_data": false,
+ "seed": 20261217,
+ "n_samples": 8,
+ "grids": {
+  "fine": [
+   40,
+   12
+  ],
+  "coarse": [
+   24,
+   8
+  ],
+  "check": [
+   80,
+   16
+  ]
+ },
+ "flows_sccm": [
+  88.0,
+  1000.0,
+  3000.0,
+  10000.0
+ ],
+ "criterion_flow_sccm": 3000.0,
+ "n_wafers": 11,
+ "boat_area_ratio": 1.5042,
+ "model": "reactor_multi.simulate_multi + gas_kinetics.weerts_full(), 898.15 K 등온, 총압 = 실란 분압, 순수 SiH4, 첫 웨이퍼 성장 속도",
+ "numpy": "2.5.3",
+ "python": "3.13.18"
+}

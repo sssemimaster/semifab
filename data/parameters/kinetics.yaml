@@ -548,12 +548,12 @@ parameters:
     original_source: badgwell_jes_1992
     locator: "대한기계학회논문집 B 24(1) 표 4, p.16 (PDF p8)"
     extraction: full_text
-    checked: false
+    checked: true
     use: literature_fit
     note: >-
-      범위 0.2 ~ 5.9 × 10^n. 스캔 품질 때문에 지수 n 이 5 인지 3 인지 300 dpi 에서도 구별되지 않는다. 5 로 읽었지만
-      Badgwell 1992 JES 원문과 대조하기 전에는 쓰지 않는다. 600 °C·0.1 Torr SiH4 에서 k3·p 가 약 14(n=5) 와 0.14(n=3) 로
-      100배 차이 나므로 증착 속도의 압력 의존이 완전히 달라진다.
+      범위 0.2 ~ 5.9 × 10^n. 스캔 품질 때문에 지수 n 이 5 인지 3 인지 박경순 등의 스캔에서는 구별되지 않았으나, 2026-12-12 받은 Badgwell 1992 JES 원문 표 IX
+      (p.530, 이미지로 확인)가 (0.2 ≤ 1.1 ≤ 5.9) × 10^5 이므로 n = 5 로 확인했다(원문 값은 badgwell_jes1992_k3_thermal 항목).
+      600 °C·0.1 Torr SiH4 에서 k3·p 가 약 14(n=5) 와 0.14(n=3) 로 100배 차이 나므로 증착 속도의 압력 의존이 완전히 달라지는 값이었다.
 
   # ---------------------------------------------------------------- 수송 물성 (박경순 등 2000 표 3; Badgwell 1993 본문)
   - id: sih4_lj_sigma_park
@@ -1965,3 +1965,108 @@ parameters:
     checked: true
     use: scale_check
     note: SiH4 + SiH2 → Si2H6. 위와 같이 평형 상수로 계산한 값.
+
+  # ---------------------------------------------------------------- Badgwell 외 JES 1992 (UTCVD-P 모델 표 VIII·IX, 원문 확인)
+  # R = k1 exp(-18500/T) p1 / (1 + k2 sqrt(p2) + k3 p1)  (식 [1], p1 = SiH4, p2 = H2 분압, atm). 활성화 온도 18500 K 는 고정.
+  # 이 값들은 SEMATECH 28런 자료(표 IV·V)에 맞춘 것이다. 그 자료를 검증에 쓰는 한 엔진 입력으로 쓰지 않는다(literature_fit).
+  - id: badgwell_jes1992_k1_isothermal
+    quantity: arrhenius_prefactor
+    value: 3.7e+8
+    unit: mol/(m^2*s*atm)
+    source: badgwell_jes_1992
+    locator: "J. Electrochem. Soc. 139(2) 표 VIII, p.530 (PDF p7, 이미지로 확인)"
+    extraction: full_text
+    checked: true
+    use: literature_fit
+    note: 등온 가정으로 맞춘 값. 95 % HPD 구간 (2.2 ≤ 3.7 ≤ 6.4) × 10^8. 로그로 추정해 구간이 비대칭.
+
+  - id: badgwell_jes1992_k2_isothermal
+    quantity: h2_inhibition_constant
+    value: 4.1e+1
+    unit: atm^-0.5
+    source: badgwell_jes_1992
+    locator: "J. Electrochem. Soc. 139(2) 표 VIII, p.530 (PDF p7, 이미지로 확인)"
+    extraction: full_text
+    checked: true
+    use: literature_fit
+    note: 구간 (1.2 ≤ 4.1 ≤ 14) × 10^1.
+
+  - id: badgwell_jes1992_k3_isothermal
+    quantity: sih4_inhibition_constant
+    value: 1.5e+4
+    unit: 1/atm
+    source: badgwell_jes_1992
+    locator: "J. Electrochem. Soc. 139(2) 표 VIII, p.530 (PDF p7, 이미지로 확인)"
+    extraction: full_text
+    checked: true
+    use: literature_fit
+    note: 구간 (0.8 ≤ 1.5 ≤ 2.7) × 10^4.
+
+  - id: badgwell_jes1992_k1_thermal
+    quantity: arrhenius_prefactor
+    value: 2.0e+9
+    unit: mol/(m^2*s*atm)
+    source: badgwell_jes_1992
+    locator: "J. Electrochem. Soc. 139(2) 표 IX, p.530 (PDF p7, 이미지로 확인)"
+    extraction: full_text
+    checked: true
+    use: literature_fit
+    note: >-
+      온도 프로파일(식 2–4)과 함께 맞춘 값. 구간 (0.4 ≤ 2.0 ≤ 10) × 10^9. 온도 모양 파라미터와 같이 맞췄으므로 이 값은 그 모양이 맞다는 가정과 묶여 있다.
+
+  - id: badgwell_jes1992_k2_thermal
+    quantity: h2_inhibition_constant
+    value: 3.7e+2
+    unit: atm^-0.5
+    source: badgwell_jes_1992
+    locator: "J. Electrochem. Soc. 139(2) 표 IX, p.530 (PDF p7, 이미지로 확인)"
+    extraction: full_text
+    checked: true
+    use: literature_fit
+    note: 구간 (0.6 ≤ 3.7 ≤ 24) × 10^2.
+
+  - id: badgwell_jes1992_k3_thermal
+    quantity: sih4_inhibition_constant
+    value: 1.1e+5
+    unit: 1/atm
+    source: badgwell_jes_1992
+    locator: "J. Electrochem. Soc. 139(2) 표 IX, p.530 (PDF p7, 이미지로 확인)"
+    extraction: full_text
+    checked: true
+    use: literature_fit
+    note: 구간 (0.2 ≤ 1.1 ≤ 5.9) × 10^5. 박경순 등 표 4 의 같은 값의 지수가 5 임을 확인한다(sih4_surface_k3_badgwell).
+
+  - id: badgwell_jes1992_thermal_a1
+    quantity: axial_end_temperature_drop_coefficient
+    value: 2.4e+2
+    unit: K
+    source: badgwell_jes_1992
+    locator: "J. Electrochem. Soc. 139(2) 표 IX와 식 [2], p.525·530"
+    extraction: full_text
+    checked: true
+    use: literature_fit
+    note: >-
+      T_e(ξ) = T_p(ξ) − a1 (ξ − 0.2)^2 (ξ < 0.2), ξ > 0.8 은 (ξ − 0.8)^2. 구간 (1.9 ≤ 2.4 ≤ 3.0) × 10^2. 성장 속도에 맞춘 경험식이며 측정한 온도가 아니다
+      (본문도 직접 온도 측정이 필요하다고 한다). 본문은 보트 끝의 온도 하락을 약 15 °C 라고 쓴다.
+
+  - id: badgwell_jes1992_thermal_b0
+    quantity: wafer_center_edge_temperature_drop_mid_load
+    value: 1.1
+    unit: K
+    source: badgwell_jes_1992
+    locator: "J. Electrochem. Soc. 139(2) 표 IX와 식 [3]-[4], p.525·530"
+    extraction: full_text
+    checked: true
+    use: literature_fit
+    note: 구간 0.7 ≤ 1.1 ≤ 1.8. 웨이퍼 안 온도 T_w = T_e + b(ξ)(ρ² − 1) 에서 보트 중간부 b. 불균일에 맞춘 경험식이며 측정이 아니다.
+
+  - id: badgwell_jes1992_thermal_b1
+    quantity: wafer_center_edge_temperature_drop_end_coefficient
+    value: 3.9e+3
+    unit: K
+    source: badgwell_jes_1992
+    locator: "J. Electrochem. Soc. 139(2) 표 IX와 식 [4], p.525·530"
+    extraction: full_text
+    checked: true
+    use: literature_fit
+    note: 구간 (3.5 ≤ 3.9 ≤ 4.3) × 10^3. b(ξ) = b0 + b1 (ξ − 0.05)^2 (ξ < 0.05), ξ > 0.95 은 (ξ − 0.95)^2. 보트 끝에서 웨이퍼 안 온도차가 약 10 °C 가 된다고 본문이 쓴다.
