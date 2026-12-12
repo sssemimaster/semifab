@@ -4,8 +4,8 @@
 
 어느 출처에서 어떤 값을 가져왔고, 원문 어디에 있으며, 어디에 쓰는지 정리한 표입니다.
 
-- 출처 128개 중 값을 가져온 출처 75개
-- 파라미터 497개, 실측 표 45개 (원문 대조 완료 430개)
+- 출처 128개 중 값을 가져온 출처 76개
+- 파라미터 497개, 실측 표 47개 (원문 대조 완료 432개)
 - 2차 인용 74개 (다른 문헌이 인용한 값을 가져온 것. 원 출처를 따로 적음)
 
 쓰임새: `model_input` 엔진 입력, `validation` 검증, `scale_check` 규모 확인, `spec` 장치 사양, `literature_fit` 문헌 맞춤값(비교용), `reference` 참고(수치 없음)
@@ -494,6 +494,19 @@ Höfer, Li, Heinz (1992). Desorption of hydrogen from Si(100)2x1 at low coverage
 |---|---|---|---|---|---|---|
 | `h2_desorption_A_hofer` | arrhenius_prefactor | 2e+15 | 1/s | 엔진 입력 | 초록 (IBM Research 출판 목록) | 아니오 |
 | `h2_desorption_Ea_hofer` | activation_energy | 2.48 | eV | 엔진 입력 | 초록 (IBM Research 출판 목록), 2차 고조파 발생으로 잰 등온 탈착 | 아니오 |
+
+### `holleman_verweij_jes_1993`
+
+Holleman, Verweij (1993). Extraction of Kinetic Parameters for the Chemical Vapor Deposition of Polycrystalline Silicon at Medium and Low Pressures. Journal of the Electrochemical Society 140(7), 2089-2099.
+
+- 접근: 유료
+- 받는 방법: 사용자가 2026-12-12 PDF(9쪽 전문)를 보냄. 저장소에 넣지 않는다
+- 장치: horizontal three-zone hot-wall tube, 12 cm ID, 3 in. wafers, 5 mm slot spacing (U. Twente), flat temperature zone
+
+| id | 종류 | 값 | 단위 | 쓰임새 | 원문 위치 | 원문 대조 |
+|---|---|---|---|---|---|---|
+| `holleman1993_fig5_region1` | 실측 표 (11행) | sih4_partial_pressure, h2_partial_pressure, growth_rate | 열별 | 검증 | J. Electrochem. Soc. 140(7) 그림 5, p.2091 (PDF p3, 400 dpi 로 렌더링해 디지타이징) | 예 |
+| `holleman1993_fig7` | 실측 표 (17행) | temperature, h2_partial_pressure, delta_inverse_growth_rate | 열별 | 검증 | J. Electrochem. Soc. 140(7) 그림 7, p.2093 (PDF p5, 400 dpi 로 렌더링해 디지타이징) | 예 |
 
 ### `iec_60584_1`
 
@@ -1409,7 +1422,6 @@ Wray, Connolly (1959). Thermal Conductivity of Clear Fused Silica at High Temper
 | `green_semsc_2008` | Green (2008). Self-consistent optical parameters of intrinsic silicon at 300K including temperature coefficients. Sol. Energy Mater. Sol. Cells 92, 1305-1310. `doi:10.1016/j.solmat.2008.06.009` | 유료 | 값은 refractiveindex.info 데이터베이스에서 무료 | — |
 | `heo_snu_ms_lpcvd` | Heo (연도 미상). Multiwafer LPCVD에 대한 박막 증착 모델링. 서울대학교 대학원 기계공학과 (석사, 지도교수 최만수). `hdl:10371/51755` — 서지 미확인 | 확인 필요 | RISS 학위논문에서 제목 검색 → '원문보기' | 문헌 맞춤값(비교용) |
 | `ho_1994_jpc` | Ho, Coltrin, Breiland (1994). (제목 확인 필요). Journal of Physical Chemistry 98, 10138. | 유료 | ACS Publications. 건국대 ACS 구독(화학 분야라 구독 가능성 높음)과 1994년 백파일 포함 여부 확인 | 엔진 입력 |
-| `holleman_verweij_jes_1993` | Holleman, Verweij (1993). Extraction of Kinetic Parameters for the Chemical Vapor Deposition of Polycrystalline Silicon at Medium and Low Pressures. Journal of the Electrochemical Society 140(7), 2089-2099. | 유료 | 사용자가 2026-12-12 PDF(9쪽 전문)를 보냄. 저장소에 넣지 않는다 | 검증, 문헌 맞춤값(비교용) |
 | `houf_grcar_breiland_1993` | Houf, Grcar, Breiland (1993). A Model for Low Pressure Chemical Vapor Deposition in a Hot-Wall Tubular Reactor. Materials Science and Engineering B 17, 163-171. `doi:10.1016/0921-5107(93)90100-2` | 유료 | ScienceDirect (Materials Science and Engineering B 1993). 국내 대학 ScienceDirect 구독은 보통 1995년 이후라 1993년은 백파일 구매 여부에 달림. 안 되면 RISS·ScienceON 원문복사 | 검증 |
 | `howell_view_factor_catalog` | Howell (연도 미상). A Catalog of Radiation Heat Transfer Configuration Factors (web edition). University of Texas at Austin. | 무료 | 무료: thermalradiation.net | 엔진 입력 |
 | `jensen_graves_1983` | Jensen, Graves (1983). Modeling and Analysis of Low Pressure CVD Reactors. Journal of the Electrochemical Society 130(9), 1950-1957. | 유료 | IOPscience(ECS) 유료. 건국대 도서관 → 전자저널에서 'Journal of the Electrochemical Society' 제공 연도에 출판 연도가 들어가는지 확인. 없으면 RISS 해외학술논문 → 원문복사 신청 또는 도서관 상호대차 | 엔진 입력 |

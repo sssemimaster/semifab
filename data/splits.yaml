@@ -124,3 +124,17 @@ splits:
   - dataset: si_fc_absorption_sato1967
     groups:
       - {role: property_crosscheck, rows: all, reason: Timans 흡수식과 교차 확인.}
+
+  - dataset: holleman1993_fig7
+    groups:
+      - role: validation_holdout
+        rows: all
+        reason: >-
+          2026-12-12 새로 받은 독립 실측(Holleman & Verweij 1993, 다른 반응기). 현재 모델(수정 전)로 한 번 판정한다(docs/phase2_preregistration_holleman1993.md).
+          결과를 보고 모델을 고치면 이 데이터는 검증 자격을 잃고 spent_validation 으로 옮긴다.
+  - dataset: holleman1993_fig5_region1
+    groups:
+      - role: validation_holdout
+        rows: all
+        reason: >-
+          같은 논문 그림 5 영역 1. 같은 사전 등록 문서의 M4 판정에 쓴다. 판정 뒤 모델을 고치면 spent_validation 으로 옮긴다.
