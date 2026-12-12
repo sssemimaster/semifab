@@ -233,3 +233,50 @@ parameters:
     checked: false
     use: scale_check
     note: Yaws 값(269.7 K, 4.84 MPa)과 같다.
+
+  - id: si3h8_formation_enthalpy_burcat_goos_g3b3
+    quantity: standard_enthalpy_of_formation_298K
+    value: 109.228
+    unit: kJ/mol
+    source: burcat_goos_ijck_2018
+    locator: "표 1 Si3H8 행 (본문 p.19 에서는 109.2 ± 8 kJ/mol)"
+    extraction: full_text
+    checked: false
+    use: scale_check
+    note: >-
+      저자 자신의 G3B3 계산값이지 문헌 추천 실험값이 아니다. WebFetch 요약으로 읽었다(원문 표 직접 확인 전). 같은 표에서 Si2H6 은 80.3 ± 1.5 kJ/mol 을 다항식에 썼다고 했다.
+
+  - id: si3h8_entropy_burcat_goos
+    quantity: standard_entropy_298K
+    value: 343.103
+    unit: J/(mol*K)
+    source: burcat_goos_ijck_2018
+    locator: "표 1 Si3H8 행"
+    extraction: full_text
+    checked: false
+    use: scale_check
+    note: WebFetch 요약으로 읽었다(원문 표 직접 확인 전).
+
+  - id: sih2_plus_si2h6_to_si3h8_exothermicity_raghunath_lin
+    quantity: reaction_enthalpy
+    value: -55.0
+    unit: kcal/mol
+    source: raghunath_lin_si3h8_kinetics
+    locator: "초록 (저장소 페이지)"
+    extraction: abstract
+    checked: false
+    use: scale_check
+    note: >-
+      SiH2 + Si2H6 → Si3H8 삽입의 발열량. 같은 초록은 느슨한 수소결합 착물의 결합 에너지를 8.3 kcal/mol 로 적는다. 속도상수 표는 읽지 못했다.
+
+  - id: si3h8_silylene_elimination_prefactor_swihart
+    quantity: arrhenius_prefactor
+    value: 2.0e+15
+    unit: 1/s
+    source: swihart_jpcb_1999
+    locator: "표 3 (WebFetch 요약이 p.68 로 적음)"
+    extraction: full_text
+    checked: false
+    use: scale_check
+    note: >-
+      SinH2m → SilH2k + Sin-lH2(m-k) 형 실릴렌 제거의 일반 규칙(Ea = 1000 K 반응 엔탈피). Si3H8 전용 값이 아니다. 논문이 Si3H8 전용 속도상수·열화학 값을 따로 주는지는 읽지 못했다. 이 항목은 일반 규칙의 선행인자만 옮긴 것이다.

@@ -1832,3 +1832,48 @@ sources:
     how_to_get: "제조사 사양서 PDF"
     citation_checked: false
     note: Weerts 가 쓴 Baratron 222 사양서를 못 찾아 같은 계열 범용 모델 값을 빌림(외삽).
+
+  raghunath_lin_si3h8_kinetics:
+    kind: journal_article
+    authors: [Raghunath, Lin]
+    title: Ab Initio Chemical Kinetics for SiH2 + Si2H6 and SiH3 + Si2H5 Reactions and the Related Unimolecular Decomposition of Si3H8 under a-Si/H CVD Conditions
+    venue: null
+    year: null
+    identifier: null
+    url: https://ir.lib.nycu.edu.tw/handle/11536/22965
+    access: open
+    how_to_get: "무료: 국립양밍교통대(NYCU) 기관 저장소 ir.lib.nycu.edu.tw 핸들 11536/22965 에서 PDF 를 받을 수 있다(검색 결과로 확인). 학술지명·연도·쪽은 아직 미확인."
+    citation_checked: false
+    planned_use: [model_input]
+    note: >-
+      SiH2 + Si2H6 → Si3H8 삽입과 Si3H8 분해 경로를 ab initio + RRKM 으로 계산한 논문(저장소 초록으로만 읽음). Holleman 1993 이 실란 열분해 고압에서 중요하다고 본 Si3H8 의 경로 정보 후보. 이 작업 공간에서는 초록 발췌만 읽었고 본문 표는 읽지 않았다.
+
+  swihart_jpcb_1999:
+    kind: journal_article
+    authors: [Swihart, Girshick]
+    title: Thermochemistry and kinetics of silicon hydride cluster formation during thermal decomposition of silane
+    venue: Journal of Physical Chemistry B
+    year: 1999
+    identifier: null
+    url: https://www.eng.buffalo.edu/~swihart/Reprints/Swihart_JPhysChemB_1999.pdf
+    access: open
+    how_to_get: "무료: 저자 홈페이지 재인쇄본 PDF"
+    citation_checked: false
+    planned_use: [model_input]
+    note: >-
+      규소 수소화물 클러스터 형성 메커니즘(실레인 열분해, 표면 반응 없음). 저자명·제목은 검색 발췌와 파일명으로 추정했으므로 citation_checked false. 이 작업 공간에서는 WebFetch 요약으로만 읽어 본문 표·식 번호는 확인하지 못했다.
+
+  burcat_goos_ijck_2018:
+    kind: journal_article
+    authors: [Burcat, Goos]
+    title: Ideal gas thermochemical properties of silicon containing inorganic, organic compounds, radicals, and ions
+    venue: International Journal of Chemical Kinetics
+    year: 2018
+    identifier: "10.1002/kin.21188"
+    url: https://elib.dlr.de/123629/1/2018_Burcat_Goos_IJCK_author_final.pdf
+    access: open
+    how_to_get: "무료: DLR elib 저자본 PDF"
+    citation_checked: false
+    planned_use: [model_input]
+    note: >-
+      Si3H8·Si2H6·SiH2·Si2H4 이성질체의 표준 생성열·엔트로피 표(저자 G3B3 계산 포함). 이 작업 공간에서는 WebFetch 요약으로만 읽었다. 식별자는 같은 제목의 core.ac.uk 사본 검색 발췌에서 읽었다.

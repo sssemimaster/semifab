@@ -90,3 +90,34 @@ def test_fig9_spent_and_fig10_11_reserved():
     assert rows_for("holleman1993_fig9", "validation_holdout") == []
     for n in ("holleman1993_fig10", "holleman1993_fig11"):
         assert [g.role for g in load_splits() if g.dataset == n] == ["validation_holdout"]
+
+
+def test_fig2_dataset_and_reservation():
+    d = _ds("holleman1993_fig2")
+    assert len(d.rows) == 27
+    assert d.checked is True
+    cols = d.columns
+    sp = cols.index("wafer_spacing")
+    apv = cols.index("area_per_volume")
+    for r in d.rows:
+        # 캡션: 15 mm → 138, 5 mm → 244 1/m
+        assert (r[sp], r[apv]) in ((15, 138), (5, 244))
+        assert r[cols.index("sih4_input_pressure")] == r[cols.index("total_pressure")]
+    # 각 분압·간격 묶음에서 슬롯이 커질수록 성장 속도는 내려간다(읽은 값의 경향)
+    keys = {(r[0], r[sp]) for r in d.rows}
+    assert len(keys) == 6
+    for k in keys:
+        pts = sorted((r[cols.index("slot_position")], r[cols.index("growth_rate")]) for r in d.rows if (r[0], r[sp]) == k)
+        g = [v for _, v in pts]
+        assert g == sorted(g, reverse=True)
+    # 적재 순서를 몰라 모델 비교에 쓰지 않는다: 보류 역할이어야 한다
+    roles = {g["role"] for g in rows_for_roles("holleman1993_fig2")}
+    assert roles == {"validation_holdout"}
+
+
+def rows_for_roles(name):
+    import yaml
+    raw = yaml.safe_load((ROOT / "data" / "splits.yaml").read_text(encoding="utf-8"))
+    entries = raw["splits"] if "splits" in raw else raw
+    ent = next(e for e in entries if e["dataset"] == name)
+    return ent["groups"]
