@@ -67,3 +67,13 @@ def test_frozen_coarse_nominal_reproduces():
     frozen = np.array([float(r["growth_nominal_nm_s_grid30x8"]) for r in csv.DictReader(open(COARSE))])
     res = uq_badgwell.run_case(grid=(30, 8))
     assert np.allclose(res.wafer_growth_m_s * 1e9, frozen, rtol=1e-9, atol=0)
+
+
+def test_frozen_verdict_numbers():
+    """2026-12-12 판정 결과 (docs/phase2_preregistration_badgwell1993.md 8절). 결과 파일이 바뀌면 안 된다."""
+    import json
+
+    v = json.loads((ROOT / "results" / "phase2" / "badgwell1993_verdict.json").read_text())
+    assert v["main_pass"] is False and v["n_within_tol"] == 28 and v["n_points"] == 30
+    assert v["interior_points"]["n_within_tol"] == 27 and v["interior_points"]["band_overlap_fraction"] == 1.0
+    assert v["edge_points"]["n_within_tol"] == 1

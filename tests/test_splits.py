@@ -81,3 +81,9 @@ def test_weerts1996_fig2_spent_after_first_verdict():
     groups = [g for g in load_splits() if g.dataset == "weerts1996_fig2"]
     assert [g.role for g in groups] == ["spent_validation"]
     assert rows_for("weerts1996_fig2", "validation_holdout") == []
+
+
+def test_badgwell1993_fig12_spent_after_verdict_fig13_still_held():
+    assert [g.role for g in load_splits() if g.dataset == "badgwell1993_fig12"] == ["spent_validation"]
+    assert rows_for("badgwell1993_fig12", "validation_holdout") == []
+    assert [g.role for g in load_splits() if g.dataset == "badgwell1993_fig13"] == ["validation_holdout"]

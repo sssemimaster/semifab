@@ -1,0 +1,33 @@
+{
+ "criterion": "30점 모두 ±15%",
+ "n_points": 30,
+ "main_pass": false,
+ "n_within_tol": 28,
+ "max_abs_rel": 0.3639585122513028,
+ "mean_rel_per_point": -0.057330662877619364,
+ "level_bias_mean_model_over_mean_meas": -0.05341867499531383,
+ "interior_points": {
+  "n": 27,
+  "n_within_tol": 27,
+  "max_abs_rel": 0.09603966784314868,
+  "band_overlap_fraction": 1.0
+ },
+ "edge_points": {
+  "n": 3,
+  "n_within_tol": 1,
+  "max_abs_rel": 0.3639585122513028
+ },
+ "in_range_points_ge_863K": {
+  "n": 27,
+  "n_within_tol": 27,
+  "pass": true,
+  "max_abs_rel": 0.09603966784314868
+ },
+ "injector_side_pos_ge_0.55": {
+  "n": 13,
+  "slope_meas_A_min_per_unit_pos": -21.236585872375148,
+  "slope_model_A_min_per_unit_pos": -27.186406896437497,
+  "slope_sign_same": true
+ },
+ "digitizing_tolerance_A_min": 0.2
+}
