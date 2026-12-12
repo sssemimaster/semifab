@@ -83,3 +83,10 @@ def test_fig9_spacing_ratio_stats_in_preregistration():
         m = {s: np.mean([r[4] for r in d.rows if r[2] == s and lo <= r[0] <= hi]) for s in (5, 15)}
         got[k] = m[15] / m[5]
     assert [round(got[k], 2) for k in (82, 92, 103, 108)] == [1.19, 1.51, 1.72, 1.71]
+
+
+def test_fig9_spent_and_fig10_11_reserved():
+    assert [g.role for g in load_splits() if g.dataset == "holleman1993_fig9"] == ["spent_validation"]
+    assert rows_for("holleman1993_fig9", "validation_holdout") == []
+    for n in ("holleman1993_fig10", "holleman1993_fig11"):
+        assert [g.role for g in load_splits() if g.dataset == n] == ["validation_holdout"]
