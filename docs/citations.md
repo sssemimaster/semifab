@@ -4,8 +4,8 @@
 
 어느 출처에서 어떤 값을 가져왔고, 원문 어디에 있으며, 어디에 쓰는지 정리한 표입니다.
 
-- 출처 126개 중 값을 가져온 출처 72개
-- 파라미터 468개, 실측 표 39개 (원문 대조 완료 394개)
+- 출처 126개 중 값을 가져온 출처 74개
+- 파라미터 485개, 실측 표 39개 (원문 대조 완료 411개)
 - 2차 인용 74개 (다른 문헌이 인용한 값을 가져온 것. 원 출처를 따로 적음)
 
 쓰임새: `model_input` 엔진 입력, `validation` 검증, `scale_check` 규모 확인, `spec` 장치 사양, `literature_fit` 문헌 맞춤값(비교용), `reference` 참고(수치 없음)
@@ -88,6 +88,29 @@ Agarwal, Tata, Jain, Borle (1971). Total emissivity of silicon at high temperatu
 | id | 종류 | 값 | 단위 | 쓰임새 | 원문 위치 | 원문 대조 |
 |---|---|---|---|---|---|---|
 | `asm_sonora_max_batch_300mm` | wafer_count | 150 | 1 | 규모 확인 | ASM SONORA 제품 페이지 Major features | 아니오 |
+
+### `badgwell_edgar_trachtenberg_aiche`
+
+Badgwell, Edgar, Trachtenberg (1992). Modeling and Scale-up of Multiwafer LPCVD Reactors. AIChE Journal. `doi:10.1002/aic.690380613`
+
+- 접근: 유료
+- 받는 방법: Wiley Online Library (AIChE Journal 1992). 건국대 Wiley 구독에 1992년 백파일이 들어 있는지 확인. 없으면 원문복사
+- 장치: two industrial-scale polysilicon reactors (SEMATECH 등)
+
+| id | 종류 | 값 | 단위 | 쓰임새 | 원문 위치 | 원문 대조 |
+|---|---|---|---|---|---|---|
+| `aiche1992_fn2d_first_wafer_position` | wafer_position | 0.786 | m | 장치 사양 | AIChE J. 38(6) 표 4, p.933 (PDF p8, 이미지로 확인) | 예 |
+| `aiche1992_fn2d_last_wafer_position` | wafer_position | 1.5 | m | 장치 사양 | AIChE J. 38(6) 표 4, p.933 (PDF p8, 이미지로 확인) | 예 |
+| `aiche1992_ut_boat_to_tube_area_ratio` | area_ratio | 0.0767 | 1 | 장치 사양 | AIChE J. 38(6) 표 4, p.933 (PDF p8, 이미지로 확인) | 예 |
+| `aiche1992_ut_first_wafer_position` | wafer_position | 0.466 | m | 장치 사양 | AIChE J. 38(6) 표 4, p.933 (PDF p8, 이미지로 확인) | 예 |
+| `aiche1992_ut_last_wafer_position` | wafer_position | 0.703 | m | 장치 사양 | AIChE J. 38(6) 표 4, p.933 (PDF p8, 이미지로 확인) | 예 |
+| `aiche1992_ut_profile_tc1_position` | thermocouple_position | 0.33 | m | 장치 사양 | AIChE J. 38(6) 표 4, p.933 (PDF p8, 이미지로 확인) | 예 |
+| `aiche1992_ut_profile_tc2_position` | thermocouple_position | 0.483 | m | 장치 사양 | AIChE J. 38(6) 표 4, p.933 (PDF p8, 이미지로 확인) | 예 |
+| `aiche1992_ut_profile_tc3_position` | thermocouple_position | 0.635 | m | 장치 사양 | AIChE J. 38(6) 표 4, p.933 (PDF p8, 이미지로 확인) | 예 |
+| `aiche1992_ut_reactor_length` | reactor_length | 1.17 | m | 장치 사양 | AIChE J. 38(6) 표 4, p.933 (PDF p8, 이미지로 확인) | 예 |
+| `aiche1992_ut_tube_inner_radius` | tube_inner_radius | 0.075 | m | 장치 사양 | AIChE J. 38(6) 표 4, p.933 (PDF p8, 이미지로 확인) | 예 |
+| `aiche1992_ut_wafer_radius` | wafer_radius | 0.05 | m | 장치 사양 | AIChE J. 38(6) 표 4, p.933 (PDF p8, 이미지로 확인) | 예 |
+| `aiche1992_ut_wafer_spacing` | wafer_spacing | 0.00483 | m | 장치 사양 | AIChE J. 38(6) 표 4, p.933 (PDF p8, 이미지로 확인) | 예 |
 
 ### `badgwell_ieee_tsm_1993`
 
@@ -849,6 +872,22 @@ Polyanskiy (2024). refractiveindex.info database (YAML data files). GitHub polya
 | `si_nk_vuye1993` | 실측 표 (1161행) | temperature, wavelength, n, k | 열별 | 엔진 입력 | refractiveindex.info-database database/data/main/Si/nk/Vuye-{20C,100C,...,450C}.yml (CC0) (원 출처 `vuye_tsf_1993`) | 예 |
 | `sio2_nk_popova` | 실측 표 (200행) | wavelength, n, k | 열별 | 엔진 입력 | refractiveindex.info-database database/data/main/SiO2/nk/Popova.yml (CC0) (원 출처 `kitamura_ao_2007`) | 예 |
 
+### `sachs_prueger_guerrieri_1992`
+
+Sachs, Prueger, Guerrieri (1992). An Equipment Model for Polysilicon LPCVD. IEEE Transactions on Semiconductor Manufacturing 5(1), 3-13.
+
+- 접근: 유료
+- 받는 방법: IEEE Xplore (건국대 IEL 구독으로 Badgwell 1993 과 같은 경로). 제목으로 검색
+- 장치: horizontal tube furnace, polysilicon (MIT)
+
+| id | 종류 | 값 | 단위 | 쓰임새 | 원문 위치 | 원문 대조 |
+|---|---|---|---|---|---|---|
+| `sachs1992_boat_length` | boat_length | 15.25 | cm | 장치 사양 | Sachs 외 IEEE TSM 5(1) 1992, II-A 장비 설명, p.4 (PDF p2) | 예 |
+| `sachs1992_liner_inner_diameter` | tube_inner_diameter | 214 | mm | 장치 사양 | Sachs 외 IEEE TSM 5(1) 1992, II-A 장비 설명, p.4 (PDF p2) | 예 |
+| `sachs1992_process_tube_inner_diameter` | tube_inner_diameter | 230 | mm | 장치 사양 | Sachs 외 IEEE TSM 5(1) 1992, II-A 장비 설명, p.4 (PDF p2) | 예 |
+| `sachs1992_process_tube_length` | tube_length | 224.8 | cm | 장치 사양 | Sachs 외 IEEE TSM 5(1) 1992, II-A 장비 설명, p.4 (PDF p2) | 예 |
+| `sachs1992_wafer_spacing` | wafer_spacing | 0.48 | cm | 장치 사양 | Sachs 외 IEEE TSM 5(1) 1992, II-A 장비 설명, p.4 (PDF p2) | 예 |
+
 ### `sandia_sand89_2090`
 
 Breiland, Coltrin (1989). Si Deposition Rates in a Two-Dimensional CVD Reactor and Comparisons With Model Calculations. Sandia National Laboratories. `SAND89-2090; OSTI 5370171`
@@ -1320,7 +1359,6 @@ Wray, Connolly (1959). Thermal Conductivity of Clear Fused Silica at High Temper
 | 출처 | 서지 | 접근 | 받는 방법 | 쓸 예정 |
 |---|---|---|---|---|
 | `badgwell_acc_1991` | Badgwell, Edgar, Trachtenberg, Elliott (1991). Development of an Improved Fundamental Model for the Multiwafer LPCVD Reactor. Proceedings of the 1991 American Control Conference, 2858-2865. | 유료 | IEEE Xplore (American Control Conference 학회지는 IEEE Xplore 수록). 건국대 IEL 로 받을 가능성 높음 | 검증 |
-| `badgwell_edgar_trachtenberg_aiche` | Badgwell, Edgar, Trachtenberg (1992). Modeling and Scale-up of Multiwafer LPCVD Reactors. AIChE Journal. `doi:10.1002/aic.690380613` | 유료 | Wiley Online Library (AIChE Journal 1992). 건국대 Wiley 구독에 1992년 백파일이 들어 있는지 확인. 없으면 원문복사 | 검증 |
 | `badgwell_jes_1992` | Badgwell, Edgar, Trachtenberg, Elliott (1992). Experimental Verification of a Fundamental Model for Multiwafer Low-Pressure Chemical Vapor Deposition of Polysilicon. Journal of the Electrochemical Society 139(2), 524-532. | 유료 | IOPscience(ECS) 유료. 건국대 도서관 → 전자저널에서 'Journal of the Electrochemical Society' 제공 연도에 출판 연도가 들어가는지 확인. 없으면 RISS 해외학술논문 → 원문복사 신청 또는 도서관 상호대차 | 검증 |
 | `badgwell_jes_wafer_temperature` | Badgwell, Trachtenberg, Edgar (1994). Modeling the Wafer Temperature Profile in a Multiwafer LPCVD Furnace. Journal of the Electrochemical Society 141(1), 161-172. `doi:10.1149/1.2054678` | 유료 | IOPscience(ECS) 유료. 건국대 도서관 → 전자저널에서 'Journal of the Electrochemical Society' 제공 연도에 출판 연도가 들어가는지 확인. 없으면 RISS 해외학술논문 → 원문복사 신청 또는 도서관 상호대차 | 엔진 입력 |
 | `badgwell_phd_1992` | Badgwell (1992). (제목 확인 필요). University of Texas at Austin (PhD). — 서지 미확인 | 유료 | ProQuest Dissertations. RISS → 해외학위논문(해외박사) 메뉴에서 'Badgwell' 검색 (KERIS 공동 구매분이면 회원 기관 무료). 없으면 건국대 ProQuest 구독 확인 | 검증 |
@@ -1358,7 +1396,6 @@ Wray, Connolly (1959). Thermal Conductivity of Clear Fused Silica at High Temper
 | `ravindra_2001_emissivity` | Ravindra, Sopori, Gokce, Cheng, Shenoy, Jin, Abedrabbo, Chen, Zhang (2001). Emissivity Measurements and Modeling of Silicon-Related Materials: An Overview. International Journal of Thermophysics 22(5), 1593-1611. `doi:10.1023/A:1012869710173` | 유료 | Springer (Int. J. Thermophysics). 건국대 SpringerLink 구독 확인 | 엔진 입력 |
 | `rinaldi_jp4_1999` | Rinaldi, Carrà, Rampoldi, Martignoni, Masi (1999). LPCVD vertical furnace optimization for undoped polysilicon film deposition. J. Phys. IV France 09, Pr8-189-Pr8-196 (EuroCVD 12). `doi:10.1051/jp4:1999823` | 확인 필요 | 초록 무료. PDF 링크가 있으나 유료 표시도 있음 — 사용자에게 검색어로 요청 | 검증 |
 | `roenigk_jensen_1985` | Roenigk, Jensen (1985). Analysis of Multicomponent LPCVD Processes. Journal of the Electrochemical Society 132(2), 448-454. `doi:10.1149/1.2113863` — 서지 미확인 | 유료 | IOPscience(ECS) 유료. 건국대 도서관 → 전자저널에서 'Journal of the Electrochemical Society' 제공 연도에 출판 연도가 들어가는지 확인. 없으면 RISS 해외학술논문 → 원문복사 신청 또는 도서관 상호대차 | 엔진 입력 |
-| `sachs_prueger_guerrieri_1992` | Sachs, Prueger, Guerrieri (1992). An Equipment Model for Polysilicon LPCVD. IEEE Transactions on Semiconductor Manufacturing 5(1), 3-13. | 유료 | IEEE Xplore (건국대 IEL 구독으로 Badgwell 1993 과 같은 경로). 제목으로 검색 | 검증 |
 | `sandia_sand94_0033` | Creighton, Coltrin (1994). Heterogeneous Reaction Mechanisms and Kinetics Relevant to the CVD of Semiconductor Materials. Sandia National Laboratories. `SAND94-0033; OSTI 10146724` | 무료 | 무료: OSTI (받아서 원문 대조 완료) | 참고(수치 없음) |
 | `semi_e12` | 저자 미상 (연도 미상). SEMI E12 - Guide for Standardized Pressure, Temperature, Density, and Flow Units Used in Mass Flow Meters and Mass Flow Controllers. SEMI. `SEMI E12-0421` — 서지 미확인 | 유료 | 유료 표준 (SEMI 스토어). 원문 커밋 금지 | 장치 사양 |
 | `shimizu_mrs_2002` | Shimizu, Ogino, Sugiyama, Koshi, Shimogaki (2002). Phenomenological and Elementary Reaction Analysis of Poly-crystalline Silicon CVD Process. MRS Proceedings. | 유료 | Cambridge Core MRS Online Proceedings 유료 → 원문복사가 현실적 | 검증 |
