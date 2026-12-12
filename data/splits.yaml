@@ -51,7 +51,11 @@ splits:
           이후 모델을 바꾸면 이 데이터는 그 모델의 검증 근거가 될 수 없다. 원래 역할: validation_holdout.
   - dataset: badgwell1993_fig13
     groups:
-      - {role: validation_holdout, rows: all, reason: 같은 퍼니스의 웨이퍼 안 불균일.}
+      - role: spent_validation
+        rows: all
+        reason: >-
+          2026-12-12 판정을 마쳤다(docs/phase2_preregistration_badgwell1993_fig13.md 9절, M1·M2 모두 실패).
+          이후 모델을 바꾸면 이 데이터는 그 모델의 검증 근거가 될 수 없다. 원래 역할: validation_holdout.
   - dataset: badgwell1993_table3
     groups:
       - role: measured_input

@@ -1,0 +1,62 @@
+{
+ "criterion": "M1 Spearman ρ ≥ 0.5; M2 σ_T ≥ 0.6 K 웨이퍼 N 비 ∈ [0.5, 2.0]",
+ "n_points": 30,
+ "overall_pass": false,
+ "interpretation_row": "M2 실패, 모델이 낮음",
+ "M1": {
+  "spearman_rho": -0.1013137787740746,
+  "p_value": 0.5942322080269322,
+  "pass": false
+ },
+ "M2": {
+  "signal_wafers": [
+   1.0
+  ],
+  "ratio_model_over_meas": [
+   0.41098988447841744
+  ],
+  "measured_N_pct": [
+   17.34
+  ],
+  "model_N_pct": [
+   7.126564596855759
+  ],
+  "model_N_coarse_grid_pct": [
+   8.640297945870334
+  ],
+  "pass": false
+ },
+ "noise_bin": {
+  "n": 29,
+  "ratio_quartiles_25_50_75": [
+   2.4507484088678657,
+   3.0039890472637687,
+   4.4036221424298345
+  ],
+  "ratio_ddof0_quartiles_25_50_75": [
+   2.3105877585234795,
+   2.8321880345737696,
+   4.151774771593826
+  ],
+  "median_model_N_pct": 1.4833066873036136,
+  "median_measured_N_pct": 0.44,
+  "median_model_N_without_radial_T_pct": 1.7858906035853976
+ },
+ "all_points": {
+  "ratio_ddof0_quartiles_25_50_75": [
+   2.168010382527898,
+   2.7884046561791243,
+   4.108901718062558
+  ],
+  "band_coverage_fraction": 0.06666666666666667,
+  "band_coverage_noise_bin": 0.06896551724137931
+ },
+ "signal_bin_apparent_sensitivity_pct_per_K": {
+  "measured_N_over_sigmaT": [
+   14.751022783193276
+  ],
+  "model_N_over_sigmaT": [
+   6.062521149603109
+  ]
+ }
+}

@@ -128,3 +128,11 @@ def test_frozen_radial_prediction_is_consistent():
     meta = json.loads(RMETA.read_text())
     assert meta["working_tree_dirty_src_or_data"] is False and meta["n_samples"] == 64
     assert meta["grid_nominal"] == [150, 16]
+
+
+def test_frozen_radial_verdict():
+    v = json.loads((ROOT / "results" / "phase2" / "badgwell1993_radial_verdict.json").read_text())
+    assert v["overall_pass"] is False and v["M1"]["pass"] is False and v["M2"]["pass"] is False
+    assert v["M1"]["spearman_rho"] == pytest.approx(-0.101, abs=0.001)
+    assert v["M2"]["signal_wafers"] == [1.0] and v["M2"]["ratio_model_over_meas"][0] == pytest.approx(0.411, abs=0.001)
+    assert v["noise_bin"]["ratio_quartiles_25_50_75"][1] == pytest.approx(3.0, abs=0.05)

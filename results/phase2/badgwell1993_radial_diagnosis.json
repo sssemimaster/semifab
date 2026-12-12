@@ -1,0 +1,24 @@
+{
+ "nominal": {
+  "mean_growth_A_min_all_cells": 49.895047663078046,
+  "gas_intermediate_growth_share_mean": 0.056243722868433044,
+  "N_pct_median_interior": 1.4374916497244057,
+  "N_pct_wafer1": 8.640297945870334,
+  "N_pct_last": 3.950346841797073,
+  "N_no_radial_T_pct_median_interior": 1.7858906035853976,
+  "ratio_median_interior_to_measured_median": 3.2670264766463766,
+  "spearman_vs_measured_descriptive": -0.09018039649120925
+ },
+ "gas_phase_off": {
+  "mean_growth_A_min_all_cells": 48.612528365220804,
+  "gas_intermediate_growth_share_mean": 1.1102230246251565e-16,
+  "N_pct_median_interior": 0.48696688438462915,
+  "N_pct_wafer1": 7.105376209122896,
+  "N_pct_last": 2.293353695433545,
+  "N_no_radial_T_pct_median_interior": 0.08269716517394704,
+  "ratio_median_interior_to_measured_median": 1.1067429190559754,
+  "spearman_vs_measured_descriptive": 0.637942804808184
+ },
+ "measured_median_interior_pct": 0.44,
+ "note": "사후 관찰이며 시험이 아니다. 기상 반응 끔은 모델 변경 후보의 진단일 뿐 채택이 아니다."
+}
