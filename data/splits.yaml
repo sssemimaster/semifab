@@ -56,6 +56,12 @@ splits:
         reason: >-
           2026-12-12 판정을 마쳤다(docs/phase2_preregistration_badgwell1993_fig13.md 9절, M1·M2 모두 실패).
           이후 모델을 바꾸면 이 데이터는 그 모델의 검증 근거가 될 수 없다. 원래 역할: validation_holdout.
+  - dataset: aiche1992_ut_fig9
+    groups:
+      - {role: validation_holdout, rows: all, reason: Badgwell 외 AIChE 1992 의 U.T. 소형 반응기 성장 속도. 독립 반응기(4인치, 주입구 없음)이고 지금까지 모델을 맞춘 적이 없다. 축 방향 온도는 재지 않아 가정 입력이다.}
+  - dataset: aiche1992_ut_fig10
+    groups:
+      - {role: validation_holdout, rows: all, reason: 같은 U.T. 실험의 웨이퍼 안 불균일. 반경 방향 온도를 재지 않아 판정 기준 없이 보고만 한다.}
   - dataset: badgwell1993_table3
     groups:
       - role: measured_input

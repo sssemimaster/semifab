@@ -1,0 +1,40 @@
+dataset:
+  id: aiche1992_ut_fig9
+  description: >-
+    U.T. 소형 수평 LPCVD 반응기(4인치 웨이퍼, 하류 주입구 없음, 라이너 없음)에서 3번 실행(Run 1·2·3)한 웨이퍼별 평균 성장 속도, 16개 위치.
+    가로축은 보트 안 무차원 위치(0 = 첫 웨이퍼). 그림에서 읽은 마커 중 보이는 것만 평균·최소·최대를 냈다(겹친 마커는 개수에 반영).
+    읽기 불확도 약 ±1 Å/min (위치 0.0 은 축 위에 겹쳐 ±2). 증착 중 웨이퍼 온도는 재지 않았고 설정 615 °C 다. 원문은 축 방향 온도를
+    SEMATECH FN2D 프로파일과 같다고 가정했다(성장 속도가 맞는다는 이유로. 독립적으로 잰 값이 아니다).
+  source: badgwell_edgar_trachtenberg_aiche
+  locator: "AIChE J. 38(6) 그림 9, p.933 (PDF p8); 조건 표 2·본문"
+  extraction: digitized_figure
+  checked: true
+  use: validation
+  fixed_conditions:
+    temperature_setpoint_degC: 615
+    pressure_mTorr: 322
+    sih4_inlet_sccm: 102
+    sih4_mole_fraction: 1.0
+  columns:
+    - {name: boat_position, unit: "1"}
+    - {name: growth_rate_mean_of_visible_markers, unit: angstrom/min}
+    - {name: growth_rate_min_marker, unit: angstrom/min}
+    - {name: growth_rate_max_marker, unit: angstrom/min}
+    - {name: n_markers_read, unit: "1"}
+  rows:
+    - [0.0, 82.1, 81.0, 83.2, 3]
+    - [0.0605, 103.2, 102.1, 105.4, 3]
+    - [0.119, 111.7, 110.6, 112.8, 2]
+    - [0.1815, 113.7, 112.0, 115.6, 3]
+    - [0.241, 115.7, 113.3, 120.3, 3]
+    - [0.364, 114.8, 113.4, 116.8, 3]
+    - [0.446, 114.1, 113.1, 115.1, 2]
+    - [0.49, 113.8, 112.6, 115.0, 2]
+    - [0.507, 112.2, 111.4, 112.7, 3]
+    - [0.548, 111.6, 111.3, 111.9, 2]
+    - [0.629, 110.0, 110.0, 110.0, 3]
+    - [0.755, 105.1, 103.0, 107.0, 3]
+    - [0.815, 101.6, 99.1, 104.5, 3]
+    - [0.879, 98.4, 95.1, 100.7, 3]
+    - [0.938, 94.0, 90.8, 96.0, 3]
+    - [1.0, 83.3, 80.8, 86.5, 3]
