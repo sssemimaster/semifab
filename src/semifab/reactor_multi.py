@@ -40,8 +40,11 @@ R_GAS = gk.R_GAS
 NS = len(gk.SPECIES)
 NV = NS + 1
 INERT = "N2"  # 반응하지 않는 7번째 종(선택). 공급에 N2 가 있을 때만 켜지며, 없으면 6종 경로 그대로다.
+INERT_HE = "He"  # N2 와 같은 방식의 선택적 7번째 불활성 종. N2 와 He 를 함께 넣는 것은 지원하지 않는다(8종).
 SPECIES_N2 = gk.SPECIES + (INERT,)
+SPECIES_HE = gk.SPECIES + (INERT_HE,)
 LAMBDA_N2_DEFAULT = 0.3  # [미규명 가설] Weerts 는 H2·Ar 0.3, 나머지 1.0 으로 둠(5.4.3절). N2 값은 원문에 없어 같은 불활성 배경 기체 값으로 가정
+LAMBDA_HE_DEFAULT = 0.3  # [미규명 가설] He 값도 원문에 없다. N2 와 같은 불활성 배경 기체 값으로 가정(감도는 0~1 로 본다)
 MODEL_SOURCES = ("weerts_thesis_1995",)
 
 _LJ_KEYS = {
@@ -52,6 +55,7 @@ _LJ_KEYS = {
     "H2SiSiH2": ("h2sisih2_lj_sigma_chemkin", "h2sisih2_lj_epsilon_chemkin", (2, 4)),
     "H2": ("h2_lj_sigma_svehla", "h2_lj_epsilon_svehla", (0, 2)),
     "N2": ("n2_lj_sigma_svehla", "n2_lj_epsilon_svehla", None),  # 질량은 n_atomic_weight_ciaaw × 2
+    "He": ("he_lj_sigma_svehla", "he_lj_epsilon_svehla", None),  # 질량은 he_atomic_weight_ciaaw
 }
 
 
@@ -67,6 +71,8 @@ def molar_masses_g_mol(species: tuple = gk.SPECIES) -> np.ndarray:
     def mass(s):
         if s == INERT:
             return 2.0 * float(p["n_atomic_weight_ciaaw"].value)
+        if s == INERT_HE:
+            return float(p["he_atomic_weight_ciaaw"].value)
         return _LJ_KEYS[s][2][0] * m_si + _LJ_KEYS[s][2][1] * m_h
 
     return np.array([mass(s) for s in species])
@@ -74,7 +80,7 @@ def molar_masses_g_mol(species: tuple = gk.SPECIES) -> np.ndarray:
 
 def diffusivity_matrix(T: float, p: float, species: tuple = gk.SPECIES) -> tuple[np.ndarray, Confidence, tuple[str, ...]]:
     """D_ij [m²/s] (대각은 1, 쓰지 않음). SiH4–H2 는 transport.sih4_h2_diffusivity 와 같은 값.
-    species 에 N2 를 넣으면 7×7 (앞 6×6 은 기본 호출과 같은 값)."""
+    species 에 N2(또는 He)를 넣으면 7×7 (앞 6×6 은 기본 호출과 같은 값)."""
     prm = _params()
     M = molar_masses_g_mol(species)
     n = len(species)
@@ -199,8 +205,9 @@ class MultiReactorProblem:
     def __init__(self, *, geometry: TubeGeometry, temperature_K, pressure_Pa: float, feed_sccm: dict,
                  flow_reference: FlowReference, params: gk.FullParams | None = None, nz: int = 48, nr: int = 16,
                  diffusivity_factor: float = 1.0, injectors: tuple = (), radial_dT_K=None,
-                 lambda_n2: float = LAMBDA_N2_DEFAULT):
-        """lambda_n2: 공급에 N2 가 있을 때만 쓰이는 N2 의 제3체 충돌 효율 [미규명 가설, 기본 0.3].
+                 lambda_n2: float = LAMBDA_N2_DEFAULT, lambda_he: float = LAMBDA_HE_DEFAULT):
+        """lambda_he: 공급에 He 가 있을 때만 쓰이는 He 의 제3체 충돌 효율 [미규명 가설, 기본 0.3]. N2 와 He 를 함께 넣을 수 없다.
+        lambda_n2: 공급에 N2 가 있을 때만 쓰이는 N2 의 제3체 충돌 효율 [미규명 가설, 기본 0.3].
         temperature_K: 숫자(등온, 기존 경로 그대로) 또는 z[m] → T[K] 호출 가능 객체(셀 중심에서 계산).
         injectors: ((z_m, {성분: sccm}), …) 웨이퍼 구간 좌표 z 의 환형 구역 셀에 더해지는 옆 주입.
         radial_dT_K: 선택. (z[m], r[m]) → ΔT[K] (두 인자는 방송되는 배열). 웨이퍼 사이 온도 = temperature_K(z) + ΔT(z, r),
@@ -208,10 +215,16 @@ class MultiReactorProblem:
         g = geometry
         self.g, self.p = g, pressure_Pa
         use_n2 = (feed_sccm.get(INERT, 0.0) > 0) or any(comp.get(INERT, 0.0) > 0 for _, comp in injectors)
-        self.species = SPECIES_N2 if use_n2 else gk.SPECIES  # N2 가 없으면 기존 6종 경로 그대로
+        use_he = (feed_sccm.get(INERT_HE, 0.0) > 0) or any(comp.get(INERT_HE, 0.0) > 0 for _, comp in injectors)
+        if use_n2 and use_he:
+            raise ValueError("N2 와 He 를 함께 넣는 공급은 지원하지 않습니다(불활성 종은 하나만)")
+        self.species = SPECIES_N2 if use_n2 else SPECIES_HE if use_he else gk.SPECIES  # 불활성이 없으면 기존 6종 경로 그대로
         self.ns, self.nv = len(self.species), len(self.species) + 1
-        self._sp_arg = (self.species,) if use_n2 else ()  # 6종이면 기존 호출 모양 그대로(외부에서 확산 함수를 바꿔 끼우는 코드와 호환)
+        self._sp_arg = (self.species,) if (use_n2 or use_he) else ()  # 6종이면 기존 호출 모양 그대로(외부에서 확산 함수를 바꿔 끼우는 코드와 호환)
         self.lambda_n2 = float(lambda_n2)
+        self.lambda_he = float(lambda_he)
+        self.inert_name = INERT if use_n2 else INERT_HE if use_he else None
+        self.lambda_inert = self.lambda_he if use_he else self.lambda_n2
         self.prm = params or gk.weerts_full()
         self.nz, self.nr = nz, nr
         self.L = g.wafer_section_length_m
@@ -348,7 +361,7 @@ class MultiReactorProblem:
         conc6, inert = self._split(conc)
         th = gk.vacant_fraction(T, np.clip(conc6, 0.0, None), self.prm)
         s = gk.surface_rates(T, conc6, self.prm, theta=th)
-        w = gk.homogeneous_production(T, conc6, self.prm, c_inert=inert, lambda_inert=self.lambda_n2)
+        w = gk.homogeneous_production(T, conc6, self.prm, c_inert=inert, lambda_inert=self.lambda_inert)
         return self._pad(np.moveaxis(s.production, 0, -1)), self._pad(np.moveaxis(w, 0, -1)), s.si_growth
 
     def _split(self, conc):
@@ -504,13 +517,13 @@ class MultiReactorProblem:
 def simulate_multi(*, temperature_K, pressure_Pa: float, feed_sccm: dict, geometry: TubeGeometry,
                    flow_reference: FlowReference, params: gk.FullParams | None = None, nz: int = 48, nr: int = 16,
                    diffusivity_factor: float = 1.0, injectors: tuple = (), radial_dT_K=None,
-                   lambda_n2: float = LAMBDA_N2_DEFAULT) -> MultiResult:
+                   lambda_n2: float = LAMBDA_N2_DEFAULT, lambda_he: float = LAMBDA_HE_DEFAULT) -> MultiResult:
     """temperature_K: 숫자(등온) 또는 z[m] → T[K] 호출 가능 객체. injectors: ((z_m, {성분: sccm}), …).
     radial_dT_K: 선택, (z[m], r[m]) → ΔT[K] 웨이퍼 안 온도 차이 (MultiReactorProblem 참고)."""
     pb = MultiReactorProblem(geometry=geometry, temperature_K=temperature_K, pressure_Pa=pressure_Pa,
                              feed_sccm=feed_sccm, flow_reference=flow_reference, params=params, nz=nz, nr=nr,
                              diffusivity_factor=diffusivity_factor, injectors=injectors, radial_dT_K=radial_dT_K,
-                             lambda_n2=lambda_n2)
+                             lambda_n2=lambda_n2, lambda_he=lambda_he)
     x, it, norm = pb.solve()
     g, prm = geometry, pb.prm
     y, Nt = pb.unpack(x)
@@ -564,7 +577,7 @@ def simulate_multi(*, temperature_K, pressure_Pa: float, feed_sccm: dict, geomet
         + ", 기상 반응 포함, 웨이퍼 구간 밖 반응 무시 (Weerts 6.3.1)",
     ]
     if pb.ns > NS:
-        notes.append(f"N2 불활성 종 포함(7종): LJ 는 Svehla 1962, 제3체 충돌 효율 λ_N2 = {pb.lambda_n2} [미규명 가설, 원문에 없음]")
+        notes.append(f"{pb.inert_name} 불활성 종 포함(7종): LJ 는 Svehla 1962, 제3체 충돌 효율 λ_{pb.inert_name} = {pb.lambda_inert} [미규명 가설, 원문에 없음]")
     if np.any(pb.inj):
         notes.append(f"옆 주입 {np.count_nonzero(pb.inj.sum(axis=1))} 곳 (환형 구역 셀에 더함)")
     if k_tag == Confidence.UNRESOLVED_HYPOTHESIS:

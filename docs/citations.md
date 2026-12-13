@@ -5,7 +5,7 @@
 어느 출처에서 어떤 값을 가져왔고, 원문 어디에 있으며, 어디에 쓰는지 정리한 표입니다.
 
 - 출처 156개 중 값을 가져온 출처 85개
-- 파라미터 518개, 실측 표 65개 (원문 대조 완료 450개)
+- 파라미터 519개, 실측 표 65개 (원문 대조 완료 450개)
 - 2차 인용 74개 (다른 문헌이 인용한 값을 가져온 것. 원 출처를 따로 적음)
 
 쓰임새: `model_input` 엔진 입력, `validation` 검증, `scale_check` 규모 확인, `spec` 장치 사양, `literature_fit` 문헌 맞춤값(비교용), `reference` 참고(수치 없음)
@@ -319,6 +319,7 @@ Bell (2024). chemicals (Python package) 1.5.2 data files. PyPI / GitHub CalebBel
 | id | 종류 | 값 | 단위 | 쓰임새 | 원문 위치 | 원문 대조 |
 |---|---|---|---|---|---|---|
 | `h_atomic_weight_ciaaw` | standard_atomic_weight | 1.008 | g/mol | 엔진 입력 | CIAAW abridged table, Z=1 | 아니오 |
+| `he_atomic_weight_ciaaw` | standard_atomic_weight | 4.0026 | g/mol | 엔진 입력 | CIAAW standard atomic weight, Z=2 (표준값 4.002602(2), 약식 4.0026±0.0001) | 아니오 |
 | `n_atomic_weight_ciaaw` | standard_atomic_weight | 14.007 | g/mol | 엔진 입력 | CIAAW conventional atomic weight, Z=7 (표준값은 구간 [14.00643, 14.00728]) | 아니오 |
 | `si_atomic_weight_ciaaw` | standard_atomic_weight | 28.085 | g/mol | 엔진 입력 | CIAAW abridged table, Z=14 | 아니오 |
 

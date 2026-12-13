@@ -257,6 +257,19 @@ parameters:
       관습 값 14.007 (구간 [14.00643, 14.00728], NIST 조성 표와 USGS 4자리 표 요약에서 같은 값을 읽음). N2 몰질량 = 2 × 이 값.
       원문 표를 직접 보지는 않았다.
 
+  - id: he_atomic_weight_ciaaw
+    quantity: standard_atomic_weight
+    value: 4.002602
+    unit: "g/mol"
+    source: ciaaw_abridged_atomic_weights
+    locator: "CIAAW standard atomic weight, Z=2 (표준값 4.002602(2), 약식 4.0026±0.0001)"
+    extraction: web_page
+    checked: false
+    use: model_input
+    note: >-
+      4.002602 ± 0.000002. 2026-12-13 검색 결과 요약(NIST 조성 표 4.002 602(2), CIAAW 약식표 4.0026 ± 0.0001)에서 같은 값을 읽음.
+      원문 표를 직접 보지는 않았다. 엔진의 He 불활성 종 몰질량.
+
   # ---------------------------------------------------------------- Svehla 1962 원표 직접 대조 (NASA TR R-132)
   - id: sih4_lj_sigma_svehla
     quantity: lennard_jones_sigma
