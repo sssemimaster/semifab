@@ -29,7 +29,8 @@ def test_fig5_saturated_ratio_h2_over_n2():
 
 
 def test_fig5_h2_splits():
-    assert [r[2] for r in rows_for("vandenbrekel1981_fig5_h2", "validation_holdout")] == [13.62, 13.74, 13.74]
+    assert [r[2] for r in rows_for("vandenbrekel1981_fig5_h2", "spent_validation")] == [13.62, 13.74, 13.74]
+    assert rows_for("vandenbrekel1981_fig5_h2", "validation_holdout") == []
     assert len(rows_for("vandenbrekel1981_fig5_h2", "shape_only")) == 2
 
 
@@ -42,10 +43,13 @@ def test_fig6_rows_and_excluded_points():
     # 제외 규칙(A부 5항): 총압 0.5 이상 곡선에서 몰분율 0.15 이상만
     for p, xx, f in zip(pt, x, flag):
         assert (f == 1.0) == (p >= 0.5 and xx >= 0.15)
-    assert len(rows_for("vandenbrekel1981_fig6", "validation_holdout")) == 12
+    assert len(rows_for("vandenbrekel1981_fig6", "validation_holdout")) == 11
+    assert [r[0] for r in rows_for("vandenbrekel1981_fig6", "spent_validation")] == [8.0]
     assert len(rows_for("vandenbrekel1981_fig6", "shape_only")) == 8
 
 
-def test_no_spent_status_yet():
-    roles = {g.role for g in load_splits() if g.dataset.startswith("vandenbrekel1981_")}
-    assert "spent_validation" not in roles
+def test_spent_after_verdict():
+    roles = {(g.dataset, g.role) for g in load_splits() if g.dataset.startswith("vandenbrekel1981_")}
+    assert ("vandenbrekel1981_fig5_h2", "spent_validation") in roles
+    assert ("vandenbrekel1981_fig5_n2", "spent_validation") in roles
+    assert rows_for("vandenbrekel1981_fig5_n2", "validation_holdout") == []

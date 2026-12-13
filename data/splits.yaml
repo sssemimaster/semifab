@@ -167,10 +167,11 @@ splits:
   - dataset: vandenbrekel1981_fig5_h2
     key: point
     groups:
-      - role: validation_holdout
+      - role: spent_validation
         rows: [3, 4, 5]
         reason: >-
-          H2 캐리어, 포화 영역(500 scc/min 이상). 판정 전용(docs/phase2_preregistration_vandenbrekel1981.md). 우리 모델 보정에 쓴 적이 없다.
+          2026-12-13 판정을 마쳤다(docs/phase2_preregistration_vandenbrekel1981.md C부, M1·M2 모두 실패).
+          이후 모델을 바꾸면 이 데이터는 그 모델의 검증 근거가 될 수 없다. 원래 역할: validation_holdout.
       - role: shape_only
         rows: [1, 2]
         reason: >-
@@ -178,10 +179,11 @@ splits:
   - dataset: vandenbrekel1981_fig5_n2
     key: point
     groups:
-      - role: validation_holdout
+      - role: spent_validation
         rows: [3, 4, 5]
         reason: >-
-          N2 캐리어. 엔진에 N2 종이 없어 지금은 계산하지 않는다. N2 를 모델에 넣게 되면(모델 변경) 그 모델의 검증 데이터로 쓴다. H2 곡선과의 비(실측)는 H2 억제 시험(M2)의 기준으로만 쓴다.
+          2026-12-13 판정에서 H2/N2 비(M2)의 기준으로 쓰였고, 판정 보고에서 H2 없는 모델 계산과 N2 실측을 직접 비교했다
+          (docs/phase2_preregistration_vandenbrekel1981.md C부). 이후 모델 변경의 검증 근거로는 쓰지 않는다. 원래 역할: validation_holdout.
       - role: shape_only
         rows: [1, 2]
         reason: >-
@@ -190,10 +192,15 @@ splits:
     key: point
     groups:
       - role: validation_holdout
-        rows: [1, 2, 3, 6, 7, 8, 12, 13, 17, 18, 19, 20]
+        rows: [1, 2, 3, 6, 7, 12, 13, 17, 18, 19, 20]
         reason: >-
           캐리어 N2 라서 지금은 계산하지 않는다. N2 를 넣은 모델의 검증 데이터로 남긴다.
       - role: shape_only
         rows: [4, 5, 9, 10, 11, 14, 15, 16]
         reason: >-
           저자가 기상 중합으로 표면 반응 논의 범위 밖이라고 한 점(몰분율 0.15 이상, 총압 0.5·0.75 Torr 곡선). 모양 확인에만 쓴다.
+      - role: spent_validation
+        rows: [8]
+        reason: >-
+          총압 0.5 Torr, 1000 scc/min, 몰분율 0.104 의 점은 2026-12-13 판정 보고에서 그림 5 와의 약 10 % 불일치를 보이려고 모델 값과 비교했다
+          (docs/phase2_preregistration_vandenbrekel1981.md C부). 나머지 점은 아직 어떤 모델과도 비교하지 않았다.
