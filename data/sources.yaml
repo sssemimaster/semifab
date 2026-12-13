@@ -2026,3 +2026,46 @@ sources:
     citation_checked: false
     planned_use: [reference]
     note: Jensen·Graves 1983 이 실측과 유동 논의의 출처로 인용(참고문헌 9). 내용은 아직 모른다.
+
+  duchemin_jes_1978:
+    kind: journal_article
+    authors: [Duchemin, Bonnet, Koelsch]
+    title: Kinetics of silicon growth under low hydrogen pressure
+    venue: Journal of the Electrochemical Society 125(4), 637-644
+    year: 1978
+    identifier: "doi:10.1149/1.2131515"
+    access: paywalled
+    how_to_get: "서지는 sciencegate 검색 결과로만 봄. 원문 미확인. Weerts 박사논문(참고문헌)이 실란 분압 26 Pa 이하·1263 K 이하에서 수소 분압 제곱근 의존을 지지한다고 인용"
+    citation_checked: false
+    planned_use: [reference]
+    note: >-
+      H2 억제 형태(제곱근 대 반비례)를 가리는 문헌 후보. 온도가 높고(최대 1263 K) 수소 분압이 낮은 영역이라 우리 반응기 조건(약 900 K)과 다르다. 내용은 모른다.
+
+  cadoret_hottier_jcg_1981:
+    kind: journal_article
+    authors: [Cadoret, Hottier]
+    title: Surface processes in low pressure chemical vapour deposition
+    venue: Journal of Crystal Growth 52, 199-206
+    year: 1981
+    identifier: "doi:10.1016/0022-0248(81)90194-9"
+    access: paywalled
+    how_to_get: "서지·DOI 는 체코 학술원 도서관 EDS 기록(검색 결과)으로 봄. 원문 미확인"
+    citation_checked: false
+    planned_use: [reference]
+    note: >-
+      Weerts 박사논문 인용: 단결정 규소에서는 수소 분압 제곱근 의존, 다결정에서는 반비례 의존을 관측. 초록은 단결정 속도는 수소 흡착에 억제되는 단계 흐름 기구로, 다결정은 원자 핵생성 이론으로 설명된다고 한다. 원문 미확인.
+
+  buss_jap_1988:
+    kind: journal_article
+    authors: [Buss, Ho, Breiland, Coltrin]
+    title: Reactive sticking coefficients for silane and disilane on polycrystalline silicon
+    venue: Journal of Applied Physics 63(8), 2808-2819
+    year: 1988
+    identifier: null
+    access: paywalled
+    how_to_get: "서지는 scilit·OSTI 검색 결과로 봄(OSTI 6014713 은 같은 연구의 학회 요약). DOI 는 확인하지 못함. 원문 미확인"
+    citation_checked: false
+    planned_use: [reference]
+    note: >-
+      실란 반응 점착 계수의 온도·플럭스 의존 측정(비아레니우스, 710 °C 에서 플럭스 증가에 따라 감소). Weerts 박사논문이 수소 억제 증거 없음의 근거로 인용하는 문헌 중 하나. 표면 속도식 구조(결함 1·2) 검토용 후보이며 원문은 보지 못했다.
+
