@@ -813,11 +813,11 @@ sources:
     kind: journal_article
     authors: [Holleman, Verweij]
     title: Extraction of Kinetic Parameters for the Chemical Vapor Deposition of Polycrystalline Silicon at Medium and Low Pressures
-    venue: Journal of the Electrochemical Society 140(7), 2089-2099
+    venue: Journal of the Electrochemical Society 140(7), 2089-2097
     year: 1993
-    identifier: null
+    identifier: "doi:10.1149/1.2220770"
     access: paywalled
-    how_to_get: "사용자가 2026-12-12 PDF(9쪽 전문)를 보냄. 저장소에 넣지 않는다"
+    how_to_get: "사용자가 2026-12-12 PDF(9쪽 전문)를 보냄. 저장소에 넣지 않는다. DOI·쪽수(2089-2097)는 2026-12-13 Crossref 조회(제목·권·호·쪽 일치), PDF 표지와의 대조는 하지 않음"
     citation_checked: true
     reactor: horizontal three-zone hot-wall tube, 12 cm ID, 3 in. wafers, 5 mm slot spacing (U. Twente), flat temperature zone
     planned_use: [validation, literature_fit]
