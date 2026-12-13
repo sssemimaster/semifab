@@ -18,3 +18,8 @@
 ## Cobianu k4 의 단위 [추론, 미확정]
 - Cobianu 의 k4 = 6.0e7·exp(−175000/RT): 지수의 175 kJ/mol 은 Yeckel 의 42 kcal/mol(175.7 kJ/mol)과 일치하고, 앞 계수 6.0e7 은 Yeckel 의 896 K 값 5.6e7 cm³/(mol s) 와 크기가 같다.
 - 식을 문자 그대로 읽으면 896 K 에서 3.8e-3 으로 Yeckel 의 같은 온도 값(cm³/(mol s) 로 약 4e7)과 단위로도 크기로도 맞지 않는다. 그래서 "Yeckel 의 896 K 값과 Ea 를 옮기면서 Arrhenius 꼴이 잘못 인쇄됐다"가 가장 자연스러운 읽기지만, Cobianu 참고문헌 2(1996 ECS 초록)를 못 봐서 **추정**이다. 확정 전까지 s⁻¹ 읽기와 병기한다.
+
+## 추가: Cobianu 본문의 k4 서술을 다시 읽음 [논문 서술, OCR 이라 일부 글자 깨짐]
+- k4 를 "실란의 **단분자** 기상 분해 속도 상수"라고 부른다(곧 s⁻¹ 꼴). Yeckel 등(참고문헌 6)과 참고문헌 12 의 값과 "잘 맞고", **Meyerson·Roenigk 의 RRKM 값보다 높다**고 쓴다. 활성화 에너지 175 kJ/mol 은 Meyerson(215)이나 RRKM 보다 낮다고 쓴다.
+- 문자 그대로 읽은 3.8e-3 s⁻¹(896 K)는 Roenigk 의 100 Pa 값 8.7e-3 보다 낮아서 "더 높다"는 서술과 모순된다. 따라서 인쇄된 앞 계수 6.0e7 은 서술과 맞지 않으며, 인쇄 오류 또는 다른 기준 온도의 값일 가능성이 커졌다(추정). k3·k4 는 참고문헌 2·3(Weerts 박사논문 1995 포함)에서 가져왔다고 적혀 있어, 값의 실제 출처는 참고문헌 2 이다.
+- 참고문헌 2 의 후보: 같은 저자(Cobianu·Cosmin·Plugaru·Dascalu·Holleman)의 IEEE CAS 1996 논문 "LPCVD conditions generating an intense homogeneous decomposition of silane in the temperature range of 500-630 °C"(vol. 1, 249쪽). ECS 초록 96-1 Abs. 784 와 같은 연구인지, DOI 가 무엇인지는 **확인하지 못했다**.
