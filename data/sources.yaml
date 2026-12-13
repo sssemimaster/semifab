@@ -2410,6 +2410,63 @@ sources:
       비도핑 곡선이 닿는 분압은 그림 7 로 약 0.5 Torr(약 67 Pa) 정도까지이며 Holleman 의 고압 상승 구간(70 Pa 이상)을 덮지 못한다. 카지 보트·단일 통과 흐름이라 Holleman 수평 핫월 관과 반응기 모양이 다르다. 성장 속도 값은 그림에서만 읽을 수 있고 표가 없으며 디지타이징하지 않았다.
       도핑 막 결과는 PH3 로 표면 반응을 막은 계의 것이라 비도핑 모형 판정에는 쓰지 않는다.
 
+  duverneuil_couderc_jes_1992:
+    kind: journal_paper
+    authors: [Duverneuil, Couderc]
+    title: "Two-Dimensional Modeling of Low Pressure Chemical Vapor Deposition Hot Wall Tubular Reactors I. Hypotheses, Methods, and First Results"
+    venue: J. Electrochem. Soc. 139(1), 296-305
+    year: 1992
+    identifier: "doi:10.1149/1.2069189"
+    access: paywalled
+    how_to_get: "2026-12-13 사용자가 PDF 를 줌(9쪽, 맨 앞 쪽은 무관한 참고문헌 목록). 서지(저널·권·호·월)는 PDF 쪽머리글과 일치하나 DOI 는 PDF 에 인쇄되어 있지 않다. PDF 는 저장소에 넣지 않는다"
+    citation_checked: false
+    planned_use: [reference]
+    note: >-
+      2차원(축·반경) 모형 논문. 기준 사례(표 III)는 600 °C, 0.1 Torr(13.3 Pa), 순수 실란, 총유량 186 cm3/min, 관 반지름 10 cm, 웨이퍼 반지름 7.5 cm, 간격 5 mm, 실란 전환율 5 % 이고 모형끼리의 계산 결과만 있다. 실험 자료 없음.
+
+  azzaro_duverneuil_couderc_jes_1992:
+    kind: journal_paper
+    authors: [Azzaro, Duverneuil, Couderc]
+    title: "Two-Dimensional Modeling of Low Pressure Chemical Vapor Deposition Hot Wall Tubular Reactors II. Systematic Analysis of Pure and Phosphorus In Situ Doped Polycrystalline Silicon Depositions"
+    venue: J. Electrochem. Soc. 139(1), 305-
+    year: 1992
+    identifier: "doi:10.1149/1.2069190"
+    access: paywalled
+    how_to_get: "2026-12-13 사용자가 PDF 를 줌(8쪽). 서지는 PDF 쪽머리글과 일치하나 DOI·끝 쪽은 PDF 에서 확인하지 못했다. PDF 는 저장소에 넣지 않는다"
+    citation_checked: false
+    planned_use: [reference]
+    note: >-
+      1부의 2차원 모형으로 순수·인 도핑 폴리실리콘을 계산한 분석 논문(온도·압력·유량·웨이퍼 반지름·관 지름·간격·전환율의 영향). 인 도핑에서는 실릴렌이 주된 기여라고 서술한다. 모형 계산 위주이며 새 실험 표는 읽지 못했다.
+
+  azzaro_duverneuil_couderc_mmp_1992:
+    kind: journal_paper
+    authors: [Azzaro, Duverneuil, Couderc]
+    title: Polycrystalline Silicon Deposition in LPCVD Reactors
+    venue: Materials and Manufacturing Processes 7(1), 71-100
+    year: 1992
+    identifier: "doi:10.1080/10426919208947399"
+    access: paywalled
+    how_to_get: "2026-12-13 사용자가 PDF 를 줌(31쪽). 표지에 서지와 DOI 가 인쇄되어 있다. PDF 는 저장소에 넣지 않는다"
+    citation_checked: true
+    planned_use: [reference]
+    note: >-
+      그림 6(12쪽)에 순수 실란 600 °C(공칭), 53.33 Pa, 200 cm3/min, 웨이퍼 120장, 간격 5.05 mm 적재의 축방향 성장 속도 실측 점 8개와 모형 곡선이 있다. 값은 docs/phase2_candidate_search_20261213.md 13절에 읽은 값으로 적었다(그림 읽기, 저장소 데이터셋 아님).
+      웨이퍼 온도(그림 7)는 모형이 계산한 값이고, 보트 면적비·웨이퍼 앞 빈 구간 조건이 실험값으로 주어지지 않아 사전 등록 입력으로는 부족하다.
+
+  gueye_et_al_jp4_1991:
+    kind: journal_paper
+    authors: [Gueye, Scheid, Taurines, Duverneuil, Bielle-Daspet, Couderc]
+    title: "Silicon Deposition from Disilane: Experimental Study and Modelling"
+    venue: Journal de Physique IV 1(C2), 63-
+    year: 1991
+    identifier: "doi:10.1051/jp4:1991207"
+    access: paywalled
+    how_to_get: "2026-12-13 사용자가 PDF 를 줌(8쪽). 쪽머리글에 서지가, 판권 문구에 DOI 가 인쇄되어 있다. PDF 는 저장소에 넣지 않는다"
+    citation_checked: true
+    planned_use: [reference]
+    note: >-
+      디실란(실란 아님) 비도핑 실리콘 증착. 간격 5 mm, 200 mTorr, 520·555 °C, 0.075–0.3 Torr 범위. 초록은 디실란에서는 실릴렌이, 실란에서는 실란 자체가 주된 증착 기여라고 서술한다.
+
   cobianu_isc_1997:
     kind: conference_paper
     authors: [Cobianu, Cosmin, Modreanu, Dascalu, Holleman]
