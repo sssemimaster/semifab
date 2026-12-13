@@ -154,10 +154,10 @@ splits:
           2026-12-13 docs/phase2_preregistration_holleman1993_fig10.md 의 규칙(예측 2818ff9, 판정 스크립트 실행 전 커밋)으로 판정하고 소진했다. M7 11/28, M8 6/9 로 실패. 엔진에 N2 가 들어갔으나 반응 속도는 바뀌지 않았다. 모델 변경 시 새 독립 자료 필요.
   - dataset: holleman1993_fig11
     groups:
-      - role: validation_holdout
+      - role: spent_validation
         rows: all
         reason: >-
-          He 운반 가스. 위 fig10 과 같은 이유로 지금은 계산하지 않는다.
+          2026-12-13 엔진에 He 불활성 종을 추가한 뒤(N2·무캐리어 결과는 비트 동일) docs/phase2_preregistration_holleman1993_fig11.md 의 규칙(예측 f6c85c0, 판정 스크립트 실행 전 커밋)으로 판정하고 소진했다. M9 5/13, M10 3/6 로 실패. 모델 변경 시 새 독립 자료 필요.
   - dataset: holleman1993_fig2
     groups:
       - role: validation_holdout
