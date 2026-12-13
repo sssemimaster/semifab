@@ -136,9 +136,11 @@ Erkov·Devyatova 의 그림 1~3 총유량은 논문 어디에도 없어 해소�
 
 | 후보 | 식별자 | 내용 | 판단 |
 |---|---|---|---|
-| Jang·Reif, Appl. Phys. Lett. 60(6), 707-709 (1992) | DOI 10.1063/1.106544 | 620 °C 초저압 CVD, H2 희석과 증착 압력이 Si1-xGex 성장률에 미치는 영향. 낮은 Ge 에서 H2 가 성장률을 억제 | **625 °C 에 가장 가깝다.** Ge 가 없는 점(x = 0)이 있으면 H2 억제 자료. 수치표 여부 미확인. PDF 요청 대상 |
+| Jang·Reif, Appl. Phys. Lett. 60(6), 707-709 (1992) | DOI 10.1063/1.106544 | 620 °C 초저압 CVD, H2 희석과 증착 압력이 Si1-xGex 성장률에 미치는 영향. 낮은 Ge 에서 H2 가 성장률을 억제 | **원문 확인(2026-12-13 PDF): 쓰지 못함.** SiGe 이고 Ge 가 없는 점이 없으며(그림 1 은 Ge 약 5~20 %), H2/SiH4 는 0·2·3 뿐(SiH4 40 sccm 에 H2 80·120 sccm), 수치표 없이 그림뿐. 본문은 낮은 Ge 에서 H2 가 성장 속도를 낮춘다고만 적는다(눈대중으로 H2/SiH4 = 3 에서 수십 % 이내). C1 을 가르려면 H2/SiH4 ≥ 10 이 필요하다 |
 | Robbins·Glasper·Cullis·Leong, J. Appl. Phys. 69, 3729 (1991) | DOI 미확인 | SiH4/GeH4 에 H2 희석(Greve 표 I 의 H2/SiH4 약 21) | PDF 요청 대상 |
 | Dutartre·Warren·Berbezier·Perret, Thin Solid Films (연도 미확인) | DOI 미확인 | 590~1000 °C, H2/SiH4 약 50 | 서지 확인부터 필요 |
 | Gates·Kulkarni, Appl. Phys. Lett. 58(25), 2963-2965 (1991) | DOI 미확인 | VLPCVD 표면 반응 속도 모형. 여러 연구 자료와 비교 | 모형·비교 논문 |
 
 여전히 H2/SiH4 ≥ 10, 625 °C 근처, 수치표, 다관 반응기를 모두 갖춘 새 자료는 없다.
+
+**Jang·Reif 1992 원문 확인 결과 (같은 날 오후)**: 위 표대로 C1 을 가를 자료가 아니다(H2/SiH4 ≤ 3, SiGe, 그림뿐). 얻은 것은 서술 두 가지뿐이다. 620 °C 낮은 Ge 영역은 수소 탈착이 속도를 정한다는 설명(Gates·Kulkarni 모형 인용)과, 이 연구가 H2 담체로 비교한 연구 목록(본문 서술: 약 0.1 Torr LPCVD 는 Robbins 외 JAP 69, 3729 (1991), 약 1 mTorr UHVCVD 는 Comfort·Garverick·Reif JAP 62, 3388, 약 5 Torr 급 LRP 는 Garone APL 56, 1275 와 Hoyt TSF 184, 93). 수치 자료는 얻지 못했다. 같은 부류의 남은 후보는 Robbins 1991(PDF 미확인)이다.

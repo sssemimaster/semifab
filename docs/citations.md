@@ -4,7 +4,7 @@
 
 어느 출처에서 어떤 값을 가져왔고, 원문 어디에 있으며, 어디에 쓰는지 정리한 표입니다.
 
-- 출처 155개 중 값을 가져온 출처 85개
+- 출처 156개 중 값을 가져온 출처 85개
 - 파라미터 518개, 실측 표 65개 (원문 대조 완료 450개)
 - 2차 인용 74개 (다른 문헌이 인용한 값을 가져온 것. 원 출처를 따로 적음)
 
@@ -1570,6 +1570,7 @@ Wray, Connolly (1959). Thermal Conductivity of Clear Fused Silica at High Temper
 | `hottier_cadoret_jcg_1981` | Hottier, Cadoret (1981). Surface processes in low pressure chemical vapour deposition. Journal of Crystal Growth 52, 199-206. `doi:10.1016/0022-0248(81)90194-9` | 유료 | 2026-12-13 사용자가 PDF 를 줌(원문 대조 완료). PDF 는 저장소에 넣지 않는다 | 참고(수치 없음) |
 | `houf_grcar_breiland_1993` | Houf, Grcar, Breiland (1993). A Model for Low Pressure Chemical Vapor Deposition in a Hot-Wall Tubular Reactor. Materials Science and Engineering B 17, 163-171. `doi:10.1016/0921-5107(93)90100-2` | 유료 | ScienceDirect (Materials Science and Engineering B 1993). 국내 대학 ScienceDirect 구독은 보통 1995년 이후라 1993년은 백파일 구매 여부에 달림. 안 되면 RISS·ScienceON 원문복사 | 검증 |
 | `howell_view_factor_catalog` | Howell (연도 미상). A Catalog of Radiation Heat Transfer Configuration Factors (web edition). University of Texas at Austin. | 무료 | 무료: thermalradiation.net | 엔진 입력 |
+| `jang_reif_apl_1992` | Jang, Reif (1992). Effects of hydrogen and deposition pressure on Si1-xGex growth rate. Applied Physics Letters 60(6), 707-709. `doi:10.1063/1.106544` | 유료 | 2026-12-13 사용자가 PDF 를 줌(원문 대조 완료). PDF 는 저장소에 넣지 않는다 | 참고(수치 없음) |
 | `jcg_1981_low_pressure_poly` | 저자 미상 (1981). Low pressure deposition of polycrystalline silicon from silane. Journal of Crystal Growth 54(2), 310-322. `doi:10.1016/0022-0248(81)90475-9` — 서지 미확인 | 유료 | 저자 미확인(scilit 기록에 없음). Elsevier 유료, 건국대 전자저널 또는 RISS 원문복사 | 참고(수치 없음) |
 | `jensen_graves_1983` | Jensen, Graves (1983). Modeling and Analysis of Low Pressure CVD Reactors. Journal of the Electrochemical Society 130(9), 1950-1957. | 유료 | IOPscience(ECS) 유료. 건국대 도서관 → 전자저널에서 'Journal of the Electrochemical Society' 제공 연도에 출판 연도가 들어가는지 확인. 없으면 RISS 해외학술논문 → 원문복사 신청 또는 도서관 상호대차 | 엔진 입력 |
 | `jes_1974_silane_si111_beam` | 저자 미상 (1974). Kinetics of silane pyrolysis on a silicon (111) surface by molecular beam sampling. Journal of the Electrochemical Society 121(7), 899. `doi:10.1149/1.2401950` — 서지 미확인 | 유료 | IOP 서지 페이지에서 초록만 봄. 저자·제목 정확한 문구 미확인 | 참고(수치 없음) |

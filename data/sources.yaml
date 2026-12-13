@@ -2290,3 +2290,19 @@ sources:
       k2 = 7.9e11 exp(−47±3 kcal/mol/RT) s⁻¹(Sinniah 인용). 표 1 이 인용 연구의 조건을 적는다: Robbins 610~750 °C, SiH4 4.6 mTorr, H2 97 mTorr(H2/SiH4 약 21),
       Dutartre 590~1000 °C, SiH4 30 mTorr, H2 1.5 Torr(약 50). 저온 한계 GR = (N k2/2)/(1 + k_a Z_H2/(k1 Z_SiH4)) 라 H2 억제가 Langmuir 경쟁형이다.
       원자료 수치표는 없다(그림 비교). 인용 원 논문(Robbins JAP 69, 3729 (1991); Dutartre Thin Solid Films; Jang·Reif APL 60, 707 (1992)) 은 보지 못했다.
+
+  jang_reif_apl_1992:
+    kind: journal_article
+    authors: [Jang, Reif]
+    title: Effects of hydrogen and deposition pressure on Si1-xGex growth rate
+    venue: Applied Physics Letters 60(6), 707-709
+    year: 1992
+    identifier: "doi:10.1063/1.106544"
+    access: paywalled
+    how_to_get: "2026-12-13 사용자가 PDF 를 줌(원문 대조 완료). PDF 는 저장소에 넣지 않는다"
+    citation_checked: true
+    reactor: 초저압 CVD(VLPCVD) 반응기, 620 °C, SiH4 20~80 sccm(3~10 mTorr), GeH4/SiH4 1.25~5.75 %, H2 0·80·120 sccm
+    planned_use: [reference]
+    note: >-
+      SiGe 다층 막의 성장 속도 그림(Ge 약 5~20 %)뿐이고 수치표와 Ge 가 없는 점이 없다. H2/SiH4 는 0, 2, 3 뿐(40 sccm SiH4 에 80·120 sccm H2).
+      본문: 낮은 Ge 에서 H2 가 성장 속도를 낮추고, 낮은 Ge 영역은 순수 Si 에피처럼 수소 탈착이 속도를 정한다고 서술. 모형 판정 자료로는 쓰지 못함.
