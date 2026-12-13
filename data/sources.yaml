@@ -1430,6 +1430,8 @@ sources:
     citation_checked: true
     reactor: jet-agitated laboratory reactor (kinetics) and TEMPRESS hot-wall LPCVD (validation)
     note: >-
+      2026-12-13 6.2절(p.179-181) 대조: TEMPRESS 로의 축·반경 온도는 **빈 반응관**에서 K형 열전대를 축 방향으로 움직여 중심과 벽 근처 두 반경에서 재고, 세 가열 구역을 조정해 웨이퍼 구간 전체가 증착 온도의 1 K 안이라고 적는다(압력·유량 조건에서). 웨이퍼를 넣은 상태에서 잰 온도는 없다. 모니터 웨이퍼 앞뒤에 더미 웨이퍼 4장. 증착 실험은 4회뿐(25 Pa 900 K, 50 Pa 850·900·950 K).
+      실험실 반응기: 온도는 시료 곁 열전대(thermowell), 막 전열 저항은 Mears 기준으로 무시 가능(2.4.2절).
       weerts_kinetics·weerts_ces_1996·weerts_decroon_marin 의 바탕 학위논문. 4장 6단계 표면 반응(150 실험),
       5장 기상 4단계 + 표면 10단계(210 실험, RRKM 낙하), 6장 TEMPRESS 반응기 계산에 쓴 반응식·속도 상수 표 6.3.
       반응 속도 상수는 실험실 반응기에서 얻었고 TEMPRESS 실측에는 맞추지 않았다(6장).
@@ -2229,6 +2231,70 @@ sources:
       k5 와의 대응(2026-12-13 확인): 844·849 K 의 k_a = 37 665·37 776 m³/(mol s) 는 박사논문 부착 확률 2.3e-3 에서 계산한 값(4.3절)이고, 저장소 k5 = 3.89e4 와 3 % 안에서 같다. 같은 박사논문 값이라 독립 확인이 아니다.
       820 K 에서 SiH4 변환율 18 % → 850 K 76 % 로 급변(3.1절), 844·849 K 에서 초기 빈 표면 비율 0.236·0.316.
       Weerts 박사논문과 같은 연구실이라 독립 자료가 아니다.
+
+  gates_kulkarni_apl_1991:
+    kind: journal_article
+    authors: [Gates, Kulkarni]
+    title: Kinetics of surface reactions in very low-pressure chemical vapor deposition of Si from SiH4
+    venue: Applied Physics Letters 58(25), 2963-2965
+    year: 1991
+    identifier: "doi:10.1063/1.104709"
+    access: paywalled
+    how_to_get: "2026-12-13 사용자가 PDF 를 줌(원문 대조 완료, DOI 는 PDF 표지에 인쇄). PDF 는 저장소에 넣지 않는다"
+    citation_checked: true
+    reactor: 초저압(~1e-3 Torr) Si(100) 에피택시 문헌 자료와 정상 상태 표면 모델 비교(반응기 자료 아님)
+    planned_use: [reference]
+    note: >-
+      SiH4 만 흡착하는 표면 모델(균일 기상 반응 없음). SiH4 흡착 활성화 에너지 3 kcal/mol 은 Si(111) 측정을 Si(100) 에 빌려 쓴 값. 낮은 T 극한에서 SiH4 흡착 속도는 SiH 두 개에서 H2 가 떨어져 댕글링 본드가 생기는 속도가 정한다.
+      압력 ~1e-3 Torr 라 LPCVD 다중 웨이퍼 반응기 검증 자료로는 못 쓴다(값은 읽지 않았다).
+
+  gates_kulkarni_apl_1992:
+    kind: journal_article
+    authors: [Gates, Kulkarni]
+    title: Hydrogen coverage during Si growth from SiH4 and Si2H6
+    venue: Applied Physics Letters 60(1), 53-55
+    year: 1992
+    identifier: "doi:10.1063/1.107371"
+    access: paywalled
+    how_to_get: "2026-12-13 사용자가 PDF 를 줌(원문 대조 완료). PDF 는 저장소에 넣지 않는다"
+    citation_checked: true
+    reactor: 화학 빔 에피택시 UHV, Si(100), 300~900 °C, 플럭스 1e15~1e17 cm^-2 s^-1
+    planned_use: [reference]
+    note: >-
+      시간 비행 직접 반동 측정으로 성장 중 표면 수소 피복 θ_H 대 T. 모델 최적 SiH4 반응 부착 확률 2.5e-4(그림 3 설명). UHV 빔 자료라 LPCVD 압력(수십 Pa)과 거리가 멀다.
+      저장소 모델의 빈 자리 비율 θ(50 Pa, 850 K)와 직접 비교하지 않았다.
+
+  robbins_jap_1991:
+    kind: journal_article
+    authors: [Robbins, Glasper, Cullis, Leong]
+    title: A model for heterogeneous growth of Si1-xGex films from hydrides
+    venue: Journal of Applied Physics 69(6), 3729-3732
+    year: 1991
+    identifier: "doi:10.1063/1.348466"
+    access: paywalled
+    how_to_get: "2026-12-13 사용자가 PDF 를 줌(원문 대조 완료). PDF 는 저장소에 넣지 않는다"
+    citation_checked: true
+    reactor: 냉벽 UHV 호환 반응기, 76 mm Si(001), 13 Pa, H2 400 + SiH4 20 sccm, 610~750 °C, 고온계 폐루프
+    planned_use: [reference]
+    note: >-
+      SiGe 성장 모델. 문헌 인용값: 표면 수소 탈착 활성화 에너지 Si-H 197 kJ/mol, Ge-H 145±10 kJ/mol(Surnev & Tikhov), 차이 모델값 40 kJ/mol. 610 °C 에서 순수 Si 성장은 수소 탈착이 속도를 제한한다고 적는다.
+      H2 희석 냉벽 단일 웨이퍼라 2단계(축 방향 증착 속도) 검증 자료로는 못 쓴다.
+
+  weerts_jes_1997:
+    kind: journal_article
+    authors: [Weerts, de Croon, Marin]
+    title: "Low-Pressure Chemical Vapor Deposition of Polycrystalline Silicon: Analysis of Nonuniform Growth in an Industrial-Scale Reactor"
+    venue: Journal of the Electrochemical Society 144(9), 3213-3221
+    year: 1997
+    identifier: "doi:10.1149/1.1837986"
+    access: paywalled
+    how_to_get: "2026-12-13 사용자가 PDF 를 줌(원문 대조 완료). PDF 는 저장소에 넣지 않는다"
+    citation_checked: true
+    reactor: 산업 규모(200 mm) 수직 아닌 수평 LPCVD, 25 Pa·900 K, 1차원 2구역 모델 계산(실측 아님)
+    planned_use: [reference]
+    note: >-
+      웨이퍼 안 불균일은 SiH2·Si2H6 반경 방향 분포가 정한다는 계산. 본문(p.3214)은 실란 변환율의 축 방향 효과를 작은 축 방향 온도 프로파일이나 유량 증가로 보상할 수 있다고 적는다(계산에는 넣지 않음).
+      같은 연구실 모델이라 독립 자료가 아니다.
 
   hottier_cadoret_jcg_1981:
     kind: journal_article
