@@ -4,8 +4,8 @@
 
 어느 출처에서 어떤 값을 가져왔고, 원문 어디에 있으며, 어디에 쓰는지 정리한 표입니다.
 
-- 출처 153개 중 값을 가져온 출처 84개
-- 파라미터 518개, 실측 표 64개 (원문 대조 완료 449개)
+- 출처 155개 중 값을 가져온 출처 85개
+- 파라미터 518개, 실측 표 65개 (원문 대조 완료 450개)
 - 2차 인용 74개 (다른 문헌이 인용한 값을 가져온 것. 원 출처를 따로 적음)
 
 쓰임새: `model_input` 엔진 입력, `validation` 검증, `scale_check` 규모 확인, `spec` 장치 사양, `literature_fit` 문헌 맞춤값(비교용), `reference` 참고(수치 없음)
@@ -486,6 +486,18 @@ Hangas, Liu, Oei, McCarthy, Peters (1991). The Effect of Deposition Temperature 
 | id | 종류 | 값 | 단위 | 쓰임새 | 원문 위치 | 원문 대조 |
 |---|---|---|---|---|---|---|
 | `poly_tensile_window_T_hangas` | deposition_temperature | 600 | degC | 검증 | MRS Proc. 239, 93 초록 | 아니오 |
+
+### `henderson_helm_surfsci_1972`
+
+Henderson, Helm (1972). Silicon homoepitaxial thin films via silane pyrolysis: a HEED and Auger electron spectroscopy study. Surface Science 30, 310-334. `doi:10.1016/0039-6028(72)90005-2`
+
+- 접근: 유료
+- 받는 방법: 2026-12-13 사용자가 PDF 를 줌(원문 대조 완료). PDF 는 저장소에 넣지 않는다
+- 장치: 초고진공 용기(V 2e5 cm³, 시료 2 cm²), Si(111) 단결정, 직접 가열, 실란 20~150 mTorr, 823·935·987 °C
+
+| id | 종류 | 값 | 단위 | 쓰임새 | 원문 위치 | 원문 대조 |
+|---|---|---|---|---|---|---|
+| `henderson1972_table1_k` | 실측 표 (3행) | temperature, k | 열별 | 검증 | Surf. Sci. 30, 7절 표 1, p.328 | 예 |
 
 ### `heraeus_om100_datasheet`
 
@@ -1550,6 +1562,7 @@ Wray, Connolly (1959). Thermal Conductivity of Clear Fused Silica at High Temper
 | `duverneuil_couderc_1992` | Duverneuil, Couderc (1992). Two-Dimensional Modeling of Low Pressure Chemical Vapor Deposition Hot Wall Tubular Reactors. Journal of the Electrochemical Society 139(1). — 서지 미확인 | 유료 | IOPscience(ECS) 유료. 건국대 도서관 → 전자저널에서 'Journal of the Electrochemical Society' 제공 연도에 출판 연도가 들어가는지 확인. 없으면 RISS 해외학술논문 → 원문복사 신청 또는 도서관 상호대차 | 문헌 맞춤값(비교용) |
 | `erkov_devyatova_2007` | Erkov, Devyatova (2007). Polycrystalline-Silicon LPCVD by Silane Pyrolysis: The Effect of Hydrogen Injection. Russian Microelectronics 36(2), 120-126. `doi:10.1134/S1063739707020084` | 유료 | 2026-12-13 사용자가 PDF 를 줌(원문 대조 완료). PDF 는 저장소에 넣지 않는다 | 참고(수치 없음) |
 | `green_semsc_2008` | Green (2008). Self-consistent optical parameters of intrinsic silicon at 300K including temperature coefficients. Sol. Energy Mater. Sol. Cells 92, 1305-1310. `doi:10.1016/j.solmat.2008.06.009` | 유료 | 값은 refractiveindex.info 데이터베이스에서 무료 | — |
+| `greve_mrs_1993` | Greve (1993). Kinetics of epitaxial layer growth from silane on (100) silicon. MRS Symposium Proceedings 312, 237-242. `doi:10.1557/PROC-312-237` | 유료 | 2026-12-13 사용자가 PDF 를 줌(원문 대조 완료). PDF 는 저장소에 넣지 않는다 | 참고(수치 없음) |
 | `greve_uhvcvd_review` | Greve (연도 미상). UHV/CVD and related growth techniques for Si and other materials. 카네기멜런대 개인 웹페이지 PDF. — 서지 미확인 | 무료 | 무료: 위 주소 | 참고(수치 없음) |
 | `heo_snu_ms_lpcvd` | Heo (연도 미상). Multiwafer LPCVD에 대한 박막 증착 모델링. 서울대학교 대학원 기계공학과 (석사, 지도교수 최만수). `hdl:10371/51755` — 서지 미확인 | 확인 필요 | RISS 학위논문에서 제목 검색 → '원문보기' | 문헌 맞춤값(비교용) |
 | `hitchman_tsf_1979` | Hitchman, Kane, Widmer (1979). Polysilicon growth kinetics in a low pressure chemical vapour deposition reactor. Thin Solid Films 59(2), 231-247. `doi:10.1016/0040-6090(79)90296-7` — 서지 미확인 | 유료 | Elsevier 유료. 건국대 도서관 전자저널 또는 RISS 원문복사. 원문을 보지 못함 | 참고(수치 없음) |

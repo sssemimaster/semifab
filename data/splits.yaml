@@ -276,3 +276,9 @@ splits:
         rows: all
         reason: >-
           2026-12-13 표면 모형 점검 S2(docs/phase2_preregistration_c1_surface_checks.md)에서 후보 4개를 판정하고 소진했다. 규칙은 값을 읽기 전에 고정했다.
+  - dataset: henderson1972_table1_k
+    groups:
+      - role: spent_validation
+        rows: all
+        reason: >-
+          2026-12-13 docs/phase2_preregistration_henderson1972.md 의 규칙(값 계산 전에 커밋 a5c4234)으로 후보 4개를 판정하고 소진했다. 모두 실패. 모형 변경 시 새 독립 자료 필요.

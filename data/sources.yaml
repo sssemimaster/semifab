@@ -2103,7 +2103,7 @@ sources:
     note: >-
       실란 초고진공 CVD 성장률 모형: 빈 자리 분율 q 에서 0 = -2 k_a Z q^2 + k_d (1-q), 맨 표면 점착 계수 약 4e-3, 수소 탈착 1차,
       E_d 약 47 kcal/mol, H2 점착 약 2.5e-5. 우리 vacant_fraction 구조와 같은 형태라 낮은 분압 끝의 비교점(구조 후보 조사용).
-      연도·원 논문 서지는 확인하지 못함. 값의 출처로 Gates, Greve 등을 가리키나 원문은 못 봄.
+      연도·원 논문 서지는 확인하지 못함. 2026-12-13 Greve MRS Proc. 312, 237 (1993) 원문(greve_mrs_1993)과 대조하니 위 값(4e-3, 47 kcal/mol, 2.5e-5)이 같아 같은 모형 서술로 보임(이 웹 PDF 자체가 그 논문인지는 확인 못 함).
 
   jes_1989_vlpcvd_epitaxy:
     kind: journal_article
@@ -2255,3 +2255,38 @@ sources:
     planned_use: [reference]
     note: 650 °C 아래에서 표면 수소 때문으로 보이는 기구 변화를 언급한다. 값은 읽지 않았다.
 
+
+  henderson_helm_surfsci_1972:
+    kind: journal_article
+    authors: [Henderson, Helm]
+    title: "Silicon homoepitaxial thin films via silane pyrolysis: a HEED and Auger electron spectroscopy study"
+    venue: Surface Science 30, 310-334
+    year: 1972
+    identifier: "doi:10.1016/0039-6028(72)90005-2"
+    access: paywalled
+    how_to_get: "2026-12-13 사용자가 PDF 를 줌(원문 대조 완료). PDF 는 저장소에 넣지 않는다"
+    citation_checked: true
+    reactor: 초고진공 용기(V 2e5 cm³, 시료 2 cm²), Si(111) 단결정, 직접 가열, 실란 20~150 mTorr, 823·935·987 °C
+    planned_use: [validation]
+    note: >-
+      표 1 의 1차 분해 속도 상수 k(823·935·987 °C = 1.4, 3.2, 4.5 ×10⁻⁴ s⁻¹)와 분해 활성화 에너지 20±5 kcal/mol, 성장 속도는 압력에 선형.
+      H2 는 생성물뿐이라 H2 과량 영역은 시험하지 못했다. 시료 안 온도 차 75 °C, 뜨거운 지지대 기여가 저자가 밝힌 불확도.
+      초록·그림 5 는 983 °C, 표 1 은 987 °C 로 적혀 있다.
+
+  greve_mrs_1993:
+    kind: conference_paper
+    authors: [Greve]
+    title: Kinetics of epitaxial layer growth from silane on (100) silicon
+    venue: MRS Symposium Proceedings 312, 237-242
+    year: 1993
+    identifier: "doi:10.1557/PROC-312-237"
+    access: paywalled
+    how_to_get: "2026-12-13 사용자가 PDF 를 줌(원문 대조 완료). PDF 는 저장소에 넣지 않는다"
+    citation_checked: true
+    reactor: 모형 논문(자료는 인용 연구 7건). 에피 (100) 규소, 실란 0.0002~0.03 Torr, H2 0~1.5 Torr
+    planned_use: [reference]
+    note: >-
+      두 단계 모형(SiH4 + 2* → SiH* + H* + H2, H 탈착 1차). 사용 값: s_SiH4 = 4e-3(CVD 연구들이 뒷받침), s_H2 = 2.5e-5(Dutartre 가 뽑은 값),
+      k2 = 7.9e11 exp(−47±3 kcal/mol/RT) s⁻¹(Sinniah 인용). 표 1 이 인용 연구의 조건을 적는다: Robbins 610~750 °C, SiH4 4.6 mTorr, H2 97 mTorr(H2/SiH4 약 21),
+      Dutartre 590~1000 °C, SiH4 30 mTorr, H2 1.5 Torr(약 50). 저온 한계 GR = (N k2/2)/(1 + k_a Z_H2/(k1 Z_SiH4)) 라 H2 억제가 Langmuir 경쟁형이다.
+      원자료 수치표는 없다(그림 비교). 인용 원 논문(Robbins JAP 69, 3729 (1991); Dutartre Thin Solid Films; Jang·Reif APL 60, 707 (1992)) 은 보지 못했다.
