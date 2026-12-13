@@ -118,6 +118,21 @@ def gas4_b_readings() -> tuple[tuple[float, float], tuple[float, float]]:
 KH_CLAASSEN_SCALE = 1.0 / 54.77225575051659  # tools/phase2_calibrate_kh_claassen.py 결과(Claassen 1982 그림 6 의 H2 분율 곡선에 맞춤)
 
 
+# 연구실 사이 K 의 기하 평균(van den Brekel 0.006, Claassen 0.0085, Jensen·Graves 0.03, Holleman 0.04, Weerts 0.35 → 0.0293)을
+# 모델 K(약 0.46, docs/phase2_h2_inhibition_investigation.md 표)로 나눈 값. Weerts 를 0.3~0.4 로 바꿔도 0.0284~0.0300.
+KH_CENTER_SCALE = 0.029252560976484404 / 0.46
+
+
+def weerts_full_kh_center(gas4_reading: int = 0) -> FullParams:
+    """후보 매개변수 집합(기본 모델이 아님, 사전 등록 docs/phase2_consensus_reference.md 7절): A_H 에 KH_CENTER_SCALE(약 1/15.7)을 곱한다.
+
+    K_H 를 연구실 값 하나가 아니라 문헌 연구실 값의 기하 평균에 두는 절충이다. 이 후보를 보정할 때 쓴 자료는 없다(문헌 값만 사용).
+    지금 가진 자료는 모두 spent 라 판정하지 않고, 새 독립 자료에서 절충 기준으로 판정한다. 기본값으로 쓰려면 사용자 결정이 필요하다.
+    """
+    base = weerts_full(gas4_reading)
+    return replace(base, AH=base.AH * KH_CENTER_SCALE)
+
+
 def weerts_full_kh_claassen(gas4_reading: int = 0) -> FullParams:
     """후보 매개변수 집합(기본 모델이 아님): weerts_full() 에서 H2 흡착 평형 상수의 앞 인자 A_H 에만 1/54.8 을 곱한다.
 

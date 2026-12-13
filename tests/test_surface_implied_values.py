@@ -39,3 +39,13 @@ def test_h2_desorption_below_surface_science_values():
     k_si100 = 5.5e15 * math.exp(-58 * 4184 / (R * 898.0))
     assert 4 < k_hofer / k_model < 6
     assert 7 < k_si100 / k_model < 10
+
+
+def test_kh_center_scale_from_lab_values():
+    """중앙 후보의 A_H 배율 = 연구실 K 기하 평균 / 모델 K. 숫자가 문서(docs/phase2_consensus_reference.md 7절)와 같아야 한다."""
+    labs = [0.006, 0.0085, 0.03, 0.04, 0.35]
+    gm = math.exp(sum(math.log(v) for v in labs) / len(labs))
+    assert abs(gm - 0.02925) < 1e-4
+    assert abs(gk.KH_CENTER_SCALE - gm / 0.46) < 1e-6
+    assert gk.weerts_full_kh_center().AH == gk.weerts_full().AH * gk.KH_CENTER_SCALE
+    assert gk.weerts_full_kh_center().dHH == gk.weerts_full().dHH
