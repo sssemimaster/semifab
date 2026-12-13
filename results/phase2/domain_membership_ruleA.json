@@ -1,0 +1,498 @@
+{
+ "rule": {
+  "T_K": [
+   863.15,
+   963.15
+  ],
+  "pSiH4_max_Pa": 35.0,
+  "ptot_max_Pa": 133.3
+ },
+ "membership": {
+  "lin1990_table5_1": {
+   "roles": [
+    "calibration_allowed",
+    "validation_holdout"
+   ],
+   "n": 24,
+   "n_known": 24,
+   "n_in": 0,
+   "out_by": {
+    "T": 0,
+    "pSiH4": 24,
+    "ptot": 0
+   },
+   "prior": null
+  },
+  "weerts1996_fig2": {
+   "roles": [
+    "spent_validation"
+   ],
+   "n": 26,
+   "n_known": 26,
+   "n_in": 5,
+   "out_by": {
+    "T": 8,
+    "pSiH4": 21,
+    "ptot": 0
+   },
+   "prior": "첫 판정 실패 (850 K 쪽 모델이 낮음)"
+  },
+  "badgwell1993_fig12": {
+   "roles": [
+    "spent_validation"
+   ],
+   "n": 30,
+   "n_known": 30,
+   "n_in": 30,
+   "out_by": {
+    "T": 0,
+    "pSiH4": 0,
+    "ptot": 0
+   },
+   "prior": "주 기준 28/30 실패 (가장자리 웨이퍼 2점)"
+  },
+  "badgwell1993_fig13": {
+   "roles": [
+    "spent_validation"
+   ],
+   "n": 30,
+   "n_known": 30,
+   "n_in": 30,
+   "out_by": {
+    "T": 0,
+    "pSiH4": 0,
+    "ptot": 0
+   },
+   "prior": "실패 (웨이퍼 안 불균일, 순위 상관 -0.10)"
+  },
+  "aiche1992_ut_fig9": {
+   "roles": [
+    "spent_validation"
+   ],
+   "n": 16,
+   "n_known": 16,
+   "n_in": 0,
+   "out_by": {
+    "T": 0,
+    "pSiH4": 16,
+    "ptot": 0
+   },
+   "prior": "주 기준 14/16 실패 (양 끝 2점)"
+  },
+  "aiche1992_ut_fig10": {
+   "roles": [
+    "spent_validation"
+   ],
+   "n": 16,
+   "n_known": 16,
+   "n_in": 0,
+   "out_by": {
+    "T": 0,
+    "pSiH4": 16,
+    "ptot": 0
+   },
+   "prior": null
+  },
+  "badgwell1992_jes_table4": {
+   "roles": [
+    "spent_validation"
+   ],
+   "n": 28,
+   "n_known": 28,
+   "n_in": 19,
+   "out_by": {
+    "T": 0,
+    "pSiH4": 9,
+    "ptot": 0
+   },
+   "prior": "SEMATECH 28런 전부 실패 (평균 -33 %)"
+  },
+  "badgwell1992_jes_table5": {
+   "roles": [
+    "spent_validation"
+   ],
+   "n": 28,
+   "n_known": 28,
+   "n_in": 19,
+   "out_by": {
+    "T": 0,
+    "pSiH4": 9,
+    "ptot": 0
+   },
+   "prior": null
+  },
+  "badgwell1992_jes_table6": {
+   "roles": [
+    "spent_validation"
+   ],
+   "n": 16,
+   "n_known": 16,
+   "n_in": 0,
+   "out_by": {
+    "T": 0,
+    "pSiH4": 16,
+    "ptot": 0
+   },
+   "prior": null
+  },
+  "badgwell1992_jes_table7": {
+   "roles": [
+    "spent_validation"
+   ],
+   "n": 16,
+   "n_known": 16,
+   "n_in": 0,
+   "out_by": {
+    "T": 0,
+    "pSiH4": 16,
+    "ptot": 0
+   },
+   "prior": null
+  },
+  "shimizu_ecs203_fig1": {
+   "roles": [
+    "validation_holdout"
+   ],
+   "n": 20,
+   "n_known": 20,
+   "n_in": 0,
+   "out_by": {
+    "T": 20,
+    "pSiH4": 20,
+    "ptot": 0
+   },
+   "prior": null
+  },
+  "park1991_fig3": {
+   "roles": [
+    "validation_holdout"
+   ],
+   "n": 18,
+   "n_known": 18,
+   "n_in": 0,
+   "out_by": {
+    "T": 12,
+    "pSiH4": 18,
+    "ptot": 10
+   },
+   "prior": null
+  },
+  "lee2015_mockup_edge_center": {
+   "roles": [
+    "validation_holdout"
+   ],
+   "n": null,
+   "n_in": null,
+   "note": "복사 모듈(CVD 기체 반응 영역 아님), 규칙 대상 아님"
+  },
+  "lee2015_mockup_reflector_rise": {
+   "roles": [
+    "validation_holdout"
+   ],
+   "n": null,
+   "n_in": null,
+   "note": "복사 모듈(CVD 기체 반응 영역 아님), 규칙 대상 아님"
+  },
+  "holleman1993_fig7": {
+   "roles": [
+    "spent_validation"
+   ],
+   "n": 17,
+   "n_known": 17,
+   "n_in": 10,
+   "out_by": {
+    "T": 4,
+    "pSiH4": 0,
+    "ptot": 4
+   },
+   "prior": "전부 실패 (같은 문서)"
+  },
+  "holleman1993_fig5_region1": {
+   "roles": [
+    "spent_validation"
+   ],
+   "n": 11,
+   "n_known": 11,
+   "n_in": 11,
+   "out_by": {
+    "T": 0,
+    "pSiH4": 0,
+    "ptot": 0
+   },
+   "prior": "전부 실패 (수소 억제 약 5배 강함, 영역 1 절대 속도 약 1.9배 높음)"
+  },
+  "holleman1993_fig9": {
+   "roles": [
+    "spent_validation"
+   ],
+   "n": 17,
+   "n_known": 17,
+   "n_in": 0,
+   "out_by": {
+    "T": 0,
+    "pSiH4": 17,
+    "ptot": 0
+   },
+   "prior": null
+  },
+  "holleman1993_fig10": {
+   "roles": [
+    "spent_validation"
+   ],
+   "n": 28,
+   "n_known": 28,
+   "n_in": 1,
+   "out_by": {
+    "T": 0,
+    "pSiH4": 18,
+    "ptot": 21
+   },
+   "prior": null
+  },
+  "holleman1993_fig11": {
+   "roles": [
+    "spent_validation"
+   ],
+   "n": 13,
+   "n_known": 13,
+   "n_in": 0,
+   "out_by": {
+    "T": 0,
+    "pSiH4": 6,
+    "ptot": 13
+   },
+   "prior": null
+  },
+  "holleman1993_fig2": {
+   "roles": [
+    "validation_holdout"
+   ],
+   "n": 27,
+   "n_known": 27,
+   "n_in": 0,
+   "out_by": {
+    "T": 0,
+    "pSiH4": 27,
+    "ptot": 0
+   },
+   "prior": null
+  },
+  "vandenbrekel1981_fig5_h2": {
+   "roles": [
+    "spent_validation",
+    "shape_only"
+   ],
+   "n": 5,
+   "n_known": 5,
+   "n_in": 5,
+   "out_by": {
+    "T": 0,
+    "pSiH4": 0,
+    "ptot": 0
+   },
+   "prior": "전부 실패 (3.1 대 13.7 nm/min)"
+  },
+  "vandenbrekel1981_fig5_n2": {
+   "roles": [
+    "spent_validation",
+    "shape_only"
+   ],
+   "n": 5,
+   "n_known": 5,
+   "n_in": 5,
+   "out_by": {
+    "T": 0,
+    "pSiH4": 0,
+    "ptot": 0
+   },
+   "prior": "N2 11점 중 6점 통과(+18 %)"
+  },
+  "vandenbrekel1981_fig6": {
+   "roles": [
+    "shape_only",
+    "spent_validation"
+   ],
+   "n": 20,
+   "n_known": 20,
+   "n_in": 20,
+   "out_by": {
+    "T": 0,
+    "pSiH4": 0,
+    "ptot": 0
+   },
+   "prior": null
+  },
+  "claassen1982_fig6": {
+   "roles": [
+    "spent_validation"
+   ],
+   "n": 6,
+   "n_known": 6,
+   "n_in": 6,
+   "out_by": {
+    "T": 0,
+    "pSiH4": 0,
+    "ptot": 0
+   },
+   "prior": null
+  },
+  "claassen1982_fig5_n2": {
+   "roles": [
+    "spent_validation",
+    "shape_only"
+   ],
+   "n": 7,
+   "n_known": 7,
+   "n_in": 7,
+   "out_by": {
+    "T": 0,
+    "pSiH4": 0,
+    "ptot": 0
+   },
+   "prior": null
+  },
+  "claassen1982_fig5_h2": {
+   "roles": [
+    "spent_validation",
+    "shape_only"
+   ],
+   "n": 9,
+   "n_known": 9,
+   "n_in": 9,
+   "out_by": {
+    "T": 0,
+    "pSiH4": 0,
+    "ptot": 0
+   },
+   "prior": null
+  },
+  "claassen1982_fig7_h2": {
+   "roles": [
+    "spent_validation",
+    "shape_only"
+   ],
+   "n": 12,
+   "n_known": 12,
+   "n_in": 4,
+   "out_by": {
+    "T": 8,
+    "pSiH4": 0,
+    "ptot": 0
+   },
+   "prior": null
+  },
+  "claassen1982_fig8_n2": {
+   "roles": [
+    "spent_validation",
+    "shape_only"
+   ],
+   "n": 9,
+   "n_known": 9,
+   "n_in": 4,
+   "out_by": {
+    "T": 5,
+    "pSiH4": 0,
+    "ptot": 0
+   },
+   "prior": null
+  },
+  "claassen1982_fig1_h2": {
+   "roles": [
+    "spent_validation"
+   ],
+   "n": 30,
+   "n_known": 30,
+   "n_in": 10,
+   "out_by": {
+    "T": 20,
+    "pSiH4": 0,
+    "ptot": 0
+   },
+   "prior": null
+  },
+  "claassen1982_fig2_n2": {
+   "roles": [
+    "spent_validation"
+   ],
+   "n": 15,
+   "n_known": 15,
+   "n_in": 10,
+   "out_by": {
+    "T": 5,
+    "pSiH4": 0,
+    "ptot": 0
+   },
+   "prior": null
+  },
+  "claassen1982_fig3_mix": {
+   "roles": [
+    "spent_validation"
+   ],
+   "n": 20,
+   "n_known": 20,
+   "n_in": 20,
+   "out_by": {
+    "T": 0,
+    "pSiH4": 0,
+    "ptot": 0
+   },
+   "prior": null
+  },
+  "claassen1982_fig4_wafers": {
+   "roles": [
+    "spent_validation"
+   ],
+   "n": 20,
+   "n_known": 20,
+   "n_in": 10,
+   "out_by": {
+    "T": 10,
+    "pSiH4": 0,
+    "ptot": 0
+   },
+   "prior": null
+  },
+  "comfort1989_fig3_h2": {
+   "roles": [
+    "spent_validation"
+   ],
+   "n": 4,
+   "n_known": 4,
+   "n_in": 0,
+   "out_by": {
+    "T": 4,
+    "pSiH4": 0,
+    "ptot": 0
+   },
+   "prior": null
+  },
+  "henderson1972_table1_k": {
+   "roles": [
+    "spent_validation"
+   ],
+   "n": 3,
+   "n_known": 0,
+   "n_in": 0,
+   "out_by": {
+    "T": 0,
+    "pSiH4": 0,
+    "ptot": 0
+   },
+   "prior": null
+  },
+  "cobianu1997_fig1": {
+   "roles": [
+    "validation_holdout"
+   ],
+   "n": 17,
+   "n_known": 17,
+   "n_in": 0,
+   "out_by": {
+    "T": 17,
+    "pSiH4": 11,
+    "ptot": 0
+   },
+   "prior": null
+  }
+ }
+}
