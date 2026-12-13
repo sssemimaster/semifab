@@ -4,8 +4,8 @@
 
 어느 출처에서 어떤 값을 가져왔고, 원문 어디에 있으며, 어디에 쓰는지 정리한 표입니다.
 
-- 출처 142개 중 값을 가져온 출처 82개
-- 파라미터 518개, 실측 표 54개 (원문 대조 완료 439개)
+- 출처 142개 중 값을 가져온 출처 83개
+- 파라미터 518개, 실측 표 57개 (원문 대조 완료 442개)
 - 2차 인용 74개 (다른 문헌이 인용한 값을 가져온 것. 원 출처를 따로 적음)
 
 쓰임새: `model_input` 엔진 입력, `validation` 검증, `scale_check` 규모 확인, `spec` 장치 사양, `literature_fit` 문헌 맞춤값(비교용), `reference` 참고(수치 없음)
@@ -321,6 +321,20 @@ Bell (2024). chemicals (Python package) 1.5.2 data files. PyPI / GitHub CalebBel
 | `h_atomic_weight_ciaaw` | standard_atomic_weight | 1.008 | g/mol | 엔진 입력 | CIAAW abridged table, Z=1 | 아니오 |
 | `n_atomic_weight_ciaaw` | standard_atomic_weight | 14.007 | g/mol | 엔진 입력 | CIAAW conventional atomic weight, Z=7 (표준값은 구간 [14.00643, 14.00728]) | 아니오 |
 | `si_atomic_weight_ciaaw` | standard_atomic_weight | 28.085 | g/mol | 엔진 입력 | CIAAW abridged table, Z=14 | 아니오 |
+
+### `claassen_jcg_1982`
+
+Claassen, Bloem, Valkenburg, van den Brekel (1982). The deposition of silicon from silane in a low-pressure hot-wall system. Journal of Crystal Growth 57(2), 259-266. `doi:10.1016/0022-0248(82)90481-x`
+
+- 접근: 유료
+- 받는 방법: 2026-12-13 사용자가 PDF 를 줌(원문 대조 완료). PDF 는 저장소에 넣지 않는다
+- 장치: Philips 저압 hot-wall 관, 3인치 웨이퍼 50장 1 cm 간격(Si3N4 위 규소 씨앗층 약 20 nm), 보트 온도차 1 °C 미만(내부 열전대로 보정), 7e-4 bar, 1000 scc/min
+
+| id | 종류 | 값 | 단위 | 쓰임새 | 원문 위치 | 원문 대조 |
+|---|---|---|---|---|---|---|
+| `claassen1982_fig5_h2` | 실측 표 (9행) | point, sih4_pressure, growth_rate | 열별 | 검증 | J. Cryst. Growth 57(2) 그림 5, p.261 (PDF p3, 300 dpi 를 2배 확대해 디지타이징) | 예 |
+| `claassen1982_fig5_n2` | 실측 표 (7행) | point, sih4_pressure, growth_rate | 열별 | 검증 | J. Cryst. Growth 57(2) 그림 5, p.261 (PDF p3, 300 dpi 를 2배 확대해 디지타이징) | 예 |
+| `claassen1982_fig6` | 실측 표 (6행) | point, h2_fraction, growth_rate | 열별 | 검증 | J. Cryst. Growth 57(2) 그림 6, p.262 (PDF p4, 300 dpi 를 2배 확대해 디지타이징) | 예 |
 
 ### `desai_jpcrd_1986`
 
@@ -1507,7 +1521,6 @@ Wray, Connolly (1959). Thermal Conductivity of Clear Fused Silica at High Temper
 | `buss_osti_6014713` | Buss, Ho, Breiland, Coltrin (연도 미상). Reactive Sticking Coefficients of Silane on Silicon. Sandia National Laboratories (학회 발표 원고). `OSTI 6014713` | 무료 | 무료: OSTI 서지 페이지의 'Full Text' 버튼 (스캔본일 수 있음) | 엔진 입력 |
 | `cadoret_hottier_jcg_1981` | Cadoret, Hottier (1981). Surface processes in low pressure chemical vapour deposition. Journal of Crystal Growth 52, 199-206. `doi:10.1016/0022-0248(81)90194-9` — 서지 미확인 | 유료 | 서지·DOI 는 체코 학술원 도서관 EDS 기록(검색 결과)으로 봄. 원문 미확인 | 참고(수치 없음) |
 | `cantera_silane_yaml` | Goodwin (연도 미상). silane.yaml in early Cantera data directory. Cantera (copies on GitHub, e.g. DENG-MIT/reactorch data/silane.yaml). | 무료 | 무료: GitHub 검색 'silane.yaml' | 참고(수치 없음) |
-| `claassen_jcg_1982` | Claassen, Bloem, Valkenburg, van den Brekel (1982). The deposition of silicon from silane in a low-pressure hot-wall system. Journal of Crystal Growth 57(2), 259-266. `doi:10.1016/0022-0248(82)90481-x` | 유료 | 2026-12-13 사용자가 PDF 를 줌(원문 대조 완료). PDF 는 저장소에 넣지 않는다 | 검증 |
 | `coltrin_kee_evans_1989` | Coltrin, Kee, Evans (1989). A Mathematical Model of the Fluid Mechanics and Gas-Phase Chemistry in a Rotating Disk Chemical Vapor Deposition Reactor. Journal of the Electrochemical Society 136, 819-829. — 서지 미확인 | 유료 | IOPscience(ECS) 유료. 건국대 도서관 → 전자저널에서 'Journal of the Electrochemical Society' 제공 연도에 출판 연도가 들어가는지 확인. 없으면 RISS 해외학술논문 → 원문복사 신청 또는 도서관 상호대차 | 엔진 입력 |
 | `coltrin_kee_miller_1984` | Coltrin, Kee, Miller (1984). (제목 확인 필요). Journal of the Electrochemical Society 131, 425. — 서지 미확인 | 유료 | IOPscience(ECS) 유료. 건국대 도서관 → 전자저널에서 'Journal of the Electrochemical Society' 제공 연도에 출판 연도가 들어가는지 확인. 없으면 RISS 해외학술논문 → 원문복사 신청 또는 도서관 상호대차 | 엔진 입력 |
 | `coltrin_kee_miller_1986` | Coltrin, Kee, Miller (1986). (제목 확인 필요). Journal of the Electrochemical Society 133, 1206. — 서지 미확인 | 유료 | IOPscience(ECS) 유료. 건국대 도서관 → 전자저널에서 'Journal of the Electrochemical Society' 제공 연도에 출판 연도가 들어가는지 확인. 없으면 RISS 해외학술논문 → 원문복사 신청 또는 도서관 상호대차 | 엔진 입력 |

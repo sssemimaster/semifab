@@ -1,0 +1,29 @@
+dataset:
+  id: claassen1982_fig5_n2
+  description: >-
+    625 °C, 총압 7e-4 bar(70 Pa), 총유량 1000 scc/min, N2 캐리어, 첫 웨이퍼(z = 0 외삽) 성장 속도 G(0) 대 실란 입력 분압. 양로그 그림의 점 7개.
+  source: claassen_jcg_1982
+  locator: "J. Cryst. Growth 57(2) 그림 5, p.261 (PDF p3, 300 dpi 를 2배 확대해 디지타이징)"
+  extraction: digitized_figure
+  checked: true
+  use: validation
+  fixed_conditions:
+    temperature_degC: 625
+    total_pressure_Pa: 70
+    total_flow_sccm: 1000
+  columns:
+    - {name: point, unit: "1"}
+    - {name: sih4_pressure, unit: Pa}
+    - {name: growth_rate, unit: nm/min}
+  rows:
+    - [1, 0.095, 0.853]
+    - [2, 0.143, 1.29]
+    - [3, 0.214, 1.82]
+    - [4, 0.375, 3.20]
+    - [5, 0.73, 4.86]
+    - [6, 4.3, 9.25]
+    - [7, 25.0, 14.7]
+  note: >-
+    축: 세로 100·10·1 눈금이 348 px 간격(로그), 가로 1e-6·1e-5·1e-4 bar 눈금이 약 353 px 간격. 점 표식 크기 때문에 읽기 불확실성은 세로 약 ±3 %, 가로 약 ±3 %.
+    압력은 bar 값을 Pa 로 환산(1 bar = 1e5 Pa)했다. 마지막 점(25 Pa)은 총압 70 Pa 의 36 % 라 저자가 기상 중합이 시작된다고 한 범위(실란 약 13 Pa 이상, van den Brekel & Bollen 1981)를 넘는다 → 판정·보정에 쓰지 않는다.
+    값은 점만 읽었고 저자가 그은 곡선은 읽지 않았다. 사용자가 준 PDF 에서 읽었고 PDF 는 저장소에 넣지 않았다.

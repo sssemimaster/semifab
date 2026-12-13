@@ -1,0 +1,30 @@
+dataset:
+  id: claassen1982_fig5_h2
+  description: >-
+    625 °C, 총압 7e-4 bar(70 Pa), 총유량 1000 scc/min, H2 캐리어, 첫 웨이퍼 성장 속도 G(0) 대 실란 입력 분압. 양로그 그림의 점 9개(마지막 둘은 N2 곡선과 겹침).
+  source: claassen_jcg_1982
+  locator: "J. Cryst. Growth 57(2) 그림 5, p.261 (PDF p3, 300 dpi 를 2배 확대해 디지타이징)"
+  extraction: digitized_figure
+  checked: true
+  use: validation
+  fixed_conditions:
+    temperature_degC: 625
+    total_pressure_Pa: 70
+    total_flow_sccm: 1000
+  columns:
+    - {name: point, unit: "1"}
+    - {name: sih4_pressure, unit: Pa}
+    - {name: growth_rate, unit: nm/min}
+  rows:
+    - [1, 0.173, 0.534]
+    - [2, 0.413, 1.245]
+    - [3, 0.82, 2.30]
+    - [4, 1.69, 3.89]
+    - [5, 3.2, 5.96]
+    - [6, 4.4, 7.10]
+    - [7, 11.8, 12.4]
+    - [8, 13.5, 13.0]
+    - [9, 25.0, 16.8]
+  note: >-
+    읽는 법은 claassen1982_fig5_n2 와 같다. 점 7·8(11.8·13.5 Pa)은 N2 곡선과 만나는 구간이고 점 9(25 Pa)는 기상 중합 범위라 제외한다.
+    H2 분압은 총압 70 Pa 에서 실란 분압을 뺀 값에 가깝다(실란 원료 희석 기체가 H2 인 경우, 원문은 실란 원료를 1 % N2 중 / 5 % H2 중 / 순수로 섞어 썼다고만 하고 실험별로 적지 않음 → 약 ±1 % 몰분율 불확실).

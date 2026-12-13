@@ -200,3 +200,29 @@ splits:
         reason: >-
           점 8(0.5 Torr, 1000 sccm, 몰분율 0.104)은 2026-12-13 판정 보고에서 그림 5 와의 약 10 % 불일치를 보이려고 모델 값과 비교했다. 나머지 11점은 같은 날 N2 종을 넣은 모델의
           사전 등록 판정(docs/phase2_preregistration_vandenbrekel1981_n2.md)에서 판정했다(6/11 통과, 전체 실패). 모델·λ_N2 를 바꾸면 이 자료는 검증이 아니라 보정·원인 조사에만 쓴다.
+
+  - dataset: claassen1982_fig6
+    groups:
+      - role: spent_validation
+        rows: all
+        reason: >-
+          2026-12-13 H2 억제 진단 중 값을 읽고 모델과 비교하며 K_H 규모를 확인했다(docs/phase2_preregistration_vandenbrekel1981_n2.md 이후 E부 보고).
+          읽은 사람이 이미 값을 본 자료라 이 자료는 검증이 아니라 새 모델의 보정·원인 조사에만 쓸 수 있다. 검증은 이 논문의 그림 7·8(온도 의존)과 다른 자료로 한다.
+  - dataset: claassen1982_fig5_n2
+    key: point
+    groups:
+      - role: spent_validation
+        rows: [1, 2, 3, 4, 5, 6]
+        reason: 위와 같음(진단에서 값을 봄). 실란 분압 의존의 모양·수준 보정과 진단용.
+      - role: shape_only
+        rows: [7]
+        reason: 실란 25 Pa 는 저자·van den Brekel 이 기상 중합이 시작된다고 한 범위(약 13 Pa 이상) 밖.
+  - dataset: claassen1982_fig5_h2
+    key: point
+    groups:
+      - role: spent_validation
+        rows: [1, 2, 3, 4, 5, 6]
+        reason: 위와 같음(진단에서 값을 봄).
+      - role: shape_only
+        rows: [7, 8, 9]
+        reason: N2 곡선과 만나는 구간 또는 기상 중합 범위(25 Pa). 모양만 본다.
