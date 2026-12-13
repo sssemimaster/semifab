@@ -270,3 +270,9 @@ splits:
       - role: spent_validation
         rows: all
         reason: 위와 같음. 5장 곡선은 웨이퍼 배치 가정(슬롯 5, 15, ...)이 확인되지 않아 보고만 한다.
+  - dataset: comfort1989_fig3_h2
+    groups:
+      - role: spent_validation
+        rows: all
+        reason: >-
+          2026-12-13 표면 모형 점검 S2(docs/phase2_preregistration_c1_surface_checks.md)에서 후보 4개를 판정하고 소진했다. 규칙은 값을 읽기 전에 고정했다.

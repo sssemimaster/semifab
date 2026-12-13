@@ -2160,3 +2160,98 @@ sources:
     note: >-
       초록: 압력에 거의 무관한 불균일 영역에서 속도 제한 단계는 수소 방출로 반응성 자리를 만드는 것. 결함 2 의 구조 후보 근거(수소 방출 율속).
       비정질 수소화 규소 표면이라 다결정과 다를 수 있다.
+
+  # ---------- 2026-12-13 사용자가 PDF 로 준 6편 (C1 판정용 새 자료 탐색 결과, 원문 확인) ----------
+  comfort_reif_jes_1989:
+    kind: journal_article
+    authors: [Comfort, Reif]
+    title: "Chemical Vapor Deposition of Epitaxial Silicon from Silane at Low Temperatures: I. Very Low Pressure Deposition"
+    venue: Journal of the Electrochemical Society 136(8), 2386-2398
+    year: 1989
+    identifier: "doi:10.1149/1.2097378"
+    access: paywalled
+    how_to_get: "2026-12-13 사용자가 PDF 를 줌(원문 대조 완료). PDF 는 저장소에 넣지 않는다"
+    citation_checked: true
+    reactor: 저압 단일 웨이퍼 챔버(약 10 L, 100 mm 웨이퍼, 램프 가열, 펌핑 속도 일정), 실란 1~11 mTorr, H2 0.5~7 mTorr(분율 최대 약 55 %)
+    planned_use: [validation]
+    note: >-
+      그림 3·4: 750 °C 6 mTorr 실란에서 (100)·(111) 성장 속도가 H2 분율에 무관(0차). 그림 5: 600~800 °C 아레니우스, 높은 T 10±2 kcal/mol, 낮은 T 약 40 kcal/mol. 그림 1·2 실란 1차.
+      단결정 에피이고 다결정은 (100) 보다 약 2.3배 느리다고 적는다. 다관 반응기가 아니다. 그림 3 만 읽었다(comfort1989_fig3_h2).
+
+  erkov_devyatova_2007:
+    kind: journal_article
+    authors: [Erkov, Devyatova]
+    title: "Polycrystalline-Silicon LPCVD by Silane Pyrolysis: The Effect of Hydrogen Injection"
+    venue: Russian Microelectronics 36(2), 120-126
+    year: 2007
+    identifier: "doi:10.1134/S1063739707020084"
+    access: paywalled
+    how_to_get: "2026-12-13 사용자가 PDF 를 줌(원문 대조 완료). PDF 는 저장소에 넣지 않는다"
+    citation_checked: true
+    reactor: 산업형 hot-wall LPCVD 석영관(안지름 94 mm, 일부 115 mm), 가열 구간 50 cm, 76 mm 웨이퍼 간격 8~16 mm, 4 % SiH4 + 96 % Ar, 640·670·700 °C, 0.5~2.4 Torr
+    planned_use: [reference]
+    note: >-
+      H2 주입으로 활성화 에너지 171 → 247 kJ/mol, H2 차수 −2±0.02(640 °C, 그림 3), 속도가 한 자릿수 이상 감소. 그림 1·2 는 축 방향 속도 곡선(값은 그림뿐).
+      판정 불가 사유: 그림 1~3 의 총유량이 본문에 없다(그림 6 만 혼합기체 2.04 l/min + H2 0.1 l/min), 캐리어 Ar(엔진은 N2 만), 저자는 기상 반응 변화로 해석. 새 가설감: H2 효과가 표면이 아니라 기상 쪽이라는 주장.
+
+  buss_jap_1988:
+    kind: journal_article
+    authors: [Buss, Ho, Breiland, Coltrin]
+    title: Reactive sticking coefficients for silane and disilane on polycrystalline silicon
+    venue: Journal of Applied Physics 63(8), 2808-2819
+    year: 1988
+    identifier: "doi:10.1063/1.340982"
+    access: paywalled
+    how_to_get: "2026-12-13 사용자가 PDF 를 줌(원문 대조 완료). PDF 는 저장소에 넣지 않는다"
+    citation_checked: true
+    reactor: 분자 빔 셀과 저압 흐름 셀, 다결정 규소 시료, 710·1040 °C 등, 플럭스 1e16~1e19 cm⁻² s⁻¹
+    planned_use: [validation]
+    note: >-
+      본문 문장: 710 °C 흐름 셀(2.6e18 cm⁻² s⁻¹)에서 실란에 H2 또는 He 10배 과잉을 넣어도 RSC 가 같고(반복 재현성 최대 2배), 분자 빔(5.9e17, 710 °C)에서 SiH4:H2 1:1 도 같았다. 수치표는 없다.
+      RSC 대 플럭스·온도 곡선은 그림뿐이고 아직 읽지 않았다. 문헌 H2 효과 정리: 효과를 보고한 연구는 H2/SiH4 ≥ 20 이었다.
+
+  weerts_surfsci_1996:
+    kind: journal_article
+    authors: [Weerts, de Croon, Marin]
+    title: "The adsorption of silane, disilane and trisilane on polycrystalline silicon: a transient kinetic study"
+    venue: Surface Science 367, 321-339
+    year: 1996
+    identifier: "doi:10.1016/s0039-6028(96)00876-x"
+    access: paywalled
+    how_to_get: "2026-12-13 사용자가 PDF 를 줌(원문 대조 완료). PDF 는 저장소에 넣지 않는다"
+    citation_checked: true
+    reactor: TAP 마이크로반응기, 300~1000 K, 다결정 규소
+    planned_use: [reference]
+    note: >-
+      낮은 T(<650 K) 삽입 반응 실란 A=424±188 m³/(mol s), Ea=5.14±2.52 kJ/mol, 활성화 엔트로피 −192±4 J/(mol K). 820 K 이상은 이중 자리 흡착. 저장소 모델의 k5 와의 대응은 아직 확인하지 않았다.
+      Weerts 박사논문과 같은 연구실이라 독립 자료가 아니다.
+
+  hottier_cadoret_jcg_1981:
+    kind: journal_article
+    authors: [Hottier, Cadoret]
+    title: Surface processes in low pressure chemical vapour deposition
+    venue: Journal of Crystal Growth 52, 199-206
+    year: 1981
+    identifier: "doi:10.1016/0022-0248(81)90194-9"
+    access: paywalled
+    how_to_get: "2026-12-13 사용자가 PDF 를 줌(원문 대조 완료). PDF 는 저장소에 넣지 않는다"
+    citation_checked: true
+    reactor: 냉벽 CVD 반응기(저항 가열 1×5 cm² 시료), Auger·RHEED·타원편광 동시 관측
+    planned_use: [reference]
+    note: >-
+      단결정 속도 ∝ P_SiH4 exp(−12 kcal/RT)/P_H2^(1/2), 다결정 ∝ P_SiH4 exp(−40 kcal/RT)/P_H2. 개관이라 수치표가 없다. 값은 읽지 않았다.
+
+  donahue_reif_jap_1985:
+    kind: journal_article
+    authors: [Donahue, Reif]
+    title: Silicon epitaxy at 650-800 °C using low-pressure chemical vapor deposition both with and without plasma enhancement
+    venue: Journal of Applied Physics 57(8), 2757-2765
+    year: 1985
+    identifier: "doi:10.1063/1.335418"
+    access: paywalled
+    how_to_get: "2026-12-13 사용자가 PDF 를 줌(원문 대조 완료). PDF 는 저장소에 넣지 않는다"
+    citation_checked: true
+    reactor: 냉벽, 석영관(안지름 160 mm) 안 흑연 서셉터, 램프 가열, 플라즈마 선택
+    planned_use: [reference]
+    note: 650 °C 아래에서 표면 수소 때문으로 보이는 기구 변화를 언급한다. 값은 읽지 않았다.
+

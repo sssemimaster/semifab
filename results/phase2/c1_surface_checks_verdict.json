@@ -1,0 +1,73 @@
+{
+ "rules": {
+  "S1": "R10_center >= 0.5",
+  "S2": "R(f=0.55) >= 0.8 (단조 감소라 모든 점을 덮는다)"
+ },
+ "verdict": {
+  "base": {
+   "S1_R10": 0.612,
+   "S1_pass": true,
+   "S2_R_f055": 0.95,
+   "S2_pass": true,
+   "S1_scan_min": 0.572
+  },
+  "claassen": {
+   "S1_R10": 0.98,
+   "S1_pass": true,
+   "S2_R_f055": 0.999,
+   "S2_pass": true,
+   "S1_scan_min": 0.979
+  },
+  "center": {
+   "S1_R10": 0.937,
+   "S1_pass": true,
+   "S2_R_f055": 0.996,
+   "S2_pass": true,
+   "S1_scan_min": 0.937
+  },
+  "c1": {
+   "S1_R10": 0.679,
+   "S1_pass": true,
+   "S2_R_f055": 0.935,
+   "S2_pass": true,
+   "S1_scan_min": 0.653
+  }
+ },
+ "S3_report_only": {
+  "base": {
+   "Ea_600_625": 129,
+   "Ea_775_800": 2
+  },
+  "claassen": {
+   "Ea_600_625": 129,
+   "Ea_775_800": 2
+  },
+  "center": {
+   "Ea_600_625": 129,
+   "Ea_775_800": 2
+  },
+  "c1": {
+   "Ea_600_625": 129,
+   "Ea_775_800": 2
+  }
+ },
+ "S3_paper": {
+  "high_T_kJ_mol": "42±8 (10±2 kcal/mol)",
+  "low_T_kJ_mol": "약 167 (약 40 kcal/mol)"
+ },
+ "data_S2": {
+  "R_data": [
+   1.0,
+   1.05,
+   1.01,
+   1.01
+  ],
+  "f": [
+   0.0,
+   0.1,
+   0.19,
+   0.54
+  ],
+  "reading_error": "세로 약 ±2 %"
+ }
+}
