@@ -1,0 +1,21 @@
+{
+  "script": "phase2_predict_vandenbrekel1981_fig6.py",
+  "git_commit": "d753a6165688c54a8b613cc2ed678477e5c97324",
+  "tree_dirty_in_tools_src_data": false,
+  "lambda_n2": 0.3,
+  "grid_fine": [
+    40,
+    12
+  ],
+  "grid_coarse": [
+    24,
+    8
+  ],
+  "temperature_K": 898.15,
+  "n_samples": 8,
+  "seed": 20261218,
+  "alpha_values": {
+    "a0": 0.0,
+    "a1504": 1.5042
+  }
+}
