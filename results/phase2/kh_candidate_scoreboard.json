@@ -1,0 +1,12 @@
+{
+ "status": "사후 점검(검증 아님): 모든 자료가 이미 spent. 후보 = weerts_full_kh_claassen (AH x 1/54.8). 기본 모델은 변경하지 않음.",
+ "datasets": {
+  "weerts_tempress_1996": {"criterion": "26점 모두 |모델-실측|/실측<=0.15", "base": {"n_fail": 9, "max_abs_rel": 0.443, "case_mean_rel": {"T850_P50": -0.393, "T900_P25": -0.043, "T900_P50": -0.074, "T950_P50": 0.106}}, "candidate": {"n_fail": 17, "max_abs_rel": 0.517, "case_mean_rel": {"T850_P50": -0.295, "T900_P25": 0.156, "T900_P50": 0.101, "T950_P50": 0.354}}, "result": "후보가 악화(실패 9 -> 17)"},
+  "holleman1993_fig7_fig5": {"base": {"M1_ratio_625C": 6.01, "M3_E_kJ": 306, "data_E_kJ": 223, "M2_pass": [true, true, true, false], "M4": "동일"}, "candidate": {"M1_ratio_625C": 0.14, "M3_E_kJ": 292, "M2_pass": [true, true, false, false], "M4": "동일"}, "result": "둘 다 전체 불합격. M1 비율이 6배 과대에서 7배 과소로 반대 방향으로 이동(수소 효과 크기의 K 사이에 Holleman K~0.04 가 있음)"},
+  "vandenbrekel1981_fig5_h2": {"base": "불합격(+-77%, 수소 운반 첫 웨이퍼)", "candidate": "M1 M2 통과(+3.5%)", "result": "후보가 개선"},
+  "claassen1982_fig78": {"base": "활성화 에너지 0/4 통과", "candidate": "3/4 통과(수소 3/3)", "result": "후보가 개선"},
+  "weerts_cofeed_912K": {"experiment": "약 1.15~1.25", "base": 1.242, "candidate": 1.006, "result": "후보가 Weerts 자신의 수소 효과를 잃음"}
+ },
+ "not_rerun": ["badgwell1993", "ut1992", "sematech28", "holleman1993_fig9", "vandenbrekel1981_fig6(후보 사전등록 판정은 이미 있음)"],
+ "decision": "후보를 기본 모델로 채택하지 않음. 수소 억제 K 는 문헌에서 70배 퍼져 있고(0.006~0.46) 한 값으로 Weerts, Holleman, Claassen 을 동시에 설명하지 못함. 구조 변경(결함 2 포함)과 새 독립 자료가 필요."
+}
