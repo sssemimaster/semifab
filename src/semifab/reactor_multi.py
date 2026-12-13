@@ -210,6 +210,7 @@ class MultiReactorProblem:
         use_n2 = (feed_sccm.get(INERT, 0.0) > 0) or any(comp.get(INERT, 0.0) > 0 for _, comp in injectors)
         self.species = SPECIES_N2 if use_n2 else gk.SPECIES  # N2 가 없으면 기존 6종 경로 그대로
         self.ns, self.nv = len(self.species), len(self.species) + 1
+        self._sp_arg = (self.species,) if use_n2 else ()  # 6종이면 기존 호출 모양 그대로(외부에서 확산 함수를 바꿔 끼우는 코드와 호환)
         self.lambda_n2 = float(lambda_n2)
         self.prm = params or gk.weerts_full()
         self.nz, self.nr = nz, nr
@@ -224,7 +225,7 @@ class MultiReactorProblem:
             self.T = float(temperature_K)
             self.T_cells = np.full(nz, self.T)
             self.C = pressure_Pa / (R_GAS * self.T)
-            D, self.d_tag, self.d_sources = diffusivity_matrix(self.T, pressure_Pa, self.species)
+            D, self.d_tag, self.d_sources = diffusivity_matrix(self.T, pressure_Pa, *self._sp_arg)
             self.D = D * diffusivity_factor
             self.C_face, self.D_face = self.C, self.D
             self.C_wafer, self.D_wafer = self.C, self.D
@@ -239,7 +240,7 @@ class MultiReactorProblem:
 
             def dmat(T):
                 if T not in cache:
-                    cache[T] = diffusivity_matrix(T, pressure_Pa, self.species)
+                    cache[T] = diffusivity_matrix(T, pressure_Pa, *self._sp_arg)
                 return cache[T]
 
             Dc = [dmat(float(t)) for t in self.T_cells]
@@ -305,8 +306,8 @@ class MultiReactorProblem:
                 raise ValueError(f"온도장 {name} 은 양의 유한한 값이어야 합니다")
         self.T = None
         self.C = None
-        Dw, tag1, src = diffusivity_matrix_array(Tface_r, pressure_Pa, self.species)
-        Df, tag2, _ = diffusivity_matrix_array(Tface_z, pressure_Pa, self.species)
+        Dw, tag1, src = diffusivity_matrix_array(Tface_r, pressure_Pa, *self._sp_arg)
+        Df, tag2, _ = diffusivity_matrix_array(Tface_z, pressure_Pa, *self._sp_arg)
         self.d_tag = Confidence.weakest(tag1, tag2)
         self.d_sources = src
         self.D_wafer = Dw * diffusivity_factor  # (nz, nr, NS, NS)
