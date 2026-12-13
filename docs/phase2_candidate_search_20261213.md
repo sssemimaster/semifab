@@ -168,7 +168,7 @@ Erkov·Devyatova 의 그림 1~3 총유량은 논문 어디에도 없어 해소�
 | 1 | Cobianu·Cosmin·Modreanu·Dascalu·**Holleman**, ISCAS 1997, p.235–238 | doi:10.1109/smicnd.1997.651587 (Crossref 대조) | 산업용 반응기에서 **한 번의 실행 안에서 웨이퍼 간격을 6~60 mm 로 바꾸고** 500–550 °C, 20–100 Pa 실란 자료에 단순 플러그 흐름 모형을 맞춤 | **기상 대 표면을 가르는 유일한 새 후보.** 단 773–823 K 라 엔진 범위(800–1000 K) 아래쪽 끝이고 TAP 가 말한 약 820 K 기구 전이와 겹친다. 본문 미확인(IEEE 유료 가능). 원문 PDF 를 주시면 읽는다 |
 | 2 | Rinaldi 외 1999, J. Phys. IV 9, Pr8-189 | doi:10.1051/jp4:1999823 | 수직로, 환형 + 웨이퍼 사이 1차원 두 구역 모형, 성장 속도·응력 자료 | 본문 접근 실패. 조건 미확인 |
 | 3 | Holleman·Middelhoek 1984, Thin Solid Films 114, 295–309 | doi:10.1016/0040-6090(84)90127-5 (무료 PDF: ris.utwente.nl/ws/files/6880900/Holleman84low.pdf) | 준고유량 순환 방식 LPCVD. 7 cm 관, 2인치 웨이퍼, 간격 1 cm(A/V 1.7 cm⁻¹ 한 값), 630–655 °C, 실란 10 Pa 중심 | 읽어 보니 **A/V 를 바꾼 자료가 없다**(한 값). 부적합 |
-| 4 | 직접 측정(기상 k1 대조용) | Petersen·Crofton: doi:10.1021/jp0302663 / Newman 외 1979: doi:10.1002/kin.550111104 | 충격관 1060–1730 K(0.6–5 atm), 100–1184 K 대 기상 SiH4 분해 k1 | 우리 온도(900 K)보다 높아 외삽이 필요. k1 40배 문제에서 "기상 쪽 값"의 근거 문헌. 값 미추출 |
+| 4 | 직접 측정(기상 k1 대조용) | Petersen·Crofton: doi:10.1021/jp0302663 / Newman 외 1979: doi:10.1002/kin.550111104 | 충격관 기상 SiH4 분해 k1: Petersen·Crofton 1060–1730 K(0.6–5 atm), Newman 외 1035–1184 K(약 4000 Torr) | 우리 온도(900 K)보다 높아 외삽이 필요. k1 40배 문제에서 "기상 쪽 값"의 근거 문헌. 값 미추출 |
 | – | 학위논문(Aalto 석사, 수직 LPCVD 다공성 폴리실리콘), DTIC ADA441085(냉벽 RTCVD) | Aalto: aaltodoc 비트스트림, DTIC: apps.dtic.mil/sti/tr/pdf/ADA441085.pdf | 공정 최적화 / 냉벽 단일 웨이퍼 | 범위 밖(간격·분압 계열 아님, 냉벽) |
 | – | 특허(US 5256566 등), 장비 SOP(Utah CTR, Waterloo Tystar), Ansys Chemkin LPCVD 다웨이퍼 예제 | – | 대표 공정 조건·정성 서술 / 모형 예제 | 정량 독립 실험 자료 아님. Chemkin 예제는 모형 대 모형 교차 점검용으로만 의미 |
 
