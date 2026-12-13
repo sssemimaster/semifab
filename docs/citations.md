@@ -4,7 +4,7 @@
 
 어느 출처에서 어떤 값을 가져왔고, 원문 어디에 있으며, 어디에 쓰는지 정리한 표입니다.
 
-- 출처 167개 중 값을 가져온 출처 86개
+- 출처 168개 중 값을 가져온 출처 86개
 - 파라미터 519개, 실측 표 66개 (원문 대조 완료 451개)
 - 2차 인용 74개 (다른 문헌이 인용한 값을 가져온 것. 원 출처를 따로 적음)
 
@@ -1582,6 +1582,7 @@ Wray, Connolly (1959). Thermal Conductivity of Clear Fused Silica at High Temper
 | `green_semsc_2008` | Green (2008). Self-consistent optical parameters of intrinsic silicon at 300K including temperature coefficients. Sol. Energy Mater. Sol. Cells 92, 1305-1310. `doi:10.1016/j.solmat.2008.06.009` | 유료 | 값은 refractiveindex.info 데이터베이스에서 무료 | — |
 | `greve_mrs_1993` | Greve (1993). Kinetics of epitaxial layer growth from silane on (100) silicon. MRS Symposium Proceedings 312, 237-242. `doi:10.1557/PROC-312-237` | 유료 | 2026-12-13 사용자가 PDF 를 줌(원문 대조 완료). PDF 는 저장소에 넣지 않는다 | 참고(수치 없음) |
 | `greve_uhvcvd_review` | Greve (연도 미상). UHV/CVD and related growth techniques for Si and other materials. 카네기멜런대 개인 웹페이지 PDF. — 서지 미확인 | 무료 | 무료: 위 주소 | 참고(수치 없음) |
+| `griffiths_nilson_sand96_8614` | Griffiths, Nilson (1996). Deposition Uniformity, Particle Nucleation and the Optimum Conditions for CVD in Multi-Wafer Furnaces. Sandia National Laboratories. `SAND96-8614` — 서지 미확인 | 무료 | 2026-12-13 무료 PDF(core.ac.uk)를 웹으로 훑어 요약만 확인했다(전문 대조 안 함). 서지(번호·제목·저자)는 PDF 첫 쪽과 일치 | 참고(수치 없음) |
 | `gueye_et_al_jp4_1991` | Gueye, Scheid, Taurines, Duverneuil, Bielle-Daspet, Couderc (1991). Silicon Deposition from Disilane: Experimental Study and Modelling. Journal de Physique IV 1(C2), 63-. `doi:10.1051/jp4:1991207` | 유료 | 2026-12-13 사용자가 PDF 를 줌(8쪽). 쪽머리글에 서지가, 판권 문구에 DOI 가 인쇄되어 있다. PDF 는 저장소에 넣지 않는다 | 참고(수치 없음) |
 | `heo_snu_ms_lpcvd` | Heo (연도 미상). Multiwafer LPCVD에 대한 박막 증착 모델링. 서울대학교 대학원 기계공학과 (석사, 지도교수 최만수). `hdl:10371/51755` — 서지 미확인 | 확인 필요 | RISS 학위논문에서 제목 검색 → '원문보기' | 문헌 맞춤값(비교용) |
 | `hitchman_tsf_1979` | Hitchman, Kane, Widmer (1979). Polysilicon growth kinetics in a low pressure chemical vapour deposition reactor. Thin Solid Films 59(2), 231-247. `doi:10.1016/0040-6090(79)90296-7` — 서지 미확인 | 유료 | Elsevier 유료. 건국대 도서관 전자저널 또는 RISS 원문복사. 원문을 보지 못함 | 참고(수치 없음) |

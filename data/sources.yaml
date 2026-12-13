@@ -2467,6 +2467,21 @@ sources:
     note: >-
       디실란(실란 아님) 비도핑 실리콘 증착. 간격 5 mm, 200 mTorr, 520·555 °C, 0.075–0.3 Torr 범위. 초록은 디실란에서는 실릴렌이, 실란에서는 실란 자체가 주된 증착 기여라고 서술한다.
 
+  griffiths_nilson_sand96_8614:
+    kind: report
+    authors: [Griffiths, Nilson]
+    title: Deposition Uniformity, Particle Nucleation and the Optimum Conditions for CVD in Multi-Wafer Furnaces
+    publisher: Sandia National Laboratories
+    year: 1996
+    identifier: "SAND96-8614"
+    url: https://core.ac.uk/download/71176315.pdf
+    access: open
+    how_to_get: "2026-12-13 무료 PDF(core.ac.uk)를 웹으로 훑어 요약만 확인했다(전문 대조 안 함). 서지(번호·제목·저자)는 PDF 첫 쪽과 일치"
+    citation_checked: false
+    planned_use: [reference]
+    note: >-
+      웨이퍼 사이 반경 방향 수송·기상 반응 수율을 담은 해석식(식 33, 균일도 1 - Pa/4 꼴)으로 균일도·핵생성 한계를 다룬 이론 보고서. 정규화 값뿐이고 실리콘 LPCVD 실측 자료는 없다(요약 확인). 엔진의 가장자리/중심 비를 해석식과 대조할 때의 참고용.
+
   cobianu_isc_1997:
     kind: conference_paper
     authors: [Cobianu, Cosmin, Modreanu, Dascalu, Holleman]
