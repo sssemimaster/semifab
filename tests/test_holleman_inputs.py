@@ -88,8 +88,9 @@ def test_fig9_spacing_ratio_stats_in_preregistration():
 def test_fig9_spent_and_fig10_11_reserved():
     assert [g.role for g in load_splits() if g.dataset == "holleman1993_fig9"] == ["spent_validation"]
     assert rows_for("holleman1993_fig9", "validation_holdout") == []
-    for n in ("holleman1993_fig10", "holleman1993_fig11"):
-        assert [g.role for g in load_splits() if g.dataset == n] == ["validation_holdout"]
+    # 그림 10(N2)은 2026-12-13 판정하고 소진했다(docs/phase2_preregistration_holleman1993_fig10.md 5절). 그림 11(He)만 남는다.
+    assert [g.role for g in load_splits() if g.dataset == "holleman1993_fig10"] == ["spent_validation"]
+    assert [g.role for g in load_splits() if g.dataset == "holleman1993_fig11"] == ["validation_holdout"]
 
 
 def test_fig2_dataset_and_reservation():
