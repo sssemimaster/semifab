@@ -2393,6 +2393,23 @@ sources:
       저자 서술: k1 이 RRKM 추정(O'Neal 1.95e-2, Roenigk 약 3.5e-3, Meyerson & Jasinski 5e-4 s^-1, 모두 896~900 K, 0.1 torr)보다 큰데, 디실란·고차실란 증착을 허용하면 k1 이 줄어들며 맞춤 k1 은 실제 기초 상수가 아니라 뭉친 상수다. 923 K 로의 보정에 활성화 에너지 42 kcal/mol(175.7 kJ/mol)을 썼다.
       PH3 로 표면 반응을 억제한 계라서 비도핑 실란 증착에는 그대로 못 쓴다.
 
+  learn_foster_jap_1987:
+    kind: journal_paper
+    authors: [Learn, Foster]
+    title: Deposition and electrical properties of in situ phosphorus-doped silicon films formed by low-pressure chemical vapor deposition
+    venue: J. Appl. Phys. 61(5), 1898-1904
+    year: 1987
+    identifier: "doi:10.1063/1.338036"
+    access: paywalled
+    how_to_get: "2026-12-13 사용자가 PDF 를 줌(8쪽, 표지에 DOI·권·쪽 인쇄, 원문 대조 완료). PDF 는 저장소에 넣지 않는다"
+    citation_checked: true
+    planned_use: [reference]
+    reactor: Anicon 수직 적재 카지(cage) 보트, 긴 주입 슬롯과 반대편 배기 슬롯의 단일 통과 흐름(고갈 거의 없음), 625 °C, 실란 300·600 sccm, 웨이퍼 간격 4.76~19 mm, 열전대는 챔버 안
+    note: >-
+      비도핑(PH3/SiH4 = 0) 625 °C, 실란 분압 0.20 Torr 에서 성장 속도가 웨이퍼 간격에 의존하지 않고(그림 4), 실란 분압에 대해 포화한다(그림 7, 본문). 겉보기 활성화 에너지 비도핑 1.5 eV, 도핑 2.0 eV.
+      비도핑 곡선이 닿는 분압은 그림 7 로 약 0.5 Torr(약 67 Pa) 정도까지이며 Holleman 의 고압 상승 구간(70 Pa 이상)을 덮지 못한다. 카지 보트·단일 통과 흐름이라 Holleman 수평 핫월 관과 반응기 모양이 다르다. 성장 속도 값은 그림에서만 읽을 수 있고 표가 없으며 디지타이징하지 않았다.
+      도핑 막 결과는 PH3 로 표면 반응을 막은 계의 것이라 비도핑 모형 판정에는 쓰지 않는다.
+
   cobianu_isc_1997:
     kind: conference_paper
     authors: [Cobianu, Cosmin, Modreanu, Dascalu, Holleman]

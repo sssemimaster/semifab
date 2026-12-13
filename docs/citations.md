@@ -4,7 +4,7 @@
 
 어느 출처에서 어떤 값을 가져왔고, 원문 어디에 있으며, 어디에 쓰는지 정리한 표입니다.
 
-- 출처 162개 중 값을 가져온 출처 86개
+- 출처 163개 중 값을 가져온 출처 86개
 - 파라미터 519개, 실측 표 66개 (원문 대조 완료 451개)
 - 2차 인용 74개 (다른 문헌이 인용한 값을 가져온 것. 원 출처를 따로 적음)
 
@@ -1596,6 +1596,7 @@ Wray, Connolly (1959). Thermal Conductivity of Clear Fused Silica at High Temper
 | `kuhne_crt_1990_iii` | Kühne, Harnisch, Puk, Lassan (1990). On Chemical Kinetics of Silicon Deposition from Silane (III). LPCVD poly Silicon Formation in the Temperature Range 900-950 K. Crystal Research and Technology 25(8), 885-895. `doi:10.1002/crat.2170250807` | 유료 | 2026-12-13 사용자가 PDF 를 줌(원문 대조 완료). PDF 는 저장소에 넣지 않는다 | 검증 |
 | `kuhne_crt_1991_v` | Kühne (1991). On Chemical Kinetics of Silicon Deposition from Silane (V). The Effect of Hydrogen Formation. Crystal Research and Technology 26(6), 691-700. `doi:10.1002/crat.2170260606` | 유료 | 2026-12-13 사용자가 PDF 를 줌(원문 대조 완료). PDF 는 저장소에 넣지 않는다 | 검증 |
 | `kuhne_sst_1993` | Kühne (1993). How hydrogen influences axial growth rate distribution during silicon deposition from silane. Semiconductor Science and Technology 8(11), 2018-2022. `doi:10.1088/0268-1242/8/11/014` | 유료 | 2026-12-13 사용자가 PDF 를 줌(원문 대조 완료). PDF 는 저장소에 넣지 않는다 | 참고(수치 없음) |
+| `learn_foster_jap_1987` | Learn, Foster (1987). Deposition and electrical properties of in situ phosphorus-doped silicon films formed by low-pressure chemical vapor deposition. J. Appl. Phys. 61(5), 1898-1904. `doi:10.1063/1.338036` | 유료 | 2026-12-13 사용자가 PDF 를 줌(8쪽, 표지에 DOI·권·쪽 인쇄, 원문 대조 완료). PDF 는 저장소에 넣지 않는다 | 참고(수치 없음) |
 | `li_jpcrd_1980` | Li (1980). Refractive index of silicon and germanium and its wavelength and temperature derivatives. J. Phys. Chem. Ref. Data 9, 561-658. `doi:10.1063/1.555624` — 서지 미확인 | 확인 필요 | 값은 refractiveindex.info 데이터베이스에서 무료. 원문은 NIST srd.nist.gov/jpcrdreprint 에 있을 수 있음 | — |
 | `lin_spanos_ieee_tsm_1990` | Lin, Spanos (1990). Statistical Equipment Modeling for VLSI Manufacturing: An Application for LPCVD. IEEE Transactions on Semiconductor Manufacturing 3(4), 216-229. `IEEE Log Number 9038322` | 유료 | IEEE Xplore (건국대 도서관 경유로 받음, 이 채팅에 올린 PDF 14쪽). 저장소에는 PDF 를 넣지 않는다 | 검증 |
 | `malitson_josa_1965` | Malitson (1965). Interspecimen comparison of the refractive index of fused silica. J. Opt. Soc. Am. 55, 1205-1208. `doi:10.1364/JOSA.55.001205` | 유료 | 계수는 refractiveindex.info 데이터베이스에서 무료 | — |
