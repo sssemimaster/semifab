@@ -2376,3 +2376,20 @@ sources:
     note: >-
       SiGe 다층 막의 성장 속도 그림(Ge 약 5~20 %)뿐이고 수치표와 Ge 가 없는 점이 없다. H2/SiH4 는 0, 2, 3 뿐(40 sccm SiH4 에 80·120 sccm H2).
       본문: 낮은 Ge 에서 H2 가 성장 속도를 낮추고, 낮은 Ge 영역은 순수 Si 에피처럼 수소 탈착이 속도를 정한다고 서술. 모형 판정 자료로는 쓰지 못함.
+
+  cobianu_isc_1997:
+    kind: conference_paper
+    authors: [Cobianu, Cosmin, Modreanu, Dascalu, Holleman]
+    title: Contribution of gas phase reactions to the growth rate of LPCVD silicon films in the temperature range from 500 to 550 °C
+    venue: 1997 International Semiconductor Conference, CAS '97 Proceedings (Sinaia), 235-238
+    year: 1997
+    identifier: "doi:10.1109/smicnd.1997.651587"
+    access: paywalled
+    how_to_get: "2026-12-13 사용자가 PDF 를 줌(4쪽, 원문 대조 완료). DOI 는 PDF 에 인쇄되어 있지 않고 Crossref 제목 조회로 얻었다(표지 대조 안 됨). PDF 는 저장소에 넣지 않는다"
+    citation_checked: false
+    reactor: 수평 hot-wall ASM 산업용 LPCVD(관 지름 미기재), 3인치 웨이퍼 25장, 실란 40 sccm 고정, 500·550 °C, 입력 실란 20~100 Pa, 웨이퍼 간격 6·15·60 mm 를 같은 실행에서 섞어 적재(앞쪽 적재)
+    planned_use: [validation]
+    note: >-
+      웨이퍼 간격(A/V)을 바꾼 자료. 그림 1(500·550 °C)에 마커 수치만 있고 표는 없다(20, 53, 100 Pa 세 압력, 20 Pa 에서는 세 간격이 겹침, 53 Pa 에서 15 mm 마커가 가려져 500 °C 는 읽지 못함).
+      관 지름·적재 배치(간격 구간의 순서와 개수)·웨이퍼 온도 측정이 없어 사전 등록 불가. 단일 단계 플러그 흐름 모형에 확산을 넣어 맞춘 상수(k3 = 1.1e5 exp(-160000/RT), k4 = 6.0e7 exp(-175000/RT), 단위 미기재)를 낸다.
+      773~823 K 로 엔진 보정 범위(863~963 K) 아래라 `fit_range_tag` 표지가 붙는다. 같은 연구실(Holleman)의 Holleman 1993 과 독립 실험이지만 저자·연구실은 겹친다.

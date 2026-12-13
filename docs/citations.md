@@ -4,8 +4,8 @@
 
 어느 출처에서 어떤 값을 가져왔고, 원문 어디에 있으며, 어디에 쓰는지 정리한 표입니다.
 
-- 출처 160개 중 값을 가져온 출처 85개
-- 파라미터 519개, 실측 표 65개 (원문 대조 완료 450개)
+- 출처 161개 중 값을 가져온 출처 86개
+- 파라미터 519개, 실측 표 66개 (원문 대조 완료 451개)
 - 2차 인용 74개 (다른 문헌이 인용한 값을 가져온 것. 원 출처를 따로 적음)
 
 쓰임새: `model_input` 엔진 입력, `validation` 검증, `scale_check` 규모 확인, `spec` 장치 사양, `literature_fit` 문헌 맞춤값(비교용), `reference` 참고(수치 없음)
@@ -342,6 +342,18 @@ Claassen, Bloem, Valkenburg, van den Brekel (1982). The deposition of silicon fr
 | `claassen1982_fig6` | 실측 표 (6행) | point, h2_fraction, growth_rate | 열별 | 검증 | J. Cryst. Growth 57(2) 그림 6, p.262 (PDF p4, 300 dpi 를 2배 확대해 디지타이징) | 예 |
 | `claassen1982_fig7_h2` | 실측 표 (12행) | point, sih4_pressure, temperature, growth_rate | 열별 | 검증 | J. Cryst. Growth 57(2) 그림 7, p.262 (PDF p4, 300 dpi 를 2배 확대해 디지타이징) | 예 |
 | `claassen1982_fig8_n2` | 실측 표 (9행) | point, sih4_pressure, temperature, growth_rate | 열별 | 검증 | J. Cryst. Growth 57(2) 그림 8, p.262 (PDF p4, 300 dpi 를 2배 확대해 디지타이징) | 예 |
+
+### `cobianu_isc_1997`
+
+Cobianu, Cosmin, Modreanu, Dascalu, Holleman (1997). Contribution of gas phase reactions to the growth rate of LPCVD silicon films in the temperature range from 500 to 550 °C. 1997 International Semiconductor Conference, CAS '97 Proceedings (Sinaia), 235-238. `doi:10.1109/smicnd.1997.651587` — 서지 미확인
+
+- 접근: 유료
+- 받는 방법: 2026-12-13 사용자가 PDF 를 줌(4쪽, 원문 대조 완료). DOI 는 PDF 에 인쇄되어 있지 않고 Crossref 제목 조회로 얻었다(표지 대조 안 됨). PDF 는 저장소에 넣지 않는다
+- 장치: 수평 hot-wall ASM 산업용 LPCVD(관 지름 미기재), 3인치 웨이퍼 25장, 실란 40 sccm 고정, 500·550 °C, 입력 실란 20~100 Pa, 웨이퍼 간격 6·15·60 mm 를 같은 실행에서 섞어 적재(앞쪽 적재)
+
+| id | 종류 | 값 | 단위 | 쓰임새 | 원문 위치 | 원문 대조 |
+|---|---|---|---|---|---|---|
+| `cobianu1997_fig1` | 실측 표 (17행) | temperature, input_sih4_pressure, wafer_spacing, growth_rate | 열별 | 검증 | ISC CAS'97 그림 1a·1b, p.238 (PDF p4, 300 dpi 확대 읽기, 세로 읽기 오차 약 ±0.02 nm/min(500 °C)·±0.06 nm/min(550 °C)) | 예 |
 
 ### `comfort_reif_jes_1989`
 
