@@ -148,10 +148,10 @@ splits:
           이후 모델을 바꾸면 이 데이터는 그 모델의 검증 근거가 될 수 없다. 원래 역할: validation_holdout.
   - dataset: holleman1993_fig10
     groups:
-      - role: validation_holdout
+      - role: spent_validation
         rows: all
         reason: >-
-          N2 운반 가스. 엔진에 N2 종이 없어 지금은 계산하지 않는다. 운반 가스를 모델에 넣게 되면(모델 변경) 그 모델의 검증 데이터로 쓴다.
+          2026-12-13 docs/phase2_preregistration_holleman1993_fig10.md 의 규칙(예측 2818ff9, 판정 스크립트 실행 전 커밋)으로 판정하고 소진했다. M7 11/28, M8 6/9 로 실패. 엔진에 N2 가 들어갔으나 반응 속도는 바뀌지 않았다. 모델 변경 시 새 독립 자료 필요.
   - dataset: holleman1993_fig11
     groups:
       - role: validation_holdout
