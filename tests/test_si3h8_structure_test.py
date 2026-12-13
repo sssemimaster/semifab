@@ -23,3 +23,12 @@ def test_extension_rate_constants_same_order_as_holleman_table2():
     assert kd > 0
     K = x.si3h8_equilibrium(898.15)
     assert 1e5 < K < 1e6
+
+
+def test_wall_loss_is_the_lever_but_not_enough():
+    w = json.loads((Path(__file__).resolve().parents[1] / "results" / "phase2" / "si3h8_wall_scan.json").read_text(encoding="utf-8"))
+    for name in ("기본", "V1"):
+        assert w[f"{name} f=0"]["ratio_131"] > w[f"{name} f=1"]["ratio_131"] + 0.5  # 관벽 소멸을 끄면 오른다
+        assert w[f"{name} f=0"]["ratio_131"] < w["data"]["ratio_131"]  # 그래도 자료에 못 미친다
+        assert w[f"{name} f=0"]["ratio_49.4"] < 1.1 < w["data"]["ratio_49"]
+        assert abs(w[f"{name} f=0"]["diff"] - w[f"{name} f=1"]["diff"]) < 0.1  # 간격 초과분은 관벽과 무관

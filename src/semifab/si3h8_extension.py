@@ -67,6 +67,7 @@ def si3h8_equilibrium(T: float) -> float:
 
 class Si3H8Problem(rm.MultiReactorProblem):
     rate_scale = 1.0  # Si3H8 ⇌ SiH2 + Si2H6 정·역 속도에 같이 곱하는 감도 배율(평형 유지). 1 이 Sandia 값
+    wall_si3h8 = 1.0  # 환형 구역(관벽)에서 Si3H8 부착 확률에 곱하는 배율(1 = 웨이퍼와 같음, 0 = 관벽에 안 붙음). 진단용
     gamma_si3h8 = 1.0  # 부착 확률(점유 무관). 0 이면 기상 반응만(표면 증착 없음)
 
     @staticmethod
@@ -101,6 +102,9 @@ class Si3H8Problem(rm.MultiReactorProblem):
         # 표면: Si3H8 → 3 Si + 4 H2, 속도 γ v̄/4 C
         v = np.sqrt(8.0 * R * T / (np.pi * (3 * 28.0855 + 8 * 1.008) * 1e-3))
         r3 = self.gamma_si3h8 * v / 4.0 * c3
+        if self.wall_si3h8 != 1.0:
+            r3 = np.array(r3, dtype=float)
+            r3[:, 0] *= float(self.wall_si3h8)
         s_full = np.concatenate([s.production, np.zeros((self.ns - rm.NS,) + s.production.shape[1:])], axis=0)
         s_full[rm.NS] -= r3
         s_full[gk.I["H2"]] += 4.0 * r3
@@ -116,9 +120,9 @@ class Si3H8Problem(rm.MultiReactorProblem):
         return s.si_growth + 3.0 * self.gamma_si3h8 * v / 4.0 * conc[rm.NS]
 
 
-def simulate_si3(*, temperature_K, pressure_Pa, sih4_sccm, geometry, flow_reference, gamma=1.0, params=None, nz=24, nr=8, n2_sccm=0.0, lambda_n2=0.3, rate_scale=1.0):
+def simulate_si3(*, temperature_K, pressure_Pa, sih4_sccm, geometry, flow_reference, gamma=1.0, params=None, nz=24, nr=8, n2_sccm=0.0, lambda_n2=0.3, rate_scale=1.0, wall_si3h8=1.0):
     """6종+Si3H8 정상상태를 풀어 웨이퍼 첫 값·가운데 가장자리/중심 값을 돌려준다(성장 속도 nm/min)."""
-    cls = type("Si3H8Problem_g", (Si3H8Problem,), {"gamma_si3h8": float(gamma), "rate_scale": float(rate_scale)})
+    cls = type("Si3H8Problem_g", (Si3H8Problem,), {"gamma_si3h8": float(gamma), "rate_scale": float(rate_scale), "wall_si3h8": float(wall_si3h8)})
     pb = cls(geometry=geometry, temperature_K=temperature_K, pressure_Pa=pressure_Pa, feed_sccm=({"SiH4": sih4_sccm, "N2": n2_sccm} if n2_sccm > 0 else {"SiH4": sih4_sccm}), flow_reference=flow_reference,
              params=params, nz=nz, nr=nr, lambda_n2=lambda_n2)
     x, it, norm = pb.solve()
