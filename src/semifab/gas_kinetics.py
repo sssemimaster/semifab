@@ -133,6 +133,23 @@ def weerts_full_kh_center(gas4_reading: int = 0) -> FullParams:
     return replace(base, AH=base.AH * KH_CENTER_SCALE)
 
 
+# 후보 C1: H2 해리 흡착 평형을 문헌 열역학으로 다시 세운 쌍. tools/phase2_c_thermo_kh.py 의 c1_pair() 가 계산한 값을 그대로 고정했다
+# (테스트 tests/test_c1_thermo_candidate.py 가 다시 계산해 일치를 확인한다). 보정에 쓴 자료는 없다.
+#  - 흡착 에너지 E = 1.9 eV [문헌: Raschke·Höfer, PRB 63, 201303 (2001), Si(001) 1.9±0.3 eV, 760–970 K 평형 실험. DOI 확인 전 요약 페이지 값, checked: false]
+#  - 기체 H2 엔트로피: Sandia 기구의 NASA 다항식 [계산 유도], 흡착 상태 진동 엔트로피 37 J/mol/K(898 K) [문헌 외삽, 주파수는 Si(111):H 값]
+#  - 798–973 K 에서 ln K_c 를 1/T 에 대해 직선으로 맞춘 국소 아레니우스 쌍이다(식 형태를 A·exp(−ΔH/RT) 로 유지하려는 변환, 맞춤 자료 아님).
+C1_AH = 1.5834277371500808e-09
+C1_DHH = -202191.1115827526
+
+
+def weerts_full_c1_thermo(gas4_reading: int = 0) -> FullParams:
+    """후보 매개변수 집합(기본 모델이 아님, 사전 등록 docs/phase2_preregistration_c1_thermo.md): H2 흡착 평형 상수의 (A_H, dHH) 만
+    문헌 열역학 쌍(C1_AH, C1_DHH)으로 바꾼다. k13 과 다른 모든 값은 weerts_full() 과 같다.
+    불확실성: E ±0.3 eV 만으로 K 가 약 ×48 안팎, 진동 엔트로피 ±15 J/mol/K 가 약 ×6 이다(docs 의 민감도 표).
+    기본값으로 쓰려면 새 독립 자료에서의 판정과 사용자 결정이 필요하다."""
+    return replace(weerts_full(gas4_reading), AH=C1_AH, dHH=C1_DHH)
+
+
 def weerts_full_kh_claassen(gas4_reading: int = 0) -> FullParams:
     """후보 매개변수 집합(기본 모델이 아님): weerts_full() 에서 H2 흡착 평형 상수의 앞 인자 A_H 에만 1/54.8 을 곱한다.
 
