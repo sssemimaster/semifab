@@ -1,0 +1,265 @@
+{
+  "rule": "|Ea_model − Ea_data| ≤ 20.0 kJ/mol, 두 α 중 나쁜 쪽",
+  "curves": [
+    {
+      "fig": 7,
+      "carrier": "H2",
+      "sih4_pressure_Pa": 0.41,
+      "n_points": 3,
+      "judged": true,
+      "Ea_data_kJ_mol": 153.37972461177563,
+      "base": {
+        "per_alpha": {
+          "a0": {
+            "Ea_model": 288.0887456398012,
+            "level_ratio_625": 0.15107436373792085
+          },
+          "a1504": {
+            "Ea_model": 287.87418364547057,
+            "level_ratio_625": 0.14762541614573735
+          }
+        },
+        "worst_abs_diff_kJ_mol": 134.70902102802555,
+        "pass": false
+      },
+      "cand": {
+        "per_alpha": {
+          "a0": {
+            "Ea_model": 161.8503959988128,
+            "level_ratio_625": 2.237610298793579
+          },
+          "a1504": {
+            "Ea_model": 158.69435408004634,
+            "level_ratio_625": 2.1893723219061667
+          }
+        },
+        "worst_abs_diff_kJ_mol": 8.470671387037157,
+        "pass": true
+      }
+    },
+    {
+      "fig": 7,
+      "carrier": "H2",
+      "sih4_pressure_Pa": 0.82,
+      "n_points": 3,
+      "judged": true,
+      "Ea_data_kJ_mol": 162.45530516140977,
+      "base": {
+        "per_alpha": {
+          "a0": {
+            "Ea_model": 287.51516112741234,
+            "level_ratio_625": 0.17167538808415253
+          },
+          "a1504": {
+            "Ea_model": 287.1529371102771,
+            "level_ratio_625": 0.16781075929487857
+          }
+        },
+        "worst_abs_diff_kJ_mol": 125.05985596600257,
+        "pass": false
+      },
+      "cand": {
+        "per_alpha": {
+          "a0": {
+            "Ea_model": 163.50415065249285,
+            "level_ratio_625": 2.2302548417560786
+          },
+          "a1504": {
+            "Ea_model": 160.6304675728728,
+            "level_ratio_625": 2.1920605834280207
+          }
+        },
+        "worst_abs_diff_kJ_mol": 1.8248375885369796,
+        "pass": true
+      }
+    },
+    {
+      "fig": 7,
+      "carrier": "H2",
+      "sih4_pressure_Pa": 3.3,
+      "n_points": 3,
+      "judged": true,
+      "Ea_data_kJ_mol": 177.50121366099316,
+      "base": {
+        "per_alpha": {
+          "a0": {
+            "Ea_model": 283.30909813469793,
+            "level_ratio_625": 0.26271776735699043
+          },
+          "a1504": {
+            "Ea_model": 282.4874853065427,
+            "level_ratio_625": 0.25729261815979154
+          }
+        },
+        "worst_abs_diff_kJ_mol": 105.80788447370477,
+        "pass": false
+      },
+      "cand": {
+        "per_alpha": {
+          "a0": {
+            "Ea_model": 167.5455243814933,
+            "level_ratio_625": 1.9260043751531695
+          },
+          "a1504": {
+            "Ea_model": 165.90360346838747,
+            "level_ratio_625": 1.9123681215322288
+          }
+        },
+        "worst_abs_diff_kJ_mol": 11.597610192605686,
+        "pass": true
+      }
+    },
+    {
+      "fig": 7,
+      "carrier": "H2",
+      "sih4_pressure_Pa": 19.0,
+      "n_points": 3,
+      "judged": false,
+      "Ea_data_kJ_mol": 161.41831474208905,
+      "base": {
+        "per_alpha": {
+          "a0": {
+            "Ea_model": 323.73624958475546,
+            "level_ratio_625": 0.5494522173170276
+          },
+          "a1504": {
+            "Ea_model": 323.06340332417835,
+            "level_ratio_625": 0.5425414493110099
+          }
+        },
+        "worst_abs_diff_kJ_mol": 162.3179348426664,
+        "pass": false
+      },
+      "cand": {
+        "per_alpha": {
+          "a0": {
+            "Ea_model": 203.88895913015617,
+            "level_ratio_625": 1.2206179366421954
+          },
+          "a1504": {
+            "Ea_model": 203.61974251579446,
+            "level_ratio_625": 1.2142776549362122
+          }
+        },
+        "worst_abs_diff_kJ_mol": 42.470644388067115,
+        "pass": false
+      }
+    },
+    {
+      "fig": 8,
+      "carrier": "N2",
+      "sih4_pressure_Pa": 0.21,
+      "n_points": 2,
+      "judged": false,
+      "Ea_data_kJ_mol": 205.22071341053788,
+      "base": {
+        "per_alpha": {
+          "a0": {
+            "Ea_model": 105.17160288484592,
+            "level_ratio_625": 2.0554868928499617
+          },
+          "a1504": {
+            "Ea_model": 106.87832068950776,
+            "level_ratio_625": 1.948440508570662
+          }
+        },
+        "worst_abs_diff_kJ_mol": 100.04911052569196,
+        "pass": false
+      },
+      "cand": {
+        "per_alpha": {
+          "a0": {
+            "Ea_model": 92.56969587441385,
+            "level_ratio_625": 2.4647149054022854
+          },
+          "a1504": {
+            "Ea_model": 91.29646254662931,
+            "level_ratio_625": 2.419950947774147
+          }
+        },
+        "worst_abs_diff_kJ_mol": 113.92425086390857,
+        "pass": false
+      }
+    },
+    {
+      "fig": 8,
+      "carrier": "N2",
+      "sih4_pressure_Pa": 0.51,
+      "n_points": 4,
+      "judged": true,
+      "Ea_data_kJ_mol": 193.8570453798832,
+      "base": {
+        "per_alpha": {
+          "a0": {
+            "Ea_model": 137.16155627474592,
+            "level_ratio_625": 1.5413734612633383
+          },
+          "a1504": {
+            "Ea_model": 137.6875753970512,
+            "level_ratio_625": 1.4718737388938323
+          }
+        },
+        "worst_abs_diff_kJ_mol": 56.695489105137284,
+        "pass": false
+      },
+      "cand": {
+        "per_alpha": {
+          "a0": {
+            "Ea_model": 133.85817021369593,
+            "level_ratio_625": 1.7827215178936067
+          },
+          "a1504": {
+            "Ea_model": 133.26824529308297,
+            "level_ratio_625": 1.7649863343529792
+          }
+        },
+        "worst_abs_diff_kJ_mol": 60.588800086800234,
+        "pass": false
+      }
+    },
+    {
+      "fig": 8,
+      "carrier": "N2",
+      "sih4_pressure_Pa": 19.0,
+      "n_points": 3,
+      "judged": false,
+      "Ea_data_kJ_mol": 152.65789634443271,
+      "base": {
+        "per_alpha": {
+          "a0": {
+            "Ea_model": 182.1641885194887,
+            "level_ratio_625": 1.469552488346137
+          },
+          "a1504": {
+            "Ea_model": 181.9654230968442,
+            "level_ratio_625": 1.4599408316403986
+          }
+        },
+        "worst_abs_diff_kJ_mol": 29.50629217505599,
+        "pass": false
+      },
+      "cand": {
+        "per_alpha": {
+          "a0": {
+            "Ea_model": 182.27789177430589,
+            "level_ratio_625": 1.4837589466437546
+          },
+          "a1504": {
+            "Ea_model": 182.12140263122953,
+            "level_ratio_625": 1.479513368016335
+          }
+        },
+        "worst_abs_diff_kJ_mol": 29.61999542987317,
+        "pass": false
+      }
+    }
+  ],
+  "n_judged": 4,
+  "base_pass": 0,
+  "cand_pass": 3,
+  "h2_curves": 3,
+  "h2_base_pass": 0,
+  "h2_cand_pass": 3,
+  "cand_lost_vs_base": [],
+  "cand_supported": true
+}

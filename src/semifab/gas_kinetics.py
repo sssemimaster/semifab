@@ -115,6 +115,24 @@ def gas4_b_readings() -> tuple[tuple[float, float], tuple[float, float]]:
     return b2, b3
 
 
+KH_CLAASSEN_SCALE = 1.0 / 54.77225575051659  # tools/phase2_calibrate_kh_claassen.py 결과(Claassen 1982 그림 6 의 H2 분율 곡선에 맞춤)
+
+
+def weerts_full_kh_claassen(gas4_reading: int = 0) -> FullParams:
+    """후보 매개변수 집합(기본 모델이 아님): weerts_full() 에서 H2 흡착 평형 상수의 앞 인자 A_H 에만 1/54.8 을 곱한다.
+
+    근거·한계 (docs/phase2_h2_inhibition_investigation.md, docs/phase2_preregistration_claassen1982_fig78.md):
+    - 보정 자료: Claassen 1982 그림 6 (625 °C, p_H2/p_SiH4 14–171), 읽기 오차 수준(rms 4.5 %)으로 맞음.
+    - 보정에 쓰지 않은 Claassen 그림 7 의 H2 캐리어 겉보기 활성화 에너지 3곡선을 모두 통과(기본 모델은 0/3).
+    - 이미 판정이 끝난 van den Brekel 그림 5 H2 캐리어를 −77 % → +3.5 % 로 바꾼다(사후 점검).
+    - **Weerts 자신의 H2 공급 실험(912 K, H2:SiH4 0.5–1.25, 속도 15–20 % 감소)을 재현하지 못한다(표면 속도식 기준 1.006배).**
+    - 낮은 분압 표면 속도 수준(결함 2)은 해결하지 못한다. 문헌 K 가 약 70배 흩어져 있어 이 값은 한 연구실 계열의 선택이다.
+    기본값으로 쓰려면 사용자 결정이 필요하다. 그 전에는 비교·원인 조사용으로만 쓴다.
+    """
+    base = weerts_full(gas4_reading)
+    return replace(base, AH=base.AH * KH_CLAASSEN_SCALE)
+
+
 def weerts_full(gas4_reading: int = 0) -> FullParams:
     """표 6.3 값. gas4_reading = 0 이면 표 5.4 반응 4 의 B2·B3 를 작은 지수(10^-2)로, 1 이면 10^2 로 읽는다."""
     p = lambda k: float(_v(k))  # noqa: E731
