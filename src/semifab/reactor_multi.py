@@ -218,9 +218,9 @@ class MultiReactorProblem:
         use_he = (feed_sccm.get(INERT_HE, 0.0) > 0) or any(comp.get(INERT_HE, 0.0) > 0 for _, comp in injectors)
         if use_n2 and use_he:
             raise ValueError("N2 와 He 를 함께 넣는 공급은 지원하지 않습니다(불활성 종은 하나만)")
-        self.species = SPECIES_N2 if use_n2 else SPECIES_HE if use_he else gk.SPECIES  # 불활성이 없으면 기존 6종 경로 그대로
+        self.species = self._select_species(use_n2, use_he)  # 불활성이 없으면 기존 6종 경로 그대로
         self.ns, self.nv = len(self.species), len(self.species) + 1
-        self._sp_arg = (self.species,) if (use_n2 or use_he) else ()  # 6종이면 기존 호출 모양 그대로(외부에서 확산 함수를 바꿔 끼우는 코드와 호환)
+        self._sp_arg = (self.species,) if self.species != gk.SPECIES else ()  # 6종이면 기존 호출 모양 그대로(외부에서 확산 함수를 바꿔 끼우는 코드와 호환)
         self.lambda_n2 = float(lambda_n2)
         self.lambda_he = float(lambda_he)
         self.inert_name = INERT if use_n2 else INERT_HE if use_he else None
@@ -290,6 +290,11 @@ class MultiReactorProblem:
             for i, sp_name in enumerate(self.species):
                 self.inj[k, i] += sccm_to_mol_s(comp.get(sp_name, 0.0), flow_reference) / g.annulus_area_m2
         self._build_sparsity()
+
+    @staticmethod
+    def _select_species(use_n2: bool, use_he: bool) -> tuple:
+        """종 목록 선택(하위 클래스가 반응 종을 더하는 탐색용 고리). 기본 동작은 기존과 같다."""
+        return SPECIES_N2 if use_n2 else SPECIES_HE if use_he else gk.SPECIES
 
     def _init_radial(self, temperature_K, dT_fn, pressure_Pa, diffusivity_factor):
         """반경 방향 온도장: T2 (nz, nr+1) (0 = 환형 구역 = r=Rw, 1..nr = 웨이퍼 사이 셀 중심), 면 온도는 직접 계산."""
