@@ -1,0 +1,57 @@
+{
+ "generated_from_commit": "632877115c5c6bd939e0064c94fe502ba3bc9e28",
+ "working_tree_dirty_src_or_data": false,
+ "seed": 20261218,
+ "n_samples": 8,
+ "grids": {
+  "fine": [
+   40,
+   12
+  ],
+  "coarse": [
+   24,
+   8
+  ],
+  "check": [
+   80,
+   16
+  ]
+ },
+ "flows_judged": [
+  500.0,
+  750.0,
+  1000.0
+ ],
+ "flows_sensitivity": [
+  3000.0,
+  10000.0
+ ],
+ "n_wafers": 11,
+ "alphas": {
+  "a0": 0.0,
+  "a1504": 1.5042
+ },
+ "pressure_Pa": 66.66118421052632,
+ "x_sih4": 0.1,
+ "temperature_K": 898.15,
+ "M2": {
+  "R_model_nominal": 0.18497626249605878,
+  "si_growth_noH2_mol_m2_s": 2.138613811313549e-05,
+  "si_growth_withH2_mol_m2_s": 3.955927897392317e-06,
+  "R_model_samples": [
+   0.20252573551937725,
+   0.19614931749406392,
+   0.19193641470362946,
+   0.1962362514551812,
+   0.17471712829606492,
+   0.2044537056832229,
+   0.2189120349763344,
+   0.19983350221685744
+  ],
+  "R_model_lo95": 0.17773050341738872,
+  "R_model_hi95": 0.21638182735003988
+ },
+ "model": "reactor_multi.simulate_multi + gas_kinetics.weerts_full(), 898.15 K 등온, 총압 0.5 Torr, SiH4 0.1 Q + H2 0.9 Q, 첫 웨이퍼 성장 속도",
+ "numpy": "2.5.3",
+ "python": "3.13.18"
+}
