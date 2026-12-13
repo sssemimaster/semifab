@@ -2069,3 +2069,94 @@ sources:
     note: >-
       실란 반응 점착 계수의 온도·플럭스 의존 측정(비아레니우스, 710 °C 에서 플럭스 증가에 따라 감소). Weerts 박사논문이 수소 억제 증거 없음의 근거로 인용하는 문헌 중 하나. 표면 속도식 구조(결함 1·2) 검토용 후보이며 원문은 보지 못했다.
 
+
+  # ---------- 2026-12-13 추가: 구조 후보·새 독립 자료 넓은 탐색 (검색 결과로만 확인, 원문은 못 봄) ----------
+  zhou_materials_2024:
+    kind: journal_article
+    authors: [Zhou, Zhan, Lv, Guo, Jiang]
+    title: Deposition Contribution Rates and Simulation Model Refinement for Polysilicon Films Deposited by Large-Sized Tubular Low-Pressure Chemical Vapor Deposition Reactors
+    venue: Materials (Basel) 17(23), 5952
+    year: 2024
+    identifier: "doi:10.3390/ma17235952"
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC11643910/
+    access: open
+    how_to_get: "무료: PubMed Central 전문"
+    citation_checked: true
+    reactor: 대형 관형 LPCVD (지름 약 420 mm, 5구역), 정방형 웨이퍼 1200장, 간격 2 mm
+    planned_use: [scale_check]
+    note: >-
+      순수 실란 590 sccm, 출구 26 Pa, 약 882~885 K, 약 1650 s. 아홉 웨이퍼 자리의 두께를 히스토그램 그림으로만 제시하고
+      수치 표는 없다고 확인됨(본문 확인). 실란이 100 Pa 이하에서 증착의 99.6 % 이상이라는 계산 결과를 낸다. 표면 반응 속도 상수는
+      기존 문헌에서 가져와 독립 속도 자료가 아니다. 반응기 비교와 현대 장비 규모 점검용 후보.
+
+  greve_uhvcvd_review:
+    kind: review
+    authors: [Greve]
+    title: UHV/CVD and related growth techniques for Si and other materials
+    venue: 카네기멜런대 개인 웹페이지 PDF
+    year: null
+    url: https://users.ece.cmu.edu/~dwg/research/UHVCVD.pdf
+    access: open
+    how_to_get: "무료: 위 주소"
+    citation_checked: false
+    planned_use: [reference]
+    note: >-
+      실란 초고진공 CVD 성장률 모형: 빈 자리 분율 q 에서 0 = -2 k_a Z q^2 + k_d (1-q), 맨 표면 점착 계수 약 4e-3, 수소 탈착 1차,
+      E_d 약 47 kcal/mol, H2 점착 약 2.5e-5. 우리 vacant_fraction 구조와 같은 형태라 낮은 분압 끝의 비교점(구조 후보 조사용).
+      연도·원 논문 서지는 확인하지 못함. 값의 출처로 Gates, Greve 등을 가리키나 원문은 못 봄.
+
+  jes_1989_vlpcvd_epitaxy:
+    kind: journal_article
+    authors: []
+    title: Chemical Vapor Deposition of Epitaxial Silicon from Silane at Low Temperatures I. Very Low Pressure Deposition
+    venue: Journal of the Electrochemical Society
+    year: 1989
+    identifier: null
+    access: paywalled
+    how_to_get: "저자·권·쪽 모두 미확인. scilit 검색 결과로 제목과 초록만 봄. 건국대 전자저널에서 제목으로 찾기"
+    citation_checked: false
+    planned_use: [reference]
+    note: >-
+      초록: 1~15 mTorr 실란에서 실란 1차, 수소 0차, 활성화 에너지 8~12 kcal/mol (700~800 °C), 맨 표면에 가까운 영역.
+      결함 2(낮은 분압에서 속도 포화)의 반대 증거 후보. 에피 성장이라 다결정 규소와 같다고 볼 수 없음.
+
+  jcg_1981_low_pressure_poly:
+    kind: journal_article
+    authors: []
+    title: Low pressure deposition of polycrystalline silicon from silane
+    venue: Journal of Crystal Growth 54(2), 310-322
+    year: 1981
+    identifier: "doi:10.1016/0022-0248(81)90475-9"
+    access: paywalled
+    how_to_get: "저자 미확인(scilit 기록에 없음). Elsevier 유료, 건국대 전자저널 또는 RISS 원문복사"
+    citation_checked: false
+    planned_use: [reference]
+    note: 제목과 DOI 는 scilit 기록으로 봄. 내용은 모른다. 저자 확인 전에는 인용하지 않는다.
+
+  jes_1974_silane_si111_beam:
+    kind: journal_article
+    authors: []
+    title: Kinetics of silane pyrolysis on a silicon (111) surface by molecular beam sampling
+    venue: Journal of the Electrochemical Society 121(7), 899
+    year: 1974
+    identifier: "doi:10.1149/1.2401950"
+    access: paywalled
+    how_to_get: "IOP 서지 페이지에서 초록만 봄. 저자·제목 정확한 문구 미확인"
+    citation_checked: false
+    planned_use: [reference]
+    note: 분자선 표본 추출로 실란 분압과 분해 속도가 1차(선형)로 의존한다고 보고(초록). 20~1200 °C, 낮은 분압. 제목은 초록 문맥으로 적은 것이라 확인 필요.
+
+  robertson_jcp_1986_silane_surface:
+    kind: journal_article
+    authors: []
+    title: Reaction mechanism and kinetics of silane pyrolysis on a hydrogenated amorphous silicon surface
+    venue: Journal of Chemical Physics 85, 3623
+    year: 1986
+    identifier: null
+    access: paywalled
+    how_to_get: "ADS 서지(1986JChPh..85.3623R)로 초록만 봄. 저자 전체 미확인"
+    citation_checked: false
+    planned_use: [reference]
+    note: >-
+      초록: 압력에 거의 무관한 불균일 영역에서 속도 제한 단계는 수소 방출로 반응성 자리를 만드는 것. 결함 2 의 구조 후보 근거(수소 방출 율속).
+      비정질 수소화 규소 표면이라 다결정과 다를 수 있다.
