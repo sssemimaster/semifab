@@ -1,0 +1,31 @@
+dataset:
+  id: claassen1982_fig8_n2
+  description: >-
+    N2 캐리어, 총압 7e-4 bar(70 Pa), 총유량 1000 scc/min, 세 실란 분압(19 Pa, 0.51 Pa, 0.21 Pa)에서 525–625 °C 첫 웨이퍼 성장 속도 G(0) 의 Arrhenius 그림. 점(표식)만 읽음.
+  source: claassen_jcg_1982
+  locator: "J. Cryst. Growth 57(2) 그림 8, p.262 (PDF p4, 300 dpi 를 2배 확대해 디지타이징)"
+  extraction: digitized_figure
+  checked: true
+  use: validation
+  fixed_conditions:
+    total_pressure_Pa: 70
+    total_flow_sccm: 1000
+  columns:
+    - {name: point, unit: "1"}
+    - {name: sih4_pressure, unit: Pa}
+    - {name: temperature, unit: degC}
+    - {name: growth_rate, unit: nm/min}
+  rows:
+    - [1, 19, 625, 11.97]
+    - [2, 19, 575, 3.67]
+    - [3, 19, 525, 0.925]
+    - [4, 0.51, 625, 4.30]
+    - [5, 0.51, 600, 1.98]
+    - [6, 0.51, 575, 0.957]
+    - [7, 0.51, 550, 0.396]
+    - [8, 0.21, 625, 1.89]
+    - [9, 0.21, 575, 0.374]
+  note: >-
+    가로 10⁴/T 눈금 약 352 px/단위, 세로 10·1 눈금 639 px/자리. 점 5·7 의 온도는 10⁴/T 11.47·12.14 에서 환산해 598.7·550.5 °C → 600·550 °C 로 적었다.
+    세로 읽기 불확실성 약 ±3 %. 교차 점검: 625 °C 0.21 Pa 1.89 가 그림 5 의 N2 값(2.14e-6 bar 에서 1.82)과 ±4 %.
+    19 Pa 곡선은 기상 중합 범위라 판정에서 뺀다. 0.21 Pa 곡선은 점이 2개뿐이라 사전 등록 B-2 에 따라 뺀다. 사용자가 준 PDF 에서 읽었고 PDF 는 저장소에 넣지 않았다.

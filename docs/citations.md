@@ -5,7 +5,7 @@
 어느 출처에서 어떤 값을 가져왔고, 원문 어디에 있으며, 어디에 쓰는지 정리한 표입니다.
 
 - 출처 142개 중 값을 가져온 출처 83개
-- 파라미터 518개, 실측 표 57개 (원문 대조 완료 442개)
+- 파라미터 518개, 실측 표 59개 (원문 대조 완료 444개)
 - 2차 인용 74개 (다른 문헌이 인용한 값을 가져온 것. 원 출처를 따로 적음)
 
 쓰임새: `model_input` 엔진 입력, `validation` 검증, `scale_check` 규모 확인, `spec` 장치 사양, `literature_fit` 문헌 맞춤값(비교용), `reference` 참고(수치 없음)
@@ -335,6 +335,8 @@ Claassen, Bloem, Valkenburg, van den Brekel (1982). The deposition of silicon fr
 | `claassen1982_fig5_h2` | 실측 표 (9행) | point, sih4_pressure, growth_rate | 열별 | 검증 | J. Cryst. Growth 57(2) 그림 5, p.261 (PDF p3, 300 dpi 를 2배 확대해 디지타이징) | 예 |
 | `claassen1982_fig5_n2` | 실측 표 (7행) | point, sih4_pressure, growth_rate | 열별 | 검증 | J. Cryst. Growth 57(2) 그림 5, p.261 (PDF p3, 300 dpi 를 2배 확대해 디지타이징) | 예 |
 | `claassen1982_fig6` | 실측 표 (6행) | point, h2_fraction, growth_rate | 열별 | 검증 | J. Cryst. Growth 57(2) 그림 6, p.262 (PDF p4, 300 dpi 를 2배 확대해 디지타이징) | 예 |
+| `claassen1982_fig7_h2` | 실측 표 (12행) | point, sih4_pressure, temperature, growth_rate | 열별 | 검증 | J. Cryst. Growth 57(2) 그림 7, p.262 (PDF p4, 300 dpi 를 2배 확대해 디지타이징) | 예 |
+| `claassen1982_fig8_n2` | 실측 표 (9행) | point, sih4_pressure, temperature, growth_rate | 열별 | 검증 | J. Cryst. Growth 57(2) 그림 8, p.262 (PDF p4, 300 dpi 를 2배 확대해 디지타이징) | 예 |
 
 ### `desai_jpcrd_1986`
 

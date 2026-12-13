@@ -226,3 +226,24 @@ splits:
       - role: shape_only
         rows: [7, 8, 9]
         reason: N2 곡선과 만나는 구간 또는 기상 중합 범위(25 Pa). 모양만 본다.
+
+  - dataset: claassen1982_fig7_h2
+    key: point
+    groups:
+      - role: validation_holdout
+        rows: [1, 2, 3, 7, 8, 9, 10, 11, 12]
+        reason: >-
+          사전 등록(docs/phase2_preregistration_claassen1982_fig78.md) 판정용: 3.3, 0.82, 0.41 Pa 세 곡선(각 점 3개). 값은 읽었으나 어떤 모델과도 비교하지 않았다.
+      - role: shape_only
+        rows: [4, 5, 6]
+        reason: 실란 19 Pa 는 기상 중합 범위(약 13 Pa 이상)라 모양만 본다.
+  - dataset: claassen1982_fig8_n2
+    key: point
+    groups:
+      - role: validation_holdout
+        rows: [4, 5, 6, 7]
+        reason: >-
+          사전 등록 판정용 0.51 Pa 곡선(점 4개). 값은 읽었으나 어떤 모델과도 비교하지 않았다.
+      - role: shape_only
+        rows: [1, 2, 3, 8, 9]
+        reason: 19 Pa 곡선은 기상 중합 범위, 0.21 Pa 곡선은 점이 2개뿐이라 사전 등록 규칙(B-1, B-2)에 따라 판정에서 뺀다.
