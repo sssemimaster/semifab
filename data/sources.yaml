@@ -2377,6 +2377,22 @@ sources:
       SiGe 다층 막의 성장 속도 그림(Ge 약 5~20 %)뿐이고 수치표와 Ge 가 없는 점이 없다. H2/SiH4 는 0, 2, 3 뿐(40 sccm SiH4 에 80·120 sccm H2).
       본문: 낮은 Ge 에서 H2 가 성장 속도를 낮추고, 낮은 Ge 영역은 순수 Si 에피처럼 수소 탈착이 속도를 정한다고 서술. 모형 판정 자료로는 쓰지 못함.
 
+  yeckel_middleman_hochberg_1989:
+    kind: journal_paper
+    authors: [Yeckel, Middleman, Hochberg]
+    title: The Origin of Nonuniform Growth of LPCVD Films from Silane Gas Mixtures
+    venue: J. Electrochem. Soc. 136(7), 2038-2049
+    year: 1989
+    identifier: "doi:10.1149/1.2097155"
+    access: paywalled
+    how_to_get: "2026-12-13 사용자가 PDF 를 줌(13쪽 중 앞 12쪽이 이 논문, 원문 대조 완료). 제목·저자·권·쪽은 PDF 와 Crossref 조회가 일치하나 DOI 자체는 PDF 에 인쇄되어 있지 않다. PDF 는 저장소에 넣지 않는다"
+    citation_checked: false
+    planned_use: [reference]
+    note: >-
+      2장 반응 모형(Table II)은 -R1 = k1*C1^2 이고 맞춤 k1 은 cm3/(mol s)(2차 상수)이다. Meyerson & Olbricht 1984 의 PH3 도핑 폴리실리콘(896 K, 실란 0.1 torr = 13.3 Pa, 30 sccm)을 맞춘 값: 디실란 증착 없음 5.6e7, 있음 3.9e7 cm3/(mol s).
+      저자 서술: k1 이 RRKM 추정(O'Neal 1.95e-2, Roenigk 약 3.5e-3, Meyerson & Jasinski 5e-4 s^-1, 모두 896~900 K, 0.1 torr)보다 큰데, 디실란·고차실란 증착을 허용하면 k1 이 줄어들며 맞춤 k1 은 실제 기초 상수가 아니라 뭉친 상수다. 923 K 로의 보정에 활성화 에너지 42 kcal/mol(175.7 kJ/mol)을 썼다.
+      PH3 로 표면 반응을 억제한 계라서 비도핑 실란 증착에는 그대로 못 쓴다.
+
   cobianu_isc_1997:
     kind: conference_paper
     authors: [Cobianu, Cosmin, Modreanu, Dascalu, Holleman]

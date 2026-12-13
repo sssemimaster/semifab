@@ -4,7 +4,7 @@
 
 어느 출처에서 어떤 값을 가져왔고, 원문 어디에 있으며, 어디에 쓰는지 정리한 표입니다.
 
-- 출처 161개 중 값을 가져온 출처 86개
+- 출처 162개 중 값을 가져온 출처 86개
 - 파라미터 519개, 실측 표 66개 (원문 대조 완료 451개)
 - 2차 인용 74개 (다른 문헌이 인용한 값을 가져온 것. 원 출처를 따로 적음)
 
@@ -1627,6 +1627,7 @@ Wray, Connolly (1959). Thermal Conductivity of Clear Fused Silica at High Temper
 | `weerts_kinetics` | Weerts, de Croon, Marin (연도 미상). (제목 확인 필요). Journal of the Electrochemical Society (추정, 확인 필요). — 서지 미확인 | 유료 | 제목·권호 확인 후 받기. scite 저자 페이지 초록만 확인함 | 엔진 입력 |
 | `weerts_surfsci_1996` | Weerts, de Croon, Marin (1996). The adsorption of silane, disilane and trisilane on polycrystalline silicon: a transient kinetic study. Surface Science 367, 321-339. `doi:10.1016/s0039-6028(96)00876-x` | 유료 | 2026-12-13 사용자가 PDF 를 줌(원문 대조 완료). PDF 는 저장소에 넣지 않는다 | 참고(수치 없음) |
 | `yaws_critical_properties` | Yaws (2014). Yaws' Critical Property Data for Chemical Engineers and Chemists. Knovel. — 서지 미확인 | 유료 | 책은 유료. 값은 chemicals 패키지 Critical Properties/Yaws Collection.tsv 에 무료 | — |
+| `yeckel_middleman_hochberg_1989` | Yeckel, Middleman, Hochberg (1989). The Origin of Nonuniform Growth of LPCVD Films from Silane Gas Mixtures. J. Electrochem. Soc. 136(7), 2038-2049. `doi:10.1149/1.2097155` — 서지 미확인 | 유료 | 2026-12-13 사용자가 PDF 를 줌(13쪽 중 앞 12쪽이 이 논문, 원문 대조 완료). 제목·저자·권·쪽은 PDF 와 Crossref 조회가 일치하나 DOI 자체는 PDF 에 인쇄되어 있지 않다. PDF 는 저장소에 넣지 않는다 | 참고(수치 없음) |
 | `zhou_materials_2024` | Zhou, Zhan, Lv, Guo, Jiang (2024). Deposition Contribution Rates and Simulation Model Refinement for Polysilicon Films Deposited by Large-Sized Tubular Low-Pressure Chemical Vapor Deposition Reactors. Materials (Basel) 17(23), 5952. `doi:10.3390/ma17235952` | 무료 | 무료: PubMed Central 전문 | 규모 확인 |
 
 ## 2차 인용
