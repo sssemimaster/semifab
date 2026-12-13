@@ -100,6 +100,10 @@ class FullParams:
     lambda_ar: float
     lambda_other: float
     thermo_scale: tuple[float, float, float, float] = (1.0, 1.0, 1.0, 1.0)  # K_k 배율 (민감도 확인용)
+    # 후보 구조(기본 아님): 반응성 중간체(SiH2, H3SiSiH, H2SiSiH2)의 표면 흡착이 빈 자리 θ 를 요구하지 않는다(Sandia: 부착계수 1, 덮임률과 무관).
+    # True 이면 이 셋의 속도는 k·농도·Γ 이고 빈 자리 식(vacant_fraction)에서 이 셋의 항이 빠진다. 새 매개변수 없음(k6, k8, k9 그대로).
+    vacancy_free_intermediates: bool = False
+    vacancy_free_disilane: bool = False  # 탐색용: Si2H6 + * → SiH4 + SiH2* 도 빈 자리 불요(k7 그대로)
 
     def k13(self, T):
         return self.A13 * np.exp(-self.Ea13 / (R_GAS * T))
@@ -148,6 +152,12 @@ def weerts_full_c1_thermo(gas4_reading: int = 0) -> FullParams:
     불확실성: E ±0.3 eV 만으로 K 가 약 ×48 안팎, 진동 엔트로피 ±15 J/mol/K 가 약 ×6 이다(docs 의 민감도 표).
     기본값으로 쓰려면 새 독립 자료에서의 판정과 사용자 결정이 필요하다."""
     return replace(weerts_full(gas4_reading), AH=C1_AH, dHH=C1_DHH)
+
+
+def weerts_full_vacancy_free(gas4_reading: int = 0) -> FullParams:
+    """후보 구조(기본 모델이 아님): 반응성 중간체의 흡착이 빈 자리를 요구하지 않는다(`vacancy_free_intermediates`). 새 매개변수 없음.
+    근거와 한계는 docs/phase2_vacancy_free_candidate.md. 기본값으로 쓰려면 새 독립 자료에서의 판정과 사용자 결정이 필요하다."""
+    return replace(weerts_full(gas4_reading), vacancy_free_intermediates=True)
 
 
 def weerts_full_kh_claassen(gas4_reading: int = 0) -> FullParams:
@@ -253,8 +263,9 @@ def vacant_fraction(T: float, C, prm: FullParams) -> np.ndarray:
     if np.any(C < 0):
         raise ValueError("농도는 0 이상이어야 합니다")
     s4, s2, s26, s31, s22, h2 = C
-    a = 4.0 * (prm.k5 * s4 + prm.k8 * s31 + prm.k9 * s22)
-    b = 2.0 * (prm.k6 * s2 + prm.k7 * s26)
+    vf = prm.vacancy_free_intermediates
+    a = 4.0 * (prm.k5 * s4 + (0.0 if vf else prm.k8 * s31 + prm.k9 * s22))
+    b = 2.0 * ((0.0 if vf else prm.k6 * s2) + (0.0 if prm.vacancy_free_disilane else prm.k7 * s26))
     k13 = prm.k13(T)
     c = 2.0 * k13 * prm.KH(T) * h2
     shape = np.shape(s4)
@@ -298,10 +309,11 @@ def surface_rates(T: float, C, prm: FullParams, theta=None) -> SurfaceRates:
     Lt = prm.site_density
     s4, s2, s26, s31, s22, h2 = C
     ra = prm.k5 * s4 * th**2 * Lt
-    rb = prm.k6 * s2 * th * Lt
-    rg = prm.k7 * s26 * th * Lt
-    rd = prm.k8 * s31 * th**2 * Lt
-    re = prm.k9 * s22 * th**2 * Lt
+    free = prm.vacancy_free_intermediates
+    rb = prm.k6 * s2 * (1.0 if free else th) * Lt
+    rg = prm.k7 * s26 * (1.0 if prm.vacancy_free_disilane else th) * Lt
+    rd = prm.k8 * s31 * (1.0 if free else th**2) * Lt
+    re = prm.k9 * s22 * (1.0 if free else th**2) * Lt
     prod = np.array([-ra + rg, -rb, -rg, -rd, -re, 2 * ra + rb + rg + 2 * rd + 2 * re])
     return SurfaceRates(th, np.array([ra, rb, rg, rd, re]), prod, ra + rb + rg + 2 * rd + 2 * re)
 
