@@ -244,6 +244,19 @@ parameters:
     note: >-
       1.0080 ± 0.0002 (주석 m). 검색 결과 요약으로 읽음.
 
+  - id: n_atomic_weight_ciaaw
+    quantity: standard_atomic_weight
+    value: 14.007
+    unit: "g/mol"
+    source: ciaaw_abridged_atomic_weights
+    locator: "CIAAW conventional atomic weight, Z=7 (표준값은 구간 [14.00643, 14.00728])"
+    extraction: web_page
+    checked: false
+    use: model_input
+    note: >-
+      관습 값 14.007 (구간 [14.00643, 14.00728], NIST 조성 표와 USGS 4자리 표 요약에서 같은 값을 읽음). N2 몰질량 = 2 × 이 값.
+      원문 표를 직접 보지는 않았다.
+
   # ---------------------------------------------------------------- Svehla 1962 원표 직접 대조 (NASA TR R-132)
   - id: sih4_lj_sigma_svehla
     quantity: lennard_jones_sigma

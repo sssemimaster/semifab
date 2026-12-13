@@ -160,11 +160,14 @@ def equilibrium_constants(T: float, prm: FullParams | None = None) -> np.ndarray
     return K
 
 
-def effective_pressure(T: float, C: np.ndarray, prm: FullParams, c_ar=0.0) -> np.ndarray:
+def effective_pressure(T: float, C: np.ndarray, prm: FullParams, c_ar=0.0, c_inert=0.0, lambda_inert=0.0) -> np.ndarray:
+    """p_eff = Σ λ_i p_i (식 5.20). c_inert·lambda_inert: 반응 목록에 없는 불활성 제3체(예: N2)의 농도와 충돌 효율.
+    기본값 0 이면 기존 식과 완전히 같다."""
     C = np.asarray(C, dtype=float)
     lam = np.full(len(SPECIES), prm.lambda_other)
     lam[I["H2"]] = prm.lambda_h2
-    return R_GAS * T * (np.tensordot(lam, C, axes=(0, 0)) + prm.lambda_ar * np.asarray(c_ar))
+    return R_GAS * T * (np.tensordot(lam, C, axes=(0, 0)) + prm.lambda_ar * np.asarray(c_ar)
+                        + lambda_inert * np.asarray(c_inert))
 
 
 def gas_rate_constants(T: float, p_eff, prm: FullParams):
@@ -179,19 +182,19 @@ def gas_rate_constants(T: float, p_eff, prm: FullParams):
     return kf, kr
 
 
-def gas_reaction_rates(T: float, C, prm: FullParams, c_ar=0.0) -> np.ndarray:
+def gas_reaction_rates(T: float, C, prm: FullParams, c_ar=0.0, c_inert=0.0, lambda_inert=0.0) -> np.ndarray:
     """반응 1–4 의 순 속도 [mol/(m³ s)], 모양 (4, ...)."""
     C = np.asarray(C, dtype=float)
-    kf, kr = gas_rate_constants(T, effective_pressure(T, C, prm, c_ar), prm)
+    kf, kr = gas_rate_constants(T, effective_pressure(T, C, prm, c_ar, c_inert, lambda_inert), prm)
     s4, s2, s26, s31, s22, h2 = C
     fwd = np.array([kf[0] * s4, kf[1] * s4 * s2, kf[2] * s26, kf[3] * s31])
     rev = np.array([kr[0] * s2 * h2, kr[1] * s26, kr[2] * s31 * h2, kr[3] * s22])
     return fwd - rev
 
 
-def homogeneous_production(T: float, C, prm: FullParams, c_ar=0.0) -> np.ndarray:
+def homogeneous_production(T: float, C, prm: FullParams, c_ar=0.0, c_inert=0.0, lambda_inert=0.0) -> np.ndarray:
     """성분별 기상 순 생성 속도 [mol/(m³ s)], 모양 (6, ...)."""
-    r = gas_reaction_rates(T, C, prm, c_ar)
+    r = gas_reaction_rates(T, C, prm, c_ar, c_inert, lambda_inert)
     return np.tensordot(NU_GAS.T, r, axes=(1, 0))
 
 
