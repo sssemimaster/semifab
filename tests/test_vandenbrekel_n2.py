@@ -60,5 +60,5 @@ def test_prediction_script_conditions_match_dataset():
     by = {int(p): (pr, f, x) for p, pr, f, x in zip(pts, pres, flows, xs)}
     for point, pt, q, x, _ in sc.POINTS:
         assert by[point] == (pt, q, x)
-    holdout = {int(r[0]) for r in rows_for("vandenbrekel1981_fig6", "validation_holdout")}
-    assert holdout == {p[0] for p in sc.POINTS}
+    judged = {int(r[0]) for r in rows_for("vandenbrekel1981_fig6", "spent_validation")} - {8}  # 판정 뒤 spent
+    assert judged == {p[0] for p in sc.POINTS}

@@ -191,16 +191,12 @@ splits:
   - dataset: vandenbrekel1981_fig6
     key: point
     groups:
-      - role: validation_holdout
-        rows: [1, 2, 3, 6, 7, 12, 13, 17, 18, 19, 20]
-        reason: >-
-          캐리어 N2 라서 지금은 계산하지 않는다. N2 를 넣은 모델의 검증 데이터로 남긴다.
       - role: shape_only
         rows: [4, 5, 9, 10, 11, 14, 15, 16]
         reason: >-
           저자가 기상 중합으로 표면 반응 논의 범위 밖이라고 한 점(몰분율 0.15 이상, 총압 0.5·0.75 Torr 곡선). 모양 확인에만 쓴다.
       - role: spent_validation
-        rows: [8]
+        rows: [1, 2, 3, 6, 7, 8, 12, 13, 17, 18, 19, 20]
         reason: >-
-          총압 0.5 Torr, 1000 scc/min, 몰분율 0.104 의 점은 2026-12-13 판정 보고에서 그림 5 와의 약 10 % 불일치를 보이려고 모델 값과 비교했다
-          (docs/phase2_preregistration_vandenbrekel1981.md C부). 나머지 점은 아직 어떤 모델과도 비교하지 않았다.
+          점 8(0.5 Torr, 1000 sccm, 몰분율 0.104)은 2026-12-13 판정 보고에서 그림 5 와의 약 10 % 불일치를 보이려고 모델 값과 비교했다. 나머지 11점은 같은 날 N2 종을 넣은 모델의
+          사전 등록 판정(docs/phase2_preregistration_vandenbrekel1981_n2.md)에서 판정했다(6/11 통과, 전체 실패). 모델·λ_N2 를 바꾸면 이 자료는 검증이 아니라 보정·원인 조사에만 쓴다.

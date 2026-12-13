@@ -43,8 +43,8 @@ def test_fig6_rows_and_excluded_points():
     # 제외 규칙(A부 5항): 총압 0.5 이상 곡선에서 몰분율 0.15 이상만
     for p, xx, f in zip(pt, x, flag):
         assert (f == 1.0) == (p >= 0.5 and xx >= 0.15)
-    assert len(rows_for("vandenbrekel1981_fig6", "validation_holdout")) == 11
-    assert [r[0] for r in rows_for("vandenbrekel1981_fig6", "spent_validation")] == [8.0]
+    assert len(rows_for("vandenbrekel1981_fig6", "validation_holdout")) == 0  # N2 모델 판정(2026-12-13) 뒤 모두 spent
+    assert [r[0] for r in rows_for("vandenbrekel1981_fig6", "spent_validation")] == [1.0, 2.0, 3.0, 6.0, 7.0, 8.0, 12.0, 13.0, 17.0, 18.0, 19.0, 20.0]
     assert len(rows_for("vandenbrekel1981_fig6", "shape_only")) == 8
 
 
