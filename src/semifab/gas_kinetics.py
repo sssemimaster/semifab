@@ -104,6 +104,14 @@ class FullParams:
     # True 이면 이 셋의 속도는 k·농도·Γ 이고 빈 자리 식(vacant_fraction)에서 이 셋의 항이 빠진다. 새 매개변수 없음(k6, k8, k9 그대로).
     vacancy_free_intermediates: bool = False
     vacancy_free_disilane: bool = False  # 탐색용: Si2H6 + * → SiH4 + SiH2* 도 빈 자리 불요(k7 그대로)
+    # 후보 구조(기본 아님): 흡착 단계 k5 에 활성화 에너지. k5(T) = k5 exp(−Ea5/R (1/T − 1/T_ref5)). 기본 0 이면 k5 는 원문대로 상수(비트 동일).
+    Ea5: float = 0.0  # J/mol
+    T_ref5: float = 898.15  # K
+
+    def k5_at(self, T):
+        if self.Ea5 == 0.0:
+            return self.k5
+        return self.k5 * np.exp(-self.Ea5 / R_GAS * (1.0 / np.asarray(T, dtype=float) - 1.0 / self.T_ref5))
 
     def k13(self, T):
         return self.A13 * np.exp(-self.Ea13 / (R_GAS * T))
@@ -152,6 +160,24 @@ def weerts_full_c1_thermo(gas4_reading: int = 0) -> FullParams:
     불확실성: E ±0.3 eV 만으로 K 가 약 ×48 안팎, 진동 엔트로피 ±15 J/mol/K 가 약 ×6 이다(docs 의 민감도 표).
     기본값으로 쓰려면 새 독립 자료에서의 판정과 사용자 결정이 필요하다."""
     return replace(weerts_full(gas4_reading), AH=C1_AH, dHH=C1_DHH)
+
+
+# 후보 M2(기본 아님): 소진 자료 전체 재적합 값. tools/phase2_cross_source_refit.py 가 results/phase2/cross_source_refit.json 에 쓴 full_fit.M2
+# (테스트 tests/test_m2_refit_candidate.py 가 json 과 일치를 확인). 소진 자료에 맞춘 값이라 검증이 아니다.
+#  k5 → f·k5·exp(−E5/R(1/T − 1/898.15)), K_H(T) = s·K_H,기본(898.15)·exp(−ΔH_H/R(1/T − 1/898.15)).
+M2_F = 0.37982229567354914
+M2_E5 = 159.0165296234083e3
+M2_S = 0.0092959669966919
+M2_DHH = -52.37768099735714e3
+
+
+def weerts_full_m2_refit(gas4_reading: int = 0) -> FullParams:
+    """후보 매개변수 집합(기본 모델이 아님, 사전 등록 docs/phase2_preregistration_cross_source_refit.md 와 반응기 일관성 사전 등록):
+    k5 규모·활성화 에너지와 K_H 의 규모·엔탈피를 소진 자료 36개 목표량에 맞춘 값으로 바꾼다. 기본값으로 쓰려면 새 독립 자료와 사용자 결정이 필요하다."""
+    base = weerts_full(gas4_reading)
+    t0 = 898.15
+    kh0 = float(base.KH(t0))
+    return replace(base, k5=base.k5 * M2_F, Ea5=M2_E5, T_ref5=t0, AH=kh0 * M2_S * float(np.exp(M2_DHH / (R_GAS * t0))), dHH=M2_DHH)
 
 
 def weerts_full_vacancy_free(gas4_reading: int = 0) -> FullParams:
@@ -264,7 +290,7 @@ def vacant_fraction(T: float, C, prm: FullParams) -> np.ndarray:
         raise ValueError("농도는 0 이상이어야 합니다")
     s4, s2, s26, s31, s22, h2 = C
     vf = prm.vacancy_free_intermediates
-    a = 4.0 * (prm.k5 * s4 + (0.0 if vf else prm.k8 * s31 + prm.k9 * s22))
+    a = 4.0 * (prm.k5_at(T) * s4 + (0.0 if vf else prm.k8 * s31 + prm.k9 * s22))
     b = 2.0 * ((0.0 if vf else prm.k6 * s2) + (0.0 if prm.vacancy_free_disilane else prm.k7 * s26))
     k13 = prm.k13(T)
     c = 2.0 * k13 * prm.KH(T) * h2
@@ -308,7 +334,7 @@ def surface_rates(T: float, C, prm: FullParams, theta=None) -> SurfaceRates:
     th = vacant_fraction(T, C, prm) if theta is None else np.asarray(theta, dtype=float)
     Lt = prm.site_density
     s4, s2, s26, s31, s22, h2 = C
-    ra = prm.k5 * s4 * th**2 * Lt
+    ra = prm.k5_at(T) * s4 * th**2 * Lt
     free = prm.vacancy_free_intermediates
     rb = prm.k6 * s2 * (1.0 if free else th) * Lt
     rg = prm.k7 * s26 * (1.0 if prm.vacancy_free_disilane else th) * Lt
