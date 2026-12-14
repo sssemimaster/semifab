@@ -522,14 +522,24 @@ class MultiReactorProblem:
 def simulate_multi(*, temperature_K, pressure_Pa: float, feed_sccm: dict, geometry: TubeGeometry,
                    flow_reference: FlowReference, params: gk.FullParams | None = None, nz: int = 48, nr: int = 16,
                    diffusivity_factor: float = 1.0, injectors: tuple = (), radial_dT_K=None,
-                   lambda_n2: float = LAMBDA_N2_DEFAULT, lambda_he: float = LAMBDA_HE_DEFAULT) -> MultiResult:
+                   lambda_n2: float = LAMBDA_N2_DEFAULT, lambda_he: float = LAMBDA_HE_DEFAULT,
+                   upstream_length_m: float = 0.0, n_upstream: int | None = None) -> MultiResult:
     """temperature_K: 숫자(등온) 또는 z[m] → T[K] 호출 가능 객체. injectors: ((z_m, {성분: sccm}), …).
-    radial_dT_K: 선택, (z[m], r[m]) → ΔT[K] 웨이퍼 안 온도 차이 (MultiReactorProblem 참고)."""
-    pb = MultiReactorProblem(geometry=geometry, temperature_K=temperature_K, pressure_Pa=pressure_Pa,
-                             feed_sccm=feed_sccm, flow_reference=flow_reference, params=params, nz=nz, nr=nr,
-                             diffusivity_factor=diffusivity_factor, injectors=injectors, radial_dT_K=radial_dT_K,
-                             lambda_n2=lambda_n2, lambda_he=lambda_he)
+    radial_dT_K: 선택, (z[m], r[m]) → ΔT[K] 웨이퍼 안 온도 차이 (MultiReactorProblem 참고).
+    upstream_length_m: 0 이면 기존 경로 그대로. 양수면 웨이퍼 앞 가열된 빈 관을 같은 확산 모형 안에서 푼다(semifab.upstream_extension, 탐색용, 등온만)."""
+    kw = dict(geometry=geometry, temperature_K=temperature_K, pressure_Pa=pressure_Pa,
+              feed_sccm=feed_sccm, flow_reference=flow_reference, params=params, nz=nz, nr=nr,
+              diffusivity_factor=diffusivity_factor, injectors=injectors, radial_dT_K=radial_dT_K,
+              lambda_n2=lambda_n2, lambda_he=lambda_he)
+    if upstream_length_m > 0.0:
+        from semifab.upstream_extension import UpstreamTubeProblem  # 순환 import 방지
+
+        pb = UpstreamTubeProblem(upstream_length_m=upstream_length_m, n_upstream=n_upstream, **kw)
+    else:
+        pb = MultiReactorProblem(**kw)
     x, it, norm = pb.solve()
+    if upstream_length_m > 0.0:
+        pb.finalize(x)
     g, prm = geometry, pb.prm
     y, Nt = pb.unpack(x)
     s, w, si = pb._rates(y)
@@ -561,7 +571,7 @@ def simulate_multi(*, temperature_K, pressure_Pa: float, feed_sccm: dict, geomet
     n_extra = pb.ns - NS  # N2 는 Si·H 를 갖지 않는다
     si_atoms, h_atoms = (np.concatenate([a, np.zeros(n_extra)]) for a in (gk.SI_ATOMS, gk.H_ATOMS))
     si_in, si_out = si_atoms @ (inn + injected) * A, si_atoms @ out * A
-    dep = dep_wafer.sum() + dep_wall.sum()
+    dep = dep_wafer.sum() + dep_wall.sum() + getattr(pb, "upstream_deposition_mol_s", 0.0)
     si_err = abs(si_in - si_out - dep) / si_in
     h_in = h_atoms @ (inn + injected)
     h_err = abs(h_in - h_atoms @ out) / h_in if h_in > 0 else 0.0  # N2 만 넣은 (반응 없는) 공급이면 H 가 없다
