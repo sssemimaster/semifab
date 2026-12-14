@@ -1,0 +1,398 @@
+{
+ "L_up_m": 0.32,
+ "dataset": "weerts1996_fig2 (소진, 일관성 점검)",
+ "cases": {
+  "T850_P50": {
+   "기본": {
+    "without": {
+     "mean_rel": -0.392640608471606,
+     "max_abs_rel": 0.44263336799843006,
+     "n_within_15": 0,
+     "n": 8,
+     "sih4_fraction_left_at_wafer": 1.0
+    },
+    "with": {
+     "mean_rel": -0.38060591649403547,
+     "max_abs_rel": 0.4770313571931972,
+     "n_within_15": 0,
+     "n": 8,
+     "sih4_fraction_left_at_wafer": 0.9720503794466836
+    }
+   },
+   "Claassen": {
+    "without": {
+     "mean_rel": -0.2945348559457292,
+     "max_abs_rel": 0.34327342244563896,
+     "n_within_15": 0,
+     "n": 8,
+     "sih4_fraction_left_at_wafer": 1.0
+    },
+    "with": {
+     "mean_rel": -0.2584940600799116,
+     "max_abs_rel": 0.3494946331655364,
+     "n_within_15": 1,
+     "n": 8,
+     "sih4_fraction_left_at_wafer": 0.971940417569811
+    }
+   },
+   "중심": {
+    "without": {
+     "mean_rel": -0.30089570626196155,
+     "max_abs_rel": 0.3498721052934419,
+     "n_within_15": 0,
+     "n": 8,
+     "sih4_fraction_left_at_wafer": 1.0
+    },
+    "with": {
+     "mean_rel": -0.26693484162113834,
+     "max_abs_rel": 0.358548643415818,
+     "n_within_15": 1,
+     "n": 8,
+     "sih4_fraction_left_at_wafer": 0.9719458673980386
+    }
+   },
+   "C1": {
+    "without": {
+     "mean_rel": -0.296557939661126,
+     "max_abs_rel": 0.34537457041602904,
+     "n_within_15": 0,
+     "n": 8,
+     "sih4_fraction_left_at_wafer": 1.0
+    },
+    "with": {
+     "mean_rel": -0.2611881450652414,
+     "max_abs_rel": 0.3523885242939435,
+     "n_within_15": 1,
+     "n": 8,
+     "sih4_fraction_left_at_wafer": 0.9719421295686197
+    }
+   },
+   "V1": {
+    "without": {
+     "mean_rel": -0.3709321632224864,
+     "max_abs_rel": 0.42718187861911167,
+     "n_within_15": 0,
+     "n": 8,
+     "sih4_fraction_left_at_wafer": 1.0
+    },
+    "with": {
+     "mean_rel": -0.3962474704751163,
+     "max_abs_rel": 0.468924370877527,
+     "n_within_15": 0,
+     "n": 8,
+     "sih4_fraction_left_at_wafer": 0.9714627755104009
+    }
+   },
+   "V2": {
+    "without": {
+     "mean_rel": -0.3608347014451706,
+     "max_abs_rel": 0.4208850702177568,
+     "n_within_15": 0,
+     "n": 8,
+     "sih4_fraction_left_at_wafer": 1.0
+    },
+    "with": {
+     "mean_rel": -0.4150384471966946,
+     "max_abs_rel": 0.470114533615234,
+     "n_within_15": 0,
+     "n": 8,
+     "sih4_fraction_left_at_wafer": 0.9693940883926103
+    }
+   }
+  },
+  "T900_P50": {
+   "기본": {
+    "without": {
+     "mean_rel": -0.07422939626072153,
+     "max_abs_rel": 0.11425225987543132,
+     "n_within_15": 8,
+     "n": 8,
+     "sih4_fraction_left_at_wafer": 1.0
+    },
+    "with": {
+     "mean_rel": -0.13255240453975659,
+     "max_abs_rel": 0.22445503544491102,
+     "n_within_15": 3,
+     "n": 8,
+     "sih4_fraction_left_at_wafer": 0.8846590182062153
+    }
+   },
+   "Claassen": {
+    "without": {
+     "mean_rel": 0.10099445205401542,
+     "max_abs_rel": 0.13757605976486817,
+     "n_within_15": 8,
+     "n": 8,
+     "sih4_fraction_left_at_wafer": 1.0
+    },
+    "with": {
+     "mean_rel": 0.10417894813503564,
+     "max_abs_rel": 0.28856422507922946,
+     "n_within_15": 6,
+     "n": 8,
+     "sih4_fraction_left_at_wafer": 0.8843971139365226
+    }
+   },
+   "중심": {
+    "without": {
+     "mean_rel": 0.08836743372961564,
+     "max_abs_rel": 0.12711173301784984,
+     "n_within_15": 8,
+     "n": 8,
+     "sih4_fraction_left_at_wafer": 1.0
+    },
+    "with": {
+     "mean_rel": 0.08469767966174442,
+     "max_abs_rel": 0.2740327569527468,
+     "n_within_15": 7,
+     "n": 8,
+     "sih4_fraction_left_at_wafer": 0.884410828405046
+    }
+   },
+   "C1": {
+    "without": {
+     "mean_rel": 0.07551692705363025,
+     "max_abs_rel": 0.11634387781122123,
+     "n_within_15": 8,
+     "n": 8,
+     "sih4_fraction_left_at_wafer": 1.0
+    },
+    "with": {
+     "mean_rel": 0.06540290444421688,
+     "max_abs_rel": 0.2593968242759039,
+     "n_within_15": 7,
+     "n": 8,
+     "sih4_fraction_left_at_wafer": 0.8844255100278103
+    }
+   },
+   "V1": {
+    "without": {
+     "mean_rel": -0.05328675146465055,
+     "max_abs_rel": 0.10161708553208625,
+     "n_within_15": 8,
+     "n": 8,
+     "sih4_fraction_left_at_wafer": 1.0
+    },
+    "with": {
+     "mean_rel": -0.17902184859652154,
+     "max_abs_rel": 0.2309833358440098,
+     "n_within_15": 2,
+     "n": 8,
+     "sih4_fraction_left_at_wafer": 0.8766721035234883
+    }
+   },
+   "V2": {
+    "without": {
+     "mean_rel": -0.04824985149080183,
+     "max_abs_rel": 0.09932286788737571,
+     "n_within_15": 8,
+     "n": 8,
+     "sih4_fraction_left_at_wafer": 1.0
+    },
+    "with": {
+     "mean_rel": -0.1954191629328717,
+     "max_abs_rel": 0.23884724492940365,
+     "n_within_15": 1,
+     "n": 8,
+     "sih4_fraction_left_at_wafer": 0.8700666840148373
+    }
+   }
+  },
+  "T950_P50": {
+   "기본": {
+    "without": {
+     "mean_rel": 0.10605878287296944,
+     "max_abs_rel": 0.2072829804256626,
+     "n_within_15": 4,
+     "n": 5,
+     "sih4_fraction_left_at_wafer": 1.0
+    },
+    "with": {
+     "mean_rel": -0.23965165223398627,
+     "max_abs_rel": 0.28040514513614584,
+     "n_within_15": 0,
+     "n": 5,
+     "sih4_fraction_left_at_wafer": 0.653942260549327
+    }
+   },
+   "Claassen": {
+    "without": {
+     "mean_rel": 0.3537470149482756,
+     "max_abs_rel": 0.5168815874977893,
+     "n_within_15": 0,
+     "n": 5,
+     "sih4_fraction_left_at_wafer": 1.0
+    },
+    "with": {
+     "mean_rel": 0.026815234027299538,
+     "max_abs_rel": 0.06186643552085323,
+     "n_within_15": 5,
+     "n": 5,
+     "sih4_fraction_left_at_wafer": 0.6494281880163528
+    }
+   },
+   "중심": {
+    "without": {
+     "mean_rel": 0.33024048552526614,
+     "max_abs_rel": 0.48378573285629867,
+     "n_within_15": 0,
+     "n": 5,
+     "sih4_fraction_left_at_wafer": 1.0
+    },
+    "with": {
+     "mean_rel": -0.006642668630741938,
+     "max_abs_rel": 0.04107946395972595,
+     "n_within_15": 5,
+     "n": 5,
+     "sih4_fraction_left_at_wafer": 0.6496722974002769
+    }
+   },
+   "C1": {
+    "without": {
+     "mean_rel": 0.23094874302363255,
+     "max_abs_rel": 0.3550250714971913,
+     "n_within_15": 2,
+     "n": 5,
+     "sih4_fraction_left_at_wafer": 1.0
+    },
+    "with": {
+     "mean_rel": -0.11845804174675381,
+     "max_abs_rel": 0.15599635650699065,
+     "n_within_15": 4,
+     "n": 5,
+     "sih4_fraction_left_at_wafer": 0.6510941311960512
+    }
+   },
+   "V1": {
+    "without": {
+     "mean_rel": 0.10980956207910852,
+     "max_abs_rel": 0.20410949942053158,
+     "n_within_15": 4,
+     "n": 5,
+     "sih4_fraction_left_at_wafer": 1.0
+    },
+    "with": {
+     "mean_rel": -0.27703001089391377,
+     "max_abs_rel": 0.3128409201263227,
+     "n_within_15": 0,
+     "n": 5,
+     "sih4_fraction_left_at_wafer": 0.6227338984655745
+    }
+   },
+   "V2": {
+    "without": {
+     "mean_rel": 0.11003564798704986,
+     "max_abs_rel": 0.2036937889485886,
+     "n_within_15": 4,
+     "n": 5,
+     "sih4_fraction_left_at_wafer": 1.0
+    },
+    "with": {
+     "mean_rel": -0.28625726233869503,
+     "max_abs_rel": 0.3211287609765393,
+     "n_within_15": 0,
+     "n": 5,
+     "sih4_fraction_left_at_wafer": 0.6152454843227158
+    }
+   }
+  },
+  "T900_P25": {
+   "기본": {
+    "without": {
+     "mean_rel": -0.04312146104672607,
+     "max_abs_rel": 0.0730847582438495,
+     "n_within_15": 5,
+     "n": 5,
+     "sih4_fraction_left_at_wafer": 1.0
+    },
+    "with": {
+     "mean_rel": -0.1131649117520589,
+     "max_abs_rel": 0.1442407388842292,
+     "n_within_15": 5,
+     "n": 5,
+     "sih4_fraction_left_at_wafer": 0.9320942058946979
+    }
+   },
+   "Claassen": {
+    "without": {
+     "mean_rel": 0.1564234071438319,
+     "max_abs_rel": 0.1742116401534256,
+     "n_within_15": 1,
+     "n": 5,
+     "sih4_fraction_left_at_wafer": 1.0
+    },
+    "with": {
+     "mean_rel": 0.13784099399936034,
+     "max_abs_rel": 0.16453590094560103,
+     "n_within_15": 4,
+     "n": 5,
+     "sih4_fraction_left_at_wafer": 0.9306047375027892
+    }
+   },
+   "중심": {
+    "without": {
+     "mean_rel": 0.1422195173514067,
+     "max_abs_rel": 0.16214390387461633,
+     "n_within_15": 4,
+     "n": 5,
+     "sih4_fraction_left_at_wafer": 1.0
+    },
+    "with": {
+     "mean_rel": 0.11840587062482084,
+     "max_abs_rel": 0.14764765399113322,
+     "n_within_15": 5,
+     "n": 5,
+     "sih4_fraction_left_at_wafer": 0.9306782928251307
+    }
+   },
+   "C1": {
+    "without": {
+     "mean_rel": 0.12773008957255888,
+     "max_abs_rel": 0.14973827814222554,
+     "n_within_15": 5,
+     "n": 5,
+     "sih4_fraction_left_at_wafer": 1.0
+    },
+    "with": {
+     "mean_rel": 0.09890866197366224,
+     "max_abs_rel": 0.13053373986011463,
+     "n_within_15": 5,
+     "n": 5,
+     "sih4_fraction_left_at_wafer": 0.930757521092153
+    }
+   },
+   "V1": {
+    "without": {
+     "mean_rel": -0.03517748874778647,
+     "max_abs_rel": 0.0667147204747745,
+     "n_within_15": 5,
+     "n": 5,
+     "sih4_fraction_left_at_wafer": 1.0
+    },
+    "with": {
+     "mean_rel": -0.11571622869574465,
+     "max_abs_rel": 0.1456675605655275,
+     "n_within_15": 5,
+     "n": 5,
+     "sih4_fraction_left_at_wafer": 0.9273616315294135
+    }
+   },
+   "V2": {
+    "without": {
+     "mean_rel": -0.03440360249569875,
+     "max_abs_rel": 0.06616565800673355,
+     "n_within_15": 5,
+     "n": 5,
+     "sih4_fraction_left_at_wafer": 1.0
+    },
+    "with": {
+     "mean_rel": -0.11870443856648923,
+     "max_abs_rel": 0.14779096954631563,
+     "n_within_15": 5,
+     "n": 5,
+     "sih4_fraction_left_at_wafer": 0.9255709041057718
+    }
+   }
+  }
+ }
+}
