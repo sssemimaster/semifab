@@ -1,0 +1,25 @@
+dataset:
+  id: comfort1989_fig3_h2
+  description: >-
+    Si(100) 에피 성장 속도 대 H2 분율 p_H2/(p_SiH4 + p_H2). 750 °C, 실란 6 mTorr(0.80 Pa), 저압 단일 웨이퍼 반응 챔버(약 10 L, 100 mm 웨이퍼). 점 4개.
+  source: comfort_reif_jes_1989
+  locator: "J. Electrochem. Soc. 136(8) 그림 3, p.2389 (PDF p4, 220 dpi 로 잘라 눈으로 읽음)"
+  extraction: digitized_figure
+  checked: true
+  use: validation
+  fixed_conditions:
+    temperature_degC: 750
+    sih4_pressure_Pa: 0.80
+  columns:
+    - {name: point, unit: "1"}
+    - {name: h2_fraction, unit: "1"}
+    - {name: growth_rate, unit: nm/min}
+  rows:
+    - [1, 0.0, 52.5]
+    - [2, 0.10, 55.3]
+    - [3, 0.19, 52.8]
+    - [4, 0.54, 52.8]
+  note: >-
+    눈금을 픽셀로 보정하지 않고 확대한 그림에서 눈으로 읽었다(세로 약 ±10 Å/min = ±2 %, 가로 약 ±0.02). 저자가 그은 0·−1/2·−1 차수 곡선은 읽지 않았다.
+    저자 본문: H2 분압 0차(낮은 분율에서 영향 없음). 모든 점이 f=0 값의 +5 % 안에 있다. 챔버가 저압 단일 웨이퍼 에피라 다관 반응기 판정에는 쓰지 않고 표면 모형 점검 S2 에만 쓴다.
+    사용자가 준 PDF 에서 읽었고 PDF 는 저장소에 넣지 않았다.

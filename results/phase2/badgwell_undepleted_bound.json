@@ -1,0 +1,517 @@
+{
+ "note": "판정 아님. 원인 조사용. 모델·매개변수 변경 없음.",
+ "badgwell_fig12": {
+  "rows": [
+   {
+    "wafer": 1.15,
+    "pos": 0.001,
+    "T_K": 850.42,
+    "meas": 38.04,
+    "model": 24.195,
+    "bound": 45.78,
+    "meas_over_bound": 0.831,
+    "model_over_bound": 0.529,
+    "dT_to_reach_bound_K": -6.1
+   },
+   {
+    "wafer": 5.92,
+    "pos": 0.033,
+    "T_K": 864.69,
+    "meas": 47.06,
+    "model": 42.8905,
+    "bound": 69.85,
+    "meas_over_bound": 0.674,
+    "model_over_bound": 0.614,
+    "dT_to_reach_bound_K": -13.4
+   },
+   {
+    "wafer": 10.69,
+    "pos": 0.065,
+    "T_K": 867.9,
+    "meas": 50.24,
+    "model": 48.2871,
+    "bound": 76.62,
+    "meas_over_bound": 0.656,
+    "model_over_bound": 0.63,
+    "dT_to_reach_bound_K": -14.4
+   },
+   {
+    "wafer": 16.05,
+    "pos": 0.101,
+    "T_K": 869.12,
+    "meas": 51.77,
+    "model": 50.3707,
+    "bound": 79.35,
+    "meas_over_bound": 0.652,
+    "model_over_bound": 0.635,
+    "dT_to_reach_bound_K": -14.6
+   },
+   {
+    "wafer": 20.97,
+    "pos": 0.134,
+    "T_K": 869.69,
+    "meas": 52.51,
+    "model": 51.2531,
+    "bound": 80.65,
+    "meas_over_bound": 0.651,
+    "model_over_bound": 0.636,
+    "dT_to_reach_bound_K": -14.7
+   },
+   {
+    "wafer": 25.73,
+    "pos": 0.166,
+    "T_K": 869.97,
+    "meas": 53.23,
+    "model": 51.6316,
+    "bound": 81.3,
+    "meas_over_bound": 0.655,
+    "model_over_bound": 0.635,
+    "dT_to_reach_bound_K": -14.5
+   },
+   {
+    "wafer": 30.8,
+    "pos": 0.2,
+    "T_K": 870.15,
+    "meas": 53.71,
+    "model": 51.793,
+    "bound": 81.71,
+    "meas_over_bound": 0.657,
+    "model_over_bound": 0.634,
+    "dT_to_reach_bound_K": -14.4
+   },
+   {
+    "wafer": 35.57,
+    "pos": 0.232,
+    "T_K": 870.29,
+    "meas": 53.98,
+    "model": 51.9239,
+    "bound": 82.04,
+    "meas_over_bound": 0.658,
+    "model_over_bound": 0.633,
+    "dT_to_reach_bound_K": -14.4
+   },
+   {
+    "wafer": 40.93,
+    "pos": 0.268,
+    "T_K": 870.44,
+    "meas": 54.19,
+    "model": 52.051,
+    "bound": 82.39,
+    "meas_over_bound": 0.658,
+    "model_over_bound": 0.632,
+    "dT_to_reach_bound_K": -14.4
+   },
+   {
+    "wafer": 45.85,
+    "pos": 0.301,
+    "T_K": 870.55,
+    "meas": 54.47,
+    "model": 52.1494,
+    "bound": 82.65,
+    "meas_over_bound": 0.659,
+    "model_over_bound": 0.631,
+    "dT_to_reach_bound_K": -14.3
+   },
+   {
+    "wafer": 50.77,
+    "pos": 0.334,
+    "T_K": 870.65,
+    "meas": 54.59,
+    "model": 52.2314,
+    "bound": 82.88,
+    "meas_over_bound": 0.659,
+    "model_over_bound": 0.63,
+    "dT_to_reach_bound_K": -14.4
+   },
+   {
+    "wafer": 55.68,
+    "pos": 0.367,
+    "T_K": 870.73,
+    "meas": 54.6,
+    "model": 52.297,
+    "bound": 83.07,
+    "meas_over_bound": 0.657,
+    "model_over_bound": 0.63,
+    "dT_to_reach_bound_K": -14.4
+   },
+   {
+    "wafer": 60.6,
+    "pos": 0.4,
+    "T_K": 870.8,
+    "meas": 54.62,
+    "model": 52.3466,
+    "bound": 83.24,
+    "meas_over_bound": 0.656,
+    "model_over_bound": 0.629,
+    "dT_to_reach_bound_K": -14.5
+   },
+   {
+    "wafer": 65.96,
+    "pos": 0.436,
+    "T_K": 870.85,
+    "meas": 54.51,
+    "model": 52.3824,
+    "bound": 83.36,
+    "meas_over_bound": 0.654,
+    "model_over_bound": 0.628,
+    "dT_to_reach_bound_K": -14.6
+   },
+   {
+    "wafer": 70.88,
+    "pos": 0.469,
+    "T_K": 870.87,
+    "meas": 54.35,
+    "model": 52.3982,
+    "bound": 83.41,
+    "meas_over_bound": 0.652,
+    "model_over_bound": 0.628,
+    "dT_to_reach_bound_K": -14.7
+   },
+   {
+    "wafer": 75.65,
+    "pos": 0.501,
+    "T_K": 870.88,
+    "meas": 54.63,
+    "model": 52.3977,
+    "bound": 83.43,
+    "meas_over_bound": 0.655,
+    "model_over_bound": 0.628,
+    "dT_to_reach_bound_K": -14.6
+   },
+   {
+    "wafer": 80.72,
+    "pos": 0.535,
+    "T_K": 870.88,
+    "meas": 54.64,
+    "model": 52.3797,
+    "bound": 83.43,
+    "meas_over_bound": 0.655,
+    "model_over_bound": 0.628,
+    "dT_to_reach_bound_K": -14.6
+   },
+   {
+    "wafer": 85.48,
+    "pos": 0.567,
+    "T_K": 870.85,
+    "meas": 54.66,
+    "model": 52.3358,
+    "bound": 83.36,
+    "meas_over_bound": 0.656,
+    "model_over_bound": 0.628,
+    "dT_to_reach_bound_K": -14.5
+   },
+   {
+    "wafer": 91.0,
+    "pos": 0.604,
+    "T_K": 870.8,
+    "meas": 54.54,
+    "model": 52.2392,
+    "bound": 83.24,
+    "meas_over_bound": 0.655,
+    "model_over_bound": 0.628,
+    "dT_to_reach_bound_K": -14.5
+   },
+   {
+    "wafer": 95.91,
+    "pos": 0.637,
+    "T_K": 870.73,
+    "meas": 54.52,
+    "model": 52.1284,
+    "bound": 83.07,
+    "meas_over_bound": 0.656,
+    "model_over_bound": 0.627,
+    "dT_to_reach_bound_K": -14.5
+   },
+   {
+    "wafer": 100.68,
+    "pos": 0.669,
+    "T_K": 870.64,
+    "meas": 54.41,
+    "model": 51.9969,
+    "bound": 82.86,
+    "meas_over_bound": 0.657,
+    "model_over_bound": 0.628,
+    "dT_to_reach_bound_K": -14.5
+   },
+   {
+    "wafer": 105.75,
+    "pos": 0.703,
+    "T_K": 870.52,
+    "meas": 54.31,
+    "model": 51.8293,
+    "bound": 82.58,
+    "meas_over_bound": 0.658,
+    "model_over_bound": 0.628,
+    "dT_to_reach_bound_K": -14.4
+   },
+   {
+    "wafer": 110.66,
+    "pos": 0.736,
+    "T_K": 870.39,
+    "meas": 53.97,
+    "model": 51.6364,
+    "bound": 82.27,
+    "meas_over_bound": 0.656,
+    "model_over_bound": 0.628,
+    "dT_to_reach_bound_K": -14.5
+   },
+   {
+    "wafer": 115.58,
+    "pos": 0.769,
+    "T_K": 870.22,
+    "meas": 53.63,
+    "model": 51.4104,
+    "bound": 81.88,
+    "meas_over_bound": 0.655,
+    "model_over_bound": 0.628,
+    "dT_to_reach_bound_K": -14.5
+   },
+   {
+    "wafer": 121.09,
+    "pos": 0.806,
+    "T_K": 870.01,
+    "meas": 52.85,
+    "model": 51.1129,
+    "bound": 81.39,
+    "meas_over_bound": 0.649,
+    "model_over_bound": 0.628,
+    "dT_to_reach_bound_K": -14.8
+   },
+   {
+    "wafer": 125.86,
+    "pos": 0.838,
+    "T_K": 869.79,
+    "meas": 52.17,
+    "model": 50.8104,
+    "bound": 80.88,
+    "meas_over_bound": 0.645,
+    "model_over_bound": 0.628,
+    "dT_to_reach_bound_K": -15.0
+   },
+   {
+    "wafer": 130.93,
+    "pos": 0.872,
+    "T_K": 869.1,
+    "meas": 51.13,
+    "model": 49.5915,
+    "bound": 79.3,
+    "meas_over_bound": 0.645,
+    "model_over_bound": 0.625,
+    "dT_to_reach_bound_K": -15.0
+   },
+   {
+    "wafer": 135.84,
+    "pos": 0.905,
+    "T_K": 867.77,
+    "meas": 50.04,
+    "model": 47.1067,
+    "bound": 76.34,
+    "meas_over_bound": 0.656,
+    "model_over_bound": 0.617,
+    "dT_to_reach_bound_K": -14.4
+   },
+   {
+    "wafer": 140.76,
+    "pos": 0.938,
+    "T_K": 865.99,
+    "meas": 48.65,
+    "model": 43.9777,
+    "bound": 72.52,
+    "meas_over_bound": 0.671,
+    "model_over_bound": 0.606,
+    "dT_to_reach_bound_K": -13.6
+   },
+   {
+    "wafer": 146.13,
+    "pos": 0.974,
+    "T_K": 861.21,
+    "meas": 43.42,
+    "model": 36.4486,
+    "bound": 63.11,
+    "meas_over_bound": 0.688,
+    "model_over_bound": 0.577,
+    "dT_to_reach_bound_K": -12.5
+   }
+  ],
+  "meas_over_bound_range_all": [
+   0.645,
+   0.831
+  ],
+  "meas_over_bound_range_mid": [
+   0.652,
+   0.659
+  ]
+ },
+ "lin_1_12": [
+  {
+   "run": 7,
+   "P_mTorr": 538,
+   "T_K": 882,
+   "Q_sccm": 100,
+   "R0_col": 115.0,
+   "R0_ln": 113.0,
+   "bound": 119.3,
+   "ratio_col": 0.96,
+   "ratio_ln": 0.95
+  },
+  {
+   "run": 10,
+   "P_mTorr": 296,
+   "T_K": 882,
+   "Q_sccm": 100,
+   "R0_col": 91.0,
+   "R0_ln": 95.6,
+   "bound": 116.6,
+   "ratio_col": 0.78,
+   "ratio_ln": 0.82
+  },
+  {
+   "run": 1,
+   "P_mTorr": 339,
+   "T_K": 882,
+   "Q_sccm": 125,
+   "R0_col": 113.7,
+   "R0_ln": 109.5,
+   "bound": 117.3,
+   "ratio_col": 0.97,
+   "ratio_ln": 0.93
+  },
+  {
+   "run": 3,
+   "P_mTorr": 549,
+   "T_K": 881,
+   "Q_sccm": 125,
+   "R0_col": 127.6,
+   "R0_ln": 121.0,
+   "bound": 116.0,
+   "ratio_col": 1.1,
+   "ratio_ln": 1.04,
+   "dT_needed_K": 1.5
+  },
+  {
+   "run": 5,
+   "P_mTorr": 427,
+   "T_K": 882,
+   "Q_sccm": 175,
+   "R0_col": 149.0,
+   "R0_ln": 136.9,
+   "bound": 118.3,
+   "ratio_col": 1.26,
+   "ratio_ln": 1.16,
+   "dT_needed_K": 5.2
+  },
+  {
+   "run": 6,
+   "P_mTorr": 548,
+   "T_K": 888,
+   "Q_sccm": 250,
+   "R0_col": 184.2,
+   "R0_ln": 173.6,
+   "bound": 141.1,
+   "ratio_col": 1.31,
+   "ratio_ln": 1.23,
+   "dT_needed_K": 7.6
+  },
+  {
+   "run": 4,
+   "P_mTorr": 548,
+   "T_K": 897,
+   "Q_sccm": 250,
+   "R0_col": 220.9,
+   "R0_ln": 204.6,
+   "bound": 180.5,
+   "ratio_col": 1.22,
+   "ratio_ln": 1.13,
+   "dT_needed_K": 4.7
+  },
+  {
+   "run": 2,
+   "P_mTorr": 318,
+   "T_K": 926,
+   "Q_sccm": 100,
+   "R0_col": 257.5,
+   "R0_ln": 258.0,
+   "bound": 368.4,
+   "ratio_col": 0.7,
+   "ratio_ln": 0.7
+  },
+  {
+   "run": 11,
+   "P_mTorr": 547,
+   "T_K": 927,
+   "Q_sccm": 100,
+   "R0_col": 270.0,
+   "R0_ln": 261.9,
+   "bound": 392.0,
+   "ratio_col": 0.69,
+   "ratio_ln": 0.67
+  },
+  {
+   "run": 8,
+   "P_mTorr": 366,
+   "T_K": 926,
+   "Q_sccm": 125,
+   "R0_col": 275.0,
+   "R0_ln": 275.1,
+   "bound": 372.4,
+   "ratio_col": 0.74,
+   "ratio_ln": 0.74
+  },
+  {
+   "run": 12,
+   "P_mTorr": 547,
+   "T_K": 927,
+   "Q_sccm": 125,
+   "R0_col": 292.0,
+   "R0_ln": 296.8,
+   "bound": 392.0,
+   "ratio_col": 0.74,
+   "ratio_ln": 0.76
+  },
+  {
+   "run": 9,
+   "P_mTorr": 517,
+   "T_K": 927,
+   "Q_sccm": 175,
+   "R0_col": 321.0,
+   "R0_ln": 314.5,
+   "bound": 390.6,
+   "ratio_col": 0.82,
+   "ratio_ln": 0.81
+  }
+ ],
+ "tempress_shape": [
+  {
+   "T_K": 850,
+   "P_Pa": 50,
+   "exp_last_over_first": 1.198,
+   "model_last_over_first": 0.988,
+   "exp_over_model_first": 1.458,
+   "exp_over_model_last": 1.769
+  },
+  {
+   "T_K": 900,
+   "P_Pa": 50,
+   "exp_last_over_first": 1.034,
+   "model_last_over_first": 0.933,
+   "exp_over_model_first": 1.019,
+   "exp_over_model_last": 1.129
+  },
+  {
+   "T_K": 950,
+   "P_Pa": 50,
+   "exp_last_over_first": 0.7,
+   "model_last_over_first": 0.81,
+   "exp_over_model_first": 0.959,
+   "exp_over_model_last": 0.828
+  },
+  {
+   "T_K": 900,
+   "P_Pa": 25,
+   "exp_last_over_first": 1.015,
+   "model_last_over_first": 0.944,
+   "exp_over_model_first": 1.003,
+   "exp_over_model_last": 1.079
+  }
+ ]
+}

@@ -37,23 +37,6 @@ sources:
       원문 확인 완료. 600-700 °C SiH4 1차, Ea 1.33e5 J/g-mol, 속도식 (4), 장치 기하, 그림 7 고갈 분포.
       그림 3 설명의 1.55e5 J/g-mol 이 초록·결론 값과 어긋난다.
 
-  twente_osti_6154972:
-    kind: journal_article
-    authors: []
-    title: Extraction of Kinetic Parameters for the Chemical Vapor Deposition of Polycrystalline Silicon at Medium and Low Pressures
-    venue: Journal of the Electrochemical Society
-    publisher: University of Twente (OSTI 수록)
-    year: null
-    identifier: "OSTI 6154972"
-    url: https://www.osti.gov/biblio/6154972
-    access: unknown
-    how_to_get: "OSTI 서지 페이지만 공개. 본문은 JES 유료 → IOPscience(ECS) 유료. 건국대 도서관 → 전자저널에서 'Journal of the Electrochemical Society' 제공 연도에 출판 연도가 들어가는지 확인. 없으면 RISS 해외학술논문 → 원문복사 신청 또는 도서관 상호대차"
-    citation_checked: false
-    planned_use: [model_input]
-    note: >-
-      OSTI 초록: SiH4 분압 0.5-100 Pa, 전체 압력 10-1000 Pa, 운반 가스 N2 또는 He. 낮은 SiH4 분압에서 H2 와 PH3 가 증착을
-      억제하고, 높은 압력에서는 SiH4 단분자 분해가 지배한다. He 는 약한 충돌 상대. 저자·권호는 아직 확인 못 함.
-
   liao_crowley_kamins_1989:
     kind: proceedings
     authors: [Liao, Crowley, Kamins]
@@ -293,10 +276,16 @@ sources:
     year: 1993
     identifier: "doi:10.1016/0921-5107(93)90100-2"
     access: paywalled
-    how_to_get: "ScienceDirect (Materials Science and Engineering B 1993). 국내 대학 ScienceDirect 구독은 보통 1995년 이후라 1993년은 백파일 구매 여부에 달림. 안 되면 RISS·ScienceON 원문복사"
+    how_to_get: "사용자가 2026-12-14 PDF(9쪽 전문)를 보냄. 저장소에 넣지 않는다"
     citation_checked: true
-    reactor: commercial multiwafer reactor
-    planned_use: [validation]
+    reactor: commercial multiwafer reactor (SEMATECH BTU/Bruce 수평로, Badgwell 외의 자료)
+    planned_use: [literature_fit]
+    note: >-
+      2026-12-14 원문 확인(9쪽). 비교에 쓴 반응기 자료는 Badgwell 외의 SEMATECH Box-Behnken 28런(표 3: 600/615/630 °C, 실란 0.2/0.6/1.0, 130/230/330 sccm,
+      150/325/500 mTorr)으로, 저장소에 이미 있는 badgwell1992 표 4·5(spent_validation)와 같은 자료다 → 새 독립 자료가 아니다. 논문에는 그림 6–8 의 곡선뿐이고 수치표가 없다.
+      모델은 복사 열전달로 웨이퍼 온도를 먼저 계산한다(그림 5, 열전대 계측 웨이퍼 값과 비교; 차이는 열전대 불확도로 설명). 표면 기구 2종: ADD(표 1)와 DAH(표 2,
+      Buss 분자빔 점착계수 + Sinniah 수소 탈착 기반; SiH4 + 2Si(S) → 2SiH(S) + Si(B) + H2, A = 8.39e26, E = 37450 cal/mol; SiH(S) → Si(S) + 1/2 H2, A = 7.90e11, E = 47000 cal/mol).
+      기상 SiH4 → SiH2 + H2 는 Troe 감쇠식. 우리 모델과의 기구 비교용 문헌 값으로만 쓴다(값을 엔진에 넣지 않음, 단위·표기 확인 전).
 
   weerts_decroon_marin:
     kind: journal_article
@@ -567,12 +556,16 @@ sources:
     title: Two-Dimensional Modeling of Low Pressure Chemical Vapor Deposition Hot Wall Tubular Reactors
     venue: Journal of the Electrochemical Society 139(1)
     year: 1992
-    identifier: null
+    identifier: "doi:10.1149/1.2069189"
     access: paywalled
-    how_to_get: "IOPscience(ECS) 유료. 건국대 도서관 → 전자저널에서 'Journal of the Electrochemical Society' 제공 연도에 출판 연도가 들어가는지 확인. 없으면 RISS 해외학술논문 → 원문복사 신청 또는 도서관 상호대차"
-    citation_checked: false
+    how_to_get: "사용자가 2026-12-14 PDF(9쪽 전문)를 보냄. 저장소에 넣지 않는다. DOI 는 웹 서지 검색 결과로 확인(PDF 표지에는 DOI 없음), 쪽수 296-304 는 PDF 와 일치"
+    citation_checked: true
     planned_use: [literature_fit]
-    note: 고온벽 튜브 2차원 모델. 대한기계학회 논문 참고문헌 1 로만 확인. 제목 표기는 원문 확인 필요.
+    note: >-
+      2026-12-14 원문 확인(9쪽). 1부(가설·방법·첫 결과): 웨이퍼 사이 한 칸과 환형부만 푼 2차원 모델, 주기 경계조건. 실험 자료가 없다(모델 예시 하나: 600 °C, 0.1 Torr,
+      순수 실란 186 sccm, 관 반지름 10 cm, 웨이퍼 반지름 7.5 cm, 간격 5 mm, 두께 0.5 mm; 실란 기여 약 60 Å/min 은 모델 출력). 속도 상수는 저자가 "임의로 골랐다"고 명시,
+      "정량 예측 소프트웨어로 보면 안 된다"고 결론. 표면 속도식은 Wilke 외 식(SiH4 수소·실란 분압에 따른 억제 항 포함)을 그대로 씀. 검증 자료로 쓸 수 없고,
+      수소 억제 항의 형태를 비교하는 문헌 값으로만 쓴다(단위 표기 불명이라 값 비교는 보류). 2부(인 도핑)는 이 PDF 에 없다.
 
   badgwell_phd_1992:
     kind: thesis
@@ -617,6 +610,8 @@ sources:
       100 mm 웨이퍼 30장 수평 반응기에서 잰 축 방향 성장 속도(그림 2)를 1차원 2구역 모델과 2차원 모델로 반응식 조정 없이 재현.
       반응식은 저자들의 마이크로저울 실험(Weerts 1995 박사논문)에서 따로 얻었다. 산업 규모(200 mm, 150장) 계산에서는 웨이퍼 가장자리
       성장 불균일이 SiH2·Si2H6 기여 때문에 생긴다고 결론. SiH4 반응 차수 0.28~0.44(900 K, p.2115).
+      2026-12-13 원문 재대조: 웨이퍼 구간 온도는 로 설정값으로 고정하고(2차원 모델, p.2113) 증착 실험에서 1 K 이내 균일을 확인했다고 적는다(p.2111, 측정 방법 미기재).
+      2차원 모델이 계산한 웨이퍼 사이 온도 균일도는 0.2 K(p.2114). 그림 2a 에서 850 K 실측은 z 방향으로 오르나 1차원 모델 선은 평평하다(그림 판독).
 
   weerts_kinetics:
     kind: journal_article
@@ -811,11 +806,11 @@ sources:
     kind: journal_article
     authors: [Holleman, Verweij]
     title: Extraction of Kinetic Parameters for the Chemical Vapor Deposition of Polycrystalline Silicon at Medium and Low Pressures
-    venue: Journal of the Electrochemical Society 140(7), 2089-2099
+    venue: Journal of the Electrochemical Society 140(7), 2089-2097
     year: 1993
-    identifier: null
+    identifier: "doi:10.1149/1.2220770"
     access: paywalled
-    how_to_get: "사용자가 2026-12-12 PDF(9쪽 전문)를 보냄. 저장소에 넣지 않는다"
+    how_to_get: "사용자가 2026-12-12 PDF(9쪽 전문)를 보냄. 저장소에 넣지 않는다. DOI·쪽수(2089-2097)는 2026-12-13 Crossref 조회(제목·권·호·쪽 일치), PDF 표지와의 대조는 하지 않음"
     citation_checked: true
     reactor: horizontal three-zone hot-wall tube, 12 cm ID, 3 in. wafers, 5 mm slot spacing (U. Twente), flat temperature zone
     planned_use: [validation, literature_fit]
@@ -1428,6 +1423,8 @@ sources:
     citation_checked: true
     reactor: jet-agitated laboratory reactor (kinetics) and TEMPRESS hot-wall LPCVD (validation)
     note: >-
+      2026-12-13 6.2절(p.179-181) 대조: TEMPRESS 로의 축·반경 온도는 **빈 반응관**에서 K형 열전대를 축 방향으로 움직여 중심과 벽 근처 두 반경에서 재고, 세 가열 구역을 조정해 웨이퍼 구간 전체가 증착 온도의 1 K 안이라고 적는다(압력·유량 조건에서). 웨이퍼를 넣은 상태에서 잰 온도는 없다. 모니터 웨이퍼 앞뒤에 더미 웨이퍼 4장. 증착 실험은 4회뿐(25 Pa 900 K, 50 Pa 850·900·950 K).
+      실험실 반응기: 온도는 시료 곁 열전대(thermowell), 막 전열 저항은 Mears 기준으로 무시 가능(2.4.2절).
       weerts_kinetics·weerts_ces_1996·weerts_decroon_marin 의 바탕 학위논문. 4장 6단계 표면 반응(150 실험),
       5장 기상 4단계 + 표면 10단계(210 실험, RRKM 낙하), 6장 TEMPRESS 반응기 계산에 쓴 반응식·속도 상수 표 6.3.
       반응 속도 상수는 실험실 반응기에서 얻었고 TEMPRESS 실측에는 맞추지 않았다(6장).
@@ -1876,3 +1873,621 @@ sources:
     planned_use: [model_input]
     note: >-
       Si3H8·Si2H6·SiH2·Si2H4 이성질체의 표준 생성열·엔트로피 표(저자 G3B3 계산 포함). 이 작업 공간에서는 WebFetch 요약으로만 읽었다. 식별자는 같은 제목의 core.ac.uk 사본 검색 발췌에서 읽었다.
+
+  vuori_jpca_2022:
+    kind: journal_article
+    authors: [Vuori, Rautiainen, Kolehmainen, Tuononen]
+    title: High-Level Ab Initio Predictions of Thermochemical Properties of Organosilicon Species - Critical Evaluation of Experimental Data and a Reliable Benchmark Database for Extending Group Additivity Approaches
+    venue: Journal of Physical Chemistry A 126, 1729-1742
+    year: 2022
+    identifier: "10.1021/acs.jpca.1c09980"
+    url: https://jyx.jyu.fi/bitstream/123456789/80227/2/acs.jpca.1c09980.pdf
+    access: open
+    how_to_get: "무료: 유바스퀼레대 JYX 저장소의 출판본 PDF"
+    citation_checked: false
+    planned_use: [model_input]
+    note: >-
+      SiH4·Si2H6·Si3H8 등의 W1X-1 계산 생성열·엔트로피·열용량(표 1)과 실험 열량값 비교(표 2). 이 작업 공간에서는 PDF 를 WebFetch 요약으로 읽었고 표 숫자는 요약기가 옮긴 것이다. 서지 정보는 요약기·검색 발췌에서 읽었다.
+
+  wong_jpca_2004:
+    kind: journal_article
+    authors: [Wong, Alva Nieto, Swihart, Broadbelt]
+    title: Thermochemistry of Silicon-Hydrogen Compounds Generalized from Quantum Chemical Calculations
+    venue: Journal of Physical Chemistry A 108, 874-897
+    year: 2004
+    identifier: null
+    url: https://www.eng.buffalo.edu/~swihart/Reprints/Wong_JPhysChemA_2004b.pdf
+    access: open
+    how_to_get: "무료: Swihart 연구실 홈페이지 재인쇄본 PDF"
+    citation_checked: false
+    planned_use: [model_input]
+    note: >-
+      G3//B3LYP 로 계산한 규소 수소화물 열화학과 그룹 가산 값(표 7·8). 이 작업 공간에서는 WebFetch 요약으로 읽었고 표 2·3(분자별 값)은 복사본에서 깨져 읽지 못했다. 표 1 의 Si3H8 실험 생성열을 읽었다.
+
+  # ---------- 2026-12-13 사용자가 PDF 로 준 Kühne 연작과 Claassen·Rosler 후보 (값은 아직 읽지 않음) ----------
+  kuhne_crt_1990_iii:
+    kind: journal_article
+    authors: [Kühne, Harnisch, Puk, Lassan]
+    title: "On Chemical Kinetics of Silicon Deposition from Silane (III). LPCVD poly Silicon Formation in the Temperature Range 900-950 K"
+    venue: Crystal Research and Technology 25(8), 885-895
+    year: 1990
+    identifier: "doi:10.1002/crat.2170250807"
+    access: paywalled
+    how_to_get: "2026-12-13 사용자가 PDF 를 줌(원문 대조 완료). PDF 는 저장소에 넣지 않는다"
+    citation_checked: true
+    reactor: standard horizontal LPCVD tube, 129 mm 안지름, 76 mm 웨이퍼 150장 100 cm, 간격 4.5 mm, 순수 SiH4 10~100 ml/min, 등온 899~951 K
+    planned_use: [validation]
+    note: >-
+      그림 2(축 방향 속도, 4온도), 그림 6(적재 전체 대 1/3 적재 = 간격 약 3배, 939 K·951 K), 그림 1(유량 의존). 값은 그림뿐.
+      본문에 전체 압력이 없고 그림 2·6 의 실란 유량도 적혀 있지 않다. 웨이퍼 줄 가운데에 끊김이 있다. 그림 y 눈금은 10~40 nm/min 범위.
+      활성화 에너지 52 kcal/mol 은 0.5차 반응 가정에서 나온 값이라 따로 맹신하지 않는다.
+
+  kuhne_crt_1991_v:
+    kind: journal_article
+    authors: [Kühne]
+    title: "On Chemical Kinetics of Silicon Deposition from Silane (V). The Effect of Hydrogen Formation"
+    venue: Crystal Research and Technology 26(6), 691-700
+    year: 1991
+    identifier: "doi:10.1002/crat.2170260606"
+    access: paywalled
+    how_to_get: "2026-12-13 사용자가 PDF 를 줌(원문 대조 완료). PDF 는 저장소에 넣지 않는다"
+    citation_checked: true
+    reactor: Kühne 1990 와 같은 계열 LPCVD 관(간격 4.5 mm)
+    planned_use: [validation]
+    note: >-
+      그림 3(985 K, 72 ml/min, 0.1 Torr)·그림 4(951 K)의 정규화 속도 대 축 좌표. 절대 속도가 아니라 모양 확인용. 전체 압력 0.1 Torr 은 그림 3 캡션에 있음.
+
+  kuhne_sst_1993:
+    kind: journal_article
+    authors: [Kühne]
+    title: How hydrogen influences axial growth rate distribution during silicon deposition from silane
+    venue: Semiconductor Science and Technology 8(11), 2018-2022
+    year: 1993
+    identifier: "doi:10.1088/0268-1242/8/11/014"
+    access: paywalled
+    how_to_get: "2026-12-13 사용자가 PDF 를 줌(원문 대조 완료). PDF 는 저장소에 넣지 않는다"
+    citation_checked: true
+    reactor: hot-wall tube (Claassen 1982 자료의 재해석)
+    planned_use: [reference]
+    note: >-
+      새 실측이 없다. 그림 3 은 Claassen 등 1982(참고문헌 18)의 898 K, 0.525 Torr 자료를 다시 그린 것이다.
+      전체 유량을 본문은 1 l/min, 그림 3 캡션은 4.333 l/min 으로 적어 스스로 어긋난다 → 원자료는 Claassen 원문에서 확인해야 한다.
+
+  claassen_jcg_1982:
+    kind: journal_article
+    authors: [Claassen, Bloem, Valkenburg, van den Brekel]
+    title: The deposition of silicon from silane in a low-pressure hot-wall system
+    venue: Journal of Crystal Growth 57(2), 259-266
+    year: 1982
+    identifier: "doi:10.1016/0022-0248(82)90481-x"
+    access: paywalled
+    how_to_get: "2026-12-13 사용자가 PDF 를 줌(원문 대조 완료). PDF 는 저장소에 넣지 않는다"
+    citation_checked: true
+    reactor: Philips 저압 hot-wall 관, 3인치 웨이퍼 50장 1 cm 간격(Si3N4 위 규소 씨앗층 약 20 nm), 보트 온도차 1 °C 미만(내부 열전대로 보정), 7e-4 bar, 1000 scc/min
+    planned_use: [validation]
+    note: >-
+      원문 확인. 그림 1(H2 캐리어, 575·625·700 °C, p_SiH4 1.64e-5 / 8.2e-6 bar, 웨이퍼 위치 z 5~45 cm), 그림 2(N2 캐리어), 그림 3(625 °C, p_SiH4 3.3e-6 bar,
+      H2 분율 X = 0 / 0.25 / 0.50 / 0.996), 그림 4(5장 대 50장, 총 표면적 3000 대 7500 cm²: H2 700 °C 와 N2 625 °C), 그림 5(첫 웨이퍼 속도 대 p_SiH4, 625 °C),
+      그림 6~8(H2 분율, 온도 의존). 값은 그림뿐, 속도 단위 nm/min. 압력·총유량·간격·웨이퍼 수·표면적은 본문에 있다.
+      관 안지름·보트 길이는 이 논문에는 없고, 같은 연구실 van den Brekel & Bollen 1981 에 12 cm 와 50 cm 로 적혀 있다. 같은 반응기인지는 어느 쪽에도 명시되지 않았다(50장·1 cm 간격·1000 scc/min·0.5 Torr 조건이 같아 같을 가능성이 높으나 추정). 실란 원료는 1 % N2 중, 5 % H2 중, 순수 세 가지이고 어느 실험에 무엇을 썼는지 적혀 있지 않다.
+      H2 캐리어 그림(1, 4 왼쪽, 7)은 엔진에 N2 없이 비교 가능해 보이나, 확인 전이다. 실란 분압이 매우 낮고(1.6 Pa 이하) H2 가 실란의 수십~200배라
+      저장소 모델의 H2 억제 검증 범위(Weerts 의 H2:SiH4 0~2)를 크게 벗어난다 → [문헌 외삽] 영역.
+      Kühne 1993 이 이 자료를 인용하며 적은 전체 유량 4.333 l/min 은 오기이고 원문은 1000 scc/min 이다. Jensen·Graves 1983 은 속도 상수를 이 자료에 맞췄다(저장소 매개변수에는 그 값이 없음을 검색으로 확인).
+
+  vandenbrekel_bollen_jcg_1981:
+    kind: journal_article
+    authors: [van den Brekel, Bollen]
+    title: Low pressure deposition of polycrystalline silicon from silane
+    venue: Journal of Crystal Growth 54(2), 310-322
+    year: 1981
+    identifier: "doi:10.1016/0022-0248(81)90475-9"
+    access: paywalled
+    how_to_get: "2026-12-13 사용자가 PDF 를 줌(원문 대조 완료). PDF 는 저장소에 넣지 않는다"
+    citation_checked: true
+    reactor: Applied Materials LPCVD 석영관 안지름 12 cm, 3구역 로, 보트 길이 50 cm, 3인치 웨이퍼 50장 1 cm 간격(연마면이 하류 쪽), 보트 구간 온도 편차 1 °C 이내, Roots 블로어 + 회전 펌프, 시료는 500 Å Si3N4 위 다결정 규소(반사율 두께)
+    planned_use: [validation]
+    note: >-
+      원문 확인. 실험 조건: 625 °C, 캐리어 N2(순수 전자급 실란 사용), 총유량 400 또는 1000 scc/min, 총압 0.1~0.75 Torr, 실란 몰분율 0.05~0.4.
+      그림 2(400 scc/min, 0.5 Torr, 몰분율 0.05~0.4 여섯 곡선의 웨이퍼 중심 속도 대 위치 z 0~50 cm), 그림 3(정규화 속도; 3b 는 실란 분압 0.025 Torr 고정, 유량·압력 세 조합),
+      그림 4(첫 웨이퍼 속도 대 총유량), 그림 5(N2 대 H2 캐리어, 0.5 Torr, 몰분율 0.1, 유량 변화), 그림 6(포화 G(0) 대 실란 몰분율 네 조건), 그림 7(역수 도시),
+      그림 8(산란 세기), 그림 10(웨이퍼 간격 0.5/1/2 cm 별 반경 방향 속도 분포, 1000 scc/min, 0.70 Torr; 실란 몰분율은 본문에 없음), 그림 11(비대칭 분포).
+      본문에 수치표는 없고 값은 그림뿐이다(속도 단위 Å/min, 대략 130~170 Å/min 이 평탄 구간). 첫 5장은 가스 예열 때문에 속도가 오른다고 저자가 설명하고 분석에서 제외했다.
+      저자 설명: 실란 분압 약 0.1 Torr(625 °C) 이상에서 기상 중합(규소 군집)으로 반경·축 방향 균일도가 나빠진다 → 그 구간은 표면 반응 모델 검증에 쓰지 말 것.
+      N2 와 H2 캐리어 속도는 거의 같다고 보고(그림 5, H2 분압은 몰분율 0.1·0.5 Torr 조건에서 약 0.45 Torr, 실란 대비 약 9배). 그림 5·6 은 2026-12-13 에 읽어 자료 파일 3개(vandenbrekel1981_fig5_h2, _fig5_n2, _fig6)로 만들었다(그림 5 와 6 의 같은 조건 값이 약 10 % 어긋남, 자료 파일 주의 참고). 나머지 그림은 읽지 않았다.
+      제안된 표면 기구(실릴렌 흡착, 포화형 속도식)는 저자 가설이고 검증된 식이 아니다.
+  rosler_sst_1977:
+    kind: journal_article
+    authors: [Rosler]
+    title: Low pressure CVD production processes for poly, nitride and oxide
+    venue: Solid State Technology 20(4), 63
+    year: 1977
+    identifier: null
+    access: unknown
+    how_to_get: "원문 서지·DOI 미확인. Crossref 에서 같은 제목이 Microelectronics Reliability 16(5), 554 (doi:10.1016/0026-2714(77)90236-0)로 나오나 초록 목록 항목으로 보임 — 원문 DOI 로 쓰지 않는다. 건국대 도서관 확인 필요"
+    citation_checked: false
+    reactor: horizontal 3구역 LPCVD, 웨이퍼 110장 4.7 mm 간격 + 양 끝 더미 5장씩 (Jensen·Graves 1983 의 설명)
+    planned_use: [validation]
+    note: >-
+      Jensen·Graves 그림 4·5 가 인용(2차). 순수 SiH4 47 sccm ±15 %, 0.6 Torr, 열 구역 607/629/654 °C, 45분, 웨이퍼 번호별 막 두께. 희석(23 % SiH4 + N2, 0.7 Torr) 그림 5.
+      Jensen·Graves 는 실험 온도 대신 607~650 °C, 30분으로 바꿔 맞췄다 → 실제 웨이퍼 온도가 불확실.
+
+  hitchman_tsf_1979:
+    kind: journal_article
+    authors: [Hitchman, Kane, Widmer]
+    title: Polysilicon growth kinetics in a low pressure chemical vapour deposition reactor
+    venue: Thin Solid Films 59(2), 231-247
+    year: 1979
+    identifier: "doi:10.1016/0040-6090(79)90296-7"
+    access: paywalled
+    how_to_get: "Elsevier 유료. 건국대 도서관 전자저널 또는 RISS 원문복사. 원문을 보지 못함"
+    citation_checked: false
+    planned_use: [reference]
+    note: Jensen·Graves 1983 이 실측과 유동 논의의 출처로 인용(참고문헌 9). 내용은 아직 모른다.
+
+  duchemin_jes_1978:
+    kind: journal_article
+    authors: [Duchemin, Bonnet, Koelsch]
+    title: Kinetics of silicon growth under low hydrogen pressure
+    venue: Journal of the Electrochemical Society 125(4), 637-644
+    year: 1978
+    identifier: "doi:10.1149/1.2131515"
+    access: paywalled
+    how_to_get: "서지는 sciencegate 검색 결과로만 봄. 원문 미확인. Weerts 박사논문(참고문헌)이 실란 분압 26 Pa 이하·1263 K 이하에서 수소 분압 제곱근 의존을 지지한다고 인용"
+    citation_checked: false
+    planned_use: [reference]
+    note: >-
+      H2 억제 형태(제곱근 대 반비례)를 가리는 문헌 후보. 온도가 높고(최대 1263 K) 수소 분압이 낮은 영역이라 우리 반응기 조건(약 900 K)과 다르다. 내용은 모른다.
+
+  cadoret_hottier_jcg_1981:
+    kind: journal_article
+    authors: [Cadoret, Hottier]
+    title: Surface processes in low pressure chemical vapour deposition
+    venue: Journal of Crystal Growth 52, 199-206
+    year: 1981
+    identifier: "doi:10.1016/0022-0248(81)90194-9"
+    access: paywalled
+    how_to_get: "서지·DOI 는 체코 학술원 도서관 EDS 기록(검색 결과)으로 봄. 원문 미확인"
+    citation_checked: false
+    planned_use: [reference]
+    note: >-
+      Weerts 박사논문 인용: 단결정 규소에서는 수소 분압 제곱근 의존, 다결정에서는 반비례 의존을 관측. 초록은 단결정 속도는 수소 흡착에 억제되는 단계 흐름 기구로, 다결정은 원자 핵생성 이론으로 설명된다고 한다. 원문 미확인.
+
+  buss_jap_1988:
+    kind: journal_article
+    authors: [Buss, Ho, Breiland, Coltrin]
+    title: Reactive sticking coefficients for silane and disilane on polycrystalline silicon
+    venue: Journal of Applied Physics 63(8), 2808-2819
+    year: 1988
+    identifier: null
+    access: paywalled
+    how_to_get: "서지는 scilit·OSTI 검색 결과로 봄(OSTI 6014713 은 같은 연구의 학회 요약). DOI 는 확인하지 못함. 원문 미확인"
+    citation_checked: false
+    planned_use: [reference]
+    note: >-
+      실란 반응 점착 계수의 온도·플럭스 의존 측정(비아레니우스, 710 °C 에서 플럭스 증가에 따라 감소). Weerts 박사논문이 수소 억제 증거 없음의 근거로 인용하는 문헌 중 하나. 표면 속도식 구조(결함 1·2) 검토용 후보이며 원문은 보지 못했다.
+
+
+  # ---------- 2026-12-13 추가: 구조 후보·새 독립 자료 넓은 탐색 (검색 결과로만 확인, 원문은 못 봄) ----------
+  zhou_materials_2024:
+    kind: journal_article
+    authors: [Zhou, Zhan, Lv, Guo, Jiang]
+    title: Deposition Contribution Rates and Simulation Model Refinement for Polysilicon Films Deposited by Large-Sized Tubular Low-Pressure Chemical Vapor Deposition Reactors
+    venue: Materials (Basel) 17(23), 5952
+    year: 2024
+    identifier: "doi:10.3390/ma17235952"
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC11643910/
+    access: open
+    how_to_get: "무료: PubMed Central 전문"
+    citation_checked: true
+    reactor: 대형 관형 LPCVD (지름 약 420 mm, 5구역), 정방형 웨이퍼 1200장, 간격 2 mm
+    planned_use: [scale_check]
+    note: >-
+      순수 실란 590 sccm, 출구 26 Pa, 약 882~885 K, 약 1650 s. 아홉 웨이퍼 자리의 두께를 히스토그램 그림으로만 제시하고
+      수치 표는 없다고 확인됨(본문 확인). 실란이 100 Pa 이하에서 증착의 99.6 % 이상이라는 계산 결과를 낸다. 표면 반응 속도 상수는
+      기존 문헌에서 가져와 독립 속도 자료가 아니다. 반응기 비교와 현대 장비 규모 점검용 후보.
+
+  greve_uhvcvd_review:
+    kind: review
+    authors: [Greve]
+    title: UHV/CVD and related growth techniques for Si and other materials
+    venue: 카네기멜런대 개인 웹페이지 PDF
+    year: null
+    url: https://users.ece.cmu.edu/~dwg/research/UHVCVD.pdf
+    access: open
+    how_to_get: "무료: 위 주소"
+    citation_checked: false
+    planned_use: [reference]
+    note: >-
+      실란 초고진공 CVD 성장률 모형: 빈 자리 분율 q 에서 0 = -2 k_a Z q^2 + k_d (1-q), 맨 표면 점착 계수 약 4e-3, 수소 탈착 1차,
+      E_d 약 47 kcal/mol, H2 점착 약 2.5e-5. 우리 vacant_fraction 구조와 같은 형태라 낮은 분압 끝의 비교점(구조 후보 조사용).
+      연도·원 논문 서지는 확인하지 못함. 2026-12-13 Greve MRS Proc. 312, 237 (1993) 원문(greve_mrs_1993)과 대조하니 위 값(4e-3, 47 kcal/mol, 2.5e-5)이 같아 같은 모형 서술로 보임(이 웹 PDF 자체가 그 논문인지는 확인 못 함).
+
+  jes_1989_vlpcvd_epitaxy:
+    kind: journal_article
+    authors: []
+    title: Chemical Vapor Deposition of Epitaxial Silicon from Silane at Low Temperatures I. Very Low Pressure Deposition
+    venue: Journal of the Electrochemical Society
+    year: 1989
+    identifier: null
+    access: paywalled
+    how_to_get: "저자·권·쪽 모두 미확인. scilit 검색 결과로 제목과 초록만 봄. 건국대 전자저널에서 제목으로 찾기"
+    citation_checked: false
+    planned_use: [reference]
+    note: >-
+      초록: 1~15 mTorr 실란에서 실란 1차, 수소 0차, 활성화 에너지 8~12 kcal/mol (700~800 °C), 맨 표면에 가까운 영역.
+      결함 2(낮은 분압에서 속도 포화)의 반대 증거 후보. 에피 성장이라 다결정 규소와 같다고 볼 수 없음.
+
+  jcg_1981_low_pressure_poly:
+    kind: journal_article
+    authors: []
+    title: Low pressure deposition of polycrystalline silicon from silane
+    venue: Journal of Crystal Growth 54(2), 310-322
+    year: 1981
+    identifier: "doi:10.1016/0022-0248(81)90475-9"
+    access: paywalled
+    how_to_get: "저자 미확인(scilit 기록에 없음). Elsevier 유료, 건국대 전자저널 또는 RISS 원문복사"
+    citation_checked: false
+    planned_use: [reference]
+    note: 제목과 DOI 는 scilit 기록으로 봄. 내용은 모른다. 저자 확인 전에는 인용하지 않는다.
+
+  jes_1974_silane_si111_beam:
+    kind: journal_article
+    authors: []
+    title: Kinetics of silane pyrolysis on a silicon (111) surface by molecular beam sampling
+    venue: Journal of the Electrochemical Society 121(7), 899
+    year: 1974
+    identifier: "doi:10.1149/1.2401950"
+    access: paywalled
+    how_to_get: "IOP 서지 페이지에서 초록만 봄. 저자·제목 정확한 문구 미확인"
+    citation_checked: false
+    planned_use: [reference]
+    note: 분자선 표본 추출로 실란 분압과 분해 속도가 1차(선형)로 의존한다고 보고(초록). 20~1200 °C, 낮은 분압. 제목은 초록 문맥으로 적은 것이라 확인 필요.
+
+  robertson_jcp_1986_silane_surface:
+    kind: journal_article
+    authors: []
+    title: Reaction mechanism and kinetics of silane pyrolysis on a hydrogenated amorphous silicon surface
+    venue: Journal of Chemical Physics 85, 3623
+    year: 1986
+    identifier: null
+    access: paywalled
+    how_to_get: "ADS 서지(1986JChPh..85.3623R)로 초록만 봄. 저자 전체 미확인"
+    citation_checked: false
+    planned_use: [reference]
+    note: >-
+      초록: 압력에 거의 무관한 불균일 영역에서 속도 제한 단계는 수소 방출로 반응성 자리를 만드는 것. 결함 2 의 구조 후보 근거(수소 방출 율속).
+      비정질 수소화 규소 표면이라 다결정과 다를 수 있다.
+
+  # ---------- 2026-12-13 사용자가 PDF 로 준 6편 (C1 판정용 새 자료 탐색 결과, 원문 확인) ----------
+  comfort_reif_jes_1989:
+    kind: journal_article
+    authors: [Comfort, Reif]
+    title: "Chemical Vapor Deposition of Epitaxial Silicon from Silane at Low Temperatures: I. Very Low Pressure Deposition"
+    venue: Journal of the Electrochemical Society 136(8), 2386-2398
+    year: 1989
+    identifier: "doi:10.1149/1.2097378"
+    access: paywalled
+    how_to_get: "2026-12-13 사용자가 PDF 를 줌(원문 대조 완료). PDF 는 저장소에 넣지 않는다"
+    citation_checked: true
+    reactor: 저압 단일 웨이퍼 챔버(약 10 L, 100 mm 웨이퍼, 램프 가열, 펌핑 속도 일정), 실란 1~11 mTorr, H2 0.5~7 mTorr(분율 최대 약 55 %)
+    planned_use: [validation]
+    note: >-
+      그림 3·4: 750 °C 6 mTorr 실란에서 (100)·(111) 성장 속도가 H2 분율에 무관(0차). 그림 5: 600~800 °C 아레니우스, 높은 T 10±2 kcal/mol, 낮은 T 약 40 kcal/mol. 그림 1·2 실란 1차.
+      단결정 에피이고 다결정은 (100) 보다 약 2.3배 느리다고 적는다. 다관 반응기가 아니다. 그림 3 만 읽었다(comfort1989_fig3_h2).
+
+  erkov_devyatova_2007:
+    kind: journal_article
+    authors: [Erkov, Devyatova]
+    title: "Polycrystalline-Silicon LPCVD by Silane Pyrolysis: The Effect of Hydrogen Injection"
+    venue: Russian Microelectronics 36(2), 120-126
+    year: 2007
+    identifier: "doi:10.1134/S1063739707020084"
+    access: paywalled
+    how_to_get: "2026-12-13 사용자가 PDF 를 줌(원문 대조 완료). PDF 는 저장소에 넣지 않는다"
+    citation_checked: true
+    reactor: 산업형 hot-wall LPCVD 석영관(안지름 94 mm, 일부 115 mm), 가열 구간 50 cm, 76 mm 웨이퍼 간격 8~16 mm, 4 % SiH4 + 96 % Ar, 640·670·700 °C, 0.5~2.4 Torr
+    planned_use: [reference]
+    note: >-
+      H2 주입으로 활성화 에너지 171 → 247 kJ/mol, H2 차수 −2±0.02(640 °C, 그림 3), 속도가 한 자릿수 이상 감소. 그림 1·2 는 축 방향 속도 곡선(값은 그림뿐).
+      판정 불가 사유: 그림 1~3 의 총유량이 본문에 없다(그림 6 만 혼합기체 2.04 l/min + H2 0.1 l/min), 캐리어 Ar(엔진은 N2 만), 저자는 기상 반응 변화로 해석. 새 가설감: H2 효과가 표면이 아니라 기상 쪽이라는 주장.
+
+  buss_jap_1988:
+    kind: journal_article
+    authors: [Buss, Ho, Breiland, Coltrin]
+    title: Reactive sticking coefficients for silane and disilane on polycrystalline silicon
+    venue: Journal of Applied Physics 63(8), 2808-2819
+    year: 1988
+    identifier: "doi:10.1063/1.340982"
+    access: paywalled
+    how_to_get: "2026-12-13 사용자가 PDF 를 줌(원문 대조 완료). PDF 는 저장소에 넣지 않는다"
+    citation_checked: true
+    reactor: 분자 빔 셀과 저압 흐름 셀, 다결정 규소 시료, 710·1040 °C 등, 플럭스 1e16~1e19 cm⁻² s⁻¹
+    planned_use: [validation]
+    note: >-
+      본문 문장: 710 °C 흐름 셀(2.6e18 cm⁻² s⁻¹)에서 실란에 H2 또는 He 10배 과잉을 넣어도 RSC 가 같고(반복 재현성 최대 2배), 분자 빔(5.9e17, 710 °C)에서 SiH4:H2 1:1 도 같았다. 수치표는 없다.
+      RSC 대 플럭스·온도 곡선은 그림뿐이고 아직 읽지 않았다. 문헌 H2 효과 정리: 효과를 보고한 연구는 H2/SiH4 ≥ 20 이었다.
+
+  weerts_surfsci_1996:
+    kind: journal_article
+    authors: [Weerts, de Croon, Marin]
+    title: "The adsorption of silane, disilane and trisilane on polycrystalline silicon: a transient kinetic study"
+    venue: Surface Science 367, 321-339
+    year: 1996
+    identifier: "doi:10.1016/s0039-6028(96)00876-x"
+    access: paywalled
+    how_to_get: "2026-12-13 사용자가 PDF 를 줌(원문 대조 완료). PDF 는 저장소에 넣지 않는다"
+    citation_checked: true
+    reactor: TAP 마이크로반응기, 300~1000 K, 다결정 규소
+    planned_use: [reference]
+    note: >-
+      낮은 T(<650 K) 삽입 반응 실란 A=424±188 m³/(mol s), Ea=5.14±2.52 kJ/mol, 활성화 엔트로피 −192±4 J/(mol K). 820 K 이상은 이중 자리 흡착.
+      k5 와의 대응(2026-12-13 확인): 844·849 K 의 k_a = 37 665·37 776 m³/(mol s) 는 박사논문 부착 확률 2.3e-3 에서 계산한 값(4.3절)이고, 저장소 k5 = 3.89e4 와 3 % 안에서 같다. 같은 박사논문 값이라 독립 확인이 아니다.
+      820 K 에서 SiH4 변환율 18 % → 850 K 76 % 로 급변(3.1절), 844·849 K 에서 초기 빈 표면 비율 0.236·0.316.
+      Weerts 박사논문과 같은 연구실이라 독립 자료가 아니다.
+
+  gates_kulkarni_apl_1991:
+    kind: journal_article
+    authors: [Gates, Kulkarni]
+    title: Kinetics of surface reactions in very low-pressure chemical vapor deposition of Si from SiH4
+    venue: Applied Physics Letters 58(25), 2963-2965
+    year: 1991
+    identifier: "doi:10.1063/1.104709"
+    access: paywalled
+    how_to_get: "2026-12-13 사용자가 PDF 를 줌(원문 대조 완료, DOI 는 PDF 표지에 인쇄). PDF 는 저장소에 넣지 않는다"
+    citation_checked: true
+    reactor: 초저압(~1e-3 Torr) Si(100) 에피택시 문헌 자료와 정상 상태 표면 모델 비교(반응기 자료 아님)
+    planned_use: [reference]
+    note: >-
+      SiH4 만 흡착하는 표면 모델(균일 기상 반응 없음). SiH4 흡착 활성화 에너지 3 kcal/mol 은 Si(111) 측정을 Si(100) 에 빌려 쓴 값. 낮은 T 극한에서 SiH4 흡착 속도는 SiH 두 개에서 H2 가 떨어져 댕글링 본드가 생기는 속도가 정한다.
+      압력 ~1e-3 Torr 라 LPCVD 다중 웨이퍼 반응기 검증 자료로는 못 쓴다(값은 읽지 않았다).
+
+  gates_kulkarni_apl_1992:
+    kind: journal_article
+    authors: [Gates, Kulkarni]
+    title: Hydrogen coverage during Si growth from SiH4 and Si2H6
+    venue: Applied Physics Letters 60(1), 53-55
+    year: 1992
+    identifier: "doi:10.1063/1.107371"
+    access: paywalled
+    how_to_get: "2026-12-13 사용자가 PDF 를 줌(원문 대조 완료). PDF 는 저장소에 넣지 않는다"
+    citation_checked: true
+    reactor: 화학 빔 에피택시 UHV, Si(100), 300~900 °C, 플럭스 1e15~1e17 cm^-2 s^-1
+    planned_use: [reference]
+    note: >-
+      시간 비행 직접 반동 측정으로 성장 중 표면 수소 피복 θ_H 대 T. 모델 최적 SiH4 반응 부착 확률 2.5e-4(그림 3 설명). UHV 빔 자료라 LPCVD 압력(수십 Pa)과 거리가 멀다.
+      저장소 모델의 빈 자리 비율 θ(50 Pa, 850 K)와 직접 비교하지 않았다.
+
+  robbins_jap_1991:
+    kind: journal_article
+    authors: [Robbins, Glasper, Cullis, Leong]
+    title: A model for heterogeneous growth of Si1-xGex films from hydrides
+    venue: Journal of Applied Physics 69(6), 3729-3732
+    year: 1991
+    identifier: "doi:10.1063/1.348466"
+    access: paywalled
+    how_to_get: "2026-12-13 사용자가 PDF 를 줌(원문 대조 완료). PDF 는 저장소에 넣지 않는다"
+    citation_checked: true
+    reactor: 냉벽 UHV 호환 반응기, 76 mm Si(001), 13 Pa, H2 400 + SiH4 20 sccm, 610~750 °C, 고온계 폐루프
+    planned_use: [reference]
+    note: >-
+      SiGe 성장 모델. 문헌 인용값: 표면 수소 탈착 활성화 에너지 Si-H 197 kJ/mol, Ge-H 145±10 kJ/mol(Surnev & Tikhov), 차이 모델값 40 kJ/mol. 610 °C 에서 순수 Si 성장은 수소 탈착이 속도를 제한한다고 적는다.
+      H2 희석 냉벽 단일 웨이퍼라 2단계(축 방향 증착 속도) 검증 자료로는 못 쓴다.
+
+  weerts_jes_1997:
+    kind: journal_article
+    authors: [Weerts, de Croon, Marin]
+    title: "Low-Pressure Chemical Vapor Deposition of Polycrystalline Silicon: Analysis of Nonuniform Growth in an Industrial-Scale Reactor"
+    venue: Journal of the Electrochemical Society 144(9), 3213-3221
+    year: 1997
+    identifier: "doi:10.1149/1.1837986"
+    access: paywalled
+    how_to_get: "2026-12-13 사용자가 PDF 를 줌(원문 대조 완료). PDF 는 저장소에 넣지 않는다"
+    citation_checked: true
+    reactor: 산업 규모(200 mm) 수직 아닌 수평 LPCVD, 25 Pa·900 K, 1차원 2구역 모델 계산(실측 아님)
+    planned_use: [reference]
+    note: >-
+      웨이퍼 안 불균일은 SiH2·Si2H6 반경 방향 분포가 정한다는 계산. 본문(p.3214)은 실란 변환율의 축 방향 효과를 작은 축 방향 온도 프로파일이나 유량 증가로 보상할 수 있다고 적는다(계산에는 넣지 않음).
+      같은 연구실 모델이라 독립 자료가 아니다.
+
+  hottier_cadoret_jcg_1981:
+    kind: journal_article
+    authors: [Hottier, Cadoret]
+    title: Surface processes in low pressure chemical vapour deposition
+    venue: Journal of Crystal Growth 52, 199-206
+    year: 1981
+    identifier: "doi:10.1016/0022-0248(81)90194-9"
+    access: paywalled
+    how_to_get: "2026-12-13 사용자가 PDF 를 줌(원문 대조 완료). PDF 는 저장소에 넣지 않는다"
+    citation_checked: true
+    reactor: 냉벽 CVD 반응기(저항 가열 1×5 cm² 시료), Auger·RHEED·타원편광 동시 관측
+    planned_use: [reference]
+    note: >-
+      단결정 속도 ∝ P_SiH4 exp(−12 kcal/RT)/P_H2^(1/2), 다결정 ∝ P_SiH4 exp(−40 kcal/RT)/P_H2. 개관이라 수치표가 없다. 값은 읽지 않았다.
+
+  donahue_reif_jap_1985:
+    kind: journal_article
+    authors: [Donahue, Reif]
+    title: Silicon epitaxy at 650-800 °C using low-pressure chemical vapor deposition both with and without plasma enhancement
+    venue: Journal of Applied Physics 57(8), 2757-2765
+    year: 1985
+    identifier: "doi:10.1063/1.335418"
+    access: paywalled
+    how_to_get: "2026-12-13 사용자가 PDF 를 줌(원문 대조 완료). PDF 는 저장소에 넣지 않는다"
+    citation_checked: true
+    reactor: 냉벽, 석영관(안지름 160 mm) 안 흑연 서셉터, 램프 가열, 플라즈마 선택
+    planned_use: [reference]
+    note: 650 °C 아래에서 표면 수소 때문으로 보이는 기구 변화를 언급한다. 값은 읽지 않았다.
+
+
+  henderson_helm_surfsci_1972:
+    kind: journal_article
+    authors: [Henderson, Helm]
+    title: "Silicon homoepitaxial thin films via silane pyrolysis: a HEED and Auger electron spectroscopy study"
+    venue: Surface Science 30, 310-334
+    year: 1972
+    identifier: "doi:10.1016/0039-6028(72)90005-2"
+    access: paywalled
+    how_to_get: "2026-12-13 사용자가 PDF 를 줌(원문 대조 완료). PDF 는 저장소에 넣지 않는다"
+    citation_checked: true
+    reactor: 초고진공 용기(V 2e5 cm³, 시료 2 cm²), Si(111) 단결정, 직접 가열, 실란 20~150 mTorr, 823·935·987 °C
+    planned_use: [validation]
+    note: >-
+      표 1 의 1차 분해 속도 상수 k(823·935·987 °C = 1.4, 3.2, 4.5 ×10⁻⁴ s⁻¹)와 분해 활성화 에너지 20±5 kcal/mol, 성장 속도는 압력에 선형.
+      H2 는 생성물뿐이라 H2 과량 영역은 시험하지 못했다. 시료 안 온도 차 75 °C, 뜨거운 지지대 기여가 저자가 밝힌 불확도.
+      초록·그림 5 는 983 °C, 표 1 은 987 °C 로 적혀 있다.
+
+  greve_mrs_1993:
+    kind: conference_paper
+    authors: [Greve]
+    title: Kinetics of epitaxial layer growth from silane on (100) silicon
+    venue: MRS Symposium Proceedings 312, 237-242
+    year: 1993
+    identifier: "doi:10.1557/PROC-312-237"
+    access: paywalled
+    how_to_get: "2026-12-13 사용자가 PDF 를 줌(원문 대조 완료). PDF 는 저장소에 넣지 않는다"
+    citation_checked: true
+    reactor: 모형 논문(자료는 인용 연구 7건). 에피 (100) 규소, 실란 0.0002~0.03 Torr, H2 0~1.5 Torr
+    planned_use: [reference]
+    note: >-
+      두 단계 모형(SiH4 + 2* → SiH* + H* + H2, H 탈착 1차). 사용 값: s_SiH4 = 4e-3(CVD 연구들이 뒷받침), s_H2 = 2.5e-5(Dutartre 가 뽑은 값),
+      k2 = 7.9e11 exp(−47±3 kcal/mol/RT) s⁻¹(Sinniah 인용). 표 1 이 인용 연구의 조건을 적는다: Robbins 610~750 °C, SiH4 4.6 mTorr, H2 97 mTorr(H2/SiH4 약 21),
+      Dutartre 590~1000 °C, SiH4 30 mTorr, H2 1.5 Torr(약 50). 저온 한계 GR = (N k2/2)/(1 + k_a Z_H2/(k1 Z_SiH4)) 라 H2 억제가 Langmuir 경쟁형이다.
+      원자료 수치표는 없다(그림 비교). 인용 원 논문(Robbins JAP 69, 3729 (1991); Dutartre Thin Solid Films; Jang·Reif APL 60, 707 (1992)) 은 보지 못했다.
+
+  jang_reif_apl_1992:
+    kind: journal_article
+    authors: [Jang, Reif]
+    title: Effects of hydrogen and deposition pressure on Si1-xGex growth rate
+    venue: Applied Physics Letters 60(6), 707-709
+    year: 1992
+    identifier: "doi:10.1063/1.106544"
+    access: paywalled
+    how_to_get: "2026-12-13 사용자가 PDF 를 줌(원문 대조 완료). PDF 는 저장소에 넣지 않는다"
+    citation_checked: true
+    reactor: 초저압 CVD(VLPCVD) 반응기, 620 °C, SiH4 20~80 sccm(3~10 mTorr), GeH4/SiH4 1.25~5.75 %, H2 0·80·120 sccm
+    planned_use: [reference]
+    note: >-
+      SiGe 다층 막의 성장 속도 그림(Ge 약 5~20 %)뿐이고 수치표와 Ge 가 없는 점이 없다. H2/SiH4 는 0, 2, 3 뿐(40 sccm SiH4 에 80·120 sccm H2).
+      본문: 낮은 Ge 에서 H2 가 성장 속도를 낮추고, 낮은 Ge 영역은 순수 Si 에피처럼 수소 탈착이 속도를 정한다고 서술. 모형 판정 자료로는 쓰지 못함.
+
+  yeckel_middleman_hochberg_1989:
+    kind: journal_paper
+    authors: [Yeckel, Middleman, Hochberg]
+    title: The Origin of Nonuniform Growth of LPCVD Films from Silane Gas Mixtures
+    venue: J. Electrochem. Soc. 136(7), 2038-2049
+    year: 1989
+    identifier: "doi:10.1149/1.2097155"
+    access: paywalled
+    how_to_get: "2026-12-13 사용자가 PDF 를 줌(13쪽 중 앞 12쪽이 이 논문, 원문 대조 완료). 제목·저자·권·쪽은 PDF 와 Crossref 조회가 일치하나 DOI 자체는 PDF 에 인쇄되어 있지 않다. PDF 는 저장소에 넣지 않는다"
+    citation_checked: false
+    planned_use: [reference]
+    note: >-
+      2장 반응 모형(Table II)은 -R1 = k1*C1^2 이고 맞춤 k1 은 cm3/(mol s)(2차 상수)이다. Meyerson & Olbricht 1984 의 PH3 도핑 폴리실리콘(896 K, 실란 0.1 torr = 13.3 Pa, 30 sccm)을 맞춘 값: 디실란 증착 없음 5.6e7, 있음 3.9e7 cm3/(mol s).
+      저자 서술: k1 이 RRKM 추정(O'Neal 1.95e-2, Roenigk 약 3.5e-3, Meyerson & Jasinski 5e-4 s^-1, 모두 896~900 K, 0.1 torr)보다 큰데, 디실란·고차실란 증착을 허용하면 k1 이 줄어들며 맞춤 k1 은 실제 기초 상수가 아니라 뭉친 상수다. 923 K 로의 보정에 활성화 에너지 42 kcal/mol(175.7 kJ/mol)을 썼다.
+      PH3 로 표면 반응을 억제한 계라서 비도핑 실란 증착에는 그대로 못 쓴다.
+
+  learn_foster_jap_1987:
+    kind: journal_paper
+    authors: [Learn, Foster]
+    title: Deposition and electrical properties of in situ phosphorus-doped silicon films formed by low-pressure chemical vapor deposition
+    venue: J. Appl. Phys. 61(5), 1898-1904
+    year: 1987
+    identifier: "doi:10.1063/1.338036"
+    access: paywalled
+    how_to_get: "2026-12-13 사용자가 PDF 를 줌(8쪽, 표지에 DOI·권·쪽 인쇄, 원문 대조 완료). PDF 는 저장소에 넣지 않는다"
+    citation_checked: true
+    planned_use: [reference]
+    reactor: Anicon 수직 적재 카지(cage) 보트, 긴 주입 슬롯과 반대편 배기 슬롯의 단일 통과 흐름(고갈 거의 없음), 625 °C, 실란 300·600 sccm, 웨이퍼 간격 4.76~19 mm, 열전대는 챔버 안
+    note: >-
+      비도핑(PH3/SiH4 = 0) 625 °C, 실란 분압 0.20 Torr 에서 성장 속도가 웨이퍼 간격에 의존하지 않고(그림 4), 실란 분압에 대해 포화한다(그림 7, 본문). 겉보기 활성화 에너지 비도핑 1.5 eV, 도핑 2.0 eV.
+      비도핑 곡선이 닿는 분압은 그림 7 로 약 0.5 Torr(약 67 Pa) 정도까지이며 Holleman 의 고압 상승 구간(70 Pa 이상)을 덮지 못한다. 카지 보트·단일 통과 흐름이라 Holleman 수평 핫월 관과 반응기 모양이 다르다. 성장 속도 값은 그림에서만 읽을 수 있고 표가 없으며 디지타이징하지 않았다.
+      도핑 막 결과는 PH3 로 표면 반응을 막은 계의 것이라 비도핑 모형 판정에는 쓰지 않는다.
+
+  duverneuil_couderc_jes_1992:
+    kind: journal_paper
+    authors: [Duverneuil, Couderc]
+    title: "Two-Dimensional Modeling of Low Pressure Chemical Vapor Deposition Hot Wall Tubular Reactors I. Hypotheses, Methods, and First Results"
+    venue: J. Electrochem. Soc. 139(1), 296-305
+    year: 1992
+    identifier: "doi:10.1149/1.2069189"
+    access: paywalled
+    how_to_get: "2026-12-13 사용자가 PDF 를 줌(9쪽, 맨 앞 쪽은 무관한 참고문헌 목록). 서지(저널·권·호·월)는 PDF 쪽머리글과 일치하나 DOI 는 PDF 에 인쇄되어 있지 않다. PDF 는 저장소에 넣지 않는다"
+    citation_checked: false
+    planned_use: [reference]
+    note: >-
+      2차원(축·반경) 모형 논문. 기준 사례(표 III)는 600 °C, 0.1 Torr(13.3 Pa), 순수 실란, 총유량 186 cm3/min, 관 반지름 10 cm, 웨이퍼 반지름 7.5 cm, 간격 5 mm, 실란 전환율 5 % 이고 모형끼리의 계산 결과만 있다. 실험 자료 없음.
+
+  azzaro_duverneuil_couderc_jes_1992:
+    kind: journal_paper
+    authors: [Azzaro, Duverneuil, Couderc]
+    title: "Two-Dimensional Modeling of Low Pressure Chemical Vapor Deposition Hot Wall Tubular Reactors II. Systematic Analysis of Pure and Phosphorus In Situ Doped Polycrystalline Silicon Depositions"
+    venue: J. Electrochem. Soc. 139(1), 305-
+    year: 1992
+    identifier: "doi:10.1149/1.2069190"
+    access: paywalled
+    how_to_get: "2026-12-13 사용자가 PDF 를 줌(8쪽). 서지는 PDF 쪽머리글과 일치하나 DOI·끝 쪽은 PDF 에서 확인하지 못했다. PDF 는 저장소에 넣지 않는다"
+    citation_checked: false
+    planned_use: [reference]
+    note: >-
+      1부의 2차원 모형으로 순수·인 도핑 폴리실리콘을 계산한 분석 논문(온도·압력·유량·웨이퍼 반지름·관 지름·간격·전환율의 영향). 인 도핑에서는 실릴렌이 주된 기여라고 서술한다. 모형 계산 위주이며 새 실험 표는 읽지 못했다.
+
+  azzaro_duverneuil_couderc_mmp_1992:
+    kind: journal_paper
+    authors: [Azzaro, Duverneuil, Couderc]
+    title: Polycrystalline Silicon Deposition in LPCVD Reactors
+    venue: Materials and Manufacturing Processes 7(1), 71-100
+    year: 1992
+    identifier: "doi:10.1080/10426919208947399"
+    access: paywalled
+    how_to_get: "2026-12-13 사용자가 PDF 를 줌(31쪽). 표지에 서지와 DOI 가 인쇄되어 있다. PDF 는 저장소에 넣지 않는다"
+    citation_checked: true
+    planned_use: [reference]
+    note: >-
+      그림 6(12쪽)에 순수 실란 600 °C(공칭), 53.33 Pa, 200 cm3/min, 웨이퍼 120장, 간격 5.05 mm 적재의 축방향 성장 속도 실측 점 8개와 모형 곡선이 있다. 값은 docs/phase2_candidate_search_20261213.md 13절에 읽은 값으로 적었다(그림 읽기, 저장소 데이터셋 아님).
+      웨이퍼 온도(그림 7)는 모형이 계산한 값이고, 보트 면적비·웨이퍼 앞 빈 구간 조건이 실험값으로 주어지지 않아 사전 등록 입력으로는 부족하다.
+
+  gueye_et_al_jp4_1991:
+    kind: journal_paper
+    authors: [Gueye, Scheid, Taurines, Duverneuil, Bielle-Daspet, Couderc]
+    title: "Silicon Deposition from Disilane: Experimental Study and Modelling"
+    venue: Journal de Physique IV 1(C2), 63-
+    year: 1991
+    identifier: "doi:10.1051/jp4:1991207"
+    access: paywalled
+    how_to_get: "2026-12-13 사용자가 PDF 를 줌(8쪽). 쪽머리글에 서지가, 판권 문구에 DOI 가 인쇄되어 있다. PDF 는 저장소에 넣지 않는다"
+    citation_checked: true
+    planned_use: [reference]
+    note: >-
+      디실란(실란 아님) 비도핑 실리콘 증착. 간격 5 mm, 200 mTorr, 520·555 °C, 0.075–0.3 Torr 범위. 초록은 디실란에서는 실릴렌이, 실란에서는 실란 자체가 주된 증착 기여라고 서술한다.
+
+  griffiths_nilson_sand96_8614:
+    kind: report
+    authors: [Griffiths, Nilson]
+    title: Deposition Uniformity, Particle Nucleation and the Optimum Conditions for CVD in Multi-Wafer Furnaces
+    publisher: Sandia National Laboratories
+    year: 1996
+    identifier: "SAND96-8614"
+    url: https://core.ac.uk/download/71176315.pdf
+    access: open
+    how_to_get: "2026-12-13 무료 PDF(core.ac.uk)를 웹으로 훑어 요약만 확인했다(전문 대조 안 함). 서지(번호·제목·저자)는 PDF 첫 쪽과 일치"
+    citation_checked: false
+    planned_use: [reference]
+    note: >-
+      웨이퍼 사이 반경 방향 수송·기상 반응 수율을 담은 해석식(식 33, 균일도 1 - Pa/4 꼴)으로 균일도·핵생성 한계를 다룬 이론 보고서. 정규화 값뿐이고 실리콘 LPCVD 실측 자료는 없다(요약 확인). 엔진의 가장자리/중심 비를 해석식과 대조할 때의 참고용.
+
+  cobianu_isc_1997:
+    kind: conference_paper
+    authors: [Cobianu, Cosmin, Modreanu, Dascalu, Holleman]
+    title: Contribution of gas phase reactions to the growth rate of LPCVD silicon films in the temperature range from 500 to 550 °C
+    venue: 1997 International Semiconductor Conference, CAS '97 Proceedings (Sinaia), 235-238
+    year: 1997
+    identifier: "doi:10.1109/smicnd.1997.651587"
+    access: paywalled
+    how_to_get: "2026-12-13 사용자가 PDF 를 줌(4쪽, 원문 대조 완료). DOI 는 PDF 에 인쇄되어 있지 않고 Crossref 제목 조회로 얻었다(표지 대조 안 됨). PDF 는 저장소에 넣지 않는다"
+    citation_checked: false
+    reactor: 수평 hot-wall ASM 산업용 LPCVD(관 지름 미기재), 3인치 웨이퍼 25장, 실란 40 sccm 고정, 500·550 °C, 입력 실란 20~100 Pa, 웨이퍼 간격 6·15·60 mm 를 같은 실행에서 섞어 적재(앞쪽 적재)
+    planned_use: [validation]
+    note: >-
+      웨이퍼 간격(A/V)을 바꾼 자료. 그림 1(500·550 °C)에 마커 수치만 있고 표는 없다(20, 53, 100 Pa 세 압력, 20 Pa 에서는 세 간격이 겹침, 53 Pa 에서 15 mm 마커가 가려져 500 °C 는 읽지 못함).
+      관 지름·적재 배치(간격 구간의 순서와 개수)·웨이퍼 온도 측정이 없어 사전 등록 불가. 단일 단계 플러그 흐름 모형에 확산을 넣어 맞춘 상수(k3 = 1.1e5 exp(-160000/RT), k4 = 6.0e7 exp(-175000/RT), 단위 미기재)를 낸다.
+      773~823 K 로 엔진 보정 범위(863~963 K) 아래라 `fit_range_tag` 표지가 붙는다. 같은 연구실(Holleman)의 Holleman 1993 과 독립 실험이지만 저자·연구실은 겹친다.

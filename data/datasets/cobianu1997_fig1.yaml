@@ -1,0 +1,34 @@
+dataset:
+  id: cobianu1997_fig1
+  description: >-
+    500·550 °C 순수 실란(40 sccm 고정), 입력 실란 압력 20·53·100 Pa 에서 웨이퍼 간격 6·15·60 mm 별 증착 속도(앞쪽 적재 웨이퍼, 중량법). 실선은 저자의 플러그 흐름 맞춤이라 읽지 않았다.
+  source: cobianu_isc_1997
+  locator: "ISC CAS'97 그림 1a·1b, p.238 (PDF p4, 300 dpi 확대 읽기, 세로 읽기 오차 약 ±0.02 nm/min(500 °C)·±0.06 nm/min(550 °C))"
+  extraction: digitized_figure
+  checked: true
+  use: validation
+  columns:
+    - {name: temperature, unit: degC}
+    - {name: input_sih4_pressure, unit: Pa}
+    - {name: wafer_spacing, unit: mm}
+    - {name: growth_rate, unit: nm/min}
+  rows:
+    # 500 °C (그림 1a 세로축 단위는 쓰여 있지 않으나 550 °C 와의 비·저자 활성화 에너지로 nm/min 으로 읽음)
+    - [500, 20, 6, 0.42]
+    - [500, 20, 15, 0.42]
+    - [500, 20, 60, 0.42]
+    - [500, 53, 6, 0.51]
+    - [500, 53, 60, 0.56]
+    - [500, 100, 6, 0.72]
+    - [500, 100, 15, 0.79]
+    - [500, 100, 60, 0.84]
+    # 550 °C
+    - [550, 20, 6, 1.6]
+    - [550, 20, 15, 1.6]
+    - [550, 20, 60, 1.6]
+    - [550, 53, 6, 2.55]
+    - [550, 53, 15, 2.72]
+    - [550, 53, 60, 3.03]
+    - [550, 100, 6, 3.49]
+    - [550, 100, 15, 3.99]
+    - [550, 100, 60, 4.74]

@@ -223,4 +223,4 @@ def test_edge_nonuniformity_grid_converged():
 
 def test_rejects_unknown_species():
     with pytest.raises(ValueError):
-        simulate_multi(temperature_K=900, pressure_Pa=50, feed_sccm={"N2": 90}, geometry=TEMPRESS, flow_reference=W, nz=4, nr=2)
+        simulate_multi(temperature_K=900, pressure_Pa=50, feed_sccm={"Ar": 90}, geometry=TEMPRESS, flow_reference=W, nz=4, nr=2)

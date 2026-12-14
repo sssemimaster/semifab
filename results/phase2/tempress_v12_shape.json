@@ -1,0 +1,86 @@
+{
+ "note": "진단, 검증 아님. 실측 평균·기울기는 weerts1996_fig2(spent).",
+ "rows": [
+  {
+   "T_K": 850,
+   "variant": "base",
+   "mean_nm_s": 0.0726,
+   "exp_mean_nm_s": 0.12,
+   "mean_over_exp": 0.605,
+   "last_over_first": 0.987,
+   "exp_last_over_first": 1.198
+  },
+  {
+   "T_K": 850,
+   "variant": "V1",
+   "mean_nm_s": 0.075,
+   "exp_mean_nm_s": 0.12,
+   "mean_over_exp": 0.625,
+   "last_over_first": 0.964,
+   "exp_last_over_first": 1.198
+  },
+  {
+   "T_K": 850,
+   "variant": "V2",
+   "mean_nm_s": 0.0761,
+   "exp_mean_nm_s": 0.12,
+   "mean_over_exp": 0.634,
+   "last_over_first": 0.95,
+   "exp_last_over_first": 1.198
+  },
+  {
+   "T_K": 900,
+   "variant": "base",
+   "mean_nm_s": 0.2794,
+   "exp_mean_nm_s": 0.304,
+   "mean_over_exp": 0.919,
+   "last_over_first": 0.932,
+   "exp_last_over_first": 1.034
+  },
+  {
+   "T_K": 900,
+   "variant": "V1",
+   "mean_nm_s": 0.2852,
+   "exp_mean_nm_s": 0.304,
+   "mean_over_exp": 0.938,
+   "last_over_first": 0.91,
+   "exp_last_over_first": 1.034
+  },
+  {
+   "T_K": 900,
+   "variant": "V2",
+   "mean_nm_s": 0.2865,
+   "exp_mean_nm_s": 0.304,
+   "mean_over_exp": 0.942,
+   "last_over_first": 0.903,
+   "exp_last_over_first": 1.034
+  },
+  {
+   "T_K": 950,
+   "variant": "base",
+   "mean_nm_s": 0.7293,
+   "exp_mean_nm_s": 0.664,
+   "mean_over_exp": 1.098,
+   "last_over_first": 0.771,
+   "exp_last_over_first": 0.7
+  },
+  {
+   "T_K": 950,
+   "variant": "V1",
+   "mean_nm_s": 0.7329,
+   "exp_mean_nm_s": 0.664,
+   "mean_over_exp": 1.104,
+   "last_over_first": 0.752,
+   "exp_last_over_first": 0.7
+  },
+  {
+   "T_K": 950,
+   "variant": "V2",
+   "mean_nm_s": 0.7332,
+   "exp_mean_nm_s": 0.664,
+   "mean_over_exp": 1.104,
+   "last_over_first": 0.751,
+   "exp_last_over_first": 0.7
+  }
+ ]
+}

@@ -4,8 +4,8 @@
 
 어느 출처에서 어떤 값을 가져왔고, 원문 어디에 있으며, 어디에 쓰는지 정리한 표입니다.
 
-- 출처 131개 중 값을 가져온 출처 79개
-- 파라미터 508개, 실측 표 51개 (원문 대조 완료 436개)
+- 출처 167개 중 값을 가져온 출처 86개
+- 파라미터 519개, 실측 표 67개 (원문 대조 완료 452개)
 - 2차 인용 74개 (다른 문헌이 인용한 값을 가져온 것. 원 출처를 따로 적음)
 
 쓰임새: `model_input` 엔진 입력, `validation` 검증, `scale_check` 규모 확인, `spec` 장치 사양, `literature_fit` 문헌 맞춤값(비교용), `reference` 참고(수치 없음)
@@ -319,7 +319,53 @@ Bell (2024). chemicals (Python package) 1.5.2 data files. PyPI / GitHub CalebBel
 | id | 종류 | 값 | 단위 | 쓰임새 | 원문 위치 | 원문 대조 |
 |---|---|---|---|---|---|---|
 | `h_atomic_weight_ciaaw` | standard_atomic_weight | 1.008 | g/mol | 엔진 입력 | CIAAW abridged table, Z=1 | 아니오 |
+| `he_atomic_weight_ciaaw` | standard_atomic_weight | 4.0026 | g/mol | 엔진 입력 | CIAAW standard atomic weight, Z=2 (표준값 4.002602(2), 약식 4.0026±0.0001) | 아니오 |
+| `n_atomic_weight_ciaaw` | standard_atomic_weight | 14.007 | g/mol | 엔진 입력 | CIAAW conventional atomic weight, Z=7 (표준값은 구간 [14.00643, 14.00728]) | 아니오 |
 | `si_atomic_weight_ciaaw` | standard_atomic_weight | 28.085 | g/mol | 엔진 입력 | CIAAW abridged table, Z=14 | 아니오 |
+
+### `claassen_jcg_1982`
+
+Claassen, Bloem, Valkenburg, van den Brekel (1982). The deposition of silicon from silane in a low-pressure hot-wall system. Journal of Crystal Growth 57(2), 259-266. `doi:10.1016/0022-0248(82)90481-x`
+
+- 접근: 유료
+- 받는 방법: 2026-12-13 사용자가 PDF 를 줌(원문 대조 완료). PDF 는 저장소에 넣지 않는다
+- 장치: Philips 저압 hot-wall 관, 3인치 웨이퍼 50장 1 cm 간격(Si3N4 위 규소 씨앗층 약 20 nm), 보트 온도차 1 °C 미만(내부 열전대로 보정), 7e-4 bar, 1000 scc/min
+
+| id | 종류 | 값 | 단위 | 쓰임새 | 원문 위치 | 원문 대조 |
+|---|---|---|---|---|---|---|
+| `claassen1982_fig1_h2` | 실측 표 (30행) | sih4_pressure, temperature, z, growth_rate | 열별 | 검증 | J. Cryst. Growth 57(2) 그림 1, p.261 (PDF p2, 400 dpi) | 예 |
+| `claassen1982_fig2_n2` | 실측 표 (15행) | sih4_pressure, temperature, z, growth_rate | 열별 | 검증 | J. Cryst. Growth 57(2) 그림 2, p.261 (PDF p2, 400 dpi) | 예 |
+| `claassen1982_fig3_mix` | 실측 표 (20행) | X, z, growth_rate | 열별 | 검증 | J. Cryst. Growth 57(2) 그림 3, p.261 (PDF p3, 400 dpi) | 예 |
+| `claassen1982_fig4_wafers` | 실측 표 (20행) | sih4_pressure, temperature, n_wafers, z, growth_rate | 열별 | 검증 | J. Cryst. Growth 57(2) 그림 4, p.261 (PDF p3, 400 dpi) | 예 |
+| `claassen1982_fig5_h2` | 실측 표 (9행) | point, sih4_pressure, growth_rate | 열별 | 검증 | J. Cryst. Growth 57(2) 그림 5, p.261 (PDF p3, 300 dpi 를 2배 확대해 디지타이징) | 예 |
+| `claassen1982_fig5_n2` | 실측 표 (7행) | point, sih4_pressure, growth_rate | 열별 | 검증 | J. Cryst. Growth 57(2) 그림 5, p.261 (PDF p3, 300 dpi 를 2배 확대해 디지타이징) | 예 |
+| `claassen1982_fig6` | 실측 표 (6행) | point, h2_fraction, growth_rate | 열별 | 검증 | J. Cryst. Growth 57(2) 그림 6, p.262 (PDF p4, 300 dpi 를 2배 확대해 디지타이징) | 예 |
+| `claassen1982_fig7_h2` | 실측 표 (12행) | point, sih4_pressure, temperature, growth_rate | 열별 | 검증 | J. Cryst. Growth 57(2) 그림 7, p.262 (PDF p4, 300 dpi 를 2배 확대해 디지타이징) | 예 |
+| `claassen1982_fig8_n2` | 실측 표 (9행) | point, sih4_pressure, temperature, growth_rate | 열별 | 검증 | J. Cryst. Growth 57(2) 그림 8, p.262 (PDF p4, 300 dpi 를 2배 확대해 디지타이징) | 예 |
+
+### `cobianu_isc_1997`
+
+Cobianu, Cosmin, Modreanu, Dascalu, Holleman (1997). Contribution of gas phase reactions to the growth rate of LPCVD silicon films in the temperature range from 500 to 550 °C. 1997 International Semiconductor Conference, CAS '97 Proceedings (Sinaia), 235-238. `doi:10.1109/smicnd.1997.651587` — 서지 미확인
+
+- 접근: 유료
+- 받는 방법: 2026-12-13 사용자가 PDF 를 줌(4쪽, 원문 대조 완료). DOI 는 PDF 에 인쇄되어 있지 않고 Crossref 제목 조회로 얻었다(표지 대조 안 됨). PDF 는 저장소에 넣지 않는다
+- 장치: 수평 hot-wall ASM 산업용 LPCVD(관 지름 미기재), 3인치 웨이퍼 25장, 실란 40 sccm 고정, 500·550 °C, 입력 실란 20~100 Pa, 웨이퍼 간격 6·15·60 mm 를 같은 실행에서 섞어 적재(앞쪽 적재)
+
+| id | 종류 | 값 | 단위 | 쓰임새 | 원문 위치 | 원문 대조 |
+|---|---|---|---|---|---|---|
+| `cobianu1997_fig1` | 실측 표 (17행) | temperature, input_sih4_pressure, wafer_spacing, growth_rate | 열별 | 검증 | ISC CAS'97 그림 1a·1b, p.238 (PDF p4, 300 dpi 확대 읽기, 세로 읽기 오차 약 ±0.02 nm/min(500 °C)·±0.06 nm/min(550 °C)) | 예 |
+
+### `comfort_reif_jes_1989`
+
+Comfort, Reif (1989). Chemical Vapor Deposition of Epitaxial Silicon from Silane at Low Temperatures: I. Very Low Pressure Deposition. Journal of the Electrochemical Society 136(8), 2386-2398. `doi:10.1149/1.2097378`
+
+- 접근: 유료
+- 받는 방법: 2026-12-13 사용자가 PDF 를 줌(원문 대조 완료). PDF 는 저장소에 넣지 않는다
+- 장치: 저압 단일 웨이퍼 챔버(약 10 L, 100 mm 웨이퍼, 램프 가열, 펌핑 속도 일정), 실란 1~11 mTorr, H2 0.5~7 mTorr(분율 최대 약 55 %)
+
+| id | 종류 | 값 | 단위 | 쓰임새 | 원문 위치 | 원문 대조 |
+|---|---|---|---|---|---|---|
+| `comfort1989_fig3_h2` | 실측 표 (4행) | point, h2_fraction, growth_rate | 열별 | 검증 | J. Electrochem. Soc. 136(8) 그림 3, p.2389 (PDF p4, 220 dpi 로 잘라 눈으로 읽음) | 예 |
 
 ### `desai_jpcrd_1986`
 
@@ -454,6 +500,18 @@ Hangas, Liu, Oei, McCarthy, Peters (1991). The Effect of Deposition Temperature 
 |---|---|---|---|---|---|---|
 | `poly_tensile_window_T_hangas` | deposition_temperature | 600 | degC | 검증 | MRS Proc. 239, 93 초록 | 아니오 |
 
+### `henderson_helm_surfsci_1972`
+
+Henderson, Helm (1972). Silicon homoepitaxial thin films via silane pyrolysis: a HEED and Auger electron spectroscopy study. Surface Science 30, 310-334. `doi:10.1016/0039-6028(72)90005-2`
+
+- 접근: 유료
+- 받는 방법: 2026-12-13 사용자가 PDF 를 줌(원문 대조 완료). PDF 는 저장소에 넣지 않는다
+- 장치: 초고진공 용기(V 2e5 cm³, 시료 2 cm²), Si(111) 단결정, 직접 가열, 실란 20~150 mTorr, 823·935·987 °C
+
+| id | 종류 | 값 | 단위 | 쓰임새 | 원문 위치 | 원문 대조 |
+|---|---|---|---|---|---|---|
+| `henderson1972_table1_k` | 실측 표 (3행) | temperature, k | 열별 | 검증 | Surf. Sci. 30, 7절 표 1, p.328 | 예 |
+
 ### `heraeus_om100_datasheet`
 
 저자 미상 (2022). OM 100 opaque high purity quartz glass (data sheet). Heraeus.
@@ -510,10 +568,10 @@ Höfer, Li, Heinz (1992). Desorption of hydrogen from Si(100)2x1 at low coverage
 
 ### `holleman_verweij_jes_1993`
 
-Holleman, Verweij (1993). Extraction of Kinetic Parameters for the Chemical Vapor Deposition of Polycrystalline Silicon at Medium and Low Pressures. Journal of the Electrochemical Society 140(7), 2089-2099.
+Holleman, Verweij (1993). Extraction of Kinetic Parameters for the Chemical Vapor Deposition of Polycrystalline Silicon at Medium and Low Pressures. Journal of the Electrochemical Society 140(7), 2089-2097. `doi:10.1149/1.2220770`
 
 - 접근: 유료
-- 받는 방법: 사용자가 2026-12-12 PDF(9쪽 전문)를 보냄. 저장소에 넣지 않는다
+- 받는 방법: 사용자가 2026-12-12 PDF(9쪽 전문)를 보냄. 저장소에 넣지 않는다. DOI·쪽수(2089-2097)는 2026-12-13 Crossref 조회(제목·권·호·쪽 일치), PDF 표지와의 대조는 하지 않음
 - 장치: horizontal three-zone hot-wall tube, 12 cm ID, 3 in. wafers, 5 mm slot spacing (U. Twente), flat temperature zone
 
 | id | 종류 | 값 | 단위 | 쓰임새 | 원문 위치 | 원문 대조 |
@@ -963,6 +1021,7 @@ Sachs, Prueger, Guerrieri (1992). An Equipment Model for Polysilicon LPCVD. IEEE
 | id | 종류 | 값 | 단위 | 쓰임새 | 원문 위치 | 원문 대조 |
 |---|---|---|---|---|---|---|
 | `sachs1992_boat_length` | boat_length | 15.25 | cm | 장치 사양 | Sachs 외 IEEE TSM 5(1) 1992, II-A 장비 설명, p.4 (PDF p2) | 예 |
+| `sachs1992_figs4_7` | 실측 표 (52행) | figure, wafer, growth_rate | 열별 | 검증 | IEEE TSM 5(1) 그림 4(p.9), 그림 5·6·7(p.10) | 예 |
 | `sachs1992_liner_inner_diameter` | tube_inner_diameter | 214 | mm | 장치 사양 | Sachs 외 IEEE TSM 5(1) 1992, II-A 장비 설명, p.4 (PDF p2) | 예 |
 | `sachs1992_process_tube_inner_diameter` | tube_inner_diameter | 230 | mm | 장치 사양 | Sachs 외 IEEE TSM 5(1) 1992, II-A 장비 설명, p.4 (PDF p2) | 예 |
 | `sachs1992_process_tube_length` | tube_length | 224.8 | cm | 장치 사양 | Sachs 외 IEEE TSM 5(1) 1992, II-A 장비 설명, p.4 (PDF p2) | 예 |
@@ -1294,6 +1353,37 @@ Schoof, Kleijn, Van den Akker, Oosterlaken, Terhorst, Huussen (2002). Simulation
 |---|---|---|---|---|---|---|
 | `us9105591_sidewall_heater_zones` | heater_zone_count | 5 | 1 | 규모 확인 | US9105591 배경 기술, 그림 1 설명 | 아니오 |
 
+### `vandenbrekel_bollen_jcg_1981`
+
+van den Brekel, Bollen (1981). Low pressure deposition of polycrystalline silicon from silane. Journal of Crystal Growth 54(2), 310-322. `doi:10.1016/0022-0248(81)90475-9`
+
+- 접근: 유료
+- 받는 방법: 2026-12-13 사용자가 PDF 를 줌(원문 대조 완료). PDF 는 저장소에 넣지 않는다
+- 장치: Applied Materials LPCVD 석영관 안지름 12 cm, 3구역 로, 보트 길이 50 cm, 3인치 웨이퍼 50장 1 cm 간격(연마면이 하류 쪽), 보트 구간 온도 편차 1 °C 이내, Roots 블로어 + 회전 펌프, 시료는 500 Å Si3N4 위 다결정 규소(반사율 두께)
+
+| id | 종류 | 값 | 단위 | 쓰임새 | 원문 위치 | 원문 대조 |
+|---|---|---|---|---|---|---|
+| `vandenbrekel1981_fig5_h2` | 실측 표 (5행) | point, total_flow, growth_rate, saturated_region | 열별 | 검증 | J. Cryst. Growth 54(2) 그림 5, p.313 (PDF p4, 400 dpi 디지타이징) | 예 |
+| `vandenbrekel1981_fig5_n2` | 실측 표 (5행) | point, total_flow, growth_rate, saturated_region | 열별 | 검증 | J. Cryst. Growth 54(2) 그림 5, p.313 (PDF p4, 400 dpi 디지타이징) | 예 |
+| `vandenbrekel1981_fig6` | 실측 표 (20행) | point, total_pressure, total_flow, sih4_mole_fraction, growth_rate, beyond_author_scope | 열별 | 검증 | J. Cryst. Growth 54(2) 그림 6, p.313 (PDF p4, 400 dpi 디지타이징) | 예 |
+
+### `vuori_jpca_2022`
+
+Vuori, Rautiainen, Kolehmainen, Tuononen (2022). High-Level Ab Initio Predictions of Thermochemical Properties of Organosilicon Species - Critical Evaluation of Experimental Data and a Reliable Benchmark Database for Extending Group Additivity Approaches. Journal of Physical Chemistry A 126, 1729-1742. `10.1021/acs.jpca.1c09980` — 서지 미확인
+
+- 접근: 무료
+- 받는 방법: 무료: 유바스퀼레대 JYX 저장소의 출판본 PDF
+- 주소: https://jyx.jyu.fi/bitstream/123456789/80227/2/acs.jpca.1c09980.pdf
+
+| id | 종류 | 값 | 단위 | 쓰임새 | 원문 위치 | 원문 대조 |
+|---|---|---|---|---|---|---|
+| `si3h8_entropy_298K_vuori_w1x1` | standard_entropy_298K | 350.3 | J/(mol*K) | 규모 확인 | 표 1, 화합물 47 (p.1732) | 아니오 |
+| `si3h8_formation_enthalpy_298K_experimental_vuori` | standard_enthalpy_of_formation_298K | 120.9 | kJ/mol | 규모 확인 | 표 2, 본문 p.1735 (열량 실험, Becerra·Walsh 편람 인용) | 아니오 |
+| `si3h8_formation_enthalpy_298K_vuori_w1x1` | standard_enthalpy_of_formation_298K | 120.4 | kJ/mol | 규모 확인 | 표 1, 화합물 47 (p.1732), W1X-1 | 아니오 |
+| `si3h8_heat_capacity_1000K_vuori_w1x1` | heat_capacity_1000K_as_read | 194.9 | J/(mol*K) | 규모 확인 | 표 1, 화합물 47 (p.1732) | 아니오 |
+| `si3h8_heat_capacity_298K_vuori_w1x1` | heat_capacity_298K_as_read | 105.8 | J/(mol*K) | 규모 확인 | 표 1, 화합물 47 (p.1732) | 아니오 |
+| `si3h8_heat_capacity_500K_vuori_w1x1` | heat_capacity_500K_as_read | 144 | J/(mol*K) | 규모 확인 | 표 1, 화합물 47 (p.1732) | 아니오 |
+
 ### `weerts_ces_1996`
 
 Weerts, de Croon, Marin (1996). Low Pressure Chemical Vapour Deposition of Polycrystalline Silicon: Validation and Assessment of Reactor Models. Chemical Engineering Science 51(10), 2109-2118. `doi:10.1016/0009-2509(96)00068-1`
@@ -1337,6 +1427,8 @@ Weerts (1995). Low pressure CVD of polycrystalline silicon: reaction kinetics an
 
 | id | 종류 | 값 | 단위 | 쓰임새 | 원문 위치 | 원문 대조 |
 |---|---|---|---|---|---|---|
+| `si3h8_adsorption_ea_low_T_weerts_tap` | apparent_activation_energy_adsorption_insertion_low_T | 5.92 | kJ/mol | 규모 확인 | 7장 표 7.3 (p.266), Si3H8 저온 구간 (388~762 K 펄스 실험, TAP) | 아니오 |
+| `si3h8_adsorption_transition_temperature_weerts_tap` | transition_temperature_adsorption_mode | 710 | K | 규모 확인 | 7장 그림 7.15c (p.265) 및 본문 p.266, Si3H8 | 아니오 |
 | `tempress_mfc_full_scale_assumed` | mfc_full_scale | 200 | sccm | 장치 사양 | 원문에 없음 (가정) | 아니오 |
 | `weerts1995_6step_Tm` | reparameterization_temperature | 915.5 | K | 엔진 입력 | Weerts 1995 박사논문 4.3.3절 p.111 | 예 |
 | `weerts1995_6step_dH1` | activation_enthalpy | 0 | kJ/mol | 엔진 입력 | Weerts 1995 박사논문 표 4.4 (p.112, PDF p113) | 예 |
@@ -1434,6 +1526,18 @@ Weerts (1995). Low pressure CVD of polycrystalline silicon: reaction kinetics an
 | `weerts1995_table6_4_model` | 실측 표 (3행) | temperature, conversion_entrance, conversion_exit | 열별 | 문헌 맞춤값(비교용) | 표 6.4, 인쇄 p.202 (PDF p.203) | 예 |
 | `weerts1995_tempress_tube_inner_diameter_text` | tube_inner_diameter | 0.132 | m | 장치 사양 | 6.2절 본문, 인쇄 p.179 (PDF p.180) | 예 |
 
+### `wong_jpca_2004`
+
+Wong, Alva Nieto, Swihart, Broadbelt (2004). Thermochemistry of Silicon-Hydrogen Compounds Generalized from Quantum Chemical Calculations. Journal of Physical Chemistry A 108, 874-897. — 서지 미확인
+
+- 접근: 무료
+- 받는 방법: 무료: Swihart 연구실 홈페이지 재인쇄본 PDF
+- 주소: https://www.eng.buffalo.edu/~swihart/Reprints/Wong_JPhysChemA_2004b.pdf
+
+| id | 종류 | 값 | 단위 | 쓰임새 | 원문 위치 | 원문 대조 |
+|---|---|---|---|---|---|---|
+| `si3h8_formation_enthalpy_298K_experimental_wong` | standard_enthalpy_of_formation_298K | 28.9 | kcal/mol | 규모 확인 | 표 1 (p.875), H3SiSiH2SiH3 실험값 | 아니오 |
+
 ### `wray_connolly_jap_1959`
 
 Wray, Connolly (1959). Thermal Conductivity of Clear Fused Silica at High Temperatures. J. Appl. Phys. 30, 1702-1705. `doi:10.1063/1.1735040`
@@ -1450,6 +1554,8 @@ Wray, Connolly (1959). Thermal Conductivity of Clear Fused Silica at High Temper
 
 | 출처 | 서지 | 접근 | 받는 방법 | 쓸 예정 |
 |---|---|---|---|---|
+| `azzaro_duverneuil_couderc_jes_1992` | Azzaro, Duverneuil, Couderc (1992). Two-Dimensional Modeling of Low Pressure Chemical Vapor Deposition Hot Wall Tubular Reactors II. Systematic Analysis of Pure and Phosphorus In Situ Doped Polycrystalline Silicon Depositions. J. Electrochem. Soc. 139(1), 305-. `doi:10.1149/1.2069190` — 서지 미확인 | 유료 | 2026-12-13 사용자가 PDF 를 줌(8쪽). 서지는 PDF 쪽머리글과 일치하나 DOI·끝 쪽은 PDF 에서 확인하지 못했다. PDF 는 저장소에 넣지 않는다 | 참고(수치 없음) |
+| `azzaro_duverneuil_couderc_mmp_1992` | Azzaro, Duverneuil, Couderc (1992). Polycrystalline Silicon Deposition in LPCVD Reactors. Materials and Manufacturing Processes 7(1), 71-100. `doi:10.1080/10426919208947399` | 유료 | 2026-12-13 사용자가 PDF 를 줌(31쪽). 표지에 서지와 DOI 가 인쇄되어 있다. PDF 는 저장소에 넣지 않는다 | 참고(수치 없음) |
 | `badgwell_acc_1991` | Badgwell, Edgar, Trachtenberg, Elliott (1991). Development of an Improved Fundamental Model for the Multiwafer LPCVD Reactor. Proceedings of the 1991 American Control Conference, 2858-2865. | 유료 | IEEE Xplore (American Control Conference 학회지는 IEEE Xplore 수록). 건국대 IEL 로 받을 가능성 높음 | 검증 |
 | `badgwell_jes_wafer_temperature` | Badgwell, Trachtenberg, Edgar (1994). Modeling the Wafer Temperature Profile in a Multiwafer LPCVD Furnace. Journal of the Electrochemical Society 141(1), 161-172. `doi:10.1149/1.2054678` | 유료 | IOPscience(ECS) 유료. 건국대 도서관 → 전자저널에서 'Journal of the Electrochemical Society' 제공 연도에 출판 연도가 들어가는지 확인. 없으면 RISS 해외학술논문 → 원문복사 신청 또는 도서관 상호대차 | 엔진 입력 |
 | `badgwell_phd_1992` | Badgwell (1992). (제목 확인 필요). University of Texas at Austin (PhD). — 서지 미확인 | 유료 | ProQuest Dissertations. RISS → 해외학위논문(해외박사) 메뉴에서 'Badgwell' 검색 (KERIS 공동 구매분이면 회원 기관 무료). 없으면 건국대 ProQuest 구독 확인 | 검증 |
@@ -1457,8 +1563,9 @@ Wray, Connolly (1959). Thermal Conductivity of Clear Fused Silica at High Temper
 | `berkeley_tystar15_manual` | 저자 미상 (연도 미상). Chapter 5.15 Tystar15 non-MOS 200mm Poly-Si LPCVD Furnace (equipment manual). UC Berkeley Marvell NanoLab. | 무료 | 무료: Berkeley NanoLab 장비 매뉴얼 목록 → 5.15 Tystar15 (Google 문서 PDF 내보내기) | 장치 사양 |
 | `brown_kamins_1979` | Brown, Kamins (1979). An Analysis of LPCVD System Parameters for Polysilicon, Silicon Nitride and Silicon Dioxide Deposition. Solid State Technology 22(7), 51-58. — 서지 미확인 | 유료 | 잡지(Solid State Technology) 1979. 국내 소장 드묾 → RISS 해외 원문복사 또는 KISTI ScienceON 원문복사 신청 | 엔진 입력 |
 | `burcat_thermo_database` | Burcat, Ruscic, Goos (2023). Third Millennium Ideal Gas and Condensed Phase Thermochemical Database (incl. silicon compounds, Burcat & Goos 2018). Technion / Argonne ANL-05/20; mirror at respecth.elte.hu/burcat.php. `ANL-05/20` | 무료 | 무료: respecth.elte.hu/burcat.php 의 BURCAT.THR (2023-07 판). 규소 화합물 논문은 elib.dlr.de 저자본 | 엔진 입력 |
-| `buss_jap_1988` | Buss, Ho, Breiland, Coltrin (1988). Reactive Sticking Coefficients for Silane and Disilane on Polycrystalline Silicon. Journal of Applied Physics 63(8), 2808-2819. | 유료 | AIP Publishing (J. Appl. Phys.). 건국대 AIP 구독과 1988년 백파일 포함 여부 확인. 안 되면 원문복사 | 엔진 입력 |
+| `buss_jap_1988` | Buss, Ho, Breiland, Coltrin (1988). Reactive sticking coefficients for silane and disilane on polycrystalline silicon. Journal of Applied Physics 63(8), 2808-2819. `doi:10.1063/1.340982` | 유료 | 2026-12-13 사용자가 PDF 를 줌(원문 대조 완료). PDF 는 저장소에 넣지 않는다 | 검증 |
 | `buss_osti_6014713` | Buss, Ho, Breiland, Coltrin (연도 미상). Reactive Sticking Coefficients of Silane on Silicon. Sandia National Laboratories (학회 발표 원고). `OSTI 6014713` | 무료 | 무료: OSTI 서지 페이지의 'Full Text' 버튼 (스캔본일 수 있음) | 엔진 입력 |
+| `cadoret_hottier_jcg_1981` | Cadoret, Hottier (1981). Surface processes in low pressure chemical vapour deposition. Journal of Crystal Growth 52, 199-206. `doi:10.1016/0022-0248(81)90194-9` — 서지 미확인 | 유료 | 서지·DOI 는 체코 학술원 도서관 EDS 기록(검색 결과)으로 봄. 원문 미확인 | 참고(수치 없음) |
 | `cantera_silane_yaml` | Goodwin (연도 미상). silane.yaml in early Cantera data directory. Cantera (copies on GitHub, e.g. DENG-MIT/reactorch data/silane.yaml). | 무료 | 무료: GitHub 검색 'silane.yaml' | 참고(수치 없음) |
 | `coltrin_kee_evans_1989` | Coltrin, Kee, Evans (1989). A Mathematical Model of the Fluid Mechanics and Gas-Phase Chemistry in a Rotating Disk Chemical Vapor Deposition Reactor. Journal of the Electrochemical Society 136, 819-829. — 서지 미확인 | 유료 | IOPscience(ECS) 유료. 건국대 도서관 → 전자저널에서 'Journal of the Electrochemical Society' 제공 연도에 출판 연도가 들어가는지 확인. 없으면 RISS 해외학술논문 → 원문복사 신청 또는 도서관 상호대차 | 엔진 입력 |
 | `coltrin_kee_miller_1984` | Coltrin, Kee, Miller (1984). (제목 확인 필요). Journal of the Electrochemical Society 131, 425. — 서지 미확인 | 유료 | IOPscience(ECS) 유료. 건국대 도서관 → 전자저널에서 'Journal of the Electrochemical Society' 제공 연도에 출판 연도가 들어가는지 확인. 없으면 RISS 해외학술논문 → 원문복사 신청 또는 도서관 상호대차 | 엔진 입력 |
@@ -1466,16 +1573,36 @@ Wray, Connolly (1959). Thermal Conductivity of Clear Fused Silica at High Temper
 | `coronell_jensen_1992` | Coronell, Jensen (1992). Analysis of Transition Regime Flows in Low Pressure Chemical Vapor Deposition Reactors Using the Direct Simulation Monte Carlo Method. Journal of the Electrochemical Society 139(8), 2264-2273. `doi:10.1149/1.2221213` | 유료 | IOPscience(ECS) 유료. 건국대 도서관 → 전자저널에서 'Journal of the Electrochemical Society' 제공 연도에 출판 연도가 들어가는지 확인. 없으면 RISS 해외학술논문 → 원문복사 신청 또는 도서관 상호대차 | 문헌 맞춤값(비교용) |
 | `coronell_jensen_1994` | Coronell, Jensen (1994). Monte Carlo Study of Radiation Heat Transfer in the Multiwafer LPCVD Reactor. Journal of the Electrochemical Society 141(2). — 서지 미확인 | 유료 | IOPscience(ECS) 유료. 건국대 도서관 → 전자저널에서 'Journal of the Electrochemical Society' 제공 연도에 출판 연도가 들어가는지 확인. 없으면 RISS 해외학술논문 → 원문복사 신청 또는 도서관 상호대차 | 문헌 맞춤값(비교용) |
 | `coronell_mit_1993` | Coronell (1993). Simulation and Analysis of Rarefied Gas Flows in Chemical Vapor Deposition Processes. MIT, Department of Chemical Engineering (PhD). `hdl:1721.1/12493` | 무료 | 무료: MIT DSpace (스캔본 PDF). 링크가 안 열리면 RISS 해외학위논문에서 'Coronell' 검색 | 문헌 맞춤값(비교용) |
-| `duverneuil_couderc_1992` | Duverneuil, Couderc (1992). Two-Dimensional Modeling of Low Pressure Chemical Vapor Deposition Hot Wall Tubular Reactors. Journal of the Electrochemical Society 139(1). — 서지 미확인 | 유료 | IOPscience(ECS) 유료. 건국대 도서관 → 전자저널에서 'Journal of the Electrochemical Society' 제공 연도에 출판 연도가 들어가는지 확인. 없으면 RISS 해외학술논문 → 원문복사 신청 또는 도서관 상호대차 | 문헌 맞춤값(비교용) |
+| `donahue_reif_jap_1985` | Donahue, Reif (1985). Silicon epitaxy at 650-800 °C using low-pressure chemical vapor deposition both with and without plasma enhancement. Journal of Applied Physics 57(8), 2757-2765. `doi:10.1063/1.335418` | 유료 | 2026-12-13 사용자가 PDF 를 줌(원문 대조 완료). PDF 는 저장소에 넣지 않는다 | 참고(수치 없음) |
+| `duchemin_jes_1978` | Duchemin, Bonnet, Koelsch (1978). Kinetics of silicon growth under low hydrogen pressure. Journal of the Electrochemical Society 125(4), 637-644. `doi:10.1149/1.2131515` — 서지 미확인 | 유료 | 서지는 sciencegate 검색 결과로만 봄. 원문 미확인. Weerts 박사논문(참고문헌)이 실란 분압 26 Pa 이하·1263 K 이하에서 수소 분압 제곱근 의존을 지지한다고 인용 | 참고(수치 없음) |
+| `duverneuil_couderc_1992` | Duverneuil, Couderc (1992). Two-Dimensional Modeling of Low Pressure Chemical Vapor Deposition Hot Wall Tubular Reactors. Journal of the Electrochemical Society 139(1). `doi:10.1149/1.2069189` | 유료 | 사용자가 2026-12-14 PDF(9쪽 전문)를 보냄. 저장소에 넣지 않는다. DOI 는 웹 서지 검색 결과로 확인(PDF 표지에는 DOI 없음), 쪽수 296-304 는 PDF 와 일치 | 문헌 맞춤값(비교용) |
+| `duverneuil_couderc_jes_1992` | Duverneuil, Couderc (1992). Two-Dimensional Modeling of Low Pressure Chemical Vapor Deposition Hot Wall Tubular Reactors I. Hypotheses, Methods, and First Results. J. Electrochem. Soc. 139(1), 296-305. `doi:10.1149/1.2069189` — 서지 미확인 | 유료 | 2026-12-13 사용자가 PDF 를 줌(9쪽, 맨 앞 쪽은 무관한 참고문헌 목록). 서지(저널·권·호·월)는 PDF 쪽머리글과 일치하나 DOI 는 PDF 에 인쇄되어 있지 않다. PDF 는 저장소에 넣지 않는다 | 참고(수치 없음) |
+| `erkov_devyatova_2007` | Erkov, Devyatova (2007). Polycrystalline-Silicon LPCVD by Silane Pyrolysis: The Effect of Hydrogen Injection. Russian Microelectronics 36(2), 120-126. `doi:10.1134/S1063739707020084` | 유료 | 2026-12-13 사용자가 PDF 를 줌(원문 대조 완료). PDF 는 저장소에 넣지 않는다 | 참고(수치 없음) |
+| `gates_kulkarni_apl_1991` | Gates, Kulkarni (1991). Kinetics of surface reactions in very low-pressure chemical vapor deposition of Si from SiH4. Applied Physics Letters 58(25), 2963-2965. `doi:10.1063/1.104709` | 유료 | 2026-12-13 사용자가 PDF 를 줌(원문 대조 완료, DOI 는 PDF 표지에 인쇄). PDF 는 저장소에 넣지 않는다 | 참고(수치 없음) |
+| `gates_kulkarni_apl_1992` | Gates, Kulkarni (1992). Hydrogen coverage during Si growth from SiH4 and Si2H6. Applied Physics Letters 60(1), 53-55. `doi:10.1063/1.107371` | 유료 | 2026-12-13 사용자가 PDF 를 줌(원문 대조 완료). PDF 는 저장소에 넣지 않는다 | 참고(수치 없음) |
 | `green_semsc_2008` | Green (2008). Self-consistent optical parameters of intrinsic silicon at 300K including temperature coefficients. Sol. Energy Mater. Sol. Cells 92, 1305-1310. `doi:10.1016/j.solmat.2008.06.009` | 유료 | 값은 refractiveindex.info 데이터베이스에서 무료 | — |
+| `greve_mrs_1993` | Greve (1993). Kinetics of epitaxial layer growth from silane on (100) silicon. MRS Symposium Proceedings 312, 237-242. `doi:10.1557/PROC-312-237` | 유료 | 2026-12-13 사용자가 PDF 를 줌(원문 대조 완료). PDF 는 저장소에 넣지 않는다 | 참고(수치 없음) |
+| `greve_uhvcvd_review` | Greve (연도 미상). UHV/CVD and related growth techniques for Si and other materials. 카네기멜런대 개인 웹페이지 PDF. — 서지 미확인 | 무료 | 무료: 위 주소 | 참고(수치 없음) |
+| `griffiths_nilson_sand96_8614` | Griffiths, Nilson (1996). Deposition Uniformity, Particle Nucleation and the Optimum Conditions for CVD in Multi-Wafer Furnaces. Sandia National Laboratories. `SAND96-8614` — 서지 미확인 | 무료 | 2026-12-13 무료 PDF(core.ac.uk)를 웹으로 훑어 요약만 확인했다(전문 대조 안 함). 서지(번호·제목·저자)는 PDF 첫 쪽과 일치 | 참고(수치 없음) |
+| `gueye_et_al_jp4_1991` | Gueye, Scheid, Taurines, Duverneuil, Bielle-Daspet, Couderc (1991). Silicon Deposition from Disilane: Experimental Study and Modelling. Journal de Physique IV 1(C2), 63-. `doi:10.1051/jp4:1991207` | 유료 | 2026-12-13 사용자가 PDF 를 줌(8쪽). 쪽머리글에 서지가, 판권 문구에 DOI 가 인쇄되어 있다. PDF 는 저장소에 넣지 않는다 | 참고(수치 없음) |
 | `heo_snu_ms_lpcvd` | Heo (연도 미상). Multiwafer LPCVD에 대한 박막 증착 모델링. 서울대학교 대학원 기계공학과 (석사, 지도교수 최만수). `hdl:10371/51755` — 서지 미확인 | 확인 필요 | RISS 학위논문에서 제목 검색 → '원문보기' | 문헌 맞춤값(비교용) |
+| `hitchman_tsf_1979` | Hitchman, Kane, Widmer (1979). Polysilicon growth kinetics in a low pressure chemical vapour deposition reactor. Thin Solid Films 59(2), 231-247. `doi:10.1016/0040-6090(79)90296-7` — 서지 미확인 | 유료 | Elsevier 유료. 건국대 도서관 전자저널 또는 RISS 원문복사. 원문을 보지 못함 | 참고(수치 없음) |
 | `ho_1994_jpc` | Ho, Coltrin, Breiland (1994). (제목 확인 필요). Journal of Physical Chemistry 98, 10138. | 유료 | ACS Publications. 건국대 ACS 구독(화학 분야라 구독 가능성 높음)과 1994년 백파일 포함 여부 확인 | 엔진 입력 |
-| `houf_grcar_breiland_1993` | Houf, Grcar, Breiland (1993). A Model for Low Pressure Chemical Vapor Deposition in a Hot-Wall Tubular Reactor. Materials Science and Engineering B 17, 163-171. `doi:10.1016/0921-5107(93)90100-2` | 유료 | ScienceDirect (Materials Science and Engineering B 1993). 국내 대학 ScienceDirect 구독은 보통 1995년 이후라 1993년은 백파일 구매 여부에 달림. 안 되면 RISS·ScienceON 원문복사 | 검증 |
+| `hottier_cadoret_jcg_1981` | Hottier, Cadoret (1981). Surface processes in low pressure chemical vapour deposition. Journal of Crystal Growth 52, 199-206. `doi:10.1016/0022-0248(81)90194-9` | 유료 | 2026-12-13 사용자가 PDF 를 줌(원문 대조 완료). PDF 는 저장소에 넣지 않는다 | 참고(수치 없음) |
+| `houf_grcar_breiland_1993` | Houf, Grcar, Breiland (1993). A Model for Low Pressure Chemical Vapor Deposition in a Hot-Wall Tubular Reactor. Materials Science and Engineering B 17, 163-171. `doi:10.1016/0921-5107(93)90100-2` | 유료 | 사용자가 2026-12-14 PDF(9쪽 전문)를 보냄. 저장소에 넣지 않는다 | 문헌 맞춤값(비교용) |
 | `howell_view_factor_catalog` | Howell (연도 미상). A Catalog of Radiation Heat Transfer Configuration Factors (web edition). University of Texas at Austin. | 무료 | 무료: thermalradiation.net | 엔진 입력 |
+| `jang_reif_apl_1992` | Jang, Reif (1992). Effects of hydrogen and deposition pressure on Si1-xGex growth rate. Applied Physics Letters 60(6), 707-709. `doi:10.1063/1.106544` | 유료 | 2026-12-13 사용자가 PDF 를 줌(원문 대조 완료). PDF 는 저장소에 넣지 않는다 | 참고(수치 없음) |
+| `jcg_1981_low_pressure_poly` | 저자 미상 (1981). Low pressure deposition of polycrystalline silicon from silane. Journal of Crystal Growth 54(2), 310-322. `doi:10.1016/0022-0248(81)90475-9` — 서지 미확인 | 유료 | 저자 미확인(scilit 기록에 없음). Elsevier 유료, 건국대 전자저널 또는 RISS 원문복사 | 참고(수치 없음) |
 | `jensen_graves_1983` | Jensen, Graves (1983). Modeling and Analysis of Low Pressure CVD Reactors. Journal of the Electrochemical Society 130(9), 1950-1957. | 유료 | IOPscience(ECS) 유료. 건국대 도서관 → 전자저널에서 'Journal of the Electrochemical Society' 제공 연도에 출판 연도가 들어가는지 확인. 없으면 RISS 해외학술논문 → 원문복사 신청 또는 도서관 상호대차 | 엔진 입력 |
+| `jes_1974_silane_si111_beam` | 저자 미상 (1974). Kinetics of silane pyrolysis on a silicon (111) surface by molecular beam sampling. Journal of the Electrochemical Society 121(7), 899. `doi:10.1149/1.2401950` — 서지 미확인 | 유료 | IOP 서지 페이지에서 초록만 봄. 저자·제목 정확한 문구 미확인 | 참고(수치 없음) |
+| `jes_1989_vlpcvd_epitaxy` | 저자 미상 (1989). Chemical Vapor Deposition of Epitaxial Silicon from Silane at Low Temperatures I. Very Low Pressure Deposition. Journal of the Electrochemical Society. — 서지 미확인 | 유료 | 저자·권·쪽 모두 미확인. scilit 검색 결과로 제목과 초록만 봄. 건국대 전자저널에서 제목으로 찾기 | 참고(수치 없음) |
 | `kaist_poly_growth_mechanism` | 저자 미상 (연도 미상). Growth Mechanism of Polycrystalline Silicon Using Silane Gases by LPCVD (사일렌 가스를 사용하여 저압화학증착법으로 증착한 다결정 실리콘의 성장에 관한 연구). KAIST. `hdl:10203/47223` — 서지 미확인 | 확인 필요 | RISS 학위논문에서 제목 검색. KAIST DSpace 에는 파일이 없음 | 검증 |
 | `kitamura_ao_2007` | Kitamura, Pilon, Jonasz (2007). Optical constants of silica glass from extreme ultraviolet to far infrared at near room temperature. Appl. Opt. 46, 8118-8133. `doi:10.1364/AO.46.008118` | 확인 필요 | 값은 refractiveindex.info 데이터베이스에서 무료 | — |
 | `kleijn_jes_1991` | Kleijn (1991). A Mathematical Model for the Hydrodynamics and Gas Phase Reactions in Silicon LPCVD in a Single-Wafer Reactor. Journal of The Electrochemical Society. `J. Electrochem. Soc. 138(7), 2190–2200` | 유료 | 2026-12 사용자가 PDF 를 구해 줌. 저장소에 넣지 않는다 | 참고(수치 없음) |
+| `kuhne_crt_1990_iii` | Kühne, Harnisch, Puk, Lassan (1990). On Chemical Kinetics of Silicon Deposition from Silane (III). LPCVD poly Silicon Formation in the Temperature Range 900-950 K. Crystal Research and Technology 25(8), 885-895. `doi:10.1002/crat.2170250807` | 유료 | 2026-12-13 사용자가 PDF 를 줌(원문 대조 완료). PDF 는 저장소에 넣지 않는다 | 검증 |
+| `kuhne_crt_1991_v` | Kühne (1991). On Chemical Kinetics of Silicon Deposition from Silane (V). The Effect of Hydrogen Formation. Crystal Research and Technology 26(6), 691-700. `doi:10.1002/crat.2170260606` | 유료 | 2026-12-13 사용자가 PDF 를 줌(원문 대조 완료). PDF 는 저장소에 넣지 않는다 | 검증 |
+| `kuhne_sst_1993` | Kühne (1993). How hydrogen influences axial growth rate distribution during silicon deposition from silane. Semiconductor Science and Technology 8(11), 2018-2022. `doi:10.1088/0268-1242/8/11/014` | 유료 | 2026-12-13 사용자가 PDF 를 줌(원문 대조 완료). PDF 는 저장소에 넣지 않는다 | 참고(수치 없음) |
+| `learn_foster_jap_1987` | Learn, Foster (1987). Deposition and electrical properties of in situ phosphorus-doped silicon films formed by low-pressure chemical vapor deposition. J. Appl. Phys. 61(5), 1898-1904. `doi:10.1063/1.338036` | 유료 | 2026-12-13 사용자가 PDF 를 줌(8쪽, 표지에 DOI·권·쪽 인쇄, 원문 대조 완료). PDF 는 저장소에 넣지 않는다 | 참고(수치 없음) |
 | `li_jpcrd_1980` | Li (1980). Refractive index of silicon and germanium and its wavelength and temperature derivatives. J. Phys. Chem. Ref. Data 9, 561-658. `doi:10.1063/1.555624` — 서지 미확인 | 확인 필요 | 값은 refractiveindex.info 데이터베이스에서 무료. 원문은 NIST srd.nist.gov/jpcrdreprint 에 있을 수 있음 | — |
 | `lin_spanos_ieee_tsm_1990` | Lin, Spanos (1990). Statistical Equipment Modeling for VLSI Manufacturing: An Application for LPCVD. IEEE Transactions on Semiconductor Manufacturing 3(4), 216-229. `IEEE Log Number 9038322` | 유료 | IEEE Xplore (건국대 도서관 경유로 받음, 이 채팅에 올린 PDF 14쪽). 저장소에는 PDF 를 넣지 않는다 | 검증 |
 | `malitson_josa_1965` | Malitson (1965). Interspecimen comparison of the refractive index of fused silica. J. Opt. Soc. Am. 55, 1205-1208. `doi:10.1364/JOSA.55.001205` | 유료 | 계수는 refractiveindex.info 데이터베이스에서 무료 | — |
@@ -1487,21 +1614,27 @@ Wray, Connolly (1959). Thermal Conductivity of Clear Fused Silica at High Temper
 | `praturi_lutwack_hsu_jpl_1977` | Praturi, Lutwack, Hsu (1977). Chemical Vapor Deposition of Silicon from Silane Pyrolysis. Jet Propulsion Laboratory, JPL Publication 77-38. `NTRS 19770025321` | 무료 | 무료: NASA NTRS 직접 PDF | 참고(수치 없음) |
 | `ravindra_2001_emissivity` | Ravindra, Sopori, Gokce, Cheng, Shenoy, Jin, Abedrabbo, Chen, Zhang (2001). Emissivity Measurements and Modeling of Silicon-Related Materials: An Overview. International Journal of Thermophysics 22(5), 1593-1611. `doi:10.1023/A:1012869710173` | 유료 | Springer (Int. J. Thermophysics). 건국대 SpringerLink 구독 확인 | 엔진 입력 |
 | `rinaldi_jp4_1999` | Rinaldi, Carrà, Rampoldi, Martignoni, Masi (1999). LPCVD vertical furnace optimization for undoped polysilicon film deposition. J. Phys. IV France 09, Pr8-189-Pr8-196 (EuroCVD 12). `doi:10.1051/jp4:1999823` | 확인 필요 | 초록 무료. PDF 링크가 있으나 유료 표시도 있음 — 사용자에게 검색어로 요청 | 검증 |
+| `robbins_jap_1991` | Robbins, Glasper, Cullis, Leong (1991). A model for heterogeneous growth of Si1-xGex films from hydrides. Journal of Applied Physics 69(6), 3729-3732. `doi:10.1063/1.348466` | 유료 | 2026-12-13 사용자가 PDF 를 줌(원문 대조 완료). PDF 는 저장소에 넣지 않는다 | 참고(수치 없음) |
+| `robertson_jcp_1986_silane_surface` | 저자 미상 (1986). Reaction mechanism and kinetics of silane pyrolysis on a hydrogenated amorphous silicon surface. Journal of Chemical Physics 85, 3623. — 서지 미확인 | 유료 | ADS 서지(1986JChPh..85.3623R)로 초록만 봄. 저자 전체 미확인 | 참고(수치 없음) |
 | `roenigk_jensen_1985` | Roenigk, Jensen (1985). Analysis of Multicomponent LPCVD Processes. Journal of the Electrochemical Society 132(2), 448-454. `doi:10.1149/1.2113863` — 서지 미확인 | 유료 | IOPscience(ECS) 유료. 건국대 도서관 → 전자저널에서 'Journal of the Electrochemical Society' 제공 연도에 출판 연도가 들어가는지 확인. 없으면 RISS 해외학술논문 → 원문복사 신청 또는 도서관 상호대차 | 엔진 입력 |
+| `rosler_sst_1977` | Rosler (1977). Low pressure CVD production processes for poly, nitride and oxide. Solid State Technology 20(4), 63. — 서지 미확인 | 확인 필요 | 원문 서지·DOI 미확인. Crossref 에서 같은 제목이 Microelectronics Reliability 16(5), 554 (doi:10.1016/0026-2714(77)90236-0)로 나오나 초록 목록 항목으로 보임 — 원문 DOI 로 쓰지 않는다. 건국대 도서관 확인 필요 | 검증 |
 | `sandia_sand94_0033` | Creighton, Coltrin (1994). Heterogeneous Reaction Mechanisms and Kinetics Relevant to the CVD of Semiconductor Materials. Sandia National Laboratories. `SAND94-0033; OSTI 10146724` | 무료 | 무료: OSTI (받아서 원문 대조 완료) | 참고(수치 없음) |
 | `semi_e12` | 저자 미상 (연도 미상). SEMI E12 - Guide for Standardized Pressure, Temperature, Density, and Flow Units Used in Mass Flow Meters and Mass Flow Controllers. SEMI. `SEMI E12-0421` — 서지 미확인 | 유료 | 유료 표준 (SEMI 스토어). 원문 커밋 금지 | 장치 사양 |
 | `shimizu_mrs_2002` | Shimizu, Ogino, Sugiyama, Koshi, Shimogaki (2002). Phenomenological and Elementary Reaction Analysis of Poly-crystalline Silicon CVD Process. MRS Proceedings. | 유료 | Cambridge Core MRS Online Proceedings 유료 → 원문복사가 현실적 | 검증 |
 | `sik_jap_1998` | Šik, Hora, Humlíček (1998). Optical functions of silicon at high temperatures. J. Appl. Phys. 84, 6291-6298. `doi:10.1063/1.368951` | 유료 | 값은 refractiveindex.info 데이터베이스에서 무료 | — |
 | `snu_1996_sih4_decomposition` | 저자 미상 (1996). Si 및 BST 박막 제조를 위한 화학 증착 공정에서 반응물의 분해 특성에 관한 연구. 서울대학교 대학원 (박사, 지도교수 문상흡). `hdl:10371/59490` — 서지 미확인 | 확인 필요 | RISS 학위논문에서 제목 검색 → '원문보기' | 엔진 입력 |
-| `twente_osti_6154972` | 저자 미상 (연도 미상). Extraction of Kinetic Parameters for the Chemical Vapor Deposition of Polycrystalline Silicon at Medium and Low Pressures. Journal of the Electrochemical Society. `OSTI 6154972` — 서지 미확인 | 확인 필요 | OSTI 서지 페이지만 공개. 본문은 JES 유료 → IOPscience(ECS) 유료. 건국대 도서관 → 전자저널에서 'Journal of the Electrochemical Society' 제공 연도에 출판 연도가 들어가는지 확인. 없으면 RISS 해외학술논문 → 원문복사 신청 또는 도서관 상호대차 | 엔진 입력 |
 | `vandenabeele_maex_jap_1992` | Vandenabeele, Maex (1992). (제목 확인 필요). Journal of Applied Physics 72, 5867. — 서지 미확인 | 유료 | AIP Publishing (J. Appl. Phys. 72, 5867). Timans 1993 참고문헌 12 로만 확인. 제목은 원문 확인 필요 | — |
 | `vdi_heat_atlas_2010` | 저자 미상 (2010). VDI Heat Atlas, 2nd ed. (PPDS gas property polynomials). Springer. — 서지 미확인 | 유료 | 책은 유료. 다항식 계수는 chemicals 패키지에 무료로 실려 있음 | — |
 | `view3d_walton` | Walton (2002). View3D view factor program (adaptive integration, NISTIR 6925). NIST (public domain); maintained ports at NREL GitHub and SourceForge. `NISTIR 6925` | 무료 | 무료: GitHub NREL/View3D-3.2 | 참고(수치 없음) |
 | `vuye_tsf_1993` | Vuye, Fisson, Nguyen Van, Wang, Rivory, Abelès (1993). Temperature dependence of the dielectric function of silicon using in situ spectroscopic ellipsometry. Thin Solid Films 233, 166-170. `doi:10.1016/0040-6090(93)90082-Z` | 유료 | 값은 refractiveindex.info 데이터베이스에서 무료 | — |
 | `weerts_decroon_marin` | Weerts, de Croon, Marin (1997). Low-Pressure Chemical Vapor Deposition of Polycrystalline Silicon: Analysis of Nonuniform Growth in an Industrial-Scale Reactor. Journal of the Electrochemical Society 144(9), 3213-3221. | 무료 | TU/e 연구 포털(research.tue.nl)에 공개본 다운로드 기록이 있음 → 논문 페이지에서 PDF 받기. 없으면 IOPscience(ECS) 유료. 건국대 도서관 → 전자저널에서 'Journal of the Electrochemical Society' 제공 연도에 출판 연도가 들어가는지 확인. 없으면 RISS 해외학술논문 → 원문복사 신청 또는 도서관 상호대차 | 검증 |
 | `weerts_idis_report_1995` | Weerts, de Wild, de Croon (1995). Polysilicon Deposition, LPCVD Reactor Modelling and Design: Final Report of the Interreg-IDIS Programme. Eindhoven University of Technology, Chemische Reactor Technologie. | 확인 필요 | TU/e 포털에 PDF 없음. 필요하면 TU/e 도서관에 문의 | 참고(수치 없음) |
+| `weerts_jes_1997` | Weerts, de Croon, Marin (1997). Low-Pressure Chemical Vapor Deposition of Polycrystalline Silicon: Analysis of Nonuniform Growth in an Industrial-Scale Reactor. Journal of the Electrochemical Society 144(9), 3213-3221. `doi:10.1149/1.1837986` | 유료 | 2026-12-13 사용자가 PDF 를 줌(원문 대조 완료). PDF 는 저장소에 넣지 않는다 | 참고(수치 없음) |
 | `weerts_kinetics` | Weerts, de Croon, Marin (연도 미상). (제목 확인 필요). Journal of the Electrochemical Society (추정, 확인 필요). — 서지 미확인 | 유료 | 제목·권호 확인 후 받기. scite 저자 페이지 초록만 확인함 | 엔진 입력 |
+| `weerts_surfsci_1996` | Weerts, de Croon, Marin (1996). The adsorption of silane, disilane and trisilane on polycrystalline silicon: a transient kinetic study. Surface Science 367, 321-339. `doi:10.1016/s0039-6028(96)00876-x` | 유료 | 2026-12-13 사용자가 PDF 를 줌(원문 대조 완료). PDF 는 저장소에 넣지 않는다 | 참고(수치 없음) |
 | `yaws_critical_properties` | Yaws (2014). Yaws' Critical Property Data for Chemical Engineers and Chemists. Knovel. — 서지 미확인 | 유료 | 책은 유료. 값은 chemicals 패키지 Critical Properties/Yaws Collection.tsv 에 무료 | — |
+| `yeckel_middleman_hochberg_1989` | Yeckel, Middleman, Hochberg (1989). The Origin of Nonuniform Growth of LPCVD Films from Silane Gas Mixtures. J. Electrochem. Soc. 136(7), 2038-2049. `doi:10.1149/1.2097155` — 서지 미확인 | 유료 | 2026-12-13 사용자가 PDF 를 줌(13쪽 중 앞 12쪽이 이 논문, 원문 대조 완료). 제목·저자·권·쪽은 PDF 와 Crossref 조회가 일치하나 DOI 자체는 PDF 에 인쇄되어 있지 않다. PDF 는 저장소에 넣지 않는다 | 참고(수치 없음) |
+| `zhou_materials_2024` | Zhou, Zhan, Lv, Guo, Jiang (2024). Deposition Contribution Rates and Simulation Model Refinement for Polysilicon Films Deposited by Large-Sized Tubular Low-Pressure Chemical Vapor Deposition Reactors. Materials (Basel) 17(23), 5952. `doi:10.3390/ma17235952` | 무료 | 무료: PubMed Central 전문 | 규모 확인 |
 
 ## 2차 인용
 

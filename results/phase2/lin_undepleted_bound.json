@@ -1,0 +1,142 @@
+{
+ "note": "Lin 1~12회(보정 허용) 기하 없는 비고갈 상한 점검, 판정 아님",
+ "params": "weerts_full() 기본",
+ "rows": [
+  {
+   "run": 1,
+   "P_mTorr": 339,
+   "T_K": 882,
+   "Q_sccm": 125,
+   "R0_col": 113.7,
+   "R0_ln": 109.5,
+   "bound": 117.3,
+   "ratio_col": 0.97,
+   "ratio_ln": 0.93
+  },
+  {
+   "run": 2,
+   "P_mTorr": 318,
+   "T_K": 926,
+   "Q_sccm": 100,
+   "R0_col": 257.5,
+   "R0_ln": 258.0,
+   "bound": 368.4,
+   "ratio_col": 0.7,
+   "ratio_ln": 0.7
+  },
+  {
+   "run": 3,
+   "P_mTorr": 549,
+   "T_K": 881,
+   "Q_sccm": 125,
+   "R0_col": 127.6,
+   "R0_ln": 121.0,
+   "bound": 116.0,
+   "ratio_col": 1.1,
+   "ratio_ln": 1.04,
+   "dT_needed_K": 1.5
+  },
+  {
+   "run": 4,
+   "P_mTorr": 548,
+   "T_K": 897,
+   "Q_sccm": 250,
+   "R0_col": 220.9,
+   "R0_ln": 204.6,
+   "bound": 180.5,
+   "ratio_col": 1.22,
+   "ratio_ln": 1.13,
+   "dT_needed_K": 4.7
+  },
+  {
+   "run": 5,
+   "P_mTorr": 427,
+   "T_K": 882,
+   "Q_sccm": 175,
+   "R0_col": 149.0,
+   "R0_ln": 136.9,
+   "bound": 118.3,
+   "ratio_col": 1.26,
+   "ratio_ln": 1.16,
+   "dT_needed_K": 5.2
+  },
+  {
+   "run": 6,
+   "P_mTorr": 548,
+   "T_K": 888,
+   "Q_sccm": 250,
+   "R0_col": 184.2,
+   "R0_ln": 173.6,
+   "bound": 141.1,
+   "ratio_col": 1.31,
+   "ratio_ln": 1.23,
+   "dT_needed_K": 7.6
+  },
+  {
+   "run": 7,
+   "P_mTorr": 538,
+   "T_K": 882,
+   "Q_sccm": 100,
+   "R0_col": 115.0,
+   "R0_ln": 113.0,
+   "bound": 119.3,
+   "ratio_col": 0.96,
+   "ratio_ln": 0.95
+  },
+  {
+   "run": 8,
+   "P_mTorr": 366,
+   "T_K": 926,
+   "Q_sccm": 125,
+   "R0_col": 275.0,
+   "R0_ln": 275.1,
+   "bound": 372.4,
+   "ratio_col": 0.74,
+   "ratio_ln": 0.74
+  },
+  {
+   "run": 9,
+   "P_mTorr": 517,
+   "T_K": 927,
+   "Q_sccm": 175,
+   "R0_col": 321.0,
+   "R0_ln": 314.5,
+   "bound": 390.6,
+   "ratio_col": 0.82,
+   "ratio_ln": 0.81
+  },
+  {
+   "run": 10,
+   "P_mTorr": 296,
+   "T_K": 882,
+   "Q_sccm": 100,
+   "R0_col": 91.0,
+   "R0_ln": 95.6,
+   "bound": 116.6,
+   "ratio_col": 0.78,
+   "ratio_ln": 0.82
+  },
+  {
+   "run": 11,
+   "P_mTorr": 547,
+   "T_K": 927,
+   "Q_sccm": 100,
+   "R0_col": 270.0,
+   "R0_ln": 261.9,
+   "bound": 392.0,
+   "ratio_col": 0.69,
+   "ratio_ln": 0.67
+  },
+  {
+   "run": 12,
+   "P_mTorr": 547,
+   "T_K": 927,
+   "Q_sccm": 125,
+   "R0_col": 292.0,
+   "R0_ln": 296.8,
+   "bound": 392.0,
+   "ratio_col": 0.74,
+   "ratio_ln": 0.76
+  }
+ ]
+}

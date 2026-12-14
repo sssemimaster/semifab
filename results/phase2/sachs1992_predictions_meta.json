@@ -1,0 +1,84 @@
+{
+ "generated_from_commit": "90997c8a2a6c88833d45ce09e96a1733616e2263",
+ "working_tree_dirty_src_data_tools": false,
+ "grid": [
+  150,
+  8
+ ],
+ "model": "semifab.reactor_multi.simulate_multi (등온 898.15 K, 옆 주입 2곳, 웨이퍼 앞 가열 관 없음)",
+ "runs": {
+  "fig5_exp1": {
+   "fig": 5,
+   "P_mtorr": 200.0,
+   "q_load": 30.0,
+   "q_center": 40.0,
+   "x_exh_cm": 17.5
+  },
+  "fig6_exp2": {
+   "fig": 6,
+   "P_mtorr": 200.0,
+   "q_load": 45.0,
+   "q_center": 55.0,
+   "x_exh_cm": 22.5
+  },
+  "fig7_exp6": {
+   "fig": 7,
+   "P_mtorr": 250.0,
+   "q_load": 60.0,
+   "q_center": 40.0,
+   "x_exh_cm": 22.5
+  },
+  "fig4_optimum": {
+   "fig": 4,
+   "P_mtorr": 200.0,
+   "q_load": 45.0,
+   "q_center": 40.0,
+   "x_exh_cm": 22.5
+  }
+ },
+ "sensitivity_variants": {
+  "pitch_0p61": {
+   "pitch": 0.0060999999999999995
+  },
+  "flowref_293K": {
+   "flow_ref_T": 293.15
+  },
+  "load_shift_minus5cm": {
+   "shift_cm": -5.0
+  },
+  "load_shift_plus5cm": {
+   "shift_cm": 5.0
+  },
+  "grid_75x8": {
+   "grid": [
+    75,
+    8
+   ]
+  }
+ },
+ "max_si_balance_rel_error": 1.3973232822711217e-15,
+ "injector_positions_m": {
+  "fig5_exp1": [
+   0.3575999999999999,
+   0.5326,
+   80.0
+  ],
+  "fig6_exp2": [
+   0.3575999999999999,
+   0.5826,
+   50.0
+  ],
+  "fig7_exp6": [
+   0.3575999999999999,
+   0.5826,
+   50.0
+  ],
+  "fig4_optimum": [
+   0.3575999999999999,
+   0.5826,
+   65.0
+  ]
+ },
+ "numpy": "2.5.3",
+ "python": "3.13.18"
+}

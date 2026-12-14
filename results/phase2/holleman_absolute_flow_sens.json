@@ -1,0 +1,66 @@
+{
+ "fig9 1000sccm": {
+  "without": {
+   "n_within_15": 2,
+   "n": 17,
+   "n_nonconverged": 0,
+   "mean": -0.24598761162277677,
+   "median": -0.3002785246488421
+  },
+  "with": {
+   "n_within_15": 2,
+   "n": 17,
+   "n_nonconverged": 0,
+   "mean": 0.15994709381308458,
+   "median": 0.18682383997101404
+  }
+ },
+ "fig10 1000sccm": {
+  "without": {
+   "n_within_15": 9,
+   "n": 28,
+   "n_nonconverged": 0,
+   "mean": -0.17630287270564954,
+   "median": -0.16377858244844185
+  },
+  "with": {
+   "n_within_15": 6,
+   "n": 28,
+   "n_nonconverged": 0,
+   "mean": 0.07413618177078177,
+   "median": 0.12669008632637835
+  }
+ },
+ "fig9 10000sccm": {
+  "without": {
+   "n_within_15": 4,
+   "n": 17,
+   "n_nonconverged": 0,
+   "mean": -0.26615086137096405,
+   "median": -0.32601587238601637
+  },
+  "with": {
+   "n_within_15": 6,
+   "n": 17,
+   "n_nonconverged": 0,
+   "mean": -0.1388375932706501,
+   "median": -0.14875354278188335
+  }
+ },
+ "fig10 10000sccm": {
+  "without": {
+   "n_within_15": 9,
+   "n": 28,
+   "n_nonconverged": 0,
+   "mean": -0.18085159703276416,
+   "median": -0.1769131950966356
+  },
+  "with": {
+   "n_within_15": 9,
+   "n": 28,
+   "n_nonconverged": 1,
+   "mean": -0.12720724377368484,
+   "median": -0.10281605782587533
+  }
+ }
+}

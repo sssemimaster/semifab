@@ -1,0 +1,24 @@
+dataset:
+  id: henderson1972_table1_k
+  description: >-
+    Si(111) 단결정 위 초고진공 용기 실란 열분해의 1차 분해 속도 상수 k(압력 감소 기울기). 세 온도. 실란 20~150 mTorr, 용기 V = 2e5 cm³, 시료 면적 2 cm², 기체 온도 25 °C 로 둠.
+  source: henderson_helm_surfsci_1972
+  locator: "Surf. Sci. 30, 7절 표 1, p.328"
+  extraction: full_text
+  checked: true
+  use: validation
+  fixed_conditions:
+    sih4_pressure_Pa: [2.666, 19.998]
+    gas_temperature_K: 298.15
+    volume_cm3: 200000
+    area_cm2: 2.0
+  columns:
+    - {name: temperature, unit: degC}
+    - {name: k, unit: 1/s}
+  rows:
+    - [823, 1.4e-4]
+    - [935, 3.2e-4]
+    - [987, 4.5e-4]
+  note: >-
+    본문 표 1 을 그대로 옮김(그림이 아니라 표). 같은 논문 초록과 그림 5 는 983 °C 로 적혀 있다. 저자가 밝힌 불확도: 시료 안 온도 차 최대 75 °C, 뜨거운 지지대 분해 기여, 고정 방식에 따른 면적 차이.
+    표면이 단결정 Si(111)이라 다결정 모형의 구조 판정에는 쓰지 않고 표면 모형 크기 점검에만 썼다.

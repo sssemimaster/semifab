@@ -1,0 +1,134 @@
+{
+ "sachs1992": {
+  "fig4_optimum": {
+   "A13": 0.3451,
+   "surface_all": 0.504
+  },
+  "fig5_exp1": {
+   "A13": 0.4272,
+   "surface_all": 0.6083
+  },
+  "fig6_exp2": {
+   "A13": 0.3496,
+   "surface_all": 0.5072
+  },
+  "fig7_exp6": {
+   "A13": 0.3633,
+   "surface_all": 0.5234
+  }
+ },
+ "badgwell1993_fig12": {
+  "A13": {
+   "scale": 1.161,
+   "mean_model_over_meas_at_scale1": 0.949,
+   "mean_match_residual": -0.0023,
+   "interior_shape_max_abs": 0.028
+  },
+  "surface_all": {
+   "scale": 1.087,
+   "mean_model_over_meas_at_scale1": 0.949,
+   "mean_match_residual": -0.0001,
+   "interior_shape_max_abs": 0.029
+  }
+ },
+ "holleman1993_fig5_region1_undepleted_0D": {
+  "A13": {
+   "points_sih4_Pa_model_over_meas_scale": [
+    [
+     0.5,
+     2.082,
+     0.325
+    ],
+    [
+     1.0,
+     2.05,
+     0.378
+    ],
+    [
+     1.3,
+     1.899,
+     0.43
+    ],
+    [
+     2.0,
+     2.063,
+     0.408
+    ],
+    [
+     3.2,
+     1.868,
+     0.476
+    ],
+    [
+     3.2,
+     2.127,
+     0.41
+    ],
+    [
+     4.3,
+     1.967,
+     0.457
+    ],
+    [
+     5.4,
+     1.868,
+     0.49
+    ]
+   ],
+   "scale_geomean": 0.419,
+   "scale_min_max": [
+    0.325,
+    0.49
+   ]
+  },
+  "surface_all": {
+   "points_sih4_Pa_model_over_meas_scale": [
+    [
+     0.5,
+     2.082,
+     0.48
+    ],
+    [
+     1.0,
+     2.05,
+     0.488
+    ],
+    [
+     1.3,
+     1.899,
+     0.527
+    ],
+    [
+     2.0,
+     2.063,
+     0.485
+    ],
+    [
+     3.2,
+     1.868,
+     0.535
+    ],
+    [
+     3.2,
+     2.127,
+     0.47
+    ],
+    [
+     4.3,
+     1.967,
+     0.508
+    ],
+    [
+     5.4,
+     1.868,
+     0.535
+    ]
+   ],
+   "scale_geomean": 0.503,
+   "scale_min_max": [
+    0.47,
+    0.535
+   ]
+  }
+ }
+}

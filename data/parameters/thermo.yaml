@@ -364,3 +364,115 @@ parameters:
     use: scale_check
     note: >-
       같은 행: n = -1.83, Ea/R = 38031 K, 표 k(500 K) = 2.14e-15 1/s. 재계산 2.15e-15 로 일치. 요약기를 거쳐 읽은 값이라 원문 표 직접 확인 전.
+
+  - id: si3h8_formation_enthalpy_298K_vuori_w1x1
+    quantity: standard_enthalpy_of_formation_298K
+    value: 120.4
+    unit: kJ/mol
+    source: vuori_jpca_2022
+    locator: "표 1, 화합물 47 (p.1732), W1X-1"
+    extraction: full_text
+    checked: false
+    use: scale_check
+    note: >-
+      같은 표의 CBS-QB3 값은 113.7 kJ/mol. SiH4 35.9, Si2H6 81.1 (W1X-1). WebFetch 요약으로 읽음.
+
+  - id: si3h8_entropy_298K_vuori_w1x1
+    quantity: standard_entropy_298K
+    value: 350.3
+    unit: J/(mol*K)
+    source: vuori_jpca_2022
+    locator: "표 1, 화합물 47 (p.1732)"
+    extraction: full_text
+    checked: false
+    use: scale_check
+    note: >-
+      같은 표에서 요약기가 옮긴 SiH4 225.2 는 실제 SiH4 엔트로피(JANAF 류 표 204.65)와 20 J/(mol K) 넘게 어긋나 이 표의 SiH4 줄은 믿기 어렵다. Si2H6 275.6 은 Burcat 274.6 과 맞는다. Si3H8 350.3 은 저장소 Sandia 다항식(300 K 349.0)과 0.4 % 안에서 맞고 Burcat & Goos 의 343.103 과는 약 2 % 차이. WebFetch 요약으로 읽음.
+
+  - id: si3h8_heat_capacity_298K_vuori_w1x1
+    quantity: heat_capacity_298K_as_read
+    value: 105.8
+    unit: J/(mol*K)
+    source: vuori_jpca_2022
+    locator: "표 1, 화합물 47 (p.1732)"
+    extraction: full_text
+    checked: false
+    use: scale_check
+    note: >-
+      같은 표 500 K = 144.0, 1000 K = 194.9 J/(mol K). WebFetch 요약으로 읽음. **정의 의심**: 요약기는 이를 Cp 라고 했으나 같은 줄에서 옮긴 SiH4 값(298 K 34.7, 500 K 51.0, 1000 K 76.2)이 SiH4 의 Cp(JANAF 류 표 298 K 42.83, 500 K 59.15, 1000 K 84.5 J/mol/K)보다 정확히 R(8.31) 안팎만큼 낮아 Cv(= Cp − R)일 가능성이 크다. 확인 전에는 Cp 로 쓰지 않는다.
+
+  - id: si3h8_heat_capacity_500K_vuori_w1x1
+    quantity: heat_capacity_500K_as_read
+    value: 144.0
+    unit: J/(mol*K)
+    source: vuori_jpca_2022
+    locator: "표 1, 화합물 47 (p.1732)"
+    extraction: full_text
+    checked: false
+    use: scale_check
+    note: >-
+      WebFetch 요약으로 읽음. **정의 의심**: 298 K 항목 설명 참고(Cv 일 가능성, Cp − R 관계).
+
+  - id: si3h8_heat_capacity_1000K_vuori_w1x1
+    quantity: heat_capacity_1000K_as_read
+    value: 194.9
+    unit: J/(mol*K)
+    source: vuori_jpca_2022
+    locator: "표 1, 화합물 47 (p.1732)"
+    extraction: full_text
+    checked: false
+    use: scale_check
+    note: >-
+      WebFetch 요약으로 읽음. **정의 의심**: 298 K 항목 설명 참고(Cv 일 가능성). 898 K 는 500–1000 K 사이에 있다.
+
+  - id: si3h8_formation_enthalpy_298K_experimental_vuori
+    quantity: standard_enthalpy_of_formation_298K
+    value: 120.9
+    unit: kJ/mol
+    source: vuori_jpca_2022
+    locator: "표 2, 본문 p.1735 (열량 실험, Becerra·Walsh 편람 인용)"
+    extraction: full_text
+    checked: false
+    use: scale_check
+    note: >-
+      ±4.4 kJ/mol. 표 2 의 표기는 Si3H6 오타이고 본문은 Si3H8 로 적는다고 요약기가 전한다. Wong 2004 표 1 의 실험값 28.90 ± 1.00 kcal/mol(= 120.9 kJ/mol)과 같은 수.
+
+  - id: si3h8_formation_enthalpy_298K_experimental_wong
+    quantity: standard_enthalpy_of_formation_298K
+    value: 28.90
+    unit: kcal/mol
+    source: wong_jpca_2004
+    locator: "표 1 (p.875), H3SiSiH2SiH3 실험값"
+    extraction: full_text
+    checked: false
+    use: scale_check
+    note: >-
+      ± 1.00 kcal/mol. 같은 표에서 G3//B3LYP 편차(계산 − 실험)는 -2.09 kcal/mol. WebFetch 요약으로 읽음. 표 2·3 의 분자별 엔트로피·열용량은 복사본에서 깨져 읽지 못했다.
+
+  - id: si3h8_adsorption_ea_low_T_weerts_tap
+    quantity: apparent_activation_energy_adsorption_insertion_low_T
+    value: 5.92
+    unit: kJ/mol
+    source: weerts_thesis_1995
+    locator: "7장 표 7.3 (p.266), Si3H8 저온 구간 (388~762 K 펄스 실험, TAP)"
+    extraction: full_text
+    checked: false
+    use: scale_check
+    note: >-
+      ± 1.08 kJ/mol. 같은 표: SiH4 5.14 ± 2.52, Si2H6 9.77 ± 1.84 kJ/mol. 표의 A 값(Si3H8 627 ± 141)은 단위가 읽기에서 깨져 저장하지 않는다.
+      WebFetch 요약으로 읽음(원문 PDF 대조 전). 저온 흡착·삽입 속도 계수이며 900 K 증착 속도가 아니다.
+      본문 p.262 는 세 실레인의 흡착 반응성이 "거의 같다"고 한다. 저장소 Sandia 표면 반응의 Si3H8 A(=Si2H6 와 같고 SiH4 의 10배)와 방향이 다르다.
+      Gates 1988 의 Si3H8 흡착 활성화 에너지 -21 kJ/mol 은 같은 장(p.251)이 인용한 값이며 별도로 저장하지 않았다.
+
+  - id: si3h8_adsorption_transition_temperature_weerts_tap
+    quantity: transition_temperature_adsorption_mode
+    value: 710
+    unit: K
+    source: weerts_thesis_1995
+    locator: "7장 그림 7.15c (p.265) 및 본문 p.266, Si3H8"
+    extraction: full_text
+    checked: false
+    use: scale_check
+    note: >-
+      이 온도 위에서는 실레인이 생기는 더 빠른 흡착 방식이 나타난다(결론 p.273). 같은 쪽 Si2H6 전이는 650 K 인데 결론은 600 K 로 적혀 있어 요약 단계에서 서로 어긋난다 — 원문 대조 전까지 의심 항목.
+      WebFetch 요약으로 읽음.

@@ -1,0 +1,30 @@
+dataset:
+  id: claassen1982_fig6
+  description: >-
+    625 °C, 총압 7e-4 bar(70 Pa), 총유량 1000 scc/min, 실란 분압 4.1e-6 bar(0.41 Pa) 고정, N2–H2 혼합 캐리어에서 H2 분율 X = p_H2/p_tot 에 따른 첫 웨이퍼 성장 속도 G(0).
+    실란 대비 H2 비 p_H2/p_SiH4 = 170·X (14–171). 같은 반응기·같은 날 조건으로 N2(X = 0)와 H2(X ≈ 1)가 한 그림에 있어 H2 억제를 비로 볼 수 있다.
+  source: claassen_jcg_1982
+  locator: "J. Cryst. Growth 57(2) 그림 6, p.262 (PDF p4, 300 dpi 를 2배 확대해 디지타이징)"
+  extraction: digitized_figure
+  checked: true
+  use: validation
+  fixed_conditions:
+    temperature_degC: 625
+    total_pressure_Pa: 70
+    total_flow_sccm: 1000
+    sih4_pressure_Pa: 0.41
+  columns:
+    - {name: point, unit: "1"}
+    - {name: h2_fraction, unit: "1"}
+    - {name: growth_rate, unit: nm/min}
+  rows:
+    - [1, 0.0, 3.39]
+    - [2, 0.081, 3.01]
+    - [3, 0.502, 2.00]
+    - [4, 0.757, 1.606]
+    - [5, 0.883, 1.518]
+    - [6, 1.0, 1.326]
+  note: >-
+    축: 세로 1·2·3 눈금이 약 353 px 간격(선형, 2배 확대 그림), 가로 0·0.25·0.5·0.75·1 눈금이 약 212 px 간격. 읽기 불확실성은 세로 약 ±0.05 nm/min, 가로 ±0.01.
+    점 1(X = 0)은 세로 축 바로 위에 찍혀 있어 X = 0 으로 읽었다. 점 6(X ≈ 1)의 실제 H2 분율은 실란을 빼고 0.994 이하다.
+    그림 위 실선은 저자가 그은 곡선이고 읽지 않았다. 사용자가 준 PDF 에서 읽었고 PDF 는 저장소에 넣지 않았다.

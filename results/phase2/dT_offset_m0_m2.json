@@ -1,0 +1,71 @@
+{
+ "note": "ΔT 오프셋 평균 맞춤. 소진 자료, 독립 검증 아님.",
+ "M0": {
+  "sematech": {
+   "dT": [
+    -15.0,
+    0.0,
+    15.0
+   ],
+   "mean_ln": [
+    -0.8081163143318384,
+    -0.43411737637193454,
+    -0.14161109446177222
+   ],
+   "dT_star": 24.38827183553814,
+   "extrapolated": true,
+   "matches_measured_5K": false,
+   "warn_gt20K": true
+  },
+  "sachs": {
+   "dT": [
+    -30.0,
+    -15.0,
+    0.0
+   ],
+   "mean_ln": [
+    -0.30898615650201827,
+    0.026124833199714027,
+    0.3051582634675448
+   ],
+   "dT_star": -16.266394878124594,
+   "extrapolated": false,
+   "warn_gt20K": false
+  },
+  "explained_together": false
+ },
+ "M2": {
+  "sematech": {
+   "dT": [
+    -15.0,
+    0.0,
+    15.0
+   ],
+   "mean_ln": [
+    -0.16714063339956892,
+    0.06662433429241983,
+    0.21722765877075578
+   ],
+   "dT_star": -4.859430647265709,
+   "extrapolated": false,
+   "matches_measured_5K": true,
+   "warn_gt20K": false
+  },
+  "sachs": {
+   "dT": [
+    -30.0,
+    -15.0,
+    0.0
+   ],
+   "mean_ln": [
+    0.11654452948084826,
+    0.43784350509365794,
+    0.6611754726665944
+   ],
+   "dT_star": -34.53944221830928,
+   "extrapolated": true,
+   "warn_gt20K": true
+  },
+  "explained_together": false
+ }
+}

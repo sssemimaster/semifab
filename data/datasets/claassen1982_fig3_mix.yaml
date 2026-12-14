@@ -1,0 +1,43 @@
+dataset:
+  id: claassen1982_fig3_mix
+  description: >-
+    H2+N2 혼합, X = p_H2/p_tot, 625 °C, 실란 0.33 Pa, 총압 70 Pa, 1000 scc/min, 50장 보트의 위치별 성장 속도. X = 0(+), 0.25(●), 0.50(×), 0.996(○).
+  source: claassen_jcg_1982
+  locator: "J. Cryst. Growth 57(2) 그림 3, p.261 (PDF p3, 400 dpi)"
+  extraction: digitized_figure
+  checked: true
+  use: validation
+  fixed_conditions:
+    total_pressure_Pa: 70
+    total_flow_sccm: 1000
+    wafers_in_boat: 50
+    wafer_pitch_cm: 1
+    sih4_pressure_Pa: 0.33
+    temperature_degC: 625
+  columns:
+    - {name: X, unit: "1"}
+    - {name: z, unit: "cm"}
+    - {name: growth_rate, unit: "nm/min"}
+  rows:
+    - [0.0, 5, 2.73]
+    - [0.0, 15, 2.14]
+    - [0.0, 25, 1.48]
+    - [0.0, 35, 1.16]
+    - [0.0, 45, 0.622]
+    - [0.25, 5, 1.76]
+    - [0.25, 15, 1.54]
+    - [0.25, 25, 1.3]
+    - [0.25, 35, 1.06]
+    - [0.25, 45, 0.763]
+    - [0.5, 5, 1.43]
+    - [0.5, 15, 1.34]
+    - [0.5, 25, 1.16]
+    - [0.5, 35, 0.962]
+    - [0.5, 45, 0.696]
+    - [0.996, 5, 1.13]
+    - [0.996, 15, 1.13]
+    - [0.996, 25, 1.11]
+    - [0.996, 35, 1.02]
+    - [0.996, 45, 0.925]
+  note: >-
+    점(표식)만 읽음. 선형 세로축(1, 2, 3 nm/min) 두 눈금으로 보정, 읽기 불확실성 약 ±0.01 nm/min. z = 25·35 cm 에서 표식이 서로 겹쳐 확대해 픽셀 단위로 나눠 읽었고 그 점들은 약 ±0.02 nm/min(X = 0.25, z = 35) 또는 ±0.01 이다.

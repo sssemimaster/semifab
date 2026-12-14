@@ -1,0 +1,14 @@
+{
+  "script": "phase2_predict_claassen1982_fig78.py",
+  "git_commit": "1ed5c56dea62e8a7803648f5eff6f6ff1b06b57b",
+  "tree_dirty_in_tools_src_data": false,
+  "f_candidate": 0.018257418583505543,
+  "grid": [
+    24,
+    8
+  ],
+  "alpha_values": {
+    "a0": 0.0,
+    "a1504": 1.5042
+  }
+}

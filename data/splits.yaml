@@ -148,19 +148,151 @@ splits:
           이후 모델을 바꾸면 이 데이터는 그 모델의 검증 근거가 될 수 없다. 원래 역할: validation_holdout.
   - dataset: holleman1993_fig10
     groups:
-      - role: validation_holdout
+      - role: spent_validation
         rows: all
         reason: >-
-          N2 운반 가스. 엔진에 N2 종이 없어 지금은 계산하지 않는다. 운반 가스를 모델에 넣게 되면(모델 변경) 그 모델의 검증 데이터로 쓴다.
+          2026-12-13 docs/phase2_preregistration_holleman1993_fig10.md 의 규칙(예측 2818ff9, 판정 스크립트 실행 전 커밋)으로 판정하고 소진했다. M7 11/28, M8 6/9 로 실패. 엔진에 N2 가 들어갔으나 반응 속도는 바뀌지 않았다. 모델 변경 시 새 독립 자료 필요.
   - dataset: holleman1993_fig11
     groups:
-      - role: validation_holdout
+      - role: spent_validation
         rows: all
         reason: >-
-          He 운반 가스. 위 fig10 과 같은 이유로 지금은 계산하지 않는다.
+          2026-12-13 엔진에 He 불활성 종을 추가한 뒤(N2·무캐리어 결과는 비트 동일) docs/phase2_preregistration_holleman1993_fig11.md 의 규칙(예측 f6c85c0, 판정 스크립트 실행 전 커밋)으로 판정하고 소진했다. M9 5/13, M10 3/6 로 실패. 모델 변경 시 새 독립 자료 필요.
   - dataset: holleman1993_fig2
     groups:
       - role: validation_holdout
         rows: all
         reason: >-
           같은 실행에서 5 mm 와 15 mm 간격 웨이퍼가 섞여 있고 캐리어 적재 순서를 읽지 못했다. 균일 피치만 지원하는 현재 엔진으로는 이 조건을 정직하게 재현할 수 없어 계산하지 않는다. 적재 순서를 확인하거나 엔진이 불균일 피치를 지원하게 되면(모델 변경) 그 모델의 검증 데이터로 쓴다. 아직 어떤 모델과도 비교하지 않았다.
+  - dataset: vandenbrekel1981_fig5_h2
+    key: point
+    groups:
+      - role: spent_validation
+        rows: [3, 4, 5]
+        reason: >-
+          2026-12-13 판정을 마쳤다(docs/phase2_preregistration_vandenbrekel1981.md C부, M1·M2 모두 실패).
+          이후 모델을 바꾸면 이 데이터는 그 모델의 검증 근거가 될 수 없다. 원래 역할: validation_holdout.
+      - role: shape_only
+        rows: [1, 2]
+        reason: >-
+          낮은 유량 점은 관 입구 가열 구간의 소모가 첫 웨이퍼 속도를 낮춘다(저자 설명). 웨이퍼 구간만 있는 모델로는 재현되지 않으므로 절대값 비교를 하지 않는다.
+  - dataset: vandenbrekel1981_fig5_n2
+    key: point
+    groups:
+      - role: spent_validation
+        rows: [3, 4, 5]
+        reason: >-
+          2026-12-13 판정에서 H2/N2 비(M2)의 기준으로 쓰였고, 판정 보고에서 H2 없는 모델 계산과 N2 실측을 직접 비교했다
+          (docs/phase2_preregistration_vandenbrekel1981.md C부). 이후 모델 변경의 검증 근거로는 쓰지 않는다. 원래 역할: validation_holdout.
+      - role: shape_only
+        rows: [1, 2]
+        reason: >-
+          낮은 유량(포화 아님). 위 H2 와 같은 이유.
+  - dataset: vandenbrekel1981_fig6
+    key: point
+    groups:
+      - role: shape_only
+        rows: [4, 5, 9, 10, 11, 14, 15, 16]
+        reason: >-
+          저자가 기상 중합으로 표면 반응 논의 범위 밖이라고 한 점(몰분율 0.15 이상, 총압 0.5·0.75 Torr 곡선). 모양 확인에만 쓴다.
+      - role: spent_validation
+        rows: [1, 2, 3, 6, 7, 8, 12, 13, 17, 18, 19, 20]
+        reason: >-
+          점 8(0.5 Torr, 1000 sccm, 몰분율 0.104)은 2026-12-13 판정 보고에서 그림 5 와의 약 10 % 불일치를 보이려고 모델 값과 비교했다. 나머지 11점은 같은 날 N2 종을 넣은 모델의
+          사전 등록 판정(docs/phase2_preregistration_vandenbrekel1981_n2.md)에서 판정했다(6/11 통과, 전체 실패). 모델·λ_N2 를 바꾸면 이 자료는 검증이 아니라 보정·원인 조사에만 쓴다.
+
+  - dataset: claassen1982_fig6
+    groups:
+      - role: spent_validation
+        rows: all
+        reason: >-
+          2026-12-13 H2 억제 진단 중 값을 읽고 모델과 비교하며 K_H 규모를 확인했다(docs/phase2_preregistration_vandenbrekel1981_n2.md 이후 E부 보고).
+          읽은 사람이 이미 값을 본 자료라 이 자료는 검증이 아니라 새 모델의 보정·원인 조사에만 쓸 수 있다. 검증은 이 논문의 그림 7·8(온도 의존)과 다른 자료로 한다.
+  - dataset: claassen1982_fig5_n2
+    key: point
+    groups:
+      - role: spent_validation
+        rows: [1, 2, 3, 4, 5, 6]
+        reason: 위와 같음(진단에서 값을 봄). 실란 분압 의존의 모양·수준 보정과 진단용.
+      - role: shape_only
+        rows: [7]
+        reason: 실란 25 Pa 는 저자·van den Brekel 이 기상 중합이 시작된다고 한 범위(약 13 Pa 이상) 밖.
+  - dataset: claassen1982_fig5_h2
+    key: point
+    groups:
+      - role: spent_validation
+        rows: [1, 2, 3, 4, 5, 6]
+        reason: 위와 같음(진단에서 값을 봄).
+      - role: shape_only
+        rows: [7, 8, 9]
+        reason: N2 곡선과 만나는 구간 또는 기상 중합 범위(25 Pa). 모양만 본다.
+
+  - dataset: claassen1982_fig7_h2
+    key: point
+    groups:
+      - role: spent_validation
+        rows: [1, 2, 3, 7, 8, 9, 10, 11, 12]
+        reason: >-
+          2026-12-13 사전 등록 판정(docs/phase2_preregistration_claassen1982_fig78.md, 기본 모델 H2 곡선 0/3 통과, K_H 후보 3/3 통과)에서 사용했다.
+          판정에 쓴 곡선은 3.3, 0.82, 0.41 Pa. 이 자료로 K_H 후보를 다시 고르면 이 자료는 검증이 아니다.
+      - role: shape_only
+        rows: [4, 5, 6]
+        reason: 실란 19 Pa 는 기상 중합 범위(약 13 Pa 이상)라 모양만 본다.
+  - dataset: claassen1982_fig8_n2
+    key: point
+    groups:
+      - role: spent_validation
+        rows: [4, 5, 6, 7]
+        reason: >-
+          2026-12-13 사전 등록 판정에서 0.51 Pa 곡선(점 4개)을 사용했다(기본·후보 모두 실패: 겉보기 활성화 에너지 자료 194 대 모델 134–137 kJ/mol).
+      - role: shape_only
+        rows: [1, 2, 3, 8, 9]
+        reason: 19 Pa 곡선은 기상 중합 범위, 0.21 Pa 곡선은 점이 2개뿐이라 사전 등록 규칙(B-1, B-2)에 따라 판정에서 뺀다.
+  - dataset: claassen1982_fig1_h2
+    groups:
+      - role: spent_validation
+        rows: all
+        reason: >-
+          2026-12-13 사전 등록 판정(docs/phase2_preregistration_claassen1982_fig1to4.md, 예측 커밋 48256d3, 판정 스크립트 커밋 74c93a3)에서 사용했다.
+          후보 3개 모두 판정 기준 미통과(모양 12/15·12/15·9/15, 소모 6~9/15). 이 자료로 모델·매개변수를 바꾸면 검증이 아니라 원인 조사에만 쓴다.
+  - dataset: claassen1982_fig2_n2
+    groups:
+      - role: spent_validation
+        rows: all
+        reason: 위와 같음.
+  - dataset: claassen1982_fig3_mix
+    groups:
+      - role: spent_validation
+        rows: all
+        reason: 위와 같음. Claassen 후보(A_H × 1/54.8)는 그림 6 에 보정했으므로 이 자료의 수소 억제 시험에 독립이 아니다(기본·중앙 후보에는 독립).
+  - dataset: claassen1982_fig4_wafers
+    groups:
+      - role: spent_validation
+        rows: all
+        reason: 위와 같음. 5장 곡선은 웨이퍼 배치 가정(슬롯 5, 15, ...)이 확인되지 않아 보고만 한다.
+  - dataset: comfort1989_fig3_h2
+    groups:
+      - role: spent_validation
+        rows: all
+        reason: >-
+          2026-12-13 표면 모형 점검 S2(docs/phase2_preregistration_c1_surface_checks.md)에서 후보 4개를 판정하고 소진했다. 규칙은 값을 읽기 전에 고정했다.
+  - dataset: henderson1972_table1_k
+    groups:
+      - role: spent_validation
+        rows: all
+        reason: >-
+          2026-12-13 docs/phase2_preregistration_henderson1972.md 의 규칙(값 계산 전에 커밋 a5c4234)으로 후보 4개를 판정하고 소진했다. 모두 실패. 모형 변경 시 새 독립 자료 필요.
+  - dataset: cobianu1997_fig1
+    groups:
+      - role: validation_holdout
+        rows: all
+        reason: >-
+          2026-12-13 사용자가 준 PDF 로 읽어 등록했다. 아직 어떤 모델과도 비교하지 않았다. 사전 등록은 막혀 있다: 관 지름·적재 배치(6·15·60 mm 구간의 순서와 개수)가 원문에 없고 웨이퍼 온도 측정이 없으며 773~823 K 가 엔진 보정 범위(863~963 K) 밖이다. 추정 입력으로 등록하지 않는다. 풀리는 조건은 저자에게 관 지름·적재 순서를 확인하는 것이다. 자료 자체의 비교(자료 대 자료, 논문 서술 대 저장소 상수)는 docs/phase2_cobianu1997_data_check.md 에서 했고 모델은 돌리지 않았다.
+
+  - dataset: sachs1992_figs4_7
+    groups:
+      - role: spent_validation
+        rows: all
+        reason: >-
+          2026-12-14 판정을 마쳤다(docs/phase2_preregistration_sachs1992.md 5절, 동결 후보 4개 모두 0/44 로 실패, 규칙 (d) 완화 조건부 판정).
+          이후 모델을 바꾸면 이 데이터는 그 모델의 검증 근거가 될 수 없다. 원래 역할: validation_holdout(1곳 기준).

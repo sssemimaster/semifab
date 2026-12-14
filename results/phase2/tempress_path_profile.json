@@ -1,0 +1,146 @@
+{
+ "note": "조사용. 모델·매개변수 변경 없음. 격자 30×12 (고정 예측과 같음).",
+ "cases": [
+  {
+   "T_K": 850,
+   "newton_iterations": 4,
+   "si_balance_rel_error": 6.912665661719911e-16,
+   "z_first_last": [
+    0.32,
+    0.61
+   ],
+   "total_first_last_nm_s": [
+    0.0727,
+    0.0718
+   ],
+   "total_last_over_first": 0.987,
+   "exp_last_over_first": 1.198,
+   "path_first_nm_s": {
+    "SiH4": 0.0588,
+    "SiH2": 0.0012,
+    "Si2H6": 0.0127,
+    "Si2H4": 0.0003
+   },
+   "path_last_nm_s": {
+    "SiH4": 0.0548,
+    "SiH2": 0.0011,
+    "Si2H6": 0.0153,
+    "Si2H4": 0.0005
+   },
+   "intermediate_fraction_first": 0.194,
+   "intermediate_fraction_last": 0.237,
+   "y_annulus_SiH4_first_last": [
+    0.9139,
+    0.8894
+   ],
+   "y_annulus_inter_first_last": {
+    "SiH2": [
+     1.711e-06,
+     1.749e-06
+    ],
+    "Si2H6": [
+     0.0002642,
+     0.0003434
+    ],
+    "H2": [
+     0.08582,
+     0.1103
+    ]
+   }
+  },
+  {
+   "T_K": 900,
+   "newton_iterations": 5,
+   "si_balance_rel_error": 0.0,
+   "z_first_last": [
+    0.32,
+    0.61
+   ],
+   "total_first_last_nm_s": [
+    0.2907,
+    0.271
+   ],
+   "total_last_over_first": 0.932,
+   "exp_last_over_first": 1.034,
+   "path_first_nm_s": {
+    "SiH4": 0.2388,
+    "SiH2": 0.0151,
+    "Si2H6": 0.0351,
+    "Si2H4": 0.0017
+   },
+   "path_last_nm_s": {
+    "SiH4": 0.2216,
+    "SiH2": 0.0144,
+    "Si2H6": 0.0332,
+    "Si2H4": 0.0018
+   },
+   "intermediate_fraction_first": 0.179,
+   "intermediate_fraction_last": 0.182,
+   "y_annulus_SiH4_first_last": [
+    0.7108,
+    0.6333
+   ],
+   "y_annulus_inter_first_last": {
+    "SiH2": [
+     1.115e-05,
+     1.074e-05
+    ],
+    "Si2H6": [
+     0.0003499,
+     0.0003415
+    ],
+    "H2": [
+     0.2889,
+     0.3664
+    ]
+   }
+  },
+  {
+   "T_K": 950,
+   "newton_iterations": 7,
+   "si_balance_rel_error": 0.0,
+   "z_first_last": [
+    0.32,
+    0.61
+   ],
+   "total_first_last_nm_s": [
+    0.8514,
+    0.6562
+   ],
+   "total_last_over_first": 0.771,
+   "exp_last_over_first": 0.7,
+   "path_first_nm_s": {
+    "SiH4": 0.7522,
+    "SiH2": 0.0702,
+    "Si2H6": 0.023,
+    "Si2H4": 0.0015
+   },
+   "path_last_nm_s": {
+    "SiH4": 0.6034,
+    "SiH2": 0.0436,
+    "Si2H6": 0.009,
+    "Si2H4": 0.0005
+   },
+   "intermediate_fraction_first": 0.112,
+   "intermediate_fraction_last": 0.081,
+   "y_annulus_SiH4_first_last": [
+    0.4058,
+    0.2612
+   ],
+   "y_annulus_inter_first_last": {
+    "SiH2": [
+     2.77e-05,
+     1.619e-05
+    ],
+    "Si2H6": [
+     0.0001095,
+     4.028e-05
+    ],
+    "H2": [
+     0.594,
+     0.7387
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,23 @@
+{
+ "generated_from_commit": "a3e1293b3169b07d07a0314b3f74ac21400b5f60",
+ "working_tree_dirty_src_or_data": false,
+ "seed": 20261220,
+ "n_samples": 8,
+ "grids": {
+  "fine": [
+   40,
+   12
+  ],
+  "coarse": [
+   24,
+   8
+  ]
+ },
+ "sih4_sccm": 3000.0,
+ "lambda_he": 0.3,
+ "n_wafers": 11,
+ "boat_area_ratio": 1.5042,
+ "model": "reactor_multi.simulate_multi + gas_kinetics.weerts_full(), 898.15 K 등온, He 캐리어, 첫 웨이퍼 성장 속도",
+ "numpy": "2.5.3",
+ "python": "3.13.18"
+}

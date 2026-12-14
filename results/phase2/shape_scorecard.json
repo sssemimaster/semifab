@@ -1,0 +1,336 @@
+{
+ "tolerance": 0.15,
+ "note": "설명용(자료 spent). g = 프로파일 배율(모델/실측 기하 평균)",
+ "summary": {
+  "badgwell1993_fig12": {
+   "profiles": 1,
+   "pass_inner": 1,
+   "pass_all": 0,
+   "g_range": [
+    0.94,
+    0.94
+   ],
+   "median_max_inner": 0.038
+  },
+  "ut1992_fig9": {
+   "profiles": 1,
+   "pass_inner": 1,
+   "pass_all": 0,
+   "g_range": [
+    0.891,
+    0.891
+   ],
+   "median_max_inner": 0.11
+  },
+  "weerts_tempress": {
+   "profiles": 4,
+   "pass_inner": 4,
+   "pass_all": 4,
+   "g_range": [
+    0.606,
+    1.105
+   ],
+   "median_max_inner": 0.077
+  },
+  "sematech28": {
+   "profiles": 26,
+   "pass_inner": 9,
+   "pass_all": 0,
+   "g_range": [
+    0.305,
+    0.797
+   ],
+   "median_max_inner": 0.167
+  }
+ },
+ "profiles": {
+  "badgwell1993_fig12": {
+   "n": 30,
+   "g": 0.9401048592821943,
+   "max_all": 0.32343610057566996,
+   "max_inner": 0.0384466832566962,
+   "rms_inner": 0.02433799405724414,
+   "pass_inner": true,
+   "pass_all": false
+  },
+  "ut1992_fig9": {
+   "n": 16,
+   "g": 0.8907479992680597,
+   "max_all": 0.38971129227924606,
+   "max_inner": 0.1097237970568059,
+   "rms_inner": 0.06035733097968281,
+   "pass_inner": true,
+   "pass_all": false
+  },
+  "weerts_tempress_T950_P50": {
+   "n": 5,
+   "g": 1.1045221911714933,
+   "max_all": 0.09324720130390807,
+   "max_inner": 0.09324720130390807,
+   "rms_inner": 0.05685251992380906,
+   "pass_inner": true,
+   "pass_all": true
+  },
+  "weerts_tempress_T900_P50": {
+   "n": 8,
+   "g": 0.9252426157758761,
+   "max_all": 0.06107874157358695,
+   "max_inner": 0.06107874157358695,
+   "rms_inner": 0.033553590225883834,
+   "pass_inner": true,
+   "pass_all": true
+  },
+  "weerts_tempress_T850_P50": {
+   "n": 8,
+   "g": 0.6056843559584829,
+   "max_all": 0.1322323458377428,
+   "max_inner": 0.1322323458377428,
+   "rms_inner": 0.07418690560562258,
+   "pass_inner": true,
+   "pass_all": true
+  },
+  "weerts_tempress_T900_P25": {
+   "n": 5,
+   "g": 0.9566467350163893,
+   "max_all": 0.04196143852822898,
+   "max_inner": 0.04196143852822898,
+   "rms_inner": 0.02443387726579575,
+   "pass_inner": true,
+   "pass_all": true
+  },
+  "sematech28_runs_1+2+24": {
+   "n": 9,
+   "g": 0.6159402787001343,
+   "max_all": 0.33824753130256513,
+   "max_inner": 0.14913738308156144,
+   "rms_inner": 0.12200054262764277,
+   "pass_inner": true,
+   "pass_all": false
+  },
+  "sematech28_runs_3": {
+   "n": 9,
+   "g": 0.7041194931961493,
+   "max_all": 0.31801348401779184,
+   "max_inner": 0.1553436708694842,
+   "rms_inner": 0.11036991248012573,
+   "pass_inner": false,
+   "pass_all": false
+  },
+  "sematech28_runs_4": {
+   "n": 9,
+   "g": 0.49048746019981015,
+   "max_all": 0.4713422441128897,
+   "max_inner": 0.19106001152815244,
+   "rms_inner": 0.1629818684038377,
+   "pass_inner": false,
+   "pass_all": false
+  },
+  "sematech28_runs_5": {
+   "n": 9,
+   "g": 0.6423989647365134,
+   "max_all": 0.3160013883580518,
+   "max_inner": 0.1992547346585274,
+   "rms_inner": 0.12688775075936684,
+   "pass_inner": false,
+   "pass_all": false
+  },
+  "sematech28_runs_6": {
+   "n": 9,
+   "g": 0.426651444771612,
+   "max_all": 0.588422816442121,
+   "max_inner": 0.25770112014326774,
+   "rms_inner": 0.2191393681723588,
+   "pass_inner": false,
+   "pass_all": false
+  },
+  "sematech28_runs_7": {
+   "n": 9,
+   "g": 0.6816907738297405,
+   "max_all": 0.309657665812069,
+   "max_inner": 0.16372412603333109,
+   "rms_inner": 0.10720023000339086,
+   "pass_inner": false,
+   "pass_all": false
+  },
+  "sematech28_runs_8": {
+   "n": 9,
+   "g": 0.3955563198682407,
+   "max_all": 0.39351240784141583,
+   "max_inner": 0.17378986677461694,
+   "rms_inner": 0.13464337224050665,
+   "pass_inner": false,
+   "pass_all": false
+  },
+  "sematech28_runs_9": {
+   "n": 9,
+   "g": 0.7971257082971916,
+   "max_all": 0.34928707655403646,
+   "max_inner": 0.11036438893777212,
+   "rms_inner": 0.09220172803088628,
+   "pass_inner": true,
+   "pass_all": false
+  },
+  "sematech28_runs_10": {
+   "n": 9,
+   "g": 0.39948568140403357,
+   "max_all": 0.34891283440785226,
+   "max_inner": 0.21456167914382962,
+   "rms_inner": 0.14510985270884247,
+   "pass_inner": false,
+   "pass_all": false
+  },
+  "sematech28_runs_11": {
+   "n": 9,
+   "g": 0.30456633277224243,
+   "max_all": 0.451022709968952,
+   "max_inner": 0.1829935263049436,
+   "rms_inner": 0.15419514266815149,
+   "pass_inner": false,
+   "pass_all": false
+  },
+  "sematech28_runs_12": {
+   "n": 9,
+   "g": 0.4885376476614447,
+   "max_all": 0.34580272056846284,
+   "max_inner": 0.23429586826413296,
+   "rms_inner": 0.15556760811686002,
+   "pass_inner": false,
+   "pass_all": false
+  },
+  "sematech28_runs_13": {
+   "n": 9,
+   "g": 0.6120327662045134,
+   "max_all": 0.4044436505247485,
+   "max_inner": 0.12510316117601672,
+   "rms_inner": 0.11260269598474595,
+   "pass_inner": true,
+   "pass_all": false
+  },
+  "sematech28_runs_14": {
+   "n": 9,
+   "g": 0.6773841462776622,
+   "max_all": 0.39797823400366183,
+   "max_inner": 0.13052542520842514,
+   "rms_inner": 0.1046114883994949,
+   "pass_inner": true,
+   "pass_all": false
+  },
+  "sematech28_runs_15": {
+   "n": 9,
+   "g": 0.586594381898254,
+   "max_all": 0.44868207064401366,
+   "max_inner": 0.16025659468053255,
+   "rms_inner": 0.13428205881633296,
+   "pass_inner": false,
+   "pass_all": false
+  },
+  "sematech28_runs_16": {
+   "n": 9,
+   "g": 0.7109762567693603,
+   "max_all": 0.308837678725171,
+   "max_inner": 0.12746381101730364,
+   "rms_inner": 0.10528130157832243,
+   "pass_inner": true,
+   "pass_all": false
+  },
+  "sematech28_runs_17": {
+   "n": 9,
+   "g": 0.37045915647065103,
+   "max_all": 0.4452829781350528,
+   "max_inner": 0.34751696990258685,
+   "rms_inner": 0.21140605229596696,
+   "pass_inner": false,
+   "pass_all": false
+  },
+  "sematech28_runs_18": {
+   "n": 9,
+   "g": 0.39498285227165447,
+   "max_all": 0.38098578560103646,
+   "max_inner": 0.24992767954506445,
+   "rms_inner": 0.16747872652950693,
+   "pass_inner": false,
+   "pass_all": false
+  },
+  "sematech28_runs_19": {
+   "n": 8,
+   "g": 0.5849022384629428,
+   "max_all": 0.413406245628965,
+   "max_inner": 0.14001957276189514,
+   "rms_inner": 0.09658489734235998,
+   "pass_inner": true,
+   "pass_all": false
+  },
+  "sematech28_runs_20": {
+   "n": 9,
+   "g": 0.613995605078071,
+   "max_all": 0.35520711105145386,
+   "max_inner": 0.23844534669480777,
+   "rms_inner": 0.15083287226487152,
+   "pass_inner": false,
+   "pass_all": false
+  },
+  "sematech28_runs_21": {
+   "n": 8,
+   "g": 0.6969610913055782,
+   "max_all": 0.4036969851193848,
+   "max_inner": 0.13320529632509603,
+   "rms_inner": 0.09235350540067501,
+   "pass_inner": true,
+   "pass_all": false
+  },
+  "sematech28_runs_22": {
+   "n": 9,
+   "g": 0.7347149903893004,
+   "max_all": 0.3726819160777096,
+   "max_inner": 0.26919963822420456,
+   "rms_inner": 0.16553007400210235,
+   "pass_inner": false,
+   "pass_all": false
+  },
+  "sematech28_runs_23": {
+   "n": 8,
+   "g": 0.703986378189057,
+   "max_all": 0.4241365847974845,
+   "max_inner": 0.11266357456371567,
+   "rms_inner": 0.0881924286740832,
+   "pass_inner": true,
+   "pass_all": false
+  },
+  "sematech28_runs_25": {
+   "n": 9,
+   "g": 0.6903608279206821,
+   "max_all": 0.35845143280509795,
+   "max_inner": 0.1606973738841162,
+   "rms_inner": 0.12551818827821834,
+   "pass_inner": false,
+   "pass_all": false
+  },
+  "sematech28_runs_26": {
+   "n": 9,
+   "g": 0.6956409884702673,
+   "max_all": 0.49485437772616336,
+   "max_inner": 0.2049318741887589,
+   "rms_inner": 0.1647179724359861,
+   "pass_inner": false,
+   "pass_all": false
+  },
+  "sematech28_runs_27": {
+   "n": 9,
+   "g": 0.75991877529537,
+   "max_all": 0.2950562383568154,
+   "max_inner": 0.16973027762670667,
+   "rms_inner": 0.12128768609127759,
+   "pass_inner": false,
+   "pass_all": false
+  },
+  "sematech28_runs_28": {
+   "n": 8,
+   "g": 0.7745734057400533,
+   "max_all": 0.3054241263473578,
+   "max_inner": 0.08885741977442096,
+   "rms_inner": 0.062128294826026824,
+   "pass_inner": true,
+   "pass_all": false
+  }
+ }
+}

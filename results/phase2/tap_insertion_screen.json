@@ -1,0 +1,63 @@
+{
+ "note": "선별 계산. 판정 아님. L_t=Γ 가정, 850 K 이상은 TAP 원문의 저온 구간(≤820 K) 밖 외삽.",
+ "check_k_ins_811K": {
+  "computed": 197.8,
+  "paper": 198.0
+ },
+ "check_k5_849K": {
+  "from_sticking_2p3e_minus3": 38066.0,
+  "paper_ka_849K": 37776,
+  "engine_k5": 38900.0
+ },
+ "rows": [
+  {
+   "case": "TEMPRESS 850 K 50 Pa",
+   "meas": 0.12,
+   "model": 0.073,
+   "insertion_full": 0.197,
+   "model_plus_insertion": 0.27
+  },
+  {
+   "case": "TEMPRESS 900 K 50 Pa",
+   "meas": 0.304,
+   "model": 0.281,
+   "insertion_full": 0.194,
+   "model_plus_insertion": 0.475
+  },
+  {
+   "case": "TEMPRESS 950 K 50 Pa",
+   "meas": 0.664,
+   "model": 0.729,
+   "insertion_full": 0.191,
+   "model_plus_insertion": 0.92
+  },
+  {
+   "case": "TEMPRESS 900 K 25 Pa",
+   "meas": 0.261,
+   "model": 0.25,
+   "insertion_full": 0.097,
+   "model_plus_insertion": 0.347
+  },
+  {
+   "case": "Park 1991 500 mTorr 823 K",
+   "meas": 0.0288,
+   "model": null,
+   "insertion_full": 0.265
+  },
+  {
+   "case": "Park 1991 1000 mTorr 823 K",
+   "meas": 0.0558,
+   "model": null,
+   "insertion_full": 0.531
+  }
+ ],
+ "scale_to_close_850K_gap": 0.238,
+ "with_that_scale": {
+  "tempress_900K_50Pa_extra": 0.046,
+  "tempress_900K_50Pa_needed": 0.023,
+  "park_823K_500mTorr_extra": 0.063,
+  "park_823K_500mTorr_total_measured": 0.0288,
+  "park_823K_1000mTorr_extra": 0.126,
+  "park_823K_1000mTorr_total_measured": 0.0558
+ }
+}

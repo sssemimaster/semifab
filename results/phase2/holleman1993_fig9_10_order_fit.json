@@ -1,0 +1,16 @@
+{
+ "n_pairs": 19,
+ "meas_order_p_sih4_median_16_84": [
+  2.547207826684719,
+  2.2232527257490595,
+  2.9191182591651854
+ ],
+ "meas_order_p_total_median_16_84": [
+  1.6122370923680682,
+  1.3785921440102047,
+  1.8673582350397273
+ ],
+ "model_order_p_sih4": 0.8267623212043642,
+ "model_order_p_total": 1.0943684633254762,
+ "note": "\ucd08\uacfc\ubd84 G15-G5(>0.5 nm/min \ub9cc \uc0ac\uc6a9). \uadf8\ub9bc 9 \ub294 p_tot=p_SiH4 \ub77c \ub450 \ucc28\uc218\uac00 \uc11c\ub85c \uc5bd\ud78c\ub2e4(\uacf5\uc120\uc131), \ubaac\ud14c\uce74\ub97c\ub85c \uad6c\uac04\uc73c\ub85c \uc77d\ub294\ub2e4. \uc2dc\ub4dc 20261213, 5000\ud68c, \uc138\ub85c \uc77d\uae30 \uc624\ucc28 7 % \uac00\uc815."
+}

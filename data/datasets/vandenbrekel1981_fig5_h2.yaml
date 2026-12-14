@@ -1,0 +1,31 @@
+dataset:
+  id: vandenbrekel1981_fig5_h2
+  description: >-
+    625 °C, 총압 0.5 Torr, 실란 몰분율 0.1(분압 0.05 Torr), 총유량 변화에 따른 첫 웨이퍼 성장 속도, H2 캐리어. H2 캐리어(분압 약 0.45 Torr, 실란 0.05 Torr). 엔진에 H2 가 있어 계산 가능한 유일한 캐리어 곡선.
+  source: vandenbrekel_bollen_jcg_1981
+  locator: "J. Cryst. Growth 54(2) 그림 5, p.313 (PDF p4, 400 dpi 디지타이징)"
+  extraction: digitized_figure
+  checked: true
+  use: validation
+  fixed_conditions:
+    temperature_degC: 625
+    total_pressure_torr: 0.5
+    sih4_mole_fraction: 0.1
+    wafer_spacing_cm: 1
+  columns:
+    - {name: point, unit: "1"}
+    - {name: total_flow, unit: sccm}
+    - {name: growth_rate, unit: nm/min}
+    - {name: saturated_region, unit: "1"}
+  rows:
+    - [1, 122, 6.44, 0]
+    - [2, 249, 11.62, 0]
+    - [3, 500, 13.62, 1]
+    - [4, 750, 13.74, 1]
+    - [5, 1000, 13.74, 1]
+  note: >-
+    400 dpi 렌더링에서 눈금 위치로 축을 맞춰 읽고 읽은 점을 원본 위에 겹쳐 확인했다(y: 50·100·150 눈금이 243 px 간격으로 선형, x: 250 단위 눈금 246 px). 읽기 불확실성은 표식 크기 때문에 세로 약 ±2 Å/min(±0.2 nm/min), 가로 약 ±10 sccm.
+    주의 1: 캡션은 growth rate 라고만 하고 첫 슬라이스인지 z = 0 외삽값인지 말하지 않는다(그림 4 는 첫 슬라이스). 첫 웨이퍼 G(0) 로 읽은 것은 가정이다.
+    주의 2: 같은 조건(총압 0.5 Torr, 몰분율 0.1, 1000 scc/min, N2)의 그림 6 값(x = 0.104 에서 약 13.1 nm/min)이 그림 5 포화 N2 값(약 14.5 nm/min)보다 약 10 % 낮다. 어느 쪽이 맞는지 원문으로는 가를 수 없고, 두 그림이 서로 다른 실행·정의일 가능성이 있다. 이 불일치는 읽기 오차가 아니다.
+    주의 3: 낮은 유량 점은 저자가 설명한 대로 관 입구 가열 구간의 소모 영향이 커서 `saturated_region = 0` 으로 두었다. 포화 영역은 자료만으로 정했다(같은 곡선에서 인접 두 점의 차이가 5 % 이내가 되는 가장 낮은 유량 이상 = 500 scc/min 이상).
+    주의 4: 그림에는 점과 별개로 손으로 그은 곡선이 있다. 점만 읽었다. 하단의 가로선은 그림의 장식으로 보이며 자료가 아니다.
