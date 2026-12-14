@@ -37,23 +37,6 @@ sources:
       원문 확인 완료. 600-700 °C SiH4 1차, Ea 1.33e5 J/g-mol, 속도식 (4), 장치 기하, 그림 7 고갈 분포.
       그림 3 설명의 1.55e5 J/g-mol 이 초록·결론 값과 어긋난다.
 
-  twente_osti_6154972:
-    kind: journal_article
-    authors: []
-    title: Extraction of Kinetic Parameters for the Chemical Vapor Deposition of Polycrystalline Silicon at Medium and Low Pressures
-    venue: Journal of the Electrochemical Society
-    publisher: University of Twente (OSTI 수록)
-    year: null
-    identifier: "OSTI 6154972"
-    url: https://www.osti.gov/biblio/6154972
-    access: unknown
-    how_to_get: "OSTI 서지 페이지만 공개. 본문은 JES 유료 → IOPscience(ECS) 유료. 건국대 도서관 → 전자저널에서 'Journal of the Electrochemical Society' 제공 연도에 출판 연도가 들어가는지 확인. 없으면 RISS 해외학술논문 → 원문복사 신청 또는 도서관 상호대차"
-    citation_checked: false
-    planned_use: [model_input]
-    note: >-
-      OSTI 초록: SiH4 분압 0.5-100 Pa, 전체 압력 10-1000 Pa, 운반 가스 N2 또는 He. 낮은 SiH4 분압에서 H2 와 PH3 가 증착을
-      억제하고, 높은 압력에서는 SiH4 단분자 분해가 지배한다. He 는 약한 충돌 상대. 저자·권호는 아직 확인 못 함.
-
   liao_crowley_kamins_1989:
     kind: proceedings
     authors: [Liao, Crowley, Kamins]

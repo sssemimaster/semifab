@@ -4,7 +4,7 @@
 
 어느 출처에서 어떤 값을 가져왔고, 원문 어디에 있으며, 어디에 쓰는지 정리한 표입니다.
 
-- 출처 168개 중 값을 가져온 출처 86개
+- 출처 167개 중 값을 가져온 출처 86개
 - 파라미터 519개, 실측 표 67개 (원문 대조 완료 452개)
 - 2차 인용 74개 (다른 문헌이 인용한 값을 가져온 것. 원 출처를 따로 적음)
 
@@ -1623,7 +1623,6 @@ Wray, Connolly (1959). Thermal Conductivity of Clear Fused Silica at High Temper
 | `shimizu_mrs_2002` | Shimizu, Ogino, Sugiyama, Koshi, Shimogaki (2002). Phenomenological and Elementary Reaction Analysis of Poly-crystalline Silicon CVD Process. MRS Proceedings. | 유료 | Cambridge Core MRS Online Proceedings 유료 → 원문복사가 현실적 | 검증 |
 | `sik_jap_1998` | Šik, Hora, Humlíček (1998). Optical functions of silicon at high temperatures. J. Appl. Phys. 84, 6291-6298. `doi:10.1063/1.368951` | 유료 | 값은 refractiveindex.info 데이터베이스에서 무료 | — |
 | `snu_1996_sih4_decomposition` | 저자 미상 (1996). Si 및 BST 박막 제조를 위한 화학 증착 공정에서 반응물의 분해 특성에 관한 연구. 서울대학교 대학원 (박사, 지도교수 문상흡). `hdl:10371/59490` — 서지 미확인 | 확인 필요 | RISS 학위논문에서 제목 검색 → '원문보기' | 엔진 입력 |
-| `twente_osti_6154972` | 저자 미상 (연도 미상). Extraction of Kinetic Parameters for the Chemical Vapor Deposition of Polycrystalline Silicon at Medium and Low Pressures. Journal of the Electrochemical Society. `OSTI 6154972` — 서지 미확인 | 확인 필요 | OSTI 서지 페이지만 공개. 본문은 JES 유료 → IOPscience(ECS) 유료. 건국대 도서관 → 전자저널에서 'Journal of the Electrochemical Society' 제공 연도에 출판 연도가 들어가는지 확인. 없으면 RISS 해외학술논문 → 원문복사 신청 또는 도서관 상호대차 | 엔진 입력 |
 | `vandenabeele_maex_jap_1992` | Vandenabeele, Maex (1992). (제목 확인 필요). Journal of Applied Physics 72, 5867. — 서지 미확인 | 유료 | AIP Publishing (J. Appl. Phys. 72, 5867). Timans 1993 참고문헌 12 로만 확인. 제목은 원문 확인 필요 | — |
 | `vdi_heat_atlas_2010` | 저자 미상 (2010). VDI Heat Atlas, 2nd ed. (PPDS gas property polynomials). Springer. — 서지 미확인 | 유료 | 책은 유료. 다항식 계수는 chemicals 패키지에 무료로 실려 있음 | — |
 | `view3d_walton` | Walton (2002). View3D view factor program (adaptive integration, NISTIR 6925). NIST (public domain); maintained ports at NREL GitHub and SourceForge. `NISTIR 6925` | 무료 | 무료: GitHub NREL/View3D-3.2 | 참고(수치 없음) |
