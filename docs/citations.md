@@ -5,7 +5,7 @@
 어느 출처에서 어떤 값을 가져왔고, 원문 어디에 있으며, 어디에 쓰는지 정리한 표입니다.
 
 - 출처 168개 중 값을 가져온 출처 86개
-- 파라미터 519개, 실측 표 66개 (원문 대조 완료 451개)
+- 파라미터 519개, 실측 표 67개 (원문 대조 완료 452개)
 - 2차 인용 74개 (다른 문헌이 인용한 값을 가져온 것. 원 출처를 따로 적음)
 
 쓰임새: `model_input` 엔진 입력, `validation` 검증, `scale_check` 규모 확인, `spec` 장치 사양, `literature_fit` 문헌 맞춤값(비교용), `reference` 참고(수치 없음)
@@ -1021,6 +1021,7 @@ Sachs, Prueger, Guerrieri (1992). An Equipment Model for Polysilicon LPCVD. IEEE
 | id | 종류 | 값 | 단위 | 쓰임새 | 원문 위치 | 원문 대조 |
 |---|---|---|---|---|---|---|
 | `sachs1992_boat_length` | boat_length | 15.25 | cm | 장치 사양 | Sachs 외 IEEE TSM 5(1) 1992, II-A 장비 설명, p.4 (PDF p2) | 예 |
+| `sachs1992_figs4_7` | 실측 표 (52행) | figure, wafer, growth_rate | 열별 | 검증 | IEEE TSM 5(1) 그림 4(p.9), 그림 5·6·7(p.10) | 예 |
 | `sachs1992_liner_inner_diameter` | tube_inner_diameter | 214 | mm | 장치 사양 | Sachs 외 IEEE TSM 5(1) 1992, II-A 장비 설명, p.4 (PDF p2) | 예 |
 | `sachs1992_process_tube_inner_diameter` | tube_inner_diameter | 230 | mm | 장치 사양 | Sachs 외 IEEE TSM 5(1) 1992, II-A 장비 설명, p.4 (PDF p2) | 예 |
 | `sachs1992_process_tube_length` | tube_length | 224.8 | cm | 장치 사양 | Sachs 외 IEEE TSM 5(1) 1992, II-A 장비 설명, p.4 (PDF p2) | 예 |

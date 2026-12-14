@@ -288,3 +288,11 @@ splits:
         rows: all
         reason: >-
           2026-12-13 사용자가 준 PDF 로 읽어 등록했다. 아직 어떤 모델과도 비교하지 않았다. 사전 등록은 막혀 있다: 관 지름·적재 배치(6·15·60 mm 구간의 순서와 개수)가 원문에 없고 웨이퍼 온도 측정이 없으며 773~823 K 가 엔진 보정 범위(863~963 K) 밖이다. 추정 입력으로 등록하지 않는다. 풀리는 조건은 저자에게 관 지름·적재 순서를 확인하는 것이다. 자료 자체의 비교(자료 대 자료, 논문 서술 대 저장소 상수)는 docs/phase2_cobianu1997_data_check.md 에서 했고 모델은 돌리지 않았다.
+
+  - dataset: sachs1992_figs4_7
+    groups:
+      - role: spent_validation
+        rows: all
+        reason: >-
+          2026-12-14 판정을 마쳤다(docs/phase2_preregistration_sachs1992.md 5절, 동결 후보 4개 모두 0/44 로 실패, 규칙 (d) 완화 조건부 판정).
+          이후 모델을 바꾸면 이 데이터는 그 모델의 검증 근거가 될 수 없다. 원래 역할: validation_holdout(1곳 기준).
