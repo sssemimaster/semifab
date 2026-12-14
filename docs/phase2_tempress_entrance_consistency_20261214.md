@@ -1,4 +1,7 @@
-# Weerts TEMPRESS 에 입구 빈 관을 넣은 일관성 점검 (2026-12-14, 판정 아님)
+# Weerts TEMPRESS 에 입구 빈 관을 넣은 일관성 점검 (2026-12-14, **철회: 같은 효과를 두 번 센 계산**)
+
+> **정정 (같은 날 확인)**: 이 문서의 계산은 엔진 앞에 빈 관(플러그 흐름 0.32 m)을 따로 붙였는데, 엔진은 이미 웨이퍼부 입구에 Danckwerts 경계(환형 축 방향 확산)를 쓰고 있어서 TEMPRESS 조건(25~50 Pa)에서는 이것이 상류 효과를 이미 포함한다. Weerts 1996 CES 그림 4 도 예열부를 명시한 2차원 모델과 예열부 없는 1차원 Danckwerts 모델이 웨이퍼부 입구까지 같은 실란 몰분율을 준다고 보였다(그림에서 읽은 값 약 0.9 / 0.71 / 0.43, 850 / 900 / 950 K, ±0.02). 엔진 기본 후보의 Danckwerts 단계 뒤 입구 실란 몰분율은 0.915 / 0.713 / 0.411 로 거의 같고, 빈 관만 붙이면 0.951 / 0.802 / 0.488 로 오히려 덜 소모된다. 6개 후보 4개 조건 모두에서 Danckwerts 단계가 빈 관보다 더 소모한다(`results/phase2/entrance_double_counting_check.json`). 따라서 아래 표(특히 950 K 에서 Claassen·중심·C1 이 좋아진 것)는 **입구 구간 효과의 증거가 아니라 이중 계산의 결과**이며 결론으로 쓰지 않는다.
+
 
 규칙: `docs/phase2_preregistration_entrance_rule.md` '규칙 확장'. L_up = 첫 웨이퍼 위치 0.32 m (원문 표 6.1 / Weerts 1996 CES 표 1), 관 반지름 0.067 m, 조건 25·50 Pa, 850·900·950 K, 순수 SiH4 90 sccm. 모든 후보에 똑같이 적용했고 길이는 바꾸지 않았다. 자료 `weerts1996_fig2`(26점)는 **이미 판정에 쓴 자료**라서 이 표는 검증이 아니라 일관성 점검이다 [계산 유도]. 도구: `tools/phase2_tempress_entrance_consistency.py`, 결과: `results/phase2/tempress_entrance_consistency.json`.
 
