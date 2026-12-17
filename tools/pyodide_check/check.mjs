@@ -57,6 +57,20 @@ f"S1 = {np.round(r.first_order, 3).tolist()}"
 `
 );
 
+coreOk &= await run(
+  "3단계 퍼니스 기본 레시피 완주 (D3)",
+  `
+from semifab.furnace import Furnace
+f = Furnace()
+f.command("select_recipe"); f.tick(); f.command("start")
+f.run_until(lambda x: x.state != "EXECUTING")
+steps = sum(e["kind"] == "step_done" for e in f.events)
+alarms = sum(e["kind"] == "alarm" for e in f.events)
+assert (f.state, steps, alarms) == ("IDLE", 22, 0), (f.state, steps, alarms, f.latched)
+f"IDLE, 단계 {steps}, 경보 {alarms}, {f.t:.0f} s"
+`
+);
+
 for (const [name, mod] of [["chaospy", "chaospy"], ["SALib", "SALib"], ["cantera", "cantera"], ["numba", "numba"]]) {
   await run(
     `후보: ${name}`,
