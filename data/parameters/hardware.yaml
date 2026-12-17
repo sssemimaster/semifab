@@ -93,3 +93,104 @@ parameters:
     note: >-
       실온 값 하나뿐이다. 600 °C 근처 석영 열전도는 이보다 크고 복사 성분도 섞이므로, 고온 값은 Heraeus 데이터시트 등에서
       따로 찾아야 한다. 검색 결과 발췌로 읽어 checked: false.
+
+  # ---------------------------------------------------------------- 3단계 제어기·레시피 (2026-12-18)
+
+  - id: m220_alarm_branch_delay
+    quantity: alarm_persistence_time
+    value: 3
+    unit: s
+    source: tempress_m220_process_manual
+    locator: "3.3 절"
+    extraction: web_page
+    checked: false
+    use: spec
+    note: 경보가 이 시간 이어지면 레시피 분기.
+
+  - id: m220_alarm_abort_delay
+    quantity: alarm_persistence_time
+    value: 30
+    unit: s
+    source: tempress_m220_process_manual
+    locator: "3.3 절"
+    extraction: web_page
+    checked: false
+    use: spec
+    note: 경보가 이 시간 이어지면 중단.
+
+  - id: m220_boat_speed
+    quantity: boat_load_speed
+    value: 300
+    unit: mm/min
+    source: tempress_m220_process_manual
+    locator: "4.2.7 절 flat poly 01단계"
+    extraction: web_page
+    checked: false
+    use: spec
+    note: 수평 퍼니스 값.
+
+  - id: m220_poly_temperature
+    quantity: process_temperature
+    value: 610
+    unit: degC
+    source: tempress_m220_process_manual
+    locator: "4.2.7 절"
+    extraction: web_page
+    checked: false
+    use: spec
+    note: flat poly 등온 설정.
+
+  - id: m220_poly_pressure
+    quantity: process_pressure
+    value: 250
+    unit: mTorr
+    source: tempress_m220_process_manual
+    locator: "4.2.7 절 12단계"
+    extraction: web_page
+    checked: false
+    use: spec
+    note: ""
+
+  - id: m220_poly_sih4_flow
+    quantity: precursor_flow
+    value: 120
+    unit: sccm
+    source: tempress_m220_process_manual
+    locator: "4.2.7 절 11단계"
+    extraction: web_page
+    checked: false
+    use: spec
+    note: 문 쪽·뒤쪽 60 sccm 씩의 합.
+
+  - id: m220_temperature_slope
+    quantity: temperature_ramp_rate
+    value: 10
+    unit: degC/min
+    source: tempress_m220_process_manual
+    locator: "4.2.7 절 00단계"
+    extraction: web_page
+    checked: false
+    use: spec
+    note: ""
+
+  - id: mks253b_full_stroke_time
+    quantity: valve_full_stroke_time
+    value: 7.5
+    unit: s
+    source: mks_253b_manual
+    locator: "사양 절"
+    extraction: web_page
+    checked: false
+    use: spec
+    note: 표준 모터. 고속 모터는 2 s 미만.
+
+  - id: mks253b_kf40_conductance
+    quantity: valve_conductance_range
+    value: [0.07, 24]
+    unit: L/s
+    source: mks_253b_manual
+    locator: "253B-20-40-1 (KF-40)"
+    extraction: web_page
+    checked: false
+    use: spec
+    note: 닫힘–열림. 기체 종류는 확인하지 못함.

@@ -4,8 +4,8 @@
 
 어느 출처에서 어떤 값을 가져왔고, 원문 어디에 있으며, 어디에 쓰는지 정리한 표입니다.
 
-- 출처 167개 중 값을 가져온 출처 86개
-- 파라미터 519개, 실측 표 67개 (원문 대조 완료 452개)
+- 출처 169개 중 값을 가져온 출처 88개
+- 파라미터 528개, 실측 표 67개 (원문 대조 완료 452개)
 - 2차 인용 74개 (다른 문헌이 인용한 값을 가져온 것. 원 출처를 따로 적음)
 
 쓰임새: `model_input` 엔진 입력, `validation` 검증, `scale_check` 규모 확인, `spec` 장치 사양, `literature_fit` 문헌 맞춤값(비교용), `reference` 참고(수치 없음)
@@ -797,6 +797,19 @@ McBride, Gordon, Reno (1993). Coefficients for Calculating Thermodynamic and Tra
 |---|---|---|---|---|---|---|
 | `mit_mtl_tubeb4_deposition_rate` | deposition_rate | 100 | angstrom/min | 규모 확인 | MV.B4-Poly 장비 페이지, Characteristics/FOM 칸 | 아니오 |
 
+### `mks_253b_manual`
+
+저자 미상 (1999). MKS Type 253B Exhaust Throttle Valve Instruction Manual (118843-P1 Rev C). MKS Instruments (사본 Univ. of Utah Nanofab). `118843-P1` — 서지 미확인
+
+- 접근: 무료
+- 받는 방법: 무료: Univ. of Utah Nanofab 장비 문서
+- 주소: https://www.nanofab.utah.edu/wp-content/uploads/2022/10/Throttle-valve-253B-manual.pdf
+
+| id | 종류 | 값 | 단위 | 쓰임새 | 원문 위치 | 원문 대조 |
+|---|---|---|---|---|---|---|
+| `mks253b_full_stroke_time` | valve_full_stroke_time | 7.5 | s | 장치 사양 | 사양 절 | 아니오 |
+| `mks253b_kf40_conductance` | valve_conductance_range | 0.07–24 | L/s | 장치 사양 | 253B-20-40-1 (KF-40) | 아니오 |
+
 ### `mks_722c_datasheet`
 
 저자 미상 (연도 미상). 722C General Purpose Absolute Baratron Capacitance Manometer. MKS Instruments. — 서지 미확인
@@ -1221,6 +1234,24 @@ Swihart, Girshick (1999). Thermochemistry and kinetics of silicon hydride cluste
 | id | 종류 | 값 | 단위 | 쓰임새 | 원문 위치 | 원문 대조 |
 |---|---|---|---|---|---|---|
 | `si3h8_silylene_elimination_prefactor_swihart` | arrhenius_prefactor | 2e+15 | 1/s | 규모 확인 | 표 3 (WebFetch 요약이 p.68 로 적음) | 아니오 |
+
+### `tempress_m220_process_manual`
+
+저자 미상 (연도 미상). Tempress M220 Process Manual (M220_383_02), horizontal diffusion/LPCVD furnace. Tempress Systems (사본 Univ. of Arizona 클린룸). `M220_383_02` — 서지 미확인
+
+- 접근: 무료
+- 받는 방법: 무료: Univ. of Arizona 나노제작 센터 장비 문서
+- 주소: https://nfc.arizona.edu/sites/default/files/2022-02/m220_383_02_process_manual.pdf
+
+| id | 종류 | 값 | 단위 | 쓰임새 | 원문 위치 | 원문 대조 |
+|---|---|---|---|---|---|---|
+| `m220_alarm_abort_delay` | alarm_persistence_time | 30 | s | 장치 사양 | 3.3 절 | 아니오 |
+| `m220_alarm_branch_delay` | alarm_persistence_time | 3 | s | 장치 사양 | 3.3 절 | 아니오 |
+| `m220_boat_speed` | boat_load_speed | 300 | mm/min | 장치 사양 | 4.2.7 절 flat poly 01단계 | 아니오 |
+| `m220_poly_pressure` | process_pressure | 250 | mTorr | 장치 사양 | 4.2.7 절 12단계 | 아니오 |
+| `m220_poly_sih4_flow` | precursor_flow | 120 | sccm | 장치 사양 | 4.2.7 절 11단계 | 아니오 |
+| `m220_poly_temperature` | process_temperature | 610 | degC | 장치 사양 | 4.2.7 절 | 아니오 |
+| `m220_temperature_slope` | temperature_ramp_rate | 10 | degC/min | 장치 사양 | 4.2.7 절 00단계 | 아니오 |
 
 ### `timans_jap_1993`
 
