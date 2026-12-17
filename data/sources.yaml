@@ -2491,3 +2491,32 @@ sources:
       웨이퍼 간격(A/V)을 바꾼 자료. 그림 1(500·550 °C)에 마커 수치만 있고 표는 없다(20, 53, 100 Pa 세 압력, 20 Pa 에서는 세 간격이 겹침, 53 Pa 에서 15 mm 마커가 가려져 500 °C 는 읽지 못함).
       관 지름·적재 배치(간격 구간의 순서와 개수)·웨이퍼 온도 측정이 없어 사전 등록 불가. 단일 단계 플러그 흐름 모형에 확산을 넣어 맞춘 상수(k3 = 1.1e5 exp(-160000/RT), k4 = 6.0e7 exp(-175000/RT), 단위 미기재)를 낸다.
       773~823 K 로 엔진 보정 범위(863~963 K) 아래라 `fit_range_tag` 표지가 붙는다. 같은 연구실(Holleman)의 Holleman 1993 과 독립 실험이지만 저자·연구실은 겹친다.
+
+  # ---------- 3단계: 장비 운전·하드웨어 매뉴얼 ----------
+  tempress_m220_process_manual:
+    kind: web_page
+    authors: []
+    title: "Tempress M220 Process Manual (M220_383_02), horizontal diffusion/LPCVD furnace"
+    publisher: Tempress Systems (사본 Univ. of Arizona 클린룸)
+    year: null
+    identifier: M220_383_02
+    url: https://nfc.arizona.edu/sites/default/files/2022-02/m220_383_02_process_manual.pdf
+    access: open
+    how_to_get: "무료: Univ. of Arizona 나노제작 센터 장비 문서"
+    citation_checked: false
+    note: >-
+      flat poly 레시피(4.2.7 절)의 단계 순서·설정, 경보 분기·중단 지연, LPCVD 중단 레시피(3.3.5 절). 수평 퍼니스 문서다.
+      요약 도구로 앞 100,000 자를 읽어 값은 checked false.
+
+  mks_253b_manual:
+    kind: web_page
+    authors: []
+    title: "MKS Type 253B Exhaust Throttle Valve Instruction Manual (118843-P1 Rev C)"
+    publisher: MKS Instruments (사본 Univ. of Utah Nanofab)
+    year: 1999
+    identifier: 118843-P1
+    url: https://www.nanofab.utah.edu/wp-content/uploads/2022/10/Throttle-valve-253B-manual.pdf
+    access: open
+    how_to_get: "무료: Univ. of Utah Nanofab 장비 문서"
+    citation_checked: false
+    note: 스로틀 밸브 전 행정 시간과 모델별 컨덕턴스 범위. 요약 도구로 읽어 값은 checked false.
