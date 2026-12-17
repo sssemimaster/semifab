@@ -13,7 +13,8 @@ import random
 import sys
 from pathlib import Path
 
-from semifab.furnace import NOTICE, Config, Furnace, Recipe
+from semifab.furnace import NOTICE, Config, Recipe
+from semifab.furnace import Furnace as _Furnace
 from semifab.furnace.plant import MFC, Chamber, Thermal, Throttle
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -39,6 +40,11 @@ DEPOSIT = STEP_NAMES.index("S14_DEPOSIT")
 LEAKCHECK = STEP_NAMES.index("S09_LEAKCHECK")
 TORR = 101325.0 / 760.0
 ATM_SWITCH = 101000.0
+REVISION = 1  # 이 스크립트는 3단계 첫 판을 다시 판정한다. 수정판은 tools/phase3b_judge.py
+
+
+def Furnace(**kw) -> _Furnace:
+    return _Furnace(revision=REVISION, **kw)
 
 
 def result(failures: list, **detail) -> dict:
@@ -755,8 +761,8 @@ def c7c() -> dict:
         if not update:
             continue
         for z in range(5):
-            e_out = g.temp_ref - prof[z]
-            e_in = g.temp_ref + g.outer[z].out - spike[z]
+            e_out = g.temp_model - prof[z]  # revision 1 은 temp_model = temp_ref
+            e_in = g.temp_ref + g.ff + g.outer[z].out - spike[z]  # revision 1 은 ff = 0
             tsat += g.inner[z].out >= g.inner[z].hi
             tbad += _wound(g.inner[z], I_in[z], e_in)
             tbad += _wound(g.outer[z], I_out[z], e_out)

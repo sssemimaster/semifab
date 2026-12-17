@@ -1,0 +1,369 @@
+{
+  "notice": "2단계 조건부 완료: 독립 검증 없음. 엔진은 소진 자료에서의 일관성만 확인됨.",
+  "preregistration": "docs/phase3b_preregistration.md",
+  "passed": true,
+  "d3_note": "D3(Pyodide)은 CI 의 Pyodide 점검 결과로 판정한다.",
+  "tests": {
+    "G1": {
+      "passed": true,
+      "failures": [],
+      "n_failures": 0,
+      "hold_at_s": [
+        3.5,
+        3.5,
+        3.5,
+        3.5,
+        3.5
+      ],
+      "checked": 82,
+      "skipped_command_below_100W": 33
+    },
+    "G2": {
+      "passed": true,
+      "failures": [],
+      "n_failures": 0,
+      "deposit": [
+        {
+          "zone": 0,
+          "open_s": 3.0,
+          "hold_s": 6.0,
+          "abort_s": 33.0,
+          "spike_peak_C": 613.2025545670308
+        },
+        {
+          "zone": 1,
+          "open_s": 3.0,
+          "hold_s": 6.0,
+          "abort_s": 33.0,
+          "spike_peak_C": 611.3655164215511
+        },
+        {
+          "zone": 2,
+          "open_s": 3.0,
+          "hold_s": 6.0,
+          "abort_s": 33.0,
+          "spike_peak_C": 611.3448554474892
+        },
+        {
+          "zone": 3,
+          "open_s": 3.0,
+          "hold_s": 6.0,
+          "abort_s": 33.0,
+          "spike_peak_C": 611.3655164215511
+        },
+        {
+          "zone": 4,
+          "open_s": 3.0,
+          "hold_s": 6.0,
+          "abort_s": 33.0,
+          "spike_peak_C": 613.2025545670308
+        }
+      ],
+      "checked": 115
+    },
+    "G3": {
+      "passed": true,
+      "failures": [],
+      "n_failures": 0,
+      "scenarios": [
+        "기본 레시피",
+        "450→550",
+        "550→610",
+        "610→700",
+        "610→560",
+        "400→610 계단",
+        "정전·복전",
+        "열전대 단선 spike",
+        "열전대 단선 profile"
+      ]
+    },
+    "T1": {
+      "passed": true,
+      "failures": [],
+      "n_failures": 0,
+      "moves": [
+        {
+          "from": 450,
+          "to": 550,
+          "peak_C": 550.3602701522601,
+          "overshoot_K": 0.3602701522601137,
+          "within_1K_from_s": 1302.0,
+          "limit_s": 2100.0,
+          "tail_error_K": 0.013752626809946378,
+          "wafer_peak_C": 550.2254924113731
+        },
+        {
+          "from": 550,
+          "to": 610,
+          "peak_C": 610.0871142637203,
+          "overshoot_K": 0.08711426372030928,
+          "within_1K_from_s": 1215.5,
+          "limit_s": 1860.0,
+          "tail_error_K": 0.006141148778283423,
+          "wafer_peak_C": 610.0480067107006
+        },
+        {
+          "from": 610,
+          "to": 700,
+          "peak_C": 700.0001730845074,
+          "overshoot_K": 0.00017308450742348214,
+          "within_1K_from_s": 1488.5,
+          "limit_s": 2040.0,
+          "tail_error_K": 0.00013340837256237137,
+          "wafer_peak_C": 700.0001155524506
+        }
+      ]
+    },
+    "T2": {
+      "passed": true,
+      "failures": [],
+      "n_failures": 0,
+      "duration_s": 8296.0,
+      "temp_stabilize_s": 1856.0
+    },
+    "R_A1": {
+      "passed": true,
+      "failures": [],
+      "n_failures": 0,
+      "guard_checks": 31,
+      "combinations": 64
+    },
+    "R_A2": {
+      "passed": true,
+      "failures": [],
+      "n_failures": 0,
+      "duration_s": 6500.0,
+      "leak_rate_mTorr_min": 0.9999999999999257,
+      "step_seconds": {
+        "S01_BOAT_OUT": 300.0,
+        "S02_LOAD_WAIT": 0.5,
+        "S03_BOAT_IN": 300.0,
+        "S04_EVAC1": 60.0,
+        "S05_EVAC2": 300.0,
+        "S06_EVAC3": 300.0,
+        "S07_PURGE": 300.0,
+        "S08_EVACUATE": 300.0,
+        "S09_LEAKCHECK": 120.0,
+        "S10_EVACUATE2": 30.0,
+        "S11_TEMP_STABILIZE": 60.0,
+        "S12_SET_GASFLOWS": 60.0,
+        "S13_SET_PRESSURE": 120.0,
+        "S14_DEPOSIT": 1800.0,
+        "S15_EVACUATE3": 300.0,
+        "S16_PURGE2": 300.0,
+        "S17_EVACUATE4": 300.0,
+        "S18_READY_WAIT": 0.5,
+        "S19_BACKFILL": 948.0,
+        "S20_UNLOAD_OUT": 300.0,
+        "S21_UNLOAD_WAIT": 0.5,
+        "S22_UNLOAD_IN": 300.0
+      }
+    },
+    "R_A3": {
+      "passed": true,
+      "failures": [],
+      "n_failures": 0,
+      "steps": 22
+    },
+    "R_A4": {
+      "passed": true,
+      "failures": [],
+      "n_failures": 0,
+      "seeds": 10,
+      "ticks_per_seed": 100000,
+      "states_visited": [
+        "ABORTING",
+        "ALARM_HOLD",
+        "EXECUTING",
+        "IDLE",
+        "INIT",
+        "PAUSE",
+        "READY"
+      ],
+      "steps_visited": {
+        "S01_BOAT_OUT": 55009,
+        "S02_LOAD_WAIT": 9220,
+        "S03_BOAT_IN": 44143,
+        "S04_EVAC1": 8984,
+        "S05_EVAC2": 42936,
+        "S06_EVAC3": 40710,
+        "S07_PURGE": 39291,
+        "S08_EVACUATE": 36778,
+        "S09_LEAKCHECK": 14912,
+        "S10_EVACUATE2": 3718,
+        "S11_TEMP_STABILIZE": 22664,
+        "S12_SET_GASFLOWS": 6720,
+        "S13_SET_PRESSURE": 13804,
+        "S14_DEPOSIT": 188984,
+        "S15_EVACUATE3": 25385,
+        "S16_PURGE2": 24235,
+        "S17_EVACUATE4": 21253,
+        "S18_READY_WAIT": 3961,
+        "S19_BACKFILL": 57938,
+        "S20_UNLOAD_OUT": 17400,
+        "S21_UNLOAD_WAIT": 3594,
+        "S22_UNLOAD_IN": 16784
+      },
+      "sih4_open_ticks": 269834
+    },
+    "R_B1": {
+      "passed": true,
+      "failures": [],
+      "n_failures": 0,
+      "checks": 353,
+      "sih4_opens_with_override_at": [
+        "S10_EVACUATE2",
+        "S11_TEMP_STABILIZE",
+        "S12_SET_GASFLOWS",
+        "S13_SET_PRESSURE",
+        "S14_DEPOSIT",
+        "S15_EVACUATE3",
+        "S16_PURGE2",
+        "S17_EVACUATE4",
+        "S18_READY_WAIT"
+      ],
+      "i9_checked_at": [
+        "S01_BOAT_OUT:N2",
+        "S02_LOAD_WAIT:N2",
+        "S03_BOAT_IN:N2",
+        "S04_EVAC1:N2",
+        "S07_PURGE:N2",
+        "S12_SET_GASFLOWS:SiH4",
+        "S13_SET_PRESSURE:SiH4",
+        "S14_DEPOSIT:SiH4",
+        "S16_PURGE2:N2",
+        "S19_BACKFILL:N2",
+        "S20_UNLOAD_OUT:N2",
+        "S21_UNLOAD_WAIT:N2",
+        "S22_UNLOAD_IN:N2"
+      ]
+    },
+    "R_B2": {
+      "passed": true,
+      "cases": {
+        "F1_tc_break": {
+          "passed": true,
+          "failures": [],
+          "n_failures": 0,
+          "hold_at_s": 3.5
+        },
+        "F4_mfc_stuck": {
+          "passed": true,
+          "failures": [],
+          "n_failures": 0,
+          "hold_at_s": 3.5
+        },
+        "F5_throttle_stuck": {
+          "passed": true,
+          "failures": [],
+          "n_failures": 0,
+          "hold_at_s": 4.5
+        },
+        "F6_pump_stop": {
+          "passed": true,
+          "failures": [],
+          "n_failures": 0,
+          "hold_at_s": 3.5,
+          "abort_at_s": 30.5
+        },
+        "F7_exhaust_fail": {
+          "passed": true,
+          "failures": [],
+          "n_failures": 0,
+          "hold_at_s": 3.5,
+          "abort_at_s": 30.5
+        },
+        "F8_leak": {
+          "passed": true,
+          "failures": [],
+          "n_failures": 0,
+          "leak_rate_mTorr_min": 99.99999999999976
+        },
+        "F9_power_fail": {
+          "passed": true,
+          "failures": [],
+          "n_failures": 0
+        }
+      }
+    },
+    "R_C1": {
+      "passed": true,
+      "failures": [],
+      "n_failures": 0,
+      "max_error_sccm": 1.4210854715202004e-14
+    },
+    "R_C2": {
+      "passed": true,
+      "failures": [],
+      "n_failures": 0,
+      "max_rel_error": 9.224483546989135e-15
+    },
+    "R_C3": {
+      "passed": true,
+      "failures": [],
+      "n_failures": 0,
+      "max_rel_error": 1.2286186215875593e-09
+    },
+    "R_C4": {
+      "passed": true,
+      "failures": [],
+      "n_failures": 0,
+      "max_rel_error": 2.2335556905420884e-11,
+      "tau_s": 32935.16001208555
+    },
+    "R_C5": {
+      "passed": true,
+      "failures": [],
+      "n_failures": 0,
+      "residual": 2.900151654471827e-14,
+      "energy_in_J": 10918383.350091761
+    },
+    "R_C6": {
+      "passed": true,
+      "failures": [],
+      "n_failures": 0,
+      "dT_K": 0.0001401398981215607,
+      "dP_rel": 0.0,
+      "dstep_s": 0.25,
+      "denergy_rel": 0.0004843683481260123
+    },
+    "R_C7a": {
+      "passed": true,
+      "failures": [],
+      "n_failures": 0,
+      "tail_error_K": 1.741005917210714e-07,
+      "peak_C": 610.0871142637203,
+      "overshoot_K": 0.08711426372030928,
+      "within_1K_from_s": 1923.5
+    },
+    "R_C7b": {
+      "passed": true,
+      "failures": [],
+      "n_failures": 0,
+      "rel_error": {
+        "150": 5.135603224307306e-06,
+        "250": 1.3267903825585655e-09,
+        "400": 1.505315763477673e-10
+      }
+    },
+    "R_C7c": {
+      "passed": true,
+      "failures": [],
+      "n_failures": 0,
+      "pressure_saturated_ticks": 18,
+      "pressure_recovery_rel_error": 0.0008088327383962661,
+      "temperature_saturated_updates": 2339
+    },
+    "R_D1": {
+      "passed": true,
+      "failures": [],
+      "n_failures": 0,
+      "log_bytes": 2338
+    },
+    "R_D2": {
+      "passed": true,
+      "failures": [],
+      "n_failures": 0
+    }
+  }
+}

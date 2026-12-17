@@ -32,8 +32,7 @@ TABLE = {
     ("ALARM_HOLD", "abort"): "ABORTING",
     ("ABORTING", "ack"): "ABORTING",
 }
-CRITICAL = ("PUMP_FAIL", "EXHAUST_FAIL", "OVERTEMP")
-PERSISTENT = CRITICAL + ("TC_BREAK", "MFC_DEV", "PRESS_DEV", "TEMP_DEV")
+CRITICAL = ("PUMP_FAIL", "EXHAUST_FAIL", "OVERTEMP", "HEATER_SHORT")
 RESTART_ON_RESUME = ("LEAK_FAIL", "VAC_FAIL", "TEMP_TIMEOUT", "PRESS_TIMEOUT", "BACKFILL_TIMEOUT")
 
 
@@ -91,11 +90,14 @@ _WARM: dict = {}
 
 
 class Furnace:
-    def __init__(self, dt: float = 0.5, standby_C: float = 610.0, cfg: Config | None = None, warmup_s: float = 4 * 3600.0):
+    def __init__(self, dt: float = 0.5, standby_C: float = 610.0, cfg: Config | None = None, warmup_s: float = 4 * 3600.0,
+                 revision: int = 2):
+        """revision=1: 3단계 첫 판(수정 전), revision=2: 히터 감시 + 목표 궤적·앞먹임."""
         self._default_cfg = cfg is None
         self.cfg = cfg or Config()
         self.dt = dt
         self.standby_C = standby_C
+        self.revision = revision
         c = self.cfg
         self.t = 0.0
         self.chamber = Chamber(c)
@@ -110,6 +112,13 @@ class Furnace:
         self.outer = [control.PI(*g["outer"], -c.spike_trim, c.spike_trim) for _ in range(c.zones)]
         self.press = control.PI(*control.pressure_gains(c), 0.0, 1.0)
         self.temp_ref = standby_C
+        self.temp_model = standby_C  # profile 지연을 통과시킨 목표 (rev 1 은 temp_ref 그대로)
+        self.ff = 0.0  # spike 설정값 앞먹임 [K]
+        self.tau_ff = g["tau1"]
+        self.power_ref = [0.0] * c.zones  # 인터록까지 적용한 SCR 지령
+        self.heater_break = False
+        self.short_since: list[float | None] = [None] * c.zones
+        self.contactor_reason: list[str | None] = [None] * c.zones
         self.power_cmd = [0.0] * c.zones
         self.power = [0.0] * c.zones
         self._next_temp = 0.0
@@ -145,7 +154,7 @@ class Furnace:
 
     # ------------------------------------------------------------------ 초기 정상 상태
     def _warmup(self, seconds: float) -> None:
-        key = (self.dt, self.standby_C, seconds)
+        key = (self.dt, self.standby_C, seconds, self.revision)
         if key not in _WARM or not self._default_cfg:
             for _ in range(int(round(seconds / self.dt))):
                 self.tick()
@@ -179,7 +188,7 @@ class Furnace:
     def _blocking(self) -> bool:
         pump = "pump_stop" in self.faults or "exhaust_fail" in self.faults
         tc = any(self.read_tc(w, i) is None for w in ("spike", "profile") for i in range(self.cfg.zones))
-        return pump or tc or any(self.contactor_open) or not self.powered
+        return pump or tc or any(self.contactor_open) or self.heater_break or not self.powered
 
     def command(self, name: str, recipe: Recipe | None = None) -> bool:
         new = TABLE.get((self.state, name))
@@ -223,10 +232,12 @@ class Furnace:
 
     def _reset_alarms(self) -> None:
         self.contactor_open = [False] * self.cfg.zones
+        self.contactor_reason = [None] * self.cfg.zones
+        self.short_since = [None] * self.cfg.zones
         for i in range(self.cfg.zones):
             v = self.read_tc("spike", i)
             if v is not None and v > self.cfg.overtemp_C:
-                self.contactor_open[i] = True
+                self.contactor_open[i], self.contactor_reason[i] = True, "overtemp"
         gone = set(self.latched)
         if "pump_stop" in self.faults:
             gone.discard("PUMP_FAIL")
@@ -234,6 +245,8 @@ class Furnace:
             gone.discard("EXHAUST_FAIL")
         if any(self.contactor_open):
             gone.discard("OVERTEMP")
+        if self.heater_break:
+            gone.discard("HEATER_BREAK")
         if "tc_break" in self.faults:
             gone.discard("TC_BREAK")
         self.latched -= gone
@@ -304,13 +317,26 @@ class Furnace:
             self.leak_passed = False
 
         # 히터
+        self.ff = 0.0
         if powered and self.state != "INIT":
             step_max = ramp / 60.0 * dt
-            self.temp_ref += min(max(temp_target - self.temp_ref, -step_max), step_max)
+            diff = temp_target - self.temp_ref
+            if self.revision == 1:
+                self.temp_ref += min(max(diff, -step_max), step_max)
+            elif abs(diff) <= cfg.reference_snap:
+                self.temp_ref = temp_target
+            else:
+                move = min(max(diff * dt / cfg.reference_tau, -step_max), step_max)
+                self.temp_ref += move
+                self.ff = self.tau_ff * move / dt
+        if self.revision == 1:
+            self.temp_model = self.temp_ref
+        else:
+            self.temp_model += (self.temp_ref - self.temp_model) * (1.0 - math.exp(-dt / cfg.profile_tau))
         for i in range(cfg.zones):
             v = self.read_tc("spike", i)
             if v is not None and v > cfg.overtemp_C and not self.contactor_open[i]:
-                self.contactor_open[i] = True  # I5
+                self.contactor_open[i], self.contactor_reason[i] = True, "overtemp"  # I5
                 self._log("interlock", name="I5", zone=i)
         heating = powered and self.state != "INIT"
         if heating and self.t + 1e-9 >= self._next_temp:
@@ -322,12 +348,15 @@ class Furnace:
                     continue
                 inner = self.inner[i]
                 sat = 1 if inner.out >= inner.hi else (-1 if inner.out <= inner.lo else 0)
-                trim = self.outer[i].update(self.temp_ref - prof, 1.0, block=sat)
-                self.power_cmd[i] = inner.update(self.temp_ref + trim - spike, 1.0)
+                trim = self.outer[i].update(self.temp_model - prof, 1.0, block=sat)
+                self.power_cmd[i] = inner.update(self.temp_ref + self.ff + trim - spike, 1.0)
         for i in range(cfg.zones):
             p = self.power_cmd[i] if heating else 0.0
             if self.read_tc("spike", i) is None or self.read_tc("profile", i) is None:
                 p = 0.0  # I6
+            if self.contactor_open[i] or not powered:
+                p = 0.0
+            self.power_ref[i] = p
             if self.faults.get("heater_stuck_on") == i:
                 p = cfg.power_max
             if self.faults.get("heater_open") == i:
@@ -335,6 +364,8 @@ class Furnace:
             if self.contactor_open[i] or not powered:
                 p = 0.0
             self.power[i] = p
+        if self.revision >= 2:
+            self._watch_heaters()
 
         # 배기 경로 (I1, I4, I7)
         pump_ok = powered and "pump_stop" not in self.faults
@@ -420,6 +451,25 @@ class Furnace:
         self._alarms(p_sp)
         self._advance_step(p_sp)
 
+    # ------------------------------------------------------------------ 히터 감시 (3b)
+    def _watch_heaters(self) -> None:
+        cfg = self.cfg
+        self.heater_break = False
+        for i in range(cfg.zones):
+            ref, got = self.power_ref[i], self.power[i]
+            if ref >= cfg.break_command_W and got < cfg.break_ratio * ref:
+                self.heater_break = True  # I10, 3 s 지속은 경보 처리에서 센다
+            if got - ref <= cfg.short_excess_W:
+                self.short_since[i] = None
+                continue
+            if self.short_since[i] is None:
+                self.short_since[i] = self.t
+            if self.t + self.dt - self.short_since[i] + 1e-9 >= cfg.alarm_hold_s:  # I11
+                self.contactor_open[i], self.contactor_reason[i] = True, "short"
+                self.power[i] = self.power_ref[i] = 0.0
+                self.short_since[i] = None
+                self._log("interlock", name="I11", zone=i)
+
     # ------------------------------------------------------------------ 경보
     def _conditions(self, p_sp: float) -> dict[str, bool]:
         cfg = self.cfg
@@ -433,7 +483,9 @@ class Furnace:
         return {
             "PUMP_FAIL": self.powered and "pump_stop" in self.faults,
             "EXHAUST_FAIL": self.powered and "exhaust_fail" in self.faults,
-            "OVERTEMP": any(self.contactor_open),
+            "OVERTEMP": any(o and r != "short" for o, r in zip(self.contactor_open, self.contactor_reason)),
+            "HEATER_SHORT": any(o and r == "short" for o, r in zip(self.contactor_open, self.contactor_reason)),
+            "HEATER_BREAK": self.heater_break,
             "TC_BREAK": any(self.read_tc(w, i) is None for w in ("spike", "profile") for i in range(cfg.zones)),
             "MFC_DEV": mfc_dev,
             "PRESS_DEV": dep and self.armed_for >= 120.0 and abs(self.chamber.gauge - p_sp) > 0.05 * p_sp,

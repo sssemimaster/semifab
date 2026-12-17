@@ -88,6 +88,12 @@ class Config:
     tc_window_C = (400.0, 750.0)  # (가정)
     sih4_pressure_limit = 1.0 * TORR  # (가정)
     ramp_C_per_min = 10.0
+    # 3b (docs/phase3b_preregistration.md), revision 2 에서만 쓴다
+    reference_tau = 300.0  # s, 목표 궤적 감속 시간 상수 (가정)
+    reference_snap = 0.1  # K
+    break_command_W = 100.0  # (가정)
+    break_ratio = 0.5  # (가정)
+    short_excess_W = 500.0  # (가정)
 
     def __init__(self) -> None:
         p, d = _data()

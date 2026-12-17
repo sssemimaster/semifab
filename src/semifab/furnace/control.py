@@ -36,7 +36,7 @@ def temperature_gains(cfg: Config) -> dict:
     tau1 = (cfg.C_tube + cfg.C_load) / G
     theta_o = 2 * SPIKE_DEAD + 30.0
     outer = (tau1 / (2 * theta_o), min(tau1, 8 * theta_o))
-    return {"G_ET": G, "inner": inner, "outer": outer}
+    return {"G_ET": G, "tau1": tau1, "inner": inner, "outer": outer}
 
 
 def pressure_gains(cfg: Config) -> tuple[float, float]:
