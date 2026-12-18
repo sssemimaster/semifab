@@ -2841,3 +2841,17 @@ sources:
     citation_checked: false
     planned_use: [reference]
     note: "그래픽 품질 목표를 정하는 참고만 함. 내용·장면·이미지·코드는 저장소에 넣지 않고 따라 만들지 않음. 페이지 설명에 따르면 스튜디오 HDRI 환경광, PBR 재질, 초점(피사계 심도) 효과, 분해 슬라이더, 사진 모드, 부품 이름 표시, 도면과 나란히 보기가 있음(작업 환경에 GPU 가 없어 직접 렌더링은 못 봄). 페이지의 '자료 기준' 설명에 따르면 데이터 홀 3D 원본은 NVIDIA SimReady DSX 데이터셋(CC BY 4.0)을 OpenUSD 에서 glTF 로 바꾸고 축·재질·음영·부품 분리를 손본 것이고, 조명·바닥 텍스처는 Poly Haven 자료다. 칩 내부와 배선은 원리 설명용으로 다시 만든 것. 사용자가 보낸 화면 캡처 3장으로 품질 수준 확인(채팅에서만 봄, 저장소에 없음)."
+
+  threejs_0_187_0_npm:
+    kind: software
+    authors: ["three.js 저자들"]
+    title: "three.js 0.187.0 (npm 패키지 three@0.187.0, 코어와 애드온 19개)"
+    publisher: npm registry
+    year: 2026
+    identifier: "npm:three@0.187.0"
+    url: "https://www.npmjs.com/package/three"
+    access: open
+    how_to_get: "tools/vendor_three.py 가 npm pack 으로 받아 web/vendor/three/ 에 복사(코어, 애드온, MIT 라이선스 파일, VERSION.txt)"
+    citation_checked: true
+    planned_use: [reference]
+    note: "MIT 라이선스. 3D 장면을 그리는 라이브러리로만 씀(물리 값의 출처 아님). 외부 모델·이미지는 쓰지 않고 형상·재질·환경광·글자 판은 코드로 만듦."
