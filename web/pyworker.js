@@ -15,12 +15,26 @@ for (const src of SOURCES) {
   try { importScripts(src); loaded = src; break; } catch (e) { loadErrors.push(`${src}: ${String(e && e.message || e).slice(0, 160)}`); }
 }
 
+// importScripts 가 실패해도 fetch 는 되는 환경이 있어, 받은 글자를 직접 실행하는 길을 마지막에 둔다.
+async function loadByFetch() {
+  for (const src of SOURCES) {
+    try {
+      const r = await fetch(src);
+      if (!r.ok) throw new Error("상태 " + r.status);
+      (0, eval)(await r.text());
+      if (typeof loadPyodide === "function") { loaded = src + " (fetch)"; return; }
+      throw new Error("loadPyodide 없음");
+    } catch (e) { loadErrors.push(`fetch ${src}: ${String(e && e.message || e).slice(0, 160)}`); }
+  }
+}
+
 let py = null;
 let which = null;
 
 async function init(name) {
   const t0 = performance.now();
   which = name;
+  if (!loaded) await loadByFetch();
   if (!loaded) {
     let extra = "";
     try { const r = await fetch(SOURCES[0]); extra = ` | fetch 상태 ${r.status} ${r.headers.get("content-type")}`; } catch (e) { extra = ` | fetch 실패 ${String(e).slice(0, 120)}`; }
