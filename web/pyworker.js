@@ -3,28 +3,19 @@
 // 같은 파이썬 코드(src/semifab)를 manifest.json 목록대로 받아 Pyodide 파일 시스템에 쓴다.
 const PYODIDE_VERSION = "314.0.8";
 const FULL = `https://cdn.jsdelivr.net/pyodide/v${PYODIDE_VERSION}/full/`;
-// 첫 주소가 안 되면 npm 배포본의 같은 파일을 쓰고, 패키지(numpy 등)는 항상 FULL 에서 받는다.
+// Pyodide 314 는 모듈 워커만 지원한다("Classic web workers are not supported"). 그래서 이 파일은 모듈로 띄우고 .mjs 를 import 한다.
 const SOURCES = [
-  `${FULL}pyodide.js`,
-  `https://cdn.jsdelivr.net/npm/pyodide@${PYODIDE_VERSION}/pyodide.js`,
-  `https://unpkg.com/pyodide@${PYODIDE_VERSION}/pyodide.js`,
+  `${FULL}pyodide.mjs`,
+  `https://cdn.jsdelivr.net/npm/pyodide@${PYODIDE_VERSION}/pyodide.mjs`,
+  `https://unpkg.com/pyodide@${PYODIDE_VERSION}/pyodide.mjs`,
 ];
 const loadErrors = [];
 let loaded = null;
-for (const src of SOURCES) {
-  try { importScripts(src); loaded = src; break; } catch (e) { loadErrors.push(`${src}: ${String(e && e.message || e).slice(0, 160)}`); }
-}
-
-// importScripts 가 실패해도 fetch 는 되는 환경이 있어, 받은 글자를 직접 실행하는 길을 마지막에 둔다.
-async function loadByFetch() {
+let loadPyodide = null;
+async function loadScript() {
   for (const src of SOURCES) {
-    try {
-      const r = await fetch(src);
-      if (!r.ok) throw new Error("상태 " + r.status);
-      (0, eval)(await r.text());
-      if (typeof loadPyodide === "function") { loaded = src + " (fetch)"; return; }
-      throw new Error("loadPyodide 없음");
-    } catch (e) { loadErrors.push(`fetch ${src}: ${String(e && e.message || e).slice(0, 160)}`); }
+    try { loadPyodide = (await import(src)).loadPyodide; loaded = src; return; }
+    catch (e) { loadErrors.push(`${src}: ${String(e && e.message || e).slice(0, 160)}`); }
   }
 }
 
@@ -34,7 +25,7 @@ let which = null;
 async function init(name) {
   const t0 = performance.now();
   which = name;
-  if (!loaded) await loadByFetch();
+  if (!loaded) await loadScript();
   if (!loaded) {
     let extra = "";
     try { const r = await fetch(SOURCES[0]); extra = ` | fetch 상태 ${r.status} ${r.headers.get("content-type")}`; } catch (e) { extra = ` | fetch 실패 ${String(e).slice(0, 120)}`; }
