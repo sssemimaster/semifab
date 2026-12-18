@@ -97,6 +97,23 @@ f"CPython 저장값과 최대 상대 차 {worst:.1e}, 계산 {time.time() - t0:.
 `
 );
 
+coreOk &= await run(
+  "4C 화면 모델 (D3)",
+  `
+import json
+from semifab.ui import api
+r = api.call_json("engine", "test", json.dumps({"op": "goto", "state": "EXECUTING"}))
+n = 0
+for sc in ["main", "transport", "temp", "gas", "cabinet", "utility", "recipe", "alarm", "trend", "auth", "analysis"]:
+    v = json.loads(api.call_json("engine", "view", json.dumps({"screen": sc})))
+    assert v["view"]["header"]["notice"].startswith("2단계 조건부 완료")
+    n += len(v["view"]["screen"]["blocks"])
+adv = json.loads(api.call_json("engine", "advance", json.dumps({"n": 200, "screen": "main"})))
+assert adv["adv"]["ticks"] == 200
+f"화면 11개 {n} 블록, 200틱 진행 {adv['adv']['t']:.0f} s"
+`
+);
+
 for (const [name, mod] of [["chaospy", "chaospy"], ["SALib", "SALib"], ["cantera", "cantera"], ["numba", "numba"]]) {
   await run(
     `후보: ${name}`,

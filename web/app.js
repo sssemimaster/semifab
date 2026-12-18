@@ -1,0 +1,490 @@
+"use strict";
+// 반도체 장비 시뮬레이터 조작 화면. 화면 내용은 파이썬이 JSON 으로 만들고, 여기서는 그리기만 한다.
+// 엔진: ?engine=bridge (같은 파이썬을 컴퓨터에서 직접 돌림, 시험용) 또는 기본값 Pyodide 웹 워커 2개.
+
+const params = new URLSearchParams(location.search);
+const MODE = params.get("engine") === "bridge" ? "bridge" : "pyodide";
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+// ------------------------------------------------------------------ 통신
+let rpcSeq = 0;
+const pending = new Map();
+const workers = {};
+let lastOk = performance.now();
+let rpcFailed = false;
+
+let engineStopped = false;
+function rpc(worker, method, args) {
+  if (engineStopped && worker === "engine") return new Promise(() => {}); // 시험용: 장비 워커가 멈춘 것처럼
+  if (MODE === "bridge") {
+    return fetch("/rpc", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ worker, method, args: args || {} }) })
+      .then((r) => r.json())
+      .then((j) => { if (j.error) throw new Error(j.error); return j.result; });
+  }
+  const w = workers[worker];
+  return new Promise((resolve, reject) => {
+    const id = ++rpcSeq;
+    pending.set(id, { resolve, reject });
+    w.postMessage({ id, method, args: args || {} });
+  });
+}
+
+function startWorkers() {
+  if (MODE === "bridge") return Promise.resolve();
+  const ready = [];
+  for (const name of ["engine", "deposit"]) {
+    const w = new Worker("pyworker.js");
+    workers[name] = w;
+    ready.push(new Promise((resolve, reject) => {
+      w.onmessage = (e) => {
+        const m = e.data;
+        if (m.ready) { stats.pyInit[name] = m.seconds; resolve(); return; }
+        if (m.fatal) { reject(new Error(m.fatal)); return; }
+        const p = pending.get(m.id);
+        if (!p) return;
+        pending.delete(m.id);
+        m.error ? p.reject(new Error(m.error)) : p.resolve(m.result);
+      };
+      w.onerror = (e) => reject(new Error(e.message));
+      w.postMessage({ init: name });
+    }));
+  }
+  return Promise.all(ready);
+}
+
+// ------------------------------------------------------------------ 상태
+const stats = { pyInit: {}, ticks: 0, tickWall: 0, lastLatency: 0, maxLatency: 0, depSeconds: 0 };
+let screen = "main";
+let ui = { header: null, commands: null, nav: null, view: null, dep: null };
+let speed = 1;
+let paused = false;
+let manual = false; // 시험용: 자동 진행 끄기
+let busy = false;
+let acc = 0;
+let lastTickAt = performance.now();
+let sentVersion = -1, engineVersion = 0, depBusy = false, depProgress = { done: 0, total: 0, version: -1 };
+let depSlot = null;
+let lastScreenHtml = "";
+let simOpen = false;
+let lastDownload = null;
+let commLost = false;
+
+const T = { maxBlock: 0, longTasks: [], renders: 0, alarmRecs: [] };
+if ("PerformanceObserver" in window) {
+  try { new PerformanceObserver((l) => { for (const e of l.getEntries()) T.longTasks.push(e.duration); }).observe({ entryTypes: ["longtask"] }); } catch (e) { /* 없음 */ }
+}
+let lastBeat = performance.now();
+setInterval(() => { const now = performance.now(); T.maxBlock = Math.max(T.maxBlock, now - lastBeat - 20); lastBeat = now; }, 20);
+
+const engineInflight = new Map();
+let inflightId = 0;
+async function call(worker, method, args) {
+  const id = ++inflightId;
+  if (worker === "engine") engineInflight.set(id, performance.now());
+  try {
+    const r = await rpc(worker, method, args);
+    if (worker === "engine") lastOk = performance.now();
+    rpcFailed = false;
+    return r;
+  } catch (e) {
+    if (worker === "engine") rpcFailed = true;
+    throw e;
+  } finally {
+    engineInflight.delete(id);
+  }
+}
+
+// ------------------------------------------------------------------ 그리기
+function fmtAxis(v) {
+  const a = Math.abs(v);
+  if (a !== 0 && (a >= 1e5 || a < 1e-2)) return v.toExponential(1);
+  return Number(v.toPrecision(4)).toString();
+}
+
+function chartSvg(b) {
+  const W = 1000, H = 290, L = 70, R = 16, Tp = 30, B = 40;
+  const colors = ["#4aa3ff", "#f2b632", "#38c172", "#ef7bd6", "#b58cff", "#ff8a5c"];
+  const pts = b.series.flatMap((s) => s.points);
+  if (!pts.length) return `<div class="v">데이터 없음</div>`;
+  const log = b.ylog;
+  const xs = pts.map((p) => p[0]), ys = pts.map((p) => (log ? Math.log10(Math.max(p[1], 1e-9)) : p[1]));
+  let x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+  if (x1 === x0) x1 = x0 + 1;
+  if (y1 === y0) { y1 = y0 + 1; y0 -= 1; }
+  const pad = (y1 - y0) * 0.05; y0 -= pad; y1 += pad;
+  const X = (x) => L + ((x - x0) / (x1 - x0)) * (W - L - R), Y = (y) => H - B - ((y - y0) / (y1 - y0)) * (H - B - Tp);
+  let g = "";
+  for (let i = 0; i <= 4; i++) {
+    const yv = y0 + ((y1 - y0) * i) / 4, xv = x0 + ((x1 - x0) * i) / 4;
+    g += `<line x1="${L}" x2="${W - R}" y1="${Y(yv)}" y2="${Y(yv)}" stroke="#2c3b4b"/><text x="${L - 4}" y="${Y(yv) + 4}" font-size="11" text-anchor="end">${fmtAxis(log ? 10 ** yv : yv)}</text>`;
+    g += `<text x="${X(xv)}" y="${H - B + 14}" font-size="11" text-anchor="middle">${fmtAxis(xv)}</text>`;
+  }
+  g += `<text x="${(L + W - R) / 2}" y="${H - 6}" font-size="11" text-anchor="middle">${esc(b.xlabel)}</text>`;
+  g += `<text x="${L}" y="12" font-size="11" style="fill:var(--dim)">${esc(b.ylabel)}</text>`;
+  b.series.forEach((s, i) => {
+    const d = s.points.map((p) => `${X(p[0]).toFixed(1)},${Y(log ? Math.log10(Math.max(p[1], 1e-9)) : p[1]).toFixed(1)}`).join(" ");
+    g += `<polyline fill="none" stroke="${colors[i % 6]}" stroke-width="1.6" points="${d}"/>`;
+    g += `<text x="${L + 140 + i * 110}" y="12" font-size="11" style="fill:${colors[i % 6]}">${esc(s.name)}</text>`;
+  });
+  return `<svg viewBox="0 0 ${W} ${H}" width="100%" style="max-height:320px" role="img" aria-label="${esc(b.title)}">${g}</svg>`;
+}
+
+function schematicSvg(b) {
+  const cw = 108, ch = 70, W = 9 * cw + 10, H = 2 * ch + 20;
+  const col = { open: "#38c172", ok: "#38c172", closed: "#6c7a88", fail: "#ef4b4b" };
+  const pos = {};
+  let s = "";
+  b.nodes.forEach((n) => { pos[n.id] = [n.x * cw + 6, n.y * ch + 10]; });
+  b.edges.forEach(([a, c]) => {
+    const [ax, ay] = pos[a], [bx, by] = pos[c];
+    s += `<line x1="${ax + 90}" y1="${ay + 24}" x2="${bx}" y2="${by + 24}" stroke="#6c8296" stroke-width="2"/>`;
+  });
+  b.nodes.forEach((n) => {
+    const [x, y] = pos[n.id];
+    s += `<rect x="${x}" y="${y}" width="90" height="48" rx="6" fill="#0d141b" stroke="${col[n.state] || "#6c7a88"}" stroke-width="3"/>`;
+    s += `<text x="${x + 45}" y="${y + 22}" font-size="11.5" text-anchor="middle">${esc(n.label)}</text>`;
+    s += `<text x="${x + 45}" y="${y + 38}" font-size="11" text-anchor="middle" style="fill:${col[n.state] || "#6c7a88"}">${{ open: "열림", ok: "정상", closed: "닫힘", fail: "이상" }[n.state] || ""}</text>`;
+  });
+  return `<svg viewBox="0 0 ${W} ${H}" width="100%" style="max-height:${H + 20}px" role="img" aria-label="${esc(b.title)}">${s}</svg>`;
+}
+
+function ctlHtml(c) {
+  return `<button type="button" data-control="${esc(c.id)}" data-arg="${esc(JSON.stringify(c.arg ?? null))}"${c.enabled ? "" : " disabled"}${c.on ? ' class="on"' : ""}>${esc(c.label)}</button>`;
+}
+
+function cellHtml(c) {
+  if (c !== null && typeof c === "object") {
+    if (c.control) return `<td>${ctlHtml(c.control)}</td>`;
+    return `<td class="num" data-id="${esc(c.id)}">${esc(c.text)}</td>`;
+  }
+  return `<td>${esc(c)}</td>`;
+}
+
+function blockHtml(b) {
+  switch (b.type) {
+    case "banner":
+      return `<div class="banner ${esc(b.state)}" data-id="${esc(b.id)}">${esc(b.text)}</div>`;
+    case "kv": {
+      const rows = b.rows.map((r) => `<div class="l">${esc(r.label)}</div><div class="v ${r.state || ""}"><span data-id="${esc(r.id)}">${esc(r.value)}</span>${r.unit ? `<span class="u">${esc(r.unit)}</span>` : ""}${r.conf ? `<span class="conf" data-conf="1">${esc(r.conf)}</span>` : ""}</div>`).join("");
+      return `<section class="block"><h3>${esc(b.title)}</h3><div class="kv">${rows}</div></section>`;
+    }
+    case "table": {
+      const head = b.columns.map((c) => `<th>${esc(c)}</th>`).join("");
+      const body = b.rows.map((r) => `<tr>${r.map(cellHtml).join("")}</tr>`).join("");
+      return `<section class="block wide" data-id="${esc(b.id)}"><h3>${esc(b.title)}</h3><table><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table></section>`;
+    }
+    case "controls":
+      return `<section class="block"><h3>${esc(b.title)}</h3><div class="ctls">${b.items.map(ctlHtml).join("")}</div></section>`;
+    case "form": {
+      const f = b.fields.map((x) => `<label for="${esc(x.id)}">${esc(x.label)}</label><input id="${esc(x.id)}" data-id="${esc(x.id)}" data-form="${esc(x.control)}" data-arg="${esc(JSON.stringify(x.arg))}" value="${esc(x.value)}" inputmode="decimal"${x.editable ? "" : " disabled"}><span>${esc(x.unit)} <small>(${x.min}–${x.max})</small></span>`).join("");
+      const errs = b.errors.length ? `<div class="errs">${b.errors.map((e) => `<div>${esc(e)}</div>`).join("")}</div>` : `<div class="v" style="margin-top:6px;color:var(--ok)">범위 검사 통과</div>`;
+      return `<section class="block wide"><h3>${esc(b.title)}</h3><div class="form">${f}</div>${errs}</section>`;
+    }
+    case "slotmap": {
+      const cells = b.cells.map((c) => `<div class="slot ${c.filled ? c.kind : "empty"}${c.bad ? " bad" : ""}" title="${esc(c.title)}">${c.n}</div>`).join("");
+      const leg = (b.legend || []).map((l) => `<span><i class="slot ${l.kind}"></i>${esc(l.label)}</span>`).join("");
+      return `<section class="block wide"><h3>${esc(b.title)}</h3><div class="slots" style="grid-template-columns:repeat(${b.cols},minmax(0,1fr))">${cells}</div>${leg ? `<div class="legend">${leg}</div>` : ""}</section>`;
+    }
+    case "schematic":
+      return `<section class="block wide"><h3>${esc(b.title)}</h3>${schematicSvg(b)}</section>`;
+    case "chart":
+      return `<section class="block wide" data-id="${esc(b.id)}"><h3>${esc(b.title)}${b.conf ? `<span class="conf" data-conf="1">${esc(b.conf)}</span>` : ""}</h3>${chartSvg(b)}</section>`;
+    case "text":
+      return `<section class="block wide txt" data-id="${esc(b.id)}">${b.lines.map((l) => `<div>${esc(l)}</div>`).join("")}</section>`;
+    case "boat": {
+      const top = Math.round((b.pos / b.travel) * 64);
+      return `<section class="block"><h3>보트와 노구</h3><div class="boat"><div class="tube"></div><div class="bt" style="top:${6 + 64 - top}px"></div><div class="door${b.door_closed ? "" : " open"}"></div></div><div class="legend">${esc(b.text)}</div></section>`;
+    }
+    default:
+      return "";
+  }
+}
+
+function screenBlocks() {
+  let blocks = ui.view ? ui.view.blocks.slice() : [];
+  if (screen === "result") blocks = ui.dep ? ui.dep.blocks : [{ type: "text", id: "result.wait", lines: ["두께 계산기를 준비하는 중입니다."] }];
+  if (screen === "analysis" && ui.header && ui.header.analysis_on && ui.header.analysis_allowed) {
+    blocks = blocks.concat(ui.dep && ui.dep.analysis ? ui.dep.analysis.blocks : []);
+  }
+  return blocks;
+}
+
+function renderScreen(force) {
+  const el = $("screen");
+  if (!force && el.contains(document.activeElement) && document.activeElement.tagName === "INPUT") return;
+  const title = screen === "result" ? "결과" : ui.view ? ui.view.title : "";
+  const html = `<h1>${esc(title)}</h1>` + screenBlocks().map(blockHtml).join("");
+  if (html === lastScreenHtml) return;
+  const st = el.scrollTop;
+  el.innerHTML = html;
+  el.scrollTop = st;
+  lastScreenHtml = html;
+  T.renders++;
+}
+
+function renderChrome() {
+  const h = ui.header;
+  if (!h) return;
+  $("notice").textContent = h.notice;
+  $("lamp").className = `lamp ${h.lamp}`;
+  $("lamp").dataset.lamp = h.lamp;
+  $("st-state").textContent = h.state;
+  $("st-recipe").textContent = h.recipe;
+  $("st-step").textContent = h.step;
+  $("st-user").textContent = h.user;
+  $("st-clock").textContent = h.clock;
+  $("st-alarm").textContent = h.alarm_count;
+  $("st-warn").textContent = h.warning_count;
+  $("buzzer").hidden = !h.buzzer;
+  const hf = $("holdflow");
+  hf.hidden = !h.hold_flow;
+  hf.textContent = h.hold_flow_text;
+  $("commlost").hidden = !commLost;
+  $("st-online").textContent = commLost ? "끊김" : h.online;
+  const cb = $("cmdbar");
+  const cmds = `<span class="lab">명령</span>` + ui.commands.map(ctlHtml).join("");
+  if (cb.dataset.h !== cmds) { cb.innerHTML = cmds; cb.dataset.h = cmds; }
+  const nav = ui.nav.map((n) => `<button type="button" data-screen="${esc(n.screen)}"${n.screen === screen ? ' class="cur"' : ""}>${esc(n.label)}</button>`).join("");
+  const nv = $("nav");
+  if (nv.dataset.h !== nav) { nv.innerHTML = nav; nv.dataset.h = nav; }
+  renderSim();
+}
+
+function renderSim() {
+  const h = ui.header, el = $("sim");
+  el.hidden = !simOpen;
+  if (!simOpen || !h) return;
+  const sp = h.sim.speeds.map((s) => `<button type="button" data-control="sim.speed" data-arg="${s}"${s === h.speed ? ' class="on"' : ""}>${s}배</button>`).join("");
+  const pz = h.paused ? `<button type="button" data-control="sim.resume" data-arg="null">진행</button>` : `<button type="button" data-control="sim.pause" data-arg="null">일시 정지</button>`;
+  const fl = h.sim.faults.map((f) => f.active
+    ? `<button type="button" class="on" data-control="sim.clear" data-arg="${esc(JSON.stringify(f.name))}">${esc(f.label)} 해제</button>`
+    : `<button type="button" data-control="sim.inject" data-arg="${esc(JSON.stringify(f.name))}">${esc(f.label)}</button>`).join("");
+  const aa = `<button type="button" data-control="sim.autoack" data-arg="null"${h.sim.auto_ack ? ' class="on"' : ""}>확인 자동 누름 ${h.sim.auto_ack ? "끄기" : "켜기"}</button>`;
+  const html = `<div class="grp"><span class="t">배속(틱은 항상 0.5 s)</span>${sp}${pz}</div><div class="grp"><span class="t">양산 운영</span>${aa}</div><div class="grp"><span class="t">고장 넣기·해제</span>${fl}</div>`;
+  if (el.dataset.h !== html) { el.innerHTML = html; el.dataset.h = html; }
+}
+
+function renderAll(force) {
+  renderChrome();
+  renderScreen(force);
+}
+
+function showDialog(d) {
+  $("dlg-title").textContent = d.title;
+  $("dlg-body").innerHTML = d.lines.map((l) => `<div class="li">${esc(l)}</div>`).join("");
+  $("dialog").hidden = false;
+  $("dlg-ok").focus();
+}
+$("dlg-ok").addEventListener("click", () => { $("dialog").hidden = true; });
+
+function applyResult(r) {
+  if (r.view) {
+    ui.header = r.view.header; ui.commands = r.view.commands; ui.nav = r.view.nav; ui.view = r.view.screen;
+    speed = ui.header.speed; paused = ui.header.paused;
+  }
+  if (r.version !== undefined) engineVersion = r.version;
+}
+
+// ------------------------------------------------------------------ 진행
+async function refresh() {
+  const r = await call("engine", "view", { screen: screen === "result" ? "main" : screen });
+  applyResult(r);
+  renderAll();
+}
+
+async function advance(n, stopAt) {
+  const t0 = performance.now();
+  const r = await call("engine", "advance", { n, screen: screen === "result" ? "main" : screen, stop_at: stopAt ?? null });
+  const dt = performance.now() - t0;
+  stats.lastLatency = dt; stats.maxLatency = Math.max(stats.maxLatency, dt);
+  stats.ticks += r.adv.ticks; stats.tickWall += dt / 1000;
+  applyResult(r);
+  renderAll();
+  noteAlarms(t0);
+  return r.adv;
+}
+
+// 시험용: 경보가 처음 화면에 나타난 시각(그 틱을 돌린 호출을 시작한 때부터)
+const seenCodes = new Set();
+function noteAlarms(t0) {
+  const rows = [...document.querySelectorAll('section[data-id="alarm.active"] tbody tr')].map((tr) => tr.firstElementChild.textContent);
+  for (const code of rows) {
+    if (seenCodes.has(code)) continue;
+    seenCodes.add(code);
+    T.alarmRecs.push({ code, start: t0, shown: performance.now(), lamp: $("lamp").dataset.lamp, simT: ui.header.sim_t });
+  }
+}
+
+async function loop() {
+  const now = performance.now();
+  const dt = (now - lastTickAt) / 1000;
+  lastTickAt = now;
+  if (busy || manual) return;
+  busy = true;
+  try {
+    if (paused) { acc = 0; await refresh(); }
+    else {
+      acc += 2 * speed * dt;
+      let n = Math.floor(acc);
+      acc -= n;
+      const cap = Math.max(4, Math.ceil(2 * speed * 0.5));
+      if (n > cap) { n = cap; acc = 0; }
+      if (n > 0) await advance(n); else await refresh();
+    }
+    pushDeposit();
+  } catch (e) { console.error(e); } finally { busy = false; }
+}
+
+// ------------------------------------------------------------------ 두께 워커
+async function pushDeposit() {
+  if (depBusy || engineVersion === sentVersion) return;
+  depBusy = true;
+  try {
+    const target = engineVersion;
+    const payload = await call("engine", "payload", {});
+    depProgress = await call("deposit", "update", payload);
+    sentVersion = target;
+  } catch (e) { console.error(e); } finally { depBusy = false; }
+}
+
+async function depLoop() {
+  for (;;) {
+    try {
+      if (depProgress.done < depProgress.total) {
+        const t0 = performance.now();
+        depProgress = await call("deposit", "work", {});
+        stats.depSeconds += (performance.now() - t0) / 1000;
+      } else {
+        await new Promise((r) => setTimeout(r, 300));
+      }
+      if (screen === "result" || (screen === "analysis" && ui.header && ui.header.analysis_on)) await refreshDeposit();
+    } catch (e) { console.error(e); await new Promise((r) => setTimeout(r, 500)); }
+  }
+}
+
+async function refreshDeposit() {
+  const dep = { blocks: [], analysis: null };
+  if (screen === "result") {
+    const r = await call("deposit", "view", { screen: "result", slot: depSlot });
+    dep.blocks = r.blocks;
+  }
+  if (ui.header && ui.header.analysis_on && ui.header.analysis_allowed) {
+    dep.analysis = await call("deposit", "view", { screen: "analysis" });
+  }
+  ui.dep = dep;
+  renderScreen();
+}
+
+// ------------------------------------------------------------------ 조작
+async function act(control, arg) {
+  if (control === "result.slot") {
+    depSlot = arg;
+    await refreshDeposit();
+    return { ok: true };
+  }
+  const r = await call("engine", "act", { control, arg, screen: screen === "result" ? "main" : screen });
+  applyResult(r);
+  if (r.download) doDownload(r.download);
+  renderAll(true);
+  if (r.dialog) showDialog(r.dialog);
+  if (control.startsWith("analysis.") || control.startsWith("auth.")) await refreshDeposit();
+  return r;
+}
+
+function doDownload(d) {
+  lastDownload = d;
+  const url = URL.createObjectURL(new Blob(["\ufeff" + d.text], { type: "text/csv;charset=utf-8" }));
+  const a = document.createElement("a");
+  a.href = url; a.download = d.name;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 2000);
+}
+
+async function go(name) {
+  screen = name;
+  lastScreenHtml = "";
+  if (name === "result" || name === "analysis") await refreshDeposit();
+  await refresh();
+  if (name === "result" || name === "analysis") await refreshDeposit();
+  $("screen").scrollTop = 0;
+}
+
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("button");
+  if (!b || b.disabled) return;
+  if (b.id === "sim-toggle") { simOpen = !simOpen; renderSim(); return; }
+  if (b.dataset.screen) { go(b.dataset.screen); return; }
+  if (b.dataset.control) {
+    const arg = JSON.parse(b.dataset.arg || "null");
+    queued(() => act(b.dataset.control, arg));
+  }
+});
+
+document.addEventListener("change", (e) => {
+  const i = e.target;
+  if (!i.dataset || !i.dataset.form) return;
+  const arg = JSON.parse(i.dataset.arg);
+  const v = parseFloat(i.value.replace(",", "."));
+  if (Number.isNaN(v)) { showDialog({ title: "입력 오류", lines: ["숫자를 넣어 주세요."] }); return; }
+  queued(() => act(i.dataset.form, { ...arg, value: v }));
+});
+
+// 조작은 진행 호출과 겹치지 않게 순서대로 처리
+let chain = Promise.resolve();
+function queued(fn) {
+  chain = chain.then(async () => {
+    while (busy) await new Promise((r) => setTimeout(r, 5));
+    busy = true;
+    try { return await fn(); } finally { busy = false; }
+  }).catch((e) => console.error(e));
+  return chain;
+}
+
+// ------------------------------------------------------------------ 통신 끊김 표시
+setInterval(() => {
+  const now = performance.now();
+  const oldest = engineInflight.size ? Math.min(...engineInflight.values()) : null;
+  const lost = rpcFailed || (oldest !== null && now - oldest > 1000) || (!manual && now - lastOk > 1000);
+  if (lost !== commLost) { commLost = lost; $("commlost").hidden = !lost; if (ui.header) $("st-online").textContent = lost ? "끊김" : ui.header.online; }
+}, 200);
+
+// ------------------------------------------------------------------ 시험 손잡이
+window.__test = {
+  ready: false,
+  mode: MODE,
+  stats, T,
+  setManual(v) { manual = !!v; },
+  stopEngine() { engineStopped = true; if (workers.engine) workers.engine.terminate(); },
+  call: (w, m, a) => call(w, m, a),
+  act: (c, a) => queued(() => act(c, a)),
+  go,
+  refresh: () => queued(refresh),
+  advance: (n, stopAt) => queued(() => advance(n, stopAt)),
+  runTo: (t) => queued(async () => { const h = ui.header; let cur = h ? h.sim_t : 0; while (cur + 1e-9 < t) { const a = await advance(Math.min(2000, Math.ceil((t - cur) / 0.5)), t); cur = a.t; } return cur; }),
+  state: () => ({ header: ui.header, commands: ui.commands, view: ui.view, dep: ui.dep, screen, speed, paused }),
+  depStatus: () => depProgress,
+  depSlot: (n) => { depSlot = n; return refreshDeposit(); },
+  internals: () => call("engine", "internals", {}),
+  setSpeed: (s) => queued(() => act("sim.speed", s)),
+  lastDownload: () => lastDownload,
+  clearAlarmRecs: () => { T.alarmRecs.length = 0; seenCodes.clear(); },
+  resetBlock: () => { T.maxBlock = 0; T.longTasks.length = 0; },
+  commLost: () => commLost,
+  waitDeposit: async (timeoutMs) => { const t0 = performance.now(); while (performance.now() - t0 < timeoutMs) { if (depProgress.total > 0 && depProgress.done >= depProgress.total && depProgress.version === engineVersion) return true; await new Promise((r) => setTimeout(r, 200)); } return false; },
+};
+
+(async function main() {
+  try {
+    $("screen").innerHTML = `<h1>준비 중</h1><div class="block wide txt"><div>파이썬 엔진을 준비하는 중입니다. 처음에는 1분 안팎 걸릴 수 있습니다.</div></div>`;
+    await startWorkers();
+    await refresh();
+    window.__test.ready = true;
+    lastOk = performance.now();
+    setInterval(loop, 100);
+    depLoop();
+  } catch (e) {
+    console.error(e);
+    $("screen").innerHTML = `<h1>시작하지 못했습니다</h1><div class="block wide txt"><div>${esc(e.message)}</div></div>`;
+  }
+})();

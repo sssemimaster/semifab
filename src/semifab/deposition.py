@@ -80,6 +80,7 @@ class Row:
     tag: Confidence
     notes: tuple
     sources: tuple
+    y_sih4: np.ndarray | None = None  # (nz,) 환형 구역 SiH4 몰분율 (분석 창용)
 
 
 def solve(c: Condition, nz: int = NZ, nr: int = NR) -> Row:
@@ -100,7 +101,8 @@ def solve(c: Condition, nz: int = NZ, nr: int = NR) -> Row:
     if c.n2_sccm > 0.0:
         tag = Confidence.weakest(tag, Confidence.UNRESOLVED_HYPOTHESIS)
     return Row(np.asarray(r.wafer_growth_m_s), profile, r.r_profile_m, r.growth_cells_m_s, r.z_cells_m,
-               r.si_balance_rel_error, r.h_balance_rel_error, tag, r.notes, r.sources)
+               r.si_balance_rel_error, r.h_balance_rel_error, tag, r.notes, r.sources,
+               np.asarray(r.y_annulus[:, gk.I["SiH4"]]))
 
 
 class Calculator:

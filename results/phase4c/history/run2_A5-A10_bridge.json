@@ -1,0 +1,134 @@
+{
+ "engine": "bridge",
+ "notice": "2단계 조건부 완료: 독립 검증 없음. 엔진은 소진 자료에서의 일관성만 확인됨.",
+ "tests": {
+  "A8": {
+   "passed": true,
+   "failures": [],
+   "n_failures": 0,
+   "max_block_ms": 31.1,
+   "longtask_ms": 0,
+   "real_s": 201.5,
+   "sim_s": 12090.0,
+   "seconds": 463.2
+  },
+  "A10": {
+   "passed": false,
+   "failures": [
+    "슬롯별 두께 상대 차 최대 2.099e-03 > 1e-6"
+   ],
+   "n_failures": 1,
+   "worst_rel_diff": 0.0020988259660257263,
+   "progress_samples": [
+    "계산 중 93/154",
+    "계산 중 93/154",
+    "계산 중 94/154",
+    "계산 중 152/154",
+    "계산 중 153/154"
+   ],
+   "confidence_shown": "[미규명 가설]",
+   "mean_nm": "87.18",
+   "after_fix_not_counted": {
+    "설명": "같은 런(장비 반송 포함)을 CPython 으로 직접 계산한 두께와 화면 값의 최대 상대 차",
+    "worst_rel_diff_vs_same_run_cpython": 6.959103209007332e-07,
+    "same_run_vs_4B_stored_worst_rel_diff": 0.002098966981790987
+   },
+   "seconds": 463.2
+  },
+  "A5": {
+   "passed": true,
+   "failures": [],
+   "n_failures": 0,
+   "hold_flow": {
+    "pause_in_deposit": {
+     "state": "PAUSE",
+     "sih4_sccm": 120,
+     "top_flag": true,
+     "main_banner": true
+    },
+    "pause_before_deposit": {
+     "state": "PAUSE",
+     "sih4_sccm": 0,
+     "flag_hidden": true
+    }
+   }
+  },
+  "A6": {
+   "passed": false,
+   "failures": [
+    "허용 목록 밖 라틴 단어: {'phase4b_results': ['1920x1200/analysis', '1920x1200/시뮬레이터 조작'], 'md': ['1920x1200/analysis', '1920x1200/시뮬레이터 조작']}"
+   ],
+   "n_failures": 1,
+   "words_seen": [
+    "CSV",
+    "EMO",
+    "FOUP",
+    "ID",
+    "K",
+    "L",
+    "MFC",
+    "N2",
+    "Pa",
+    "S01",
+    "S02",
+    "S03",
+    "S04",
+    "S05",
+    "S06",
+    "S07",
+    "S08",
+    "S09",
+    "S10",
+    "S11",
+    "S12",
+    "S13",
+    "S14",
+    "S15",
+    "S16",
+    "S17",
+    "S18",
+    "S19",
+    "S20",
+    "S21",
+    "S22",
+    "SiH4",
+    "W",
+    "h",
+    "kg",
+    "m",
+    "mTorr",
+    "md",
+    "min",
+    "mm",
+    "nm",
+    "phase4b_results",
+    "ppm",
+    "psig",
+    "s",
+    "sccm"
+   ]
+  },
+  "A7": {
+   "passed": true,
+   "failures": [],
+   "n_failures": 0
+  }
+ },
+ "report": {
+  "full_run": {
+   "run_finished": true,
+   "real_s": 201.5,
+   "sim_s": 12090.0,
+   "ticks_per_real_s": 120.0,
+   "max_block_ms": 31.1,
+   "max_longtask_ms": 0,
+   "py_init_s": {},
+   "advance_latency_max_ms": 53.2,
+   "page_errors": [],
+   "deposit_total_s_after_run": 73.7,
+   "deposit_total_s_worker": 180.5
+  }
+ },
+ "seconds": 479.8,
+ "all_passed": false
+}

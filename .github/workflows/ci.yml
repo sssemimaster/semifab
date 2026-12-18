@@ -39,3 +39,28 @@ jobs:
         with:
           name: pyodide-check-result
           path: tools/pyodide_check/result.json
+
+  screens:
+    name: 4C 화면 판정 (${{ matrix.engine }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [bridge, pyodide]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install -e ".[dev]" playwright
+      - run: playwright install --with-deps chromium
+      - name: 화면 판정 (A1–A11, D1, R1)
+        run: python tools/phase4c_judge.py --engine ${{ matrix.engine }} --out verdict_${{ matrix.engine }}.json
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: phase4c-${{ matrix.engine }}
+          path: |
+            verdict_${{ matrix.engine }}.json
+            results/phase4c/screens

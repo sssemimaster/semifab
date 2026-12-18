@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>반도체 장비 시뮬레이터: 종형 폴리실리콘 증착로 조작 화면</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="top">
+    <div id="notice" role="note"></div>
+    <div id="status">
+      <span id="lamp" class="lamp blue" title="신호등"></span>
+      <span class="cell"><span class="k">상태</span> <b id="st-state">—</b></span>
+      <span class="cell"><span class="k">레시피</span> <b id="st-recipe">—</b></span>
+      <span class="cell"><span class="k">단계</span> <b id="st-step">—</b></span>
+      <span class="cell"><span class="k">통신</span> <b id="st-online">대기</b></span>
+      <span class="cell"><span class="k">사용자</span> <b id="st-user">—</b></span>
+      <span class="cell"><span class="k">장비 시각</span> <b id="st-clock">00:00:00</b></span>
+      <span class="cell"><span class="k">경보</span> <b id="st-alarm">0</b></span>
+      <span class="cell"><span class="k">주의</span> <b id="st-warn">0</b></span>
+      <span id="holdflow" class="flag" hidden></span>
+      <span id="commlost" class="flag bad" hidden>통신 끊김</span>
+      <span id="buzzer" class="flag bad" hidden>부저 울림</span>
+      <button id="sim-toggle" class="mini" type="button">시뮬레이터 조작</button>
+    </div>
+    <div id="sim" hidden></div>
+  </header>
+  <main id="screen" tabindex="-1"></main>
+  <div id="cmdbar" role="toolbar" aria-label="명령 버튼"></div>
+  <nav id="nav" aria-label="화면 이동"></nav>
+</div>
+<div id="dialog" hidden><div class="box" role="dialog" aria-modal="true"><h2 id="dlg-title"></h2><div id="dlg-body"></div><button id="dlg-ok" type="button">확인</button></div></div>
+<script src="app.js"></script>
+</body>
+</html>

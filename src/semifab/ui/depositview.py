@@ -1,0 +1,167 @@
+"""두께 워커 쪽 세션: 장비가 보낸 기록을 받아 4B 계산기로 두께를 계산하고 결과 화면을 만든다."""
+
+from __future__ import annotations
+
+import numpy as np
+
+from semifab import deposition as dp
+from semifab.confidence import Confidence
+from semifab.equipment.config import BOAT_SLOTS, MONITOR_SLOTS, slot_kind
+from semifab.furnace.config import NOTICE
+from semifab.ui import texts as T
+from semifab.ui.session import controls, ctl, kv, row, table
+
+SLOT_BUTTONS = ((1, "1번"), (13, "13번"), (37, "37번"), (61, "61번"), (85, "85번"), (108, "108번"), (120, "120번"))
+
+
+class DepositSession:
+    def __init__(self) -> None:
+        self.calc = dp.Calculator()
+        self.rec = dp.Recorder()
+        self.version = -1
+        self.slot = 61
+
+    def update(self, payload: dict) -> dict:
+        self.rec = dp.Recorder()
+        self.rec.out_of_scope = bool(payload["out_of_scope"])
+        for step, temps, pa, sih4, n2, sec in payload["seconds"]:
+            self.rec.seconds[(step, dp.Condition(tuple(temps), pa, sih4, n2))] = sec
+        self.version = payload["version"]
+        return self.progress()
+
+    def keys(self) -> list:
+        """시간 몫이 큰 순서."""
+        share: dict = {}
+        for (_, c), sec in self.rec.seconds.items():
+            if c.deposits:
+                share[c] = share.get(c, 0.0) + sec
+        return sorted(share, key=lambda c: -share[c])
+
+    def progress(self) -> dict:
+        keys = self.keys()
+        done = sum(c in self.calc.cache for c in keys)
+        return {"done": done, "total": len(keys), "version": self.version}
+
+    def work(self) -> dict:
+        """아직 안 한 묶음 하나를 계산한다."""
+        for c in self.keys():
+            if c not in self.calc.cache:
+                self.calc.row(c)
+                break
+        return self.progress()
+
+    # ------------------------------------------------------------------ 결과
+    def _totals(self):
+        """계산된 묶음만 더한 슬롯별 두께(nm), 반경 분포, 실패 수."""
+        thick, prof = np.zeros(BOAT_SLOTS), np.zeros((BOAT_SLOTS, dp.NR + 2))
+        r_mm, tags, failures = None, [Confidence.LITERATURE_EXTRAPOLATION], 0
+        for (step, c), sec in self.rec.seconds.items():
+            if not c.deposits or c not in self.calc.cache:
+                continue
+            r = self.calc.cache[c]
+            if isinstance(r, str):
+                failures += 1
+                continue
+            thick += r.wafer_growth_m_s * sec * 1e9
+            prof += r.profile_m_s * sec * 1e9
+            r_mm = r.r_m * 1000.0
+            tags.append(r.tag)
+        return thick, prof, r_mm, Confidence.weakest(*tags), failures
+
+    def status(self) -> tuple[str, str]:
+        p = self.progress()
+        if self.rec.out_of_scope:
+            return "out", dp.OUT_OF_SCOPE
+        if p["total"] == 0:
+            return "none", "기록 없음"
+        if p["done"] < p["total"]:
+            return "busy", f"계산 중 {p['done']}/{p['total']}"
+        if any(isinstance(self.calc.cache[c], str) for c in self.keys()):
+            return "bad", dp.INCOMPLETE
+        return "done", dp.DONE
+
+    def view(self, screen: str, slot=None) -> dict:
+        if slot is not None:
+            self.slot = max(1, min(BOAT_SLOTS, int(slot)))
+        return {"result": self._result, "analysis": self._analysis}[screen]()
+
+    def _result(self) -> dict:
+        kind, text = self.status()
+        thick, prof, r_mm, tag, failures = self._totals()
+        conf = tag.label
+        blocks = [kv("계산 상태", [
+            row("result.progress", "상태", text, state={"done": "ok", "busy": "warn", "bad": "alarm", "out": "alarm"}.get(kind), conf=conf),
+            row("result.confidence", "확신도(가장 약한 것)", conf, conf=conf),
+            row("result.seconds", "SiH4 가 흐른 시간", f"{sum(self.rec.seconds.values()):.1f}", "s", conf=conf),
+        ])]
+        if kind == "out":
+            blocks.append({"type": "banner", "state": "alarm", "id": "result.out", "text": "모델 범위 밖: SiH4 가 흐르는 동안 보트에 웨이퍼가 120장이 아니었습니다. 두께를 계산하지 않습니다."})
+            return {"id": "result", "title": "결과", "blocks": blocks}
+        if kind == "none":
+            blocks.append({"type": "text", "id": "result.none", "lines": ["아직 SiH4 가 흐른 기록이 없습니다. 증착을 실행하면 두께가 계산됩니다."]})
+            return {"id": "result", "title": "결과", "blocks": blocks}
+        if kind == "bad":
+            blocks.append({"type": "banner", "state": "alarm", "id": "result.bad", "text": f"불완전: 엔진이 계산하지 못한 조건이 {failures}개 있어 두께를 내지 않습니다."})
+            return {"id": "result", "title": "결과", "blocks": blocks}
+        partial = kind == "busy"
+        if partial:
+            blocks.append({"type": "banner", "state": "warn", "id": "result.partial", "text": f"계산 중입니다({text}). 아래 값은 지금까지 계산된 조건만 더한 일부 값입니다."})
+        ok = thick > 0
+        hi, lo = prof.max(axis=1), prof.min(axis=1)
+        nonu = np.divide(hi - lo, hi + lo, out=np.zeros(BOAT_SLOTS), where=(hi + lo) > 0)
+        w2w = (thick.max() - thick.min()) / (thick.max() + thick.min()) if ok.any() else 0.0
+        blocks.append(kv("요약", [
+            row("result.mean", "평균 두께", f"{thick.mean():.2f}", "nm", conf=conf),
+            row("result.min", "최소 두께", f"{thick.min():.2f}", "nm", conf=conf),
+            row("result.max", "최대 두께", f"{thick.max():.2f}", "nm", conf=conf),
+            row("result.w2w", "웨이퍼 사이 불균일", f"{w2w * 100:.2f}", "%", conf=conf),
+            row("result.wiw", "웨이퍼 안 불균일(평균)", f"{nonu.mean() * 100:.2f}", "%", conf=conf),
+        ]))
+        blocks.append({"type": "chart", "id": "result.chart", "title": "슬롯별 두께 (nm)", "xlabel": "슬롯(1 = 아래)", "ylabel": "nm",
+                       "ylog": False, "series": [{"name": "두께", "points": [[i + 1, float(thick[i])] for i in range(BOAT_SLOTS)]}], "conf": conf})
+        items = [ctl("result.slot", label, True, n, on=n == self.slot) for n, label in SLOT_BUTTONS]
+        items += [ctl("result.slot", "−10", self.slot > 1, max(1, self.slot - 10)), ctl("result.slot", "−1", self.slot > 1, self.slot - 1),
+                  ctl("result.slot", "+1", self.slot < BOAT_SLOTS, self.slot + 1), ctl("result.slot", "+10", self.slot < BOAT_SLOTS, min(BOAT_SLOTS, self.slot + 10))]
+        blocks.append(controls("result.slots", "슬롯 선택 (모니터 슬롯: 13, 37, 61, 85, 108)", items))
+        k = self.slot - 1
+        blocks.append(kv(f"{self.slot}번 슬롯", [
+            row("result.slot.kind", "표준 종류", T.KIND_KO[slot_kind(self.slot)], conf=conf),
+            row("result.slot.thickness", "평균 두께", f"{thick[k]:.2f}", "nm", conf=conf),
+            row("result.slot.nonuniformity", "웨이퍼 안 불균일", f"{nonu[k] * 100:.2f}", "%", conf=conf),
+            row("result.slot.center", "중심 두께", f"{prof[k][0]:.2f}", "nm", conf=conf),
+            row("result.slot.edge", "가장자리 두께", f"{prof[k][-1]:.2f}", "nm", conf=conf),
+        ]))
+        blocks.append({"type": "chart", "id": "result.radial", "title": f"{self.slot}번 슬롯 반지름 방향 두께 (nm)", "xlabel": "반지름(mm)", "ylabel": "nm",
+                       "ylog": False, "series": [{"name": "두께", "points": [[float(r_mm[j]), float(prof[k][j])] for j in range(len(r_mm))]}], "conf": conf})
+        rows = [[f"{i + 1}", T.KIND_KO[slot_kind(i + 1)], {"id": f"result.slot.{i + 1}", "text": f"{thick[i]:.4f}"}, conf] for i in range(BOAT_SLOTS)]
+        blocks.append(table("result.table", "슬롯별 두께 표", ["슬롯", "표준 종류", "두께(nm)", "확신도"], rows))
+        return {"id": "result", "title": "결과", "blocks": blocks}
+
+    def _analysis(self) -> dict:
+        keys = self.keys()
+        done = [c for c in keys if c in self.calc.cache and not isinstance(self.calc.cache[c], str)]
+        blocks = []
+        if not done:
+            return {"id": "analysis", "title": "분석 창", "blocks": [{"type": "text", "id": "analysis.dep.none", "lines": ["계산된 증착 조건이 아직 없습니다."]}]}
+        main = done[0]  # 시간 몫이 가장 큰 조건
+        r = self.calc.cache[main]
+        conf = r.tag.label
+        pitch = dp.geometry().wafer_pitch_m
+        blocks.append(kv("가장 오래 쓴 조건", [
+            row("analysis.dep.sih4", "SiH4 유량", f"{main.sih4_sccm:.0f}", "sccm", conf=conf), row("analysis.dep.n2", "N2 유량", f"{main.n2_sccm:.0f}", "sccm", conf=conf),
+            row("analysis.dep.pressure", "압력", f"{main.pressure_Pa / 0.13332236842105263:.0f}", "mTorr", conf=conf),
+            row("analysis.dep.t0", "아래 구역 웨이퍼 온도", f"{main.zone_T_K[4] - 273.15:.1f}", "°C", conf=conf),
+            row("analysis.dep.t1", "위 구역 웨이퍼 온도", f"{main.zone_T_K[0] - 273.15:.1f}", "°C", conf=conf),
+        ]))
+        blocks.append({"type": "chart", "id": "analysis.rate", "title": "위치별 성장 속도 (nm/min)", "xlabel": "슬롯(1 = 아래)", "ylabel": "nm/min", "ylog": False, "conf": conf,
+                       "series": [{"name": "성장 속도", "points": [[i + 1, float(r.wafer_growth_m_s[i] * 60e9)] for i in range(BOAT_SLOTS)]}]})
+        blocks.append({"type": "chart", "id": "analysis.y", "title": "환형 구역 SiH4 몰분율 (슬롯 위치별)", "xlabel": "슬롯(1 = 아래)", "ylabel": "몰분율", "ylog": False, "conf": conf,
+                       "series": [{"name": "SiH4", "points": [[float(z / pitch + 1), float(y)] for z, y in zip(r.z_cells_m, r.y_sih4)]}]})
+        thick, _, _, tag, _ = self._totals()
+        blocks.append({"type": "chart", "id": "analysis.thick", "title": "누적 두께 (nm)", "xlabel": "슬롯(1 = 아래)", "ylabel": "nm", "ylog": False, "conf": tag.label,
+                       "series": [{"name": "누적", "points": [[i + 1, float(thick[i])] for i in range(BOAT_SLOTS)]}]})
+        blocks.append({"type": "text", "id": "analysis.method", "lines": [
+            f"쓰인 식: 웨이퍼 사이 기상 반응과 표면 반응을 함께 푸는 다성분 확산 모델(웨르츠 1995 표 6.3 값). 확신도 {conf}.",
+            "적용 범위 밖: 300 mm 웨이퍼, 종형로, 120장. 압력이 25 Pa 아래인 구간은 반응식 검토 범위 밖입니다.",
+            f"엔진이 남긴 참고 사항 {len(r.notes)}개는 원문이 영어라 화면에 싣지 않았습니다(증착 연결 결과 문서 참고)."]})
+        return {"id": "analysis", "title": "분석 창 (두께 계산)", "blocks": blocks}
