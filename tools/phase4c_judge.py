@@ -66,8 +66,14 @@ class Rig:
         pg = ctx.new_page()
         pg.errors = []
         pg.on("pageerror", lambda e: pg.errors.append(str(e)))
+        pg.console_log = []
+        pg.on("console", lambda m: pg.console_log.append(f"{m.type}: {m.text}"[:300]))
+        pg.on("requestfailed", lambda r: pg.console_log.append(f"요청 실패: {r.url} {r.failure}"[:300]))
         pg.goto(f"{self.base}/web/index.html" + ("?engine=bridge" if self.engine == "bridge" else ""))
-        pg.wait_for_function("window.__test && window.__test.ready", timeout=600_000)
+        # 시작하지 못했다는 화면이 뜨면 10분을 기다리지 않고 바로 원인을 적는다
+        pg.wait_for_function("window.__test && (window.__test.ready || (document.querySelector('h1') && document.querySelector('h1').textContent.includes('시작하지')))", timeout=600_000)
+        if not pg.evaluate("window.__test.ready"):
+            raise RuntimeError("화면이 시작하지 못함: " + pg.inner_text("#screen")[:400] + " | 콘솔 " + " / ".join(pg.console_log[-8:]) + " | 오류 " + " / ".join(pg.errors[-3:]))
         pg.evaluate("__test.setManual(true)")
         self.pages.append(pg)
         return pg
