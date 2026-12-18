@@ -34,7 +34,7 @@ function startWorkers() {
   if (MODE === "bridge") return Promise.resolve();
   const ready = [];
   for (const name of ["engine", "deposit"]) {
-    const w = new Worker("pyworker.js");
+    const w = new Worker("pyworker.js", { type: "module" });
     workers[name] = w;
     ready.push(new Promise((resolve, reject) => {
       w.onmessage = (e) => {
