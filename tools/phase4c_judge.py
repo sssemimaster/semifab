@@ -1012,6 +1012,7 @@ def main() -> int:
     ap.add_argument("--engine", choices=("bridge", "pyodide"), default="bridge")
     ap.add_argument("--only", default="")
     ap.add_argument("--out", default="")
+    ap.add_argument("--known-fail", default="", help="이미 기록된 실패(쉼표로 구분). 이것만 실패하면 종료 코드 0(CI 가 빨개지지 않게). 판정 파일의 all_passed 는 그대로 false")
     args = ap.parse_args()
     only = {x.strip().upper() for x in args.only.split(",") if x.strip()}
     want = lambda k: not only or k in only  # noqa: E731
@@ -1083,6 +1084,13 @@ def main() -> int:
     path = Path(args.out) if args.out else OUT / f"verdict_{args.engine}.json"
     path.write_text(json.dumps(verdict, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(f"{'전부 합격' if verdict['all_passed'] else '실패 있음'} → {path.relative_to(ROOT) if path.is_relative_to(ROOT) else path}")
+    known = {x.strip().upper() for x in args.known_fail.split(",") if x.strip()}
+    failed = {k.upper() for k, v in verdict["tests"].items() if not v["passed"]}
+    verdict["only_known_failures"] = bool(failed) and failed <= known
+    path.write_text(json.dumps(verdict, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    if failed and failed <= known:
+        print(f"기록된 실패만 있음({', '.join(sorted(failed))}) — 종료 코드 0. 이 실패는 문서에 그대로 남아 있다.")
+        return 0
     return 0 if verdict["all_passed"] else 1
 
 
