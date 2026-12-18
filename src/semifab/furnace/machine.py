@@ -115,6 +115,7 @@ class Furnace:
         self.zone_model = [standby_C] * c.zones  # profile 지연을 통과시킨 목표 (rev 1 은 궤적 그대로)
         self.zone_ff = [0.0] * c.zones  # spike 설정값 앞먹임 [K]
         self.hooks = None  # 4A: 장비 확장 (semifab.equipment.Tool). None 이면 3단계 그대로
+        self.probe = None  # 4B: 틱 끝에 상태를 읽기만 한다 (semifab.deposition.Recorder)
         self.tau_ff = g["tau1"]
         self.power_ref = [0.0] * c.zones  # 인터록까지 적용한 SCR 지령
         self.heater_break = False
@@ -484,6 +485,8 @@ class Furnace:
         self.thermal.advance(dt, self.power, self.boat.inserted)
         self.t += dt
 
+        if self.probe is not None:
+            self.probe(self)  # 이 틱의 유량·압력·온도 (단계가 넘어가기 전)
         self._alarms(p_sp)
         self._advance_step(p_sp)
 
