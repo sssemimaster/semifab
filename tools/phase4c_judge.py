@@ -30,10 +30,10 @@ from semifab.furnace.config import NOTICE  # noqa: E402
 from semifab.furnace.machine import RECIPE_STEPS, TABLE  # noqa: E402
 from semifab.ui import api, server  # noqa: E402
 
-OUT = ROOT / "results" / "phase4c"
+OUT = Path(os.environ["SEMIFAB_JUDGE_OUT"]).resolve() if os.environ.get("SEMIFAB_JUDGE_OUT") else ROOT / "results" / "phase4c"  # 4D 가 4C 판정을 다시 돌릴 때 4C 기록을 덮지 않게
 STATES = ("INIT", "IDLE", "SETUP", "READY", "EXECUTING", "PAUSE", "ALARM_HOLD", "ABORTING")
 CMDS = ("initialize", "select_recipe", "start", "hold", "resume", "abort", "ack", "reset")
-SCREENS = ("main", "transport", "temp", "gas", "cabinet", "utility", "recipe", "alarm", "trend", "result", "auth", "analysis")
+SCREENS = ("main", "transport", "temp", "gas", "cabinet", "utility", "recipe", "alarm", "trend", "result", "monitor", "auth", "analysis")
 SIZES = ((1920, 1200), (1366, 768))
 ZONES = ("U", "CU", "C", "CL", "L")
 MTORR = 101325.0 / 760.0 / 1000.0  # Pa
@@ -353,7 +353,7 @@ def a3(rig) -> dict:
     act(pg, "analysis.toggle")
     act(pg, "sim.autoack")
     pg.evaluate("__test.setSpeed(60)")
-    check_screens(pg, [s for s in SCREENS if s != "result"], "t=0", fails, counters)
+    check_screens(pg, [s for s in SCREENS if s not in ("result", "monitor")], "t=0", fails, counters)
     assert click_cmd(pg, "start")
     t0 = internals(pg)["t"]
     stops = 0
@@ -361,7 +361,7 @@ def a3(rig) -> dict:
     while stops < 120:
         t = (int(t // 300) + 1) * 300.0
         pg.evaluate("t => __test.runTo(t)", t)
-        check_screens(pg, [s for s in SCREENS if s != "result"], f"t={t:.0f}", fails, counters)
+        check_screens(pg, [s for s in SCREENS if s not in ("result", "monitor")], f"t={t:.0f}", fails, counters)
         stops += 1
         if internals(pg)["state"] == "IDLE":
             break
@@ -707,7 +707,7 @@ def screens_pass(rig, pg, a8_info) -> tuple[dict, dict, dict, dict]:
         shots = shots_dir(size)
         for sc in SCREENS:
             pg.evaluate(f"__test.go('{sc}')")
-            time.sleep(0.5 if sc in ("result", "analysis") else 0.2)
+            time.sleep(0.5 if sc in ("result", "monitor", "analysis") else 0.2)
             notice = pg.locator("#notice")
             # A5: 조건부 완료 문구 전문이 보임
             if not (notice.is_visible() and notice.inner_text().strip() == NOTICE):
@@ -716,7 +716,7 @@ def screens_pass(rig, pg, a8_info) -> tuple[dict, dict, dict, dict]:
                 box = notice.bounding_box()
                 if box["y"] < 0 or box["x"] < 0 or box["x"] + box["width"] > size[0] + 1 or notice.evaluate("e => e.scrollWidth > e.clientWidth + 1"):
                     f5.append(f"{size[0]}x{size[1]} {sc}: 문구가 잘림")
-            if sc in ("result", "analysis"):
+            if sc in ("result", "monitor", "analysis"):
                 gaps = conf_gaps(pg, sc)
                 if gaps:
                     f5.append(f"{size[0]}x{size[1]} {sc}: 확신도 없는 값 {gaps[:4]}")

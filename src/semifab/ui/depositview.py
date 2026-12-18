@@ -11,6 +11,20 @@ from semifab.furnace.config import NOTICE
 from semifab.ui import texts as T
 from semifab.ui.session import controls, ctl, kv, row, table
 
+# 모니터 웨이퍼 9점 배치 [가정]: 중심 1점, 반지름 절반 4점, 가장자리(끝에서 3 mm 안) 4점. 반지름 mm, 각도 도.
+NINE_POINTS = ((0.0, 0), (75.0, 0), (75.0, 90), (75.0, 180), (75.0, 270), (147.0, 45), (147.0, 135), (147.0, 225), (147.0, 315))
+
+
+def nine_points(r_mm, profile) -> list[float]:
+    """반지름 분포를 선형 보간해 9점 값. 엔진이 축대칭이라 같은 반지름의 점은 값이 같다."""
+    return [float(np.interp(r, r_mm, profile)) for r, _ in NINE_POINTS]
+
+
+def point_label(i: int) -> str:
+    r, ang = NINE_POINTS[i]
+    return "중심" if i == 0 else (f"중간 {ang}°" if r < 100 else f"가장자리 {ang}°")
+
+
 SLOT_BUTTONS = ((1, "1번"), (13, "13번"), (37, "37번"), (61, "61번"), (85, "85번"), (108, "108번"), (120, "120번"))
 
 
@@ -20,6 +34,7 @@ class DepositSession:
         self.rec = dp.Recorder()
         self.version = -1
         self.slot = 61
+        self.mslot = MONITOR_SLOTS[len(MONITOR_SLOTS) // 2]
 
     def update(self, payload: dict) -> dict:
         self.rec = dp.Recorder()
@@ -82,8 +97,12 @@ class DepositSession:
 
     def view(self, screen: str, slot=None) -> dict:
         if slot is not None:
-            self.slot = max(1, min(BOAT_SLOTS, int(slot)))
-        return {"result": self._result, "analysis": self._analysis}[screen]()
+            if screen == "monitor":
+                if int(slot) in MONITOR_SLOTS:
+                    self.mslot = int(slot)
+            else:
+                self.slot = max(1, min(BOAT_SLOTS, int(slot)))
+        return {"result": self._result, "analysis": self._analysis, "monitor": self._monitor}[screen]()
 
     def _result(self) -> dict:
         kind, text = self.status()
@@ -136,6 +155,47 @@ class DepositSession:
         rows = [[f"{i + 1}", T.KIND_KO[slot_kind(i + 1)], {"id": f"result.slot.{i + 1}", "text": f"{thick[i]:.4f}"}, conf] for i in range(BOAT_SLOTS)]
         blocks.append(table("result.table", "슬롯별 두께 표", ["슬롯", "표준 종류", "두께(nm)", "확신도"], rows))
         return {"id": "result", "title": "결과", "blocks": blocks}
+
+    def _monitor(self) -> dict:
+        kind, text = self.status()
+        thick, prof, r_mm, tag, failures = self._totals()
+        conf = tag.label
+        title = "모니터 측정"
+        blocks = [kv("계산 상태", [
+            row("monitor.progress", "상태", text, state={"done": "ok", "busy": "warn", "bad": "alarm", "out": "alarm"}.get(kind), conf=conf),
+            row("monitor.confidence", "확신도(가장 약한 것)", conf, conf=conf),
+        ])]
+        if kind == "out":
+            blocks.append({"type": "banner", "state": "alarm", "id": "monitor.out", "text": "모델 범위 밖: SiH4 가 흐르는 동안 보트에 웨이퍼가 120장이 아니었습니다. 두께를 계산하지 않습니다."})
+            return {"id": "monitor", "title": title, "blocks": blocks}
+        if kind == "none":
+            blocks.append({"type": "text", "id": "monitor.none", "lines": ["아직 SiH4 가 흐른 기록이 없습니다. 증착을 실행하면 모니터 웨이퍼를 측정할 수 있습니다."]})
+            return {"id": "monitor", "title": title, "blocks": blocks}
+        if kind == "bad":
+            blocks.append({"type": "banner", "state": "alarm", "id": "monitor.bad", "text": f"불완전: 엔진이 계산하지 못한 조건이 {failures}개 있어 측정값을 내지 않습니다."})
+            return {"id": "monitor", "title": title, "blocks": blocks}
+        if kind == "busy":
+            blocks.append({"type": "banner", "state": "warn", "id": "monitor.partial", "text": f"계산 중입니다({text}). 아래 값은 지금까지 계산된 조건만 더한 일부 값입니다."})
+        items = [ctl("monitor.slot", f"{n}번", True, n, on=n == self.mslot) for n in MONITOR_SLOTS]
+        blocks.append(controls("monitor.slots", "측정할 모니터 웨이퍼 (모니터 슬롯)", items))
+        k = self.mslot - 1
+        vals = nine_points(r_mm, prof[k])
+        mean, hi, lo = sum(vals) / len(vals), max(vals), min(vals)
+        nonu = (hi - lo) / (2.0 * mean) * 100.0 if mean > 0 else 0.0
+        rows = [[f"{i + 1}", point_label(i), f"{NINE_POINTS[i][0]:g}", {"id": f"monitor.pt.{i + 1}", "text": f"{v:.4f}", "value": v}, conf] for i, v in enumerate(vals)]
+        blocks.append(table("monitor.table", f"{self.mslot}번 슬롯 모니터 웨이퍼 9점 두께", ["점", "위치", "반지름(mm)", "두께(nm)", "확신도"], rows))
+        blocks.append(kv("측정 요약", [
+            row("monitor.mean", "평균 두께", f"{mean:.4f}", "nm", conf=conf),
+            row("monitor.min", "최소 두께", f"{lo:.4f}", "nm", conf=conf),
+            row("monitor.max", "최대 두께", f"{hi:.4f}", "nm", conf=conf),
+            row("monitor.nonu", "불균일도", f"{nonu:.4f}", "%", conf=conf),
+        ]))
+        blocks.append({"type": "text", "id": "monitor.note", "lines": [
+            "[가정] 9점 배치입니다: 중심 1점, 반지름 75 mm 4점, 반지름 147 mm 4점. 실제 장비의 측정 위치는 자료를 찾지 못했습니다.",
+            "불균일도 = (최대 − 최소) / (2 × 평균) × 100 %. 이 정의도 관례를 따른 [가정]입니다.",
+            "엔진은 웨이퍼가 축대칭이라고 보므로 같은 반지름의 점은 값이 같습니다. 서로 다른 값은 중심, 중간, 가장자리 세 개뿐입니다.",
+        ]})
+        return {"id": "monitor", "title": title, "blocks": blocks}
 
     def _analysis(self) -> dict:
         keys = self.keys()
