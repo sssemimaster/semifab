@@ -1,0 +1,233 @@
+{
+  "notice": "2단계 조건부 완료: 독립 검증 없음. 엔진은 소진 자료에서의 일관성만 확인됨.",
+  "preregistration": "docs/phase4a_preregistration.md",
+  "passed": true,
+  "d3_note": "D3(Pyodide)은 CI 의 Pyodide 점검 결과로 판정한다.",
+  "tests": {
+    "A1": {
+      "passed": true,
+      "failures": [],
+      "n_failures": 0,
+      "carrier_combos": 40,
+      "robot_combos": 40
+    },
+    "A2": {
+      "passed": true,
+      "failures": [],
+      "n_failures": 0,
+      "charge_s": 1584.0,
+      "discharge_s": 1584.0,
+      "total_s": 12266.5,
+      "sih4_used_g": 5.673820198225599
+    },
+    "A3": {
+      "passed": true,
+      "failures": [],
+      "n_failures": 0,
+      "boat": {
+        "P": 75,
+        "D": 40,
+        "M": 5
+      }
+    },
+    "A4": {
+      "passed": true,
+      "failures": [],
+      "n_failures": 0,
+      "seeds": 10,
+      "ticks_per_seed": 100000,
+      "states_visited": [
+        "ABORTING",
+        "ALARM_HOLD",
+        "EXECUTING",
+        "IDLE",
+        "INIT",
+        "PAUSE",
+        "READY"
+      ],
+      "deposit_ticks": 30396,
+      "discharge_moves": 707,
+      "per_seed": [
+        {
+          "seed": 1,
+          "deposit_ticks": 4654,
+          "discharge_moves": 96
+        },
+        {
+          "seed": 2,
+          "deposit_ticks": 0,
+          "discharge_moves": 67
+        },
+        {
+          "seed": 3,
+          "deposit_ticks": 3600,
+          "discharge_moves": 103
+        },
+        {
+          "seed": 4,
+          "deposit_ticks": 0,
+          "discharge_moves": 60
+        },
+        {
+          "seed": 5,
+          "deposit_ticks": 3600,
+          "discharge_moves": 44
+        },
+        {
+          "seed": 6,
+          "deposit_ticks": 4142,
+          "discharge_moves": 47
+        },
+        {
+          "seed": 7,
+          "deposit_ticks": 3600,
+          "discharge_moves": 88
+        },
+        {
+          "seed": 8,
+          "deposit_ticks": 0,
+          "discharge_moves": 65
+        },
+        {
+          "seed": 9,
+          "deposit_ticks": 7200,
+          "discharge_moves": 44
+        },
+        {
+          "seed": 10,
+          "deposit_ticks": 3600,
+          "discharge_moves": 93
+        }
+      ]
+    },
+    "B0": {
+      "passed": true,
+      "failures": [],
+      "n_failures": 0
+    },
+    "B1": {
+      "passed": true,
+      "failures": [],
+      "n_failures": 0,
+      "steps": 22
+    },
+    "B2": {
+      "passed": true,
+      "failures": [],
+      "n_failures": 0,
+      "cases": {
+        "G1": {
+          "passed": true,
+          "failures": [],
+          "times": {
+            "EXECUTING": 0.5,
+            "closed": 10.5,
+            "ALARM_HOLD": 13.5,
+            "ABORTING": 40.5
+          }
+        },
+        "G2": {
+          "passed": true,
+          "failures": [],
+          "times": {
+            "closed": 0.5,
+            "EXECUTING": 0.5,
+            "ALARM_HOLD": 3.5,
+            "ABORTING": 30.5
+          }
+        },
+        "G3": {
+          "passed": true,
+          "failures": [],
+          "times": {
+            "EXECUTING": 0.5,
+            "ALARM_HOLD": 3.5
+          }
+        },
+        "G4": {
+          "passed": true,
+          "failures": [],
+          "times": {
+            "EXECUTING": 0.5,
+            "ALARM_HOLD": 3.5
+          }
+        },
+        "G5": {
+          "passed": true,
+          "failures": [],
+          "times": {
+            "closed": 0.5,
+            "EXECUTING": 0.5,
+            "ALARM_HOLD": 3.5
+          }
+        },
+        "G6": {
+          "passed": true,
+          "failures": [],
+          "times": {
+            "closed": 0.5,
+            "vac_closed": 0.5,
+            "EXECUTING": 0.5,
+            "ALARM_HOLD": 3.5
+          }
+        },
+        "G7": {
+          "passed": true,
+          "failures": []
+        },
+        "G8": {
+          "passed": true,
+          "failures": []
+        },
+        "G9": {
+          "passed": true,
+          "failures": []
+        },
+        "G10": {
+          "passed": true,
+          "failures": []
+        }
+      }
+    },
+    "T1": {
+      "passed": true,
+      "failures": [],
+      "n_failures": 0,
+      "cases": {
+        "위쪽 높게": {
+          "stabilize_s": 1440.5,
+          "worst_K": 0.006976751230922673,
+          "worst_whole_deposit_K": 0.34114329908072705
+        },
+        "아래쪽 높게": {
+          "stabilize_s": 1440.5,
+          "worst_K": 0.006976751230922673,
+          "worst_whole_deposit_K": 0.34114329908072705
+        }
+      }
+    },
+    "D1": {
+      "passed": true,
+      "failures": [],
+      "n_failures": 0,
+      "log_bytes": 21968
+    },
+    "D2": {
+      "passed": true,
+      "failures": [],
+      "n_failures": 0
+    },
+    "R1": {
+      "passed": true,
+      "failures": [],
+      "n_failures": 0
+    },
+    "R2": {
+      "passed": true,
+      "failures": [],
+      "n_failures": 0,
+      "base": "e504b80",
+      "log_bytes": 2338
+    }
+  }
+}

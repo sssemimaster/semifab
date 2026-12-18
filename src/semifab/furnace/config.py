@@ -40,9 +40,14 @@ class Recipe:
     temperature_C: float = 610.0
     pressure_mTorr: float = 250.0
     dep_time_s: float = 1800.0
+    # 4A: 구역별 보정 (U, CU, C, CL, L) [K]. 공정 온도 단계에서만 적용한다
+    zone_offset_C: tuple = (0.0, 0.0, 0.0, 0.0, 0.0)
 
     def valid(self) -> bool:
-        return (
+        zones_ok = len(self.zone_offset_C) == 5 and all(
+            abs(o) <= 20.0 and 400.0 <= self.temperature_C + o <= 700.0 for o in self.zone_offset_C
+        )
+        return zones_ok and (
             0.0 <= self.sih4_sccm <= 200.0
             and 400.0 <= self.temperature_C <= 700.0
             and 50.0 <= self.pressure_mTorr <= 1000.0

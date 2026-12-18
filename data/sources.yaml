@@ -2520,3 +2520,128 @@ sources:
     how_to_get: "무료: Univ. of Utah Nanofab 장비 문서"
     citation_checked: false
     note: 스로틀 밸브 전 행정 시간과 모델별 컨덕턴스 범위. 요약 도구로 읽어 값은 checked false.
+
+  # ---------- 4A: 장비 확장 (반송·가스 캐비닛·설비). 요약 도구·검색 발췌로 읽어 값은 checked false ----------
+  us8979469_patent:
+    kind: patent
+    authors: []
+    title: "Heat treatment apparatus and method of transferring substrates (US 8,979,469)"
+    publisher: USPTO
+    year: null
+    identifier: null
+    url: null
+    access: open
+    how_to_get: "Google Patents 에서 US8979469"
+    citation_checked: false
+
+  us8510790_patent:
+    kind: patent
+    authors: []
+    title: "US 8,510,790 종형 기판 처리 장치"
+    publisher: USPTO
+    year: null
+    identifier: null
+    url: null
+    access: open
+    how_to_get: "Google Patents 에서 US8510790"
+    citation_checked: false
+    note: 도면과 본문. 로드포트·선반·포드 오프너 구성.
+
+  us7109131_patent:
+    kind: patent
+    authors: []
+    title: "System and method for hydrogen-rich selective oxidation (US 7,109,131)"
+    publisher: USPTO
+    year: null
+    identifier: null
+    url: null
+    access: open
+    how_to_get: "USPTO 에서 US7109131"
+    citation_checked: false
+
+  moov_alpha303i_listing:
+    kind: web_page
+    authors: []
+    title: "Used TEL Alpha-303i listing"
+    publisher: Moov
+    year: null
+    identifier: null
+    url: null
+    access: open
+    how_to_get: "Moov 중고 장비 목록에서 TEL alpha303i"
+    citation_checked: false
+    note: 장비 한 대의 구성이며 기종 사양서가 아니다.
+
+  macquarie_alpha303i_208427:
+    kind: web_page
+    authors: []
+    title: "TEL ALPHA-303i Nitride, asset 208427"
+    publisher: Macquarie
+    year: null
+    identifier: null
+    url: null
+    access: open
+    how_to_get: "Macquarie 중고 장비 목록에서 208427"
+    citation_checked: false
+    note: 장비 한 대의 구성이며 기종 사양서가 아니다.
+
+  matheson_silane_datasheet:
+    kind: datasheet
+    authors: []
+    title: "Silane data sheet"
+    publisher: Matheson
+    year: null
+    identifier: null
+    url: null
+    access: open
+    how_to_get: "Matheson 가스 자료 silane.pdf"
+    citation_checked: false
+
+  smc_ap74_guide:
+    kind: datasheet
+    authors: []
+    title: "AP74 and AP74B Application Guide (PN 423 Rev 2)"
+    publisher: SMC
+    year: null
+    identifier: null
+    url: null
+    access: open
+    how_to_get: "SMC 기술 자료 PN-423"
+    citation_checked: false
+
+  tempress_m330_gas_cabinet_manual:
+    kind: web_page
+    authors: []
+    title: "Tempress gas cabinet manual (M330)"
+    publisher: Tempress Systems (사본 Univ. of Arizona)
+    year: null
+    identifier: null
+    url: null
+    access: open
+    how_to_get: "Univ. of Arizona 나노제작 센터 장비 문서 m330_01"
+    citation_checked: false
+    note: 수평 퍼니스용 가스 캐비닛.
+
+  aiga_050_08_silane:
+    kind: guideline
+    authors: []
+    title: "Storage and handling of silane and silane mixtures (AIGA 050/08)"
+    publisher: AIGA
+    year: 2008
+    identifier: null
+    url: null
+    access: open
+    how_to_get: "AIGA 공개 문서 050/08"
+    citation_checked: false
+
+  svcs_vertical_furnace_guide:
+    kind: web_page
+    authors: []
+    title: "Vertical Furnaces Reference Guide"
+    publisher: SVCS
+    year: 2022
+    identifier: null
+    url: null
+    access: open
+    how_to_get: "SVCS 제품 안내서"
+    citation_checked: false
