@@ -1,0 +1,450 @@
+{
+ "engine": "bridge",
+ "notice": "2단계 조건부 완료: 독립 검증 없음. 엔진은 소진 자료에서의 일관성만 확인됨.",
+ "tests": {
+  "E4B": {
+   "passed": false,
+   "failures": [
+    "지점 A G7: 끝에 경보가 남음 ['EMO']",
+    "지점 B G7: 끝에 경보가 남음 ['EMO']"
+   ],
+   "n_failures": 2,
+   "sites": {
+    "A": {
+     "통과": 18,
+     "전체": 19,
+     "cases": {
+      "G1": {
+       "site": "S14 시작 600 s 뒤",
+       "path": [
+        "경보가 저절로 풀려 계속"
+       ],
+       "sim_t_end": 12283,
+       "end_state": "IDLE",
+       "wafer_total": 150,
+       "alarms_left": []
+      },
+      "G2": {
+       "site": "S14 시작 600 s 뒤",
+       "path": [
+        "공급 차단 복귀",
+        "재개"
+       ],
+       "sim_t_end": 12286,
+       "end_state": "IDLE",
+       "wafer_total": 150,
+       "alarms_left": []
+      },
+      "G3": {
+       "site": "S14 시작 600 s 뒤",
+       "path": [
+        "공급 차단 복귀",
+        "재개"
+       ],
+       "sim_t_end": 12286,
+       "end_state": "IDLE",
+       "wafer_total": 150,
+       "alarms_left": []
+      },
+      "G4": {
+       "site": "S14 시작 600 s 뒤",
+       "path": [
+        "경보가 저절로 풀려 계속"
+       ],
+       "sim_t_end": 12283,
+       "end_state": "IDLE",
+       "wafer_total": 150,
+       "alarms_left": []
+      },
+      "G5": {
+       "site": "S14 시작 600 s 뒤",
+       "path": [
+        "공급 차단 복귀",
+        "재개"
+       ],
+       "sim_t_end": 12286,
+       "end_state": "IDLE",
+       "wafer_total": 150,
+       "alarms_left": []
+      },
+      "G6": {
+       "site": "S14 시작 600 s 뒤",
+       "path": [
+        "공급 차단 복귀",
+        "재개"
+       ],
+       "sim_t_end": 12286,
+       "end_state": "IDLE",
+       "wafer_total": 150,
+       "alarms_left": []
+      },
+      "G7": {
+       "site": "S14 시작 600 s 뒤",
+       "path": [
+        "초기화",
+        "중단",
+        "웨이퍼 회수",
+        "리셋"
+       ],
+       "sim_t_end": 9897,
+       "end_state": "IDLE",
+       "wafer_total": 150,
+       "alarms_left": [
+        "EMO"
+       ]
+      },
+      "G8": {
+       "site": "이송기 이동 3번째",
+       "path": [
+        "결함 FOUP 은 시뮬레이터로 되돌릴 수 없음",
+        "경보가 저절로 풀려 계속",
+        "웨이퍼 회수",
+        "리셋"
+       ],
+       "sim_t_end": 6214.5,
+       "end_state": "IDLE",
+       "wafer_total": 150,
+       "alarms_left": []
+      },
+      "G9": {
+       "site": "이송기 이동 3번째",
+       "path": [
+        "결함 FOUP 은 시뮬레이터로 되돌릴 수 없음",
+        "경보가 저절로 풀려 계속",
+        "웨이퍼 회수",
+        "리셋"
+       ],
+       "sim_t_end": 6214.5,
+       "end_state": "IDLE",
+       "wafer_total": 150,
+       "alarms_left": []
+      },
+      "G10": {
+       "site": "이송기 이동 3번째",
+       "path": [
+        "이송기 복구",
+        "재개"
+       ],
+       "sim_t_end": 12289,
+       "end_state": "IDLE",
+       "wafer_total": 150,
+       "alarms_left": []
+      },
+      "F1": {
+       "site": "S14 시작 600 s 뒤",
+       "path": [
+        "재개"
+       ],
+       "sim_t_end": 12285,
+       "end_state": "IDLE",
+       "wafer_total": 150,
+       "alarms_left": []
+      },
+      "F2": {
+       "site": "S14 시작 600 s 뒤",
+       "path": [
+        "경보가 저절로 풀려 계속"
+       ],
+       "sim_t_end": 12283,
+       "end_state": "IDLE",
+       "wafer_total": 150,
+       "alarms_left": []
+      },
+      "F3": {
+       "site": "S14 시작 600 s 뒤",
+       "path": [
+        "경보가 저절로 풀려 계속"
+       ],
+       "sim_t_end": 12283,
+       "end_state": "IDLE",
+       "wafer_total": 150,
+       "alarms_left": []
+      },
+      "F4": {
+       "site": "S14 시작 600 s 뒤",
+       "path": [
+        "경보가 저절로 풀려 계속"
+       ],
+       "sim_t_end": 12283,
+       "end_state": "IDLE",
+       "wafer_total": 150,
+       "alarms_left": []
+      },
+      "F5": {
+       "site": "S14 시작 600 s 뒤",
+       "path": [
+        "재개"
+       ],
+       "sim_t_end": 12285,
+       "end_state": "IDLE",
+       "wafer_total": 150,
+       "alarms_left": []
+      },
+      "F6": {
+       "site": "S14 시작 600 s 뒤",
+       "path": [
+        "재개"
+       ],
+       "sim_t_end": 12286,
+       "end_state": "IDLE",
+       "wafer_total": 150,
+       "alarms_left": []
+      },
+      "F7": {
+       "site": "S14 시작 600 s 뒤",
+       "path": [
+        "재개"
+       ],
+       "sim_t_end": 12286,
+       "end_state": "IDLE",
+       "wafer_total": 150,
+       "alarms_left": []
+      },
+      "F8": {
+       "site": "S14 시작 600 s 뒤",
+       "path": [
+        "경보가 저절로 풀려 계속"
+       ],
+       "sim_t_end": 12283,
+       "end_state": "IDLE",
+       "wafer_total": 150,
+       "alarms_left": []
+      },
+      "F9": {
+       "site": "S14 시작 600 s 뒤",
+       "path": [
+        "초기화",
+        "중단",
+        "웨이퍼 회수",
+        "리셋"
+       ],
+       "sim_t_end": 9897,
+       "end_state": "IDLE",
+       "wafer_total": 150,
+       "alarms_left": []
+      }
+     }
+    },
+    "B": {
+     "통과": 18,
+     "전체": 19,
+     "cases": {
+      "G1": {
+       "site": "S14 시작 1200 s 뒤",
+       "path": [
+        "경보가 저절로 풀려 계속"
+       ],
+       "sim_t_end": 12283,
+       "end_state": "IDLE",
+       "wafer_total": 150,
+       "alarms_left": []
+      },
+      "G2": {
+       "site": "S14 시작 1200 s 뒤",
+       "path": [
+        "공급 차단 복귀",
+        "재개"
+       ],
+       "sim_t_end": 12286,
+       "end_state": "IDLE",
+       "wafer_total": 150,
+       "alarms_left": []
+      },
+      "G3": {
+       "site": "S14 시작 1200 s 뒤",
+       "path": [
+        "공급 차단 복귀",
+        "재개"
+       ],
+       "sim_t_end": 12286,
+       "end_state": "IDLE",
+       "wafer_total": 150,
+       "alarms_left": []
+      },
+      "G4": {
+       "site": "S14 시작 1200 s 뒤",
+       "path": [
+        "경보가 저절로 풀려 계속"
+       ],
+       "sim_t_end": 12283,
+       "end_state": "IDLE",
+       "wafer_total": 150,
+       "alarms_left": []
+      },
+      "G5": {
+       "site": "S14 시작 1200 s 뒤",
+       "path": [
+        "공급 차단 복귀",
+        "재개"
+       ],
+       "sim_t_end": 12286,
+       "end_state": "IDLE",
+       "wafer_total": 150,
+       "alarms_left": []
+      },
+      "G6": {
+       "site": "S14 시작 1200 s 뒤",
+       "path": [
+        "공급 차단 복귀",
+        "재개"
+       ],
+       "sim_t_end": 12286,
+       "end_state": "IDLE",
+       "wafer_total": 150,
+       "alarms_left": []
+      },
+      "G7": {
+       "site": "S14 시작 1200 s 뒤",
+       "path": [
+        "초기화",
+        "중단",
+        "웨이퍼 회수",
+        "리셋"
+       ],
+       "sim_t_end": 10497,
+       "end_state": "IDLE",
+       "wafer_total": 150,
+       "alarms_left": [
+        "EMO"
+       ]
+      },
+      "G8": {
+       "site": "이송기 이동 5번째",
+       "path": [
+        "결함 FOUP 은 시뮬레이터로 되돌릴 수 없음",
+        "경보가 저절로 풀려 계속",
+        "웨이퍼 회수",
+        "리셋"
+       ],
+       "sim_t_end": 6027.5,
+       "end_state": "IDLE",
+       "wafer_total": 150,
+       "alarms_left": []
+      },
+      "G9": {
+       "site": "이송기 이동 5번째",
+       "path": [
+        "결함 FOUP 은 시뮬레이터로 되돌릴 수 없음",
+        "경보가 저절로 풀려 계속",
+        "웨이퍼 회수",
+        "리셋"
+       ],
+       "sim_t_end": 6027.5,
+       "end_state": "IDLE",
+       "wafer_total": 150,
+       "alarms_left": []
+      },
+      "G10": {
+       "site": "이송기 이동 5번째",
+       "path": [
+        "이송기 복구",
+        "재개"
+       ],
+       "sim_t_end": 12289,
+       "end_state": "IDLE",
+       "wafer_total": 150,
+       "alarms_left": []
+      },
+      "F1": {
+       "site": "S14 시작 1200 s 뒤",
+       "path": [
+        "재개"
+       ],
+       "sim_t_end": 12285,
+       "end_state": "IDLE",
+       "wafer_total": 150,
+       "alarms_left": []
+      },
+      "F2": {
+       "site": "S14 시작 1200 s 뒤",
+       "path": [
+        "경보가 저절로 풀려 계속"
+       ],
+       "sim_t_end": 12283,
+       "end_state": "IDLE",
+       "wafer_total": 150,
+       "alarms_left": []
+      },
+      "F3": {
+       "site": "S14 시작 1200 s 뒤",
+       "path": [
+        "경보가 저절로 풀려 계속"
+       ],
+       "sim_t_end": 12283,
+       "end_state": "IDLE",
+       "wafer_total": 150,
+       "alarms_left": []
+      },
+      "F4": {
+       "site": "S14 시작 1200 s 뒤",
+       "path": [
+        "경보가 저절로 풀려 계속"
+       ],
+       "sim_t_end": 12283,
+       "end_state": "IDLE",
+       "wafer_total": 150,
+       "alarms_left": []
+      },
+      "F5": {
+       "site": "S14 시작 1200 s 뒤",
+       "path": [
+        "재개"
+       ],
+       "sim_t_end": 12285,
+       "end_state": "IDLE",
+       "wafer_total": 150,
+       "alarms_left": []
+      },
+      "F6": {
+       "site": "S14 시작 1200 s 뒤",
+       "path": [
+        "재개"
+       ],
+       "sim_t_end": 12286,
+       "end_state": "IDLE",
+       "wafer_total": 150,
+       "alarms_left": []
+      },
+      "F7": {
+       "site": "S14 시작 1200 s 뒤",
+       "path": [
+        "재개"
+       ],
+       "sim_t_end": 12286,
+       "end_state": "IDLE",
+       "wafer_total": 150,
+       "alarms_left": []
+      },
+      "F8": {
+       "site": "S14 시작 1200 s 뒤",
+       "path": [
+        "경보가 저절로 풀려 계속"
+       ],
+       "sim_t_end": 12283,
+       "end_state": "IDLE",
+       "wafer_total": 150,
+       "alarms_left": []
+      },
+      "F9": {
+       "site": "S14 시작 1200 s 뒤",
+       "path": [
+        "초기화",
+        "중단",
+        "웨이퍼 회수",
+        "리셋"
+       ],
+       "sim_t_end": 10497,
+       "end_state": "IDLE",
+       "wafer_total": 150,
+       "alarms_left": []
+      }
+     }
+    }
+   },
+   "설명": "개정 순서(사전 등록 문서 2절). 지점 A 는 E4 와 같은 지점이라 독립 증거가 아니고, 지점 B 만 새 증거"
+  }
+ },
+ "report": {},
+ "seconds": 220.3,
+ "all_passed": false
+}
