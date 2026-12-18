@@ -1,0 +1,149 @@
+{
+ "engine": "bridge",
+ "notice": "2단계 조건부 완료: 독립 검증 없음. 엔진은 소진 자료에서의 일관성만 확인됨.",
+ "tests": {
+  "A8": {
+   "passed": true,
+   "failures": [],
+   "n_failures": 0,
+   "max_block_ms": 11.6,
+   "longtask_ms": 0,
+   "real_s": 201.9,
+   "sim_s": 12113.5,
+   "seconds": 258.0
+  },
+  "A10": {
+   "passed": false,
+   "failures": [
+    "슬롯별 두께 상대 차 최대 2.099e-03 > 1e-6"
+   ],
+   "n_failures": 1,
+   "worst_rel_diff": 0.0020988259660257263,
+   "progress_samples": [
+    "계산 중 103/154",
+    "계산 중 103/154",
+    "계산 중 104/154",
+    "계산 중 152/154",
+    "계산 중 153/154"
+   ],
+   "confidence_shown": "[미규명 가설]",
+   "mean_nm": "87.18",
+   "seconds": 258.0
+  },
+  "A5": {
+   "passed": true,
+   "failures": [],
+   "n_failures": 0,
+   "hold_flow": {
+    "pause_in_deposit": {
+     "state": "PAUSE",
+     "sih4_sccm": 120,
+     "top_flag": true,
+     "main_banner": true
+    },
+    "pause_before_deposit": {
+     "state": "PAUSE",
+     "sih4_sccm": 0,
+     "flag_hidden": true
+    }
+   }
+  },
+  "A6": {
+   "passed": false,
+   "failures": [
+    "허용 목록 밖 라틴 단어: {'P1': ['1920x1200/transport', '1920x1200/transport'], 'P2': ['1920x1200/transport', '1920x1200/transport'], 'P3': ['1920x1200/transport', '1920x1200/transport'], 'P4': ['1920x1200/transport', '1920x1200/transport'], 'D1': ['1920x1200/transport', '1366x768/transport'], 'M1': ['1920x1200/transport', '1366x768/transport'], 'kPa': ['1920x1200/analysis', '1920x1200/시뮬레이터 조작'], 'Sandia': ['1920x1200/analysis', '1920x1200/시뮬레이터 조작'], 'NASA': ['1920x1200/analysis', '1920x1200/시뮬레이터 조작'], 'Coltrin': ['1920x1200/analysis', '1920x1200/시뮬레이터 조작'], 'LJ': ['1920x1200/analysis', '1920x1200/시뮬레이터 조작'], 'Chemkin': ['1920x1200/analysis', '1920x1200/시뮬레이터 조작'], 'tran': ['1920x1200/analysis', '1920x1200/시뮬레이터 조작'], 'dat': ['1920x1200/analysis', '1920x1200/시뮬레이터 조작'], 'Weerts': ['1920x1200/analysis', '1920x1200/시뮬레이터 조작'], 'profile': ['1920x1200/시뮬레이터 조작', '1366x768/시뮬레이터 조작']}"
+   ],
+   "n_failures": 1,
+   "words_seen": [
+    "CSV",
+    "Chemkin",
+    "Coltrin",
+    "D1",
+    "EMO",
+    "FOUP",
+    "ID",
+    "K",
+    "L",
+    "LJ",
+    "M1",
+    "MFC",
+    "N2",
+    "NASA",
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "Pa",
+    "S01",
+    "S02",
+    "S03",
+    "S04",
+    "S05",
+    "S06",
+    "S07",
+    "S08",
+    "S09",
+    "S10",
+    "S11",
+    "S12",
+    "S13",
+    "S14",
+    "S15",
+    "S16",
+    "S17",
+    "S18",
+    "S19",
+    "S20",
+    "S21",
+    "S22",
+    "Sandia",
+    "SiH4",
+    "W",
+    "Weerts",
+    "dat",
+    "h",
+    "kPa",
+    "kg",
+    "m",
+    "mTorr",
+    "min",
+    "mm",
+    "nm",
+    "ppm",
+    "profile",
+    "psig",
+    "s",
+    "sccm",
+    "tran"
+   ]
+  },
+  "A7": {
+   "passed": false,
+   "failures": [
+    "1920x1200 analysis: overlap ['중하 × 위 표의 값은 3단계 하드웨어 모']",
+    "1366x768 transport: overlap ['P3 × 상태', 'P4 × 진행 중 이동', 'P4 × 시작한 이동']",
+    "1366x768 recipe: overlap ['구역 보정 중상 × 장비에 적용된 레시피', '구역 보정 중앙 × SiH4 유량', '구역 보정 중하 × 공정 온도']",
+    "1366x768 result: overlap ['+10 × 61번 슬롯 반지름 방향 두께 (', '3 × 명령']",
+    "1366x768 analysis: overlap ['중상 × 위 표의 값은 3단계 하드웨어 모', '610.0 × 위 표의 값은 3단계 하드웨어 모', '중앙 × 가장 오래 쓴 조건']"
+   ],
+   "n_failures": 5
+  }
+ },
+ "report": {
+  "full_run": {
+   "run_finished": true,
+   "real_s": 201.9,
+   "sim_s": 12113.5,
+   "ticks_per_real_s": 120.0,
+   "max_block_ms": 11.6,
+   "max_longtask_ms": 0,
+   "py_init_s": {},
+   "advance_latency_max_ms": 34.9,
+   "page_errors": [],
+   "deposit_total_s_after_run": 53.2,
+   "deposit_total_s_worker": 159.2
+  }
+ },
+ "seconds": 275.1,
+ "all_passed": false
+}

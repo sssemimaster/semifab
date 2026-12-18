@@ -1,0 +1,90 @@
+"""화면과 파이썬 사이의 호출 하나: call(worker, method, args). Pyodide 워커와 로컬 브리지가 똑같이 쓴다."""
+
+from __future__ import annotations
+
+import json
+import threading
+
+from semifab.ui.depositview import DepositSession
+from semifab.ui.session import Session
+
+_state: dict = {"engine": None, "deposit": None}
+_locks = {"engine": threading.Lock(), "deposit": threading.Lock()}
+
+
+def _engine() -> Session:
+    if _state["engine"] is None:
+        _state["engine"] = Session()
+    return _state["engine"]
+
+
+def _deposit() -> DepositSession:
+    if _state["deposit"] is None:
+        _state["deposit"] = DepositSession()
+    return _state["deposit"]
+
+
+def _view(s: Session, screen: str) -> dict:
+    return s.view(screen) if screen != "analysis" else s.view("analysis")
+
+
+def call(worker: str, method: str, args: dict | None = None):
+    args = args or {}
+    with _locks[worker]:
+        if worker == "engine":
+            if method == "reset":
+                _state["engine"] = Session()
+                return {"ok": True}
+            s = _engine()
+            if method == "advance":
+                adv = s.advance(args.get("n", 0), args.get("stop_at"))
+                return {"adv": adv, "view": s.view(args.get("screen", "main")), "version": s.version}
+            if method == "view":
+                return {"view": s.view(args.get("screen", "main")), "version": s.version}
+            if method == "act":
+                out = s.act(args["control"], args.get("arg"))
+                return {**out, "view": s.view(args.get("screen", "main")), "version": s.version}
+            if method == "payload":
+                return s.deposit_payload()
+            if method == "internals":
+                return s.internals()
+            if method == "test":  # 시험용(판정 스크립트): 장비를 정해진 상태로 놓기
+                from semifab.ui import testing
+                op = args["op"]
+                if op == "goto":
+                    level = s.level
+                    _state["engine"] = s = Session()
+                    s.level = level
+                    return {"state": testing.goto(s, args["state"]), "view": s.view(args.get("screen", "main"))}
+                if op == "violate":
+                    level = s.level
+                    _state["engine"] = s = Session()
+                    s.level = level
+                    return {"name": testing.violate(s, int(args["index"])), "view": s.view(args.get("screen", "main"))}
+                if op == "set_level":
+                    s.level = int(args["level"])
+                    return {"ok": True}
+                if op == "tool":  # 장비 안을 직접 만지는 단순 호출 (이름: inject/clear, 값)
+                    getattr(s.tool, args["name"])(*args.get("args", []))
+                    return {"ok": True}
+        elif worker == "deposit":
+            if method == "reset":
+                _state["deposit"] = DepositSession()
+                return {"ok": True}
+            d = _deposit()
+            if method == "update":
+                return d.update(args)
+            if method == "work":
+                return d.work()
+            if method == "progress":
+                return d.progress()
+            if method == "view":
+                return d.view(args["screen"], args.get("slot"))
+            if method == "status":
+                kind, text = d.status()
+                return {"kind": kind, "text": text, **d.progress()}
+    raise KeyError(f"{worker}.{method}")
+
+
+def call_json(worker: str, method: str, args_json: str = "{}") -> str:
+    return json.dumps(call(worker, method, json.loads(args_json or "{}")), ensure_ascii=False)
