@@ -1,6 +1,9 @@
 """4B 판정 (docs/phase4b_preregistration.md 3절).
 
-실행: PYTHONPATH=src python3 tools/phase4b_judge.py          (R1 회귀 포함, 약 15분)
+원 판정(묶음 0.5 K · 0.5 Pa, A4 실패)은 results/phase4b/verdict.json 에 남겨 두고 덮어쓰지 않는다.
+지금 코드(묶음 0.2 K · 0.2 Pa)의 결과는 "수정 후"로 verdict_after_fix.json 에 쓰며, 합격으로 세지 않는다.
+
+실행: PYTHONPATH=src python3 tools/phase4b_judge.py [--with-regression]
 """
 
 from __future__ import annotations
@@ -75,7 +78,7 @@ def rel(a: np.ndarray, b: np.ndarray) -> float:
 
 def a1() -> dict:
     fails = []
-    cond = dp.Condition((885.0, 884.0, 883.0, 882.5, 882.0), 33.5, 120.0, 0.0)
+    cond = dp.bucket(dp.Condition((885.0, 884.0, 883.0, 882.5, 882.0), 33.5, 120.0, 0.0))  # 묶음 눈금 위의 조건
     assert dp.bucket(cond) == cond
     rec = dp.Recorder()
     for _ in range(200):
@@ -358,15 +361,19 @@ def run_all(with_regression: bool = True) -> dict:
 
 
 if __name__ == "__main__":
-    verdict = run_all()
+    verdict = run_all(with_regression="--with-regression" in sys.argv)
+    verdict["kind"] = "수정 후 (사전 등록 판정 아님, 합격으로 세지 않음)"
+    verdict["original"] = "results/phase4b/verdict.json (A4 실패)"
+    verdict["change"] = "묶음 눈금 0.5 K · 0.5 Pa → 0.2 K · 0.2 Pa"
     OUT.mkdir(parents=True, exist_ok=True)
     out = base_result()[0]
     (OUT / "default_run.json").write_text(
         json.dumps({"notice": NOTICE, "confidence": out["confidence"], "thickness_nm": out["thickness_nm"],
                     "report": report()}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    (OUT / "verdict.json").write_text(json.dumps(verdict, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    (OUT / "verdict_after_fix.json").write_text(json.dumps(verdict, ensure_ascii=False, indent=2) + "\n",
+                                                encoding="utf-8")
     for name, t in verdict["tests"].items():
         print(name, "통과" if t["passed"] else "실패", "" if t["passed"] else t["failures"][:5])
-    print("판정(D3 제외):", "통과" if verdict["passed"] else "실패")
+    print("수정 후(D3 제외):", "모두 통과" if verdict["passed"] else "실패 있음")
     print(json.dumps(report(), ensure_ascii=False, indent=1))
     sys.exit(0 if verdict["passed"] else 1)

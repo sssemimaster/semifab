@@ -23,7 +23,8 @@ from semifab.reactor_multi import simulate_multi
 SLOTS = 120
 NZ, NR = 48, 16
 LAMBDA_N2 = 0.3  # [미규명 가설]
-GRID_T_K, GRID_P_PA, GRID_Q_SCCM = 0.5, 0.5, 1.0
+# 등록값은 0.5 K · 0.5 Pa 였고 A4 가 실패해(1.19 %) 0.2 로 줄였다(수정 후, docs/phase4b_results.md)
+GRID_T_K, GRID_P_PA, GRID_Q_SCCM = 0.2, 0.2, 1.0
 # 구역 (U, CU, C, CL, L) 의 중심 슬롯. 슬롯 1 이 아래(기체 입구)
 ZONE_CENTER_SLOT = (108.5, 84.5, 60.5, 36.5, 12.5)
 
