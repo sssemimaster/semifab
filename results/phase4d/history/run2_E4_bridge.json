@@ -1,0 +1,325 @@
+{
+ "engine": "bridge",
+ "notice": "2단계 조건부 완료: 독립 검증 없음. 엔진은 소진 자료에서의 일관성만 확인됨.",
+ "tests": {
+  "E4": {
+   "passed": false,
+   "failures": [
+    "G2: 끝에 경보가 남음 ['GAS_LEAK', 'SUPPLY_LOST']",
+    "G3: 끝에 경보가 남음 ['EXCESS_FLOW', 'SUPPLY_LOST']",
+    "G5: 끝에 경보가 남음 ['N2_LOW', 'SUPPLY_LOST']",
+    "G6: 끝에 경보가 남음 ['CDA_LOW', 'SUPPLY_LOST']",
+    "G7: 끝에 경보가 남음 ['EMO', 'POWER_FAIL']",
+    "G8: ScenarioError: 시간 제한 안에 IDLE 이 안 됨(ALARM_HOLD, S02_LOAD_WAIT)",
+    "G9: ScenarioError: 시간 제한 안에 IDLE 이 안 됨(ALARM_HOLD, S02_LOAD_WAIT)",
+    "G10: ScenarioError: 시간 제한 안에 IDLE 이 안 됨(EXECUTING, S21_UNLOAD_WAIT)",
+    "F9: 끝에 경보가 남음 ['POWER_FAIL']"
+   ],
+   "n_failures": 9,
+   "cases": {
+    "G1": {
+     "site": "S14 시작 600 s 뒤",
+     "path": [
+      "경보가 저절로 풀려 계속"
+     ],
+     "end_state": "IDLE",
+     "wafer_total": 150,
+     "alarms_left": []
+    },
+    "G2": {
+     "site": "S14 시작 600 s 뒤",
+     "path": [
+      "중단",
+      "웨이퍼 회수"
+     ],
+     "end_state": "IDLE",
+     "wafer_total": 150,
+     "alarms_left": [
+      "GAS_LEAK",
+      "SUPPLY_LOST"
+     ]
+    },
+    "G3": {
+     "site": "S14 시작 600 s 뒤",
+     "path": [
+      "중단",
+      "웨이퍼 회수"
+     ],
+     "end_state": "IDLE",
+     "wafer_total": 150,
+     "alarms_left": [
+      "EXCESS_FLOW",
+      "SUPPLY_LOST"
+     ]
+    },
+    "G4": {
+     "site": "S14 시작 600 s 뒤",
+     "path": [
+      "경보가 저절로 풀려 계속"
+     ],
+     "end_state": "IDLE",
+     "wafer_total": 150,
+     "alarms_left": []
+    },
+    "G5": {
+     "site": "S14 시작 600 s 뒤",
+     "path": [
+      "중단",
+      "웨이퍼 회수"
+     ],
+     "end_state": "IDLE",
+     "wafer_total": 150,
+     "alarms_left": [
+      "N2_LOW",
+      "SUPPLY_LOST"
+     ]
+    },
+    "G6": {
+     "site": "S14 시작 600 s 뒤",
+     "path": [
+      "중단",
+      "웨이퍼 회수"
+     ],
+     "end_state": "IDLE",
+     "wafer_total": 150,
+     "alarms_left": [
+      "CDA_LOW",
+      "SUPPLY_LOST"
+     ]
+    },
+    "G7": {
+     "site": "S14 시작 600 s 뒤",
+     "path": [
+      "초기화",
+      "중단",
+      "웨이퍼 회수"
+     ],
+     "end_state": "IDLE",
+     "wafer_total": 150,
+     "alarms_left": [
+      "EMO",
+      "POWER_FAIL"
+     ]
+    },
+    "G8": {
+     "site": "이송기 이동 3번째",
+     "error": "ScenarioError: 시간 제한 안에 IDLE 이 안 됨(ALARM_HOLD, S02_LOAD_WAIT)"
+    },
+    "G9": {
+     "site": "이송기 이동 3번째",
+     "error": "ScenarioError: 시간 제한 안에 IDLE 이 안 됨(ALARM_HOLD, S02_LOAD_WAIT)"
+    },
+    "G10": {
+     "site": "이송기 이동 3번째",
+     "error": "ScenarioError: 시간 제한 안에 IDLE 이 안 됨(EXECUTING, S21_UNLOAD_WAIT)"
+    },
+    "F1": {
+     "site": "S14 시작 600 s 뒤",
+     "path": [
+      "재개"
+     ],
+     "end_state": "IDLE",
+     "wafer_total": 150,
+     "alarms_left": []
+    },
+    "F2": {
+     "site": "S14 시작 600 s 뒤",
+     "path": [
+      "경보가 저절로 풀려 계속"
+     ],
+     "end_state": "IDLE",
+     "wafer_total": 150,
+     "alarms_left": []
+    },
+    "F3": {
+     "site": "S14 시작 600 s 뒤",
+     "path": [
+      "경보가 저절로 풀려 계속"
+     ],
+     "end_state": "IDLE",
+     "wafer_total": 150,
+     "alarms_left": []
+    },
+    "F4": {
+     "site": "S14 시작 600 s 뒤",
+     "path": [
+      "경보가 저절로 풀려 계속"
+     ],
+     "end_state": "IDLE",
+     "wafer_total": 150,
+     "alarms_left": []
+    },
+    "F5": {
+     "site": "S14 시작 600 s 뒤",
+     "path": [
+      "재개"
+     ],
+     "end_state": "IDLE",
+     "wafer_total": 150,
+     "alarms_left": []
+    },
+    "F6": {
+     "site": "S14 시작 600 s 뒤",
+     "path": [
+      "재개"
+     ],
+     "end_state": "IDLE",
+     "wafer_total": 150,
+     "alarms_left": []
+    },
+    "F7": {
+     "site": "S14 시작 600 s 뒤",
+     "path": [
+      "재개"
+     ],
+     "end_state": "IDLE",
+     "wafer_total": 150,
+     "alarms_left": []
+    },
+    "F8": {
+     "site": "S14 시작 600 s 뒤",
+     "path": [
+      "경보가 저절로 풀려 계속"
+     ],
+     "end_state": "IDLE",
+     "wafer_total": 150,
+     "alarms_left": []
+    },
+    "F9": {
+     "site": "S14 시작 600 s 뒤",
+     "path": [
+      "초기화",
+      "중단",
+      "웨이퍼 회수"
+     ],
+     "end_state": "IDLE",
+     "wafer_total": 150,
+     "alarms_left": [
+      "POWER_FAIL"
+     ]
+    }
+   },
+   "after_fix_not_counted": {
+    "설명": "사전 등록 순서로 못 끝난 고장만, 공급 차단 복귀·재개 뒤 재정지 시 중단·시간 제한 두 배를 더해 다시 돌린 결과(합격으로 세지 않음)",
+    "cases": {
+     "G2": {
+      "site": "S14 시작 600 s 뒤",
+      "path": [
+       "공급 차단 복귀",
+       "재개"
+      ],
+      "end_state": "IDLE",
+      "wafer_total": 150,
+      "alarms_left": [],
+      "끝까지 갔나": true,
+      "남은 실패": []
+     },
+     "G3": {
+      "site": "S14 시작 600 s 뒤",
+      "path": [
+       "공급 차단 복귀",
+       "재개"
+      ],
+      "end_state": "IDLE",
+      "wafer_total": 150,
+      "alarms_left": [],
+      "끝까지 갔나": true,
+      "남은 실패": []
+     },
+     "G5": {
+      "site": "S14 시작 600 s 뒤",
+      "path": [
+       "공급 차단 복귀",
+       "재개"
+      ],
+      "end_state": "IDLE",
+      "wafer_total": 150,
+      "alarms_left": [],
+      "끝까지 갔나": true,
+      "남은 실패": []
+     },
+     "G6": {
+      "site": "S14 시작 600 s 뒤",
+      "path": [
+       "공급 차단 복귀",
+       "재개"
+      ],
+      "end_state": "IDLE",
+      "wafer_total": 150,
+      "alarms_left": [],
+      "끝까지 갔나": true,
+      "남은 실패": []
+     },
+     "G7": {
+      "site": "S14 시작 600 s 뒤",
+      "path": [
+       "공급 차단 복귀",
+       "초기화",
+       "중단",
+       "웨이퍼 회수"
+      ],
+      "end_state": "IDLE",
+      "wafer_total": 150,
+      "alarms_left": [
+       "POWER_FAIL"
+      ],
+      "끝까지 갔나": false,
+      "남은 실패": [
+       "G7: 끝에 경보가 남음 ['POWER_FAIL']"
+      ]
+     },
+     "G8": {
+      "site": "이송기 이동 3번째",
+      "error": "ScenarioError: 시간 제한 안에 IDLE 이 안 됨(ALARM_HOLD, S02_LOAD_WAIT)",
+      "끝까지 갔나": false,
+      "남은 실패": [
+       "G8: ScenarioError: 시간 제한 안에 IDLE 이 안 됨(ALARM_HOLD, S02_LOAD_WAIT)"
+      ]
+     },
+     "G9": {
+      "site": "이송기 이동 3번째",
+      "error": "ScenarioError: 시간 제한 안에 IDLE 이 안 됨(ALARM_HOLD, S02_LOAD_WAIT)",
+      "끝까지 갔나": false,
+      "남은 실패": [
+       "G9: ScenarioError: 시간 제한 안에 IDLE 이 안 됨(ALARM_HOLD, S02_LOAD_WAIT)"
+      ]
+     },
+     "G10": {
+      "site": "이송기 이동 3번째",
+      "path": [
+       "이송기 복구",
+       "공급 차단 복귀",
+       "재개"
+      ],
+      "end_state": "IDLE",
+      "wafer_total": 150,
+      "alarms_left": [],
+      "끝까지 갔나": true,
+      "남은 실패": []
+     },
+     "F9": {
+      "site": "S14 시작 600 s 뒤",
+      "path": [
+       "공급 차단 복귀",
+       "초기화",
+       "중단",
+       "웨이퍼 회수"
+      ],
+      "end_state": "IDLE",
+      "wafer_total": 150,
+      "alarms_left": [
+       "POWER_FAIL"
+      ],
+      "끝까지 갔나": false,
+      "남은 실패": [
+       "F9: 끝에 경보가 남음 ['POWER_FAIL']"
+      ]
+     }
+    }
+   }
+  }
+ },
+ "report": {},
+ "seconds": 156.9,
+ "all_passed": false
+}

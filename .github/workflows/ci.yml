@@ -64,3 +64,32 @@ jobs:
           path: |
             verdict_${{ matrix.engine }}.json
             results/phase4c/screens
+
+  scenario:
+    name: 4D 시나리오 판정 (${{ matrix.engine }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - engine: bridge
+            only: ""
+          - engine: pyodide
+            only: "E1,E2,E3,E4,E5"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install -e ".[dev]" playwright
+      - run: playwright install --with-deps chromium
+      - name: 시나리오 판정 (E1–E5, bridge 는 R1 포함; Pyodide 의 R1 은 screens 작업이 같은 코드로 돌림)
+        run: python tools/phase4d_judge.py --engine ${{ matrix.engine }} --only "${{ matrix.only }}" --out verdict4d_${{ matrix.engine }}.json
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: phase4d-${{ matrix.engine }}
+          path: |
+            verdict4d_${{ matrix.engine }}.json
+            results/phase4d/screens

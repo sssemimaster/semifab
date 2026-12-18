@@ -46,13 +46,16 @@ def load_foups(d, counts=STANDARD, limit: int = 20000) -> int:
     raise ScenarioError("FOUP 적재가 끝나지 않음")
 
 
-def run_to_idle(d, limit_ticks: int = 40000) -> dict:
-    """확인을 기다리는 단계마다 확인 버튼을 누르며 IDLE 로 돌아올 때까지."""
+def run_to_idle(d, limit_ticks: int = 40000, abort_on_hold: bool = False) -> dict:
+    """확인을 기다리는 단계마다 확인 버튼을 누르며 IDLE 로 돌아올 때까지.
+    abort_on_hold 는 "수정 후" 변형 전용: 도중에 다시 정지하면 중단한다."""
     done = 0
     while done < limit_ticks:
         done += d.until_ack(CHUNK)
         info = d.info()
-        if info["ack_pending"]:
+        if abort_on_hold and info["state"] in ("ALARM_HOLD", "PAUSE"):
+            need(d.press("cmd.abort"), "다시 정지해 중단")
+        elif info["ack_pending"]:
             need(d.press("cmd.ack"), f"확인 버튼이 안 받아들여짐({info['step']})")
         elif info["state"] == "IDLE":
             return info
@@ -88,10 +91,13 @@ def run_day(d) -> dict:
     return {"load_iterations": loaded_after, "eject_iterations": ejected_after}
 
 
-def recover_fault(d, name: str, limit_ticks: int = 20000) -> dict:
+def recover_fault(d, name: str, limit_ticks: int = 20000, fixed: bool = False) -> dict:
     """prereg 7절 E4: ① 경보 확인 ② 원인 해제 ③ 재개 또는 중단 ④ 확인 ⑤ IDLE ⑥ 웨이퍼 회수 ⑦ IDLE.
 
-    돌려주는 값: 어느 길로 갔는지(보고용)."""
+    fixed=True 는 "수정 후" 변형이다(판정에 세지 않음): 공급 차단 복귀(cab.reset 과 밸브 다시 열기), 재개 뒤 경보가 다시 걸리면 중단,
+    시간 제한 두 배, 다시 정지하면 중단, 끝에 래치된 경보가 남으면 리셋. 기준 순서(fixed=False)는 사전 등록 그대로다.
+
+    돌려주는 값: 어느 길로 갔는지(보고용)와 끝 상태."""
     path = []
     d.step(4)
     d.press("alarm.ack")
@@ -105,26 +111,37 @@ def recover_fault(d, name: str, limit_ticks: int = 20000) -> dict:
     d.step(8)
     if d.info()["robot_state"] == "FAULT":
         path.append("이송기 복구" if d.press("robot.recover") else "이송기 복구 거부")
+    if fixed:
+        if d.press("cab.reset"):
+            path.append("공급 차단 복귀")
+        d.press("cab.open_cylinder")
+        d.press("cab.open_av")
+        limit_ticks *= 2
     if d.info()["state"] == "INIT":
         need(d.press("cmd.initialize"), "초기화")
         path.append("초기화")
-    # ③ 재개 또는 중단
+    # ③ 재개가 가능하면 재개, 아니면 중단. 이미 돌고 있거나(경보가 저절로 풀림) 중단 중이면 그대로 둔다.
     state = d.info()["state"]
-    if state in ("ALARM_HOLD", "PAUSE"):
-        if d.press("cmd.resume"):
-            path.append("재개")
-        else:
-            need(d.press("cmd.abort"), "중단")
-            path.append("중단")
-    elif state in ("EXECUTING",):
+    if state == "EXECUTING":
         path.append("경보가 저절로 풀려 계속")
+    elif state == "ABORTING":
+        path.append("중단 중")
+    elif d.press("cmd.resume"):
+        path.append("재개")
+    else:
+        need(d.press("cmd.abort"), "중단")
+        path.append("중단")
     # ④ ⑤
-    info = run_to_idle(d, limit_ticks)
+    info = run_to_idle(d, limit_ticks, abort_on_hold=fixed)
     # ⑥ ⑦
     if info["boat_count"] > 0:
         need(d.press("wafers.recover"), "웨이퍼 회수")
         path.append("웨이퍼 회수")
-        info = run_to_idle(d, limit_ticks)
+        info = run_to_idle(d, limit_ticks, abort_on_hold=fixed)
+    if fixed and info["alarms"] and d.press("cmd.reset"):  # 래치된 경보(정전·EMO)는 리셋으로 지운다
+        d.step(8)
+        path.append("리셋")
+        info = d.info()
     return {"path": path, "end": info}
 
 

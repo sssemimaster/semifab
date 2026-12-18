@@ -267,50 +267,59 @@ def e5(rig, pg) -> dict:
 
 
 # ====================================================================== E4 고장 회복
+def e4_case(pg, drv, name, how, where, fixed) -> tuple[dict, list]:
+    row: dict = {}
+    fails: list = []
+    try:
+        J.test_op(pg, "goto", state="EXECUTING")
+        drv.screen = None
+        done = 0
+        if where == "moves3":
+            row["site"] = "이송기 이동 3번째"
+            while drv.info()["robot_moves"] < 3 and done < 4000:
+                drv.step(2)
+                done += 2
+        else:
+            row["site"] = "S14 시작 600 s 뒤"
+            while not (drv.info()["step"] == "S14_DEPOSIT" and drv.info()["step_time"] >= 600.0) and done < 40000:
+                drv.step(200)
+                done += 200
+        J.inject(pg, how)
+        r = SC.recover_fault(drv, how, fixed=fixed)
+        info = r["end"]
+        row["path"] = r["path"]
+        total = SC.wafer_total(info)
+        if info["state"] != "IDLE":
+            fails.append(f"{name}: 끝 상태 {info['state']}")
+        if info["alarms"]:
+            fails.append(f"{name}: 끝에 경보가 남음 {info['alarms']}")
+        if total != SC.WAFERS_TOTAL:
+            fails.append(f"{name}: 웨이퍼 장수 합 {total} ≠ {SC.WAFERS_TOTAL}")
+        if pg.errors:
+            fails.append(f"{name}: 페이지 오류 {pg.errors[:1]}")
+            pg.errors.clear()
+        row |= {"end_state": info["state"], "wafer_total": total, "alarms_left": info["alarms"]}
+    except Exception as exc:  # noqa: BLE001 - 실패로 기록하고 다음 고장으로
+        fails.append(f"{name}: {type(exc).__name__}: {exc}")
+        row["error"] = f"{type(exc).__name__}: {exc}"
+    return row, fails
+
+
 def e4(rig) -> dict:
-    fails, cases = [], {}
+    fails, cases, fixed_cases = [], {}, {}
     pg = rig.page()
     drv = BrowserDriver(pg)
     for name, how, where in J.FAULTS:
-        row: dict = {}
-        try:
-            J.test_op(pg, "goto", state="EXECUTING")
-            drv.screen = None
-            if where == "moves3":
-                site = "이송기 이동 3번째"
-                done = 0
-                while drv.info()["robot_moves"] < 3 and done < 4000:
-                    drv.step(2)
-                    done += 2
-            else:
-                site = "S14 시작 600 s 뒤"
-                done = 0
-                while not (drv.info()["step"] == "S14_DEPOSIT" and drv.info()["step_time"] >= 600.0) and done < 40000:
-                    drv.step(200)
-                    done += 200
-            row["site"] = site
-            J.inject(pg, how)
-            sim_name = how
-            r = SC.recover_fault(drv, sim_name)
-            info = r["end"]
-            row["path"] = r["path"]
-            total = SC.wafer_total(info)
-            if info["state"] != "IDLE":
-                fails.append(f"{name}: 끝 상태 {info['state']}")
-            if info["alarms"]:
-                fails.append(f"{name}: 끝에 경보가 남음 {info['alarms']}")
-            if total != SC.WAFERS_TOTAL:
-                fails.append(f"{name}: 웨이퍼 장수 합 {total} ≠ {SC.WAFERS_TOTAL}")
-            if pg.errors:
-                fails.append(f"{name}: 페이지 오류 {pg.errors[:1]}")
-                pg.errors.clear()
-            row |= {"end_state": info["state"], "wafer_total": total, "alarms_left": info["alarms"]}
-        except Exception as exc:  # noqa: BLE001 - 실패로 기록하고 다음 고장으로
-            fails.append(f"{name}: {type(exc).__name__}: {exc}")
-            row["error"] = f"{type(exc).__name__}: {exc}"
+        row, f = e4_case(pg, drv, name, how, where, fixed=False)
         cases[name] = row
+        fails += f
+        if f:  # 사전 등록 순서로 못 끝난 고장만 "수정 후" 변형을 따로 돌린다(판정에 세지 않음)
+            row2, f2 = e4_case(pg, drv, name, how, where, fixed=True)
+            fixed_cases[name] = row2 | {"끝까지 갔나": not f2, "남은 실패": f2}
     rig.close_page(pg)
-    return result(fails, cases=cases)
+    return result(fails, cases=cases, after_fix_not_counted={
+        "설명": "사전 등록 순서로 못 끝난 고장만, 공급 차단 복귀·도중에 다시 정지하면 중단·끝에 남은 래치 경보 리셋·시간 제한 두 배를 더해 다시 돌린 결과(합격으로 세지 않음)",
+        "cases": fixed_cases})
 
 
 # ====================================================================== R1 회귀 (4C 판정 전체 + 기존 시험)

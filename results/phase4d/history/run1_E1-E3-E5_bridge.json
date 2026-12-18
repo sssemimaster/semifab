@@ -1,0 +1,66 @@
+{
+ "engine": "bridge",
+ "notice": "2단계 조건부 완료: 독립 검증 없음. 엔진은 소진 자료에서의 일관성만 확인됨.",
+ "tests": {
+  "E1": {
+   "passed": true,
+   "failures": [],
+   "n_failures": 0,
+   "scenario_real_s": 54.4,
+   "deposit_real_s": 147.5,
+   "steps_done": 22,
+   "alarm_log_len": 0,
+   "wafer_total": 150,
+   "meta": {
+    "load_iterations": 361,
+    "eject_iterations": 242
+   },
+   "confidence": "[미규명 가설]",
+   "sim_t_end": 11953
+  },
+  "E2": {
+   "passed": true,
+   "failures": [],
+   "n_failures": 0,
+   "trace_browser": "ddfd99c980aebc37",
+   "trace_cpython": "ddfd99c980aebc37",
+   "worst_rel_diff": 7.940582928080062e-07,
+   "cpython_seconds": {
+    "scenario": 2.6,
+    "thickness": 148.9
+   }
+  },
+  "E3": {
+   "passed": true,
+   "failures": [],
+   "n_failures": 0,
+   "worst_rel_diff": 7.940582928080062e-07,
+   "stored_trace": "ddfd99c980aebc37",
+   "live_equals_stored": true
+  },
+  "E5": {
+   "passed": true,
+   "failures": [],
+   "n_failures": 0,
+   "slots": [
+    13,
+    37,
+    61,
+    85,
+    108
+   ],
+   "worst_rel_diff": 0.0
+  }
+ },
+ "report": {
+  "day_run": {
+   "scenario_real_s": 54.4,
+   "deposit_real_s": 147.5,
+   "py_init_s": {},
+   "deposit_worker_s": 147.0,
+   "max_advance_latency_ms": 60.5
+  }
+ },
+ "seconds": 212.1,
+ "all_passed": true
+}

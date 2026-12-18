@@ -1,0 +1,416 @@
+{
+ "engine": "bridge",
+ "notice": "2단계 조건부 완료: 독립 검증 없음. 엔진은 소진 자료에서의 일관성만 확인됨.",
+ "tests": {
+  "E1": {
+   "passed": true,
+   "failures": [],
+   "n_failures": 0,
+   "scenario_real_s": 53.6,
+   "deposit_real_s": 143.4,
+   "steps_done": 22,
+   "alarm_log_len": 0,
+   "wafer_total": 150,
+   "meta": {
+    "load_iterations": 361,
+    "eject_iterations": 242
+   },
+   "confidence": "[미규명 가설]",
+   "sim_t_end": 11953
+  },
+  "E2": {
+   "passed": true,
+   "failures": [],
+   "n_failures": 0,
+   "trace_browser": "ddfd99c980aebc37",
+   "trace_cpython": "ddfd99c980aebc37",
+   "worst_rel_diff": 7.940582928080062e-07,
+   "cpython_seconds": {
+    "scenario": 2.6,
+    "thickness": 143.3
+   }
+  },
+  "E3": {
+   "passed": true,
+   "failures": [],
+   "n_failures": 0,
+   "worst_rel_diff": 7.940582928080062e-07,
+   "stored_trace": "ddfd99c980aebc37",
+   "live_equals_stored": true
+  },
+  "E4": {
+   "passed": false,
+   "failures": [
+    "G2: 끝에 경보가 남음 ['GAS_LEAK', 'SUPPLY_LOST']",
+    "G3: 끝에 경보가 남음 ['EXCESS_FLOW', 'SUPPLY_LOST']",
+    "G5: 끝에 경보가 남음 ['N2_LOW', 'SUPPLY_LOST']",
+    "G6: 끝에 경보가 남음 ['CDA_LOW', 'SUPPLY_LOST']",
+    "G7: 끝에 경보가 남음 ['EMO', 'POWER_FAIL']",
+    "G8: ScenarioError: 시간 제한 안에 IDLE 이 안 됨(ALARM_HOLD, S02_LOAD_WAIT)",
+    "G9: ScenarioError: 시간 제한 안에 IDLE 이 안 됨(ALARM_HOLD, S02_LOAD_WAIT)",
+    "G10: ScenarioError: 시간 제한 안에 IDLE 이 안 됨(EXECUTING, S21_UNLOAD_WAIT)",
+    "F9: 끝에 경보가 남음 ['POWER_FAIL']"
+   ],
+   "n_failures": 9,
+   "cases": {
+    "G1": {
+     "site": "S14 시작 600 s 뒤",
+     "path": [
+      "경보가 저절로 풀려 계속"
+     ],
+     "end_state": "IDLE",
+     "wafer_total": 150,
+     "alarms_left": []
+    },
+    "G2": {
+     "site": "S14 시작 600 s 뒤",
+     "path": [
+      "중단",
+      "웨이퍼 회수"
+     ],
+     "end_state": "IDLE",
+     "wafer_total": 150,
+     "alarms_left": [
+      "GAS_LEAK",
+      "SUPPLY_LOST"
+     ]
+    },
+    "G3": {
+     "site": "S14 시작 600 s 뒤",
+     "path": [
+      "중단",
+      "웨이퍼 회수"
+     ],
+     "end_state": "IDLE",
+     "wafer_total": 150,
+     "alarms_left": [
+      "EXCESS_FLOW",
+      "SUPPLY_LOST"
+     ]
+    },
+    "G4": {
+     "site": "S14 시작 600 s 뒤",
+     "path": [
+      "경보가 저절로 풀려 계속"
+     ],
+     "end_state": "IDLE",
+     "wafer_total": 150,
+     "alarms_left": []
+    },
+    "G5": {
+     "site": "S14 시작 600 s 뒤",
+     "path": [
+      "중단",
+      "웨이퍼 회수"
+     ],
+     "end_state": "IDLE",
+     "wafer_total": 150,
+     "alarms_left": [
+      "N2_LOW",
+      "SUPPLY_LOST"
+     ]
+    },
+    "G6": {
+     "site": "S14 시작 600 s 뒤",
+     "path": [
+      "중단",
+      "웨이퍼 회수"
+     ],
+     "end_state": "IDLE",
+     "wafer_total": 150,
+     "alarms_left": [
+      "CDA_LOW",
+      "SUPPLY_LOST"
+     ]
+    },
+    "G7": {
+     "site": "S14 시작 600 s 뒤",
+     "path": [
+      "초기화",
+      "중단",
+      "웨이퍼 회수"
+     ],
+     "end_state": "IDLE",
+     "wafer_total": 150,
+     "alarms_left": [
+      "EMO",
+      "POWER_FAIL"
+     ]
+    },
+    "G8": {
+     "site": "이송기 이동 3번째",
+     "error": "ScenarioError: 시간 제한 안에 IDLE 이 안 됨(ALARM_HOLD, S02_LOAD_WAIT)"
+    },
+    "G9": {
+     "site": "이송기 이동 3번째",
+     "error": "ScenarioError: 시간 제한 안에 IDLE 이 안 됨(ALARM_HOLD, S02_LOAD_WAIT)"
+    },
+    "G10": {
+     "site": "이송기 이동 3번째",
+     "error": "ScenarioError: 시간 제한 안에 IDLE 이 안 됨(EXECUTING, S21_UNLOAD_WAIT)"
+    },
+    "F1": {
+     "site": "S14 시작 600 s 뒤",
+     "path": [
+      "재개"
+     ],
+     "end_state": "IDLE",
+     "wafer_total": 150,
+     "alarms_left": []
+    },
+    "F2": {
+     "site": "S14 시작 600 s 뒤",
+     "path": [
+      "경보가 저절로 풀려 계속"
+     ],
+     "end_state": "IDLE",
+     "wafer_total": 150,
+     "alarms_left": []
+    },
+    "F3": {
+     "site": "S14 시작 600 s 뒤",
+     "path": [
+      "경보가 저절로 풀려 계속"
+     ],
+     "end_state": "IDLE",
+     "wafer_total": 150,
+     "alarms_left": []
+    },
+    "F4": {
+     "site": "S14 시작 600 s 뒤",
+     "path": [
+      "경보가 저절로 풀려 계속"
+     ],
+     "end_state": "IDLE",
+     "wafer_total": 150,
+     "alarms_left": []
+    },
+    "F5": {
+     "site": "S14 시작 600 s 뒤",
+     "path": [
+      "재개"
+     ],
+     "end_state": "IDLE",
+     "wafer_total": 150,
+     "alarms_left": []
+    },
+    "F6": {
+     "site": "S14 시작 600 s 뒤",
+     "path": [
+      "재개"
+     ],
+     "end_state": "IDLE",
+     "wafer_total": 150,
+     "alarms_left": []
+    },
+    "F7": {
+     "site": "S14 시작 600 s 뒤",
+     "path": [
+      "재개"
+     ],
+     "end_state": "IDLE",
+     "wafer_total": 150,
+     "alarms_left": []
+    },
+    "F8": {
+     "site": "S14 시작 600 s 뒤",
+     "path": [
+      "경보가 저절로 풀려 계속"
+     ],
+     "end_state": "IDLE",
+     "wafer_total": 150,
+     "alarms_left": []
+    },
+    "F9": {
+     "site": "S14 시작 600 s 뒤",
+     "path": [
+      "초기화",
+      "중단",
+      "웨이퍼 회수"
+     ],
+     "end_state": "IDLE",
+     "wafer_total": 150,
+     "alarms_left": [
+      "POWER_FAIL"
+     ]
+    }
+   },
+   "after_fix_not_counted": {
+    "설명": "사전 등록 순서로 못 끝난 고장만, 공급 차단 복귀·도중에 다시 정지하면 중단·끝에 남은 래치 경보 리셋·시간 제한 두 배를 더해 다시 돌린 결과(합격으로 세지 않음)",
+    "cases": {
+     "G2": {
+      "site": "S14 시작 600 s 뒤",
+      "path": [
+       "공급 차단 복귀",
+       "재개"
+      ],
+      "end_state": "IDLE",
+      "wafer_total": 150,
+      "alarms_left": [],
+      "끝까지 갔나": true,
+      "남은 실패": []
+     },
+     "G3": {
+      "site": "S14 시작 600 s 뒤",
+      "path": [
+       "공급 차단 복귀",
+       "재개"
+      ],
+      "end_state": "IDLE",
+      "wafer_total": 150,
+      "alarms_left": [],
+      "끝까지 갔나": true,
+      "남은 실패": []
+     },
+     "G5": {
+      "site": "S14 시작 600 s 뒤",
+      "path": [
+       "공급 차단 복귀",
+       "재개"
+      ],
+      "end_state": "IDLE",
+      "wafer_total": 150,
+      "alarms_left": [],
+      "끝까지 갔나": true,
+      "남은 실패": []
+     },
+     "G6": {
+      "site": "S14 시작 600 s 뒤",
+      "path": [
+       "공급 차단 복귀",
+       "재개"
+      ],
+      "end_state": "IDLE",
+      "wafer_total": 150,
+      "alarms_left": [],
+      "끝까지 갔나": true,
+      "남은 실패": []
+     },
+     "G7": {
+      "site": "S14 시작 600 s 뒤",
+      "path": [
+       "공급 차단 복귀",
+       "초기화",
+       "중단",
+       "웨이퍼 회수",
+       "리셋"
+      ],
+      "end_state": "IDLE",
+      "wafer_total": 150,
+      "alarms_left": [],
+      "끝까지 갔나": true,
+      "남은 실패": []
+     },
+     "G8": {
+      "site": "이송기 이동 3번째",
+      "path": [
+       "결함 FOUP 은 시뮬레이터로 되돌릴 수 없음",
+       "공급 차단 복귀",
+       "경보가 저절로 풀려 계속",
+       "웨이퍼 회수",
+       "리셋"
+      ],
+      "end_state": "IDLE",
+      "wafer_total": 150,
+      "alarms_left": [],
+      "끝까지 갔나": true,
+      "남은 실패": []
+     },
+     "G9": {
+      "site": "이송기 이동 3번째",
+      "path": [
+       "결함 FOUP 은 시뮬레이터로 되돌릴 수 없음",
+       "공급 차단 복귀",
+       "경보가 저절로 풀려 계속",
+       "웨이퍼 회수",
+       "리셋"
+      ],
+      "end_state": "IDLE",
+      "wafer_total": 150,
+      "alarms_left": [],
+      "끝까지 갔나": true,
+      "남은 실패": []
+     },
+     "G10": {
+      "site": "이송기 이동 3번째",
+      "path": [
+       "이송기 복구",
+       "공급 차단 복귀",
+       "재개"
+      ],
+      "end_state": "IDLE",
+      "wafer_total": 150,
+      "alarms_left": [],
+      "끝까지 갔나": true,
+      "남은 실패": []
+     },
+     "F9": {
+      "site": "S14 시작 600 s 뒤",
+      "path": [
+       "공급 차단 복귀",
+       "초기화",
+       "중단",
+       "웨이퍼 회수",
+       "리셋"
+      ],
+      "end_state": "IDLE",
+      "wafer_total": 150,
+      "alarms_left": [],
+      "끝까지 갔나": true,
+      "남은 실패": []
+     }
+    }
+   }
+  },
+  "E5": {
+   "passed": true,
+   "failures": [],
+   "n_failures": 0,
+   "slots": [
+    13,
+    37,
+    61,
+    85,
+    108
+   ],
+   "worst_rel_diff": 0.0
+  },
+  "R1": {
+   "passed": true,
+   "failures": [],
+   "n_failures": 0,
+   "tests": {
+    "A1": true,
+    "A2": true,
+    "A9": true,
+    "A11": true,
+    "A4": true,
+    "A3": true,
+    "D1": true,
+    "A8": true,
+    "A10": false,
+    "A5": true,
+    "A6": true,
+    "A7": true,
+    "R1": true
+   },
+   "a10": {
+    "A10_passed": false,
+    "A10_worst_rel_diff": 0.0020988259660257263,
+    "설명": "A10 은 4C 기준 그대로 다시 쟀다. 실패면 '실패 유지', 합격이 나와도 4C 기록은 바꾸지 않는다"
+   },
+   "seconds_4c": 1806.6
+  }
+ },
+ "report": {
+  "day_run": {
+   "scenario_real_s": 53.6,
+   "deposit_real_s": 143.4,
+   "py_init_s": {},
+   "deposit_worker_s": 143.0,
+   "max_advance_latency_ms": 54.7
+  }
+ },
+ "all_passed": false,
+ "note": "E1–E3·E5 는 최종 코드 상태의 실행(/history 에 첫 실행 저장), E4 는 세 번째 실행(첫 두 번은 history), R1 은 4C 판정 전체 재실행(results/phase4d/r1_4c/verdict_bridge.json)"
+}
