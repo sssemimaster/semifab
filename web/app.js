@@ -472,7 +472,7 @@ async function openScene3d() {
     if (!scene3dLoading) {
       scene3dLoading = (async () => {
         try {
-          $("scene3d-msg").textContent = "3D 장면을 준비하는 중입니다.";
+          $("scene3d-msg").textContent = "입체 장면을 준비하는 중입니다.";
           const spec = await call("engine", "scene_spec");
           const mod = await import("./scene3d.js");
           scene3d = await mod.createScene($("scene3d-view"), spec, {});
@@ -481,7 +481,7 @@ async function openScene3d() {
           await sceneSync();
         } catch (e) {
           console.error(e);
-          $("scene3d-msg").textContent = "3D 장면을 시작하지 못했습니다: " + (e.message || e) + " (그래픽 가속이 켜진 크롬에서 열어 주세요.)";
+          $("scene3d-msg").textContent = "입체 장면을 시작하지 못했습니다: " + (e.message || e) + " (그래픽 가속이 켜진 크롬에서 열어 주세요.)";
           scene3dLoading = null;
           throw e;
         }
