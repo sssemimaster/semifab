@@ -4,8 +4,8 @@
 
 어느 출처에서 어떤 값을 가져왔고, 원문 어디에 있으며, 어디에 쓰는지 정리한 표입니다.
 
-- 출처 169개 중 값을 가져온 출처 88개
-- 파라미터 528개, 실측 표 67개 (원문 대조 완료 452개)
+- 출처 179개 중 값을 가져온 출처 98개
+- 파라미터 544개, 실측 표 67개 (원문 대조 완료 452개)
 - 2차 인용 74개 (다른 문헌이 인용한 값을 가져온 것. 원 출처를 따로 적음)
 
 쓰임새: `model_input` 엔진 입력, `validation` 검증, `scale_check` 규모 확인, `spec` 장치 사양, `literature_fit` 문헌 맞춤값(비교용), `reference` 참고(수치 없음)
@@ -22,6 +22,17 @@ Agarwal, Tata, Jain, Borle (1971). Total emissivity of silicon at high temperatu
 | id | 종류 | 값 | 단위 | 쓰임새 | 원문 위치 | 원문 대조 |
 |---|---|---|---|---|---|---|
 | `si_total_emissivity_range_agarwal` | total_emissivity | 0.42–0.78 | 1 | 규모 확인 | 초록 | 아니오 |
+
+### `aiga_050_08_silane`
+
+저자 미상 (2008). Storage and handling of silane and silane mixtures (AIGA 050/08). AIGA. — 서지 미확인
+
+- 접근: 무료
+- 받는 방법: AIGA 공개 문서 050/08
+
+| id | 종류 | 값 | 단위 | 쓰임새 | 원문 위치 | 원문 대조 |
+|---|---|---|---|---|---|---|
+| `aiga_silane_alarm_level` | gas_alarm_level | 5 | ppm | 장치 사양 | — | 아니오 |
 
 ### `airliquide_gas_encyclopedia_silane`
 
@@ -724,6 +735,17 @@ Liao, Crowley, Kamins (1989). Chemical Vapor Deposition of Polycrystalline Silic
 |---|---|---|---|---|---|---|
 | `sih4_poly_ea_liao_kamins` | apparent_activation_energy | 1.5 | eV | 엔진 입력 | — | 아니오 |
 
+### `macquarie_alpha303i_208427`
+
+저자 미상 (연도 미상). TEL ALPHA-303i Nitride, asset 208427. Macquarie. — 서지 미확인
+
+- 접근: 무료
+- 받는 방법: Macquarie 중고 장비 목록에서 208427
+
+| id | 종류 | 값 | 단위 | 쓰임새 | 원문 위치 | 원문 대조 |
+|---|---|---|---|---|---|---|
+| `alpha303i_listing_product_wafers` | product_wafers | 100 | 1 | 장치 사양 | — | 아니오 |
+
 ### `marrero_mason_jpcrd_1972`
 
 Marrero, Mason (1972). Gaseous Diffusion Coefficients. Journal of Physical and Chemical Reference Data 1(1), 3-118. `doi:10.1063/1.3253094`
@@ -759,6 +781,18 @@ Marrero, Mason (1972). Gaseous Diffusion Coefficients. Journal of Physical and C
 | `mm1972_he_n2_Sprime` | diffusion_correlation_Sprime | 0 | K^2 | 검증 | J. Phys. Chem. Ref. Data 1, 표 12 p.35 (PDF p34), He-N2 행 | 예 |
 | `mm1972_he_n2_phi0_over_k` | diffusion_correlation_phi0_over_k | 2.65e+07 | K | 검증 | J. Phys. Chem. Ref. Data 1, 표 12 p.35 (PDF p34), He-N2 행 | 예 |
 | `mm1972_he_n2_s` | diffusion_correlation_s | 1.524 | 1 | 검증 | J. Phys. Chem. Ref. Data 1, 표 12 p.35 (PDF p34), He-N2 행 | 예 |
+
+### `matheson_silane_datasheet`
+
+저자 미상 (연도 미상). Silane data sheet. Matheson. — 서지 미확인
+
+- 접근: 무료
+- 받는 방법: Matheson 가스 자료 silane.pdf
+
+| id | 종류 | 값 | 단위 | 쓰임새 | 원문 위치 | 원문 대조 |
+|---|---|---|---|---|---|---|
+| `matheson_sih4_cylinder_fill` | cylinder_fill | 10 | kg | 장치 사양 | — | 아니오 |
+| `matheson_sih4_cylinder_pressure` | cylinder_pressure | 275–1250 | psig | 장치 사양 | — | 아니오 |
 
 ### `mcbride_nasa_tm4513`
 
@@ -859,6 +893,19 @@ McBride, Gordon, Reno (1993). Coefficients for Calculating Thermodynamic and Tra
 |---|---|---|---|---|---|---|
 | `fused_quartz_cp_20c_momentive` | specific_heat | 670 | J/(kg*K) | 규모 확인 | Momentive Technologies 'Quartz Properties' 페이지, Mechanical/Thermal 표 | 아니오 |
 | `fused_quartz_design_tensile_strength_momentive` | tensile_strength | 48 | MPa | 장치 사양 | Momentive Technologies 'Quartz Properties' 페이지, Mechanical Properties (4.8e7 Pa, 7000 psi) | 아니오 |
+
+### `moov_alpha303i_listing`
+
+저자 미상 (연도 미상). Used TEL Alpha-303i listing. Moov. — 서지 미확인
+
+- 접근: 무료
+- 받는 방법: Moov 중고 장비 목록에서 TEL alpha303i
+
+| id | 종류 | 값 | 단위 | 쓰임새 | 원문 위치 | 원문 대조 |
+|---|---|---|---|---|---|---|
+| `alpha303i_listing_forks` | transfer_forks | 5 | 1 | 장치 사양 | — | 아니오 |
+| `alpha303i_listing_load_ports` | load_ports | 2 | 1 | 장치 사양 | — | 아니오 |
+| `alpha303i_listing_stocker_carriers` | stocker_capacity | 16 | 1 | 장치 사양 | — | 아니오 |
 
 ### `neufeld_jcp_1972`
 
@@ -1187,6 +1234,29 @@ Sinniah, Sherman, Lewis, Weinberg, Yates, Janda (1989). Hydrogen desorption from
 |---|---|---|---|---|---|---|
 | `h2_desorption_Ea_sinniah` | activation_energy | 45 | kcal/mol | 엔진 입력 | 초록 (scilit), 레이저 유도 열탈착, 덮임 0.006–1.0 단층 | 아니오 |
 
+### `smc_ap74_guide`
+
+저자 미상 (연도 미상). AP74 and AP74B Application Guide (PN 423 Rev 2). SMC. — 서지 미확인
+
+- 접근: 무료
+- 받는 방법: SMC 기술 자료 PN-423
+
+| id | 종류 | 값 | 단위 | 쓰임새 | 원문 위치 | 원문 대조 |
+|---|---|---|---|---|---|---|
+| `smc_sih4_cylinder_change_pressure` | cylinder_change_pressure | 200 | psig | 장치 사양 | — | 아니오 |
+
+### `svcs_vertical_furnace_guide`
+
+저자 미상 (2022). Vertical Furnaces Reference Guide. SVCS. — 서지 미확인
+
+- 접근: 무료
+- 받는 방법: SVCS 제품 안내서
+
+| id | 종류 | 값 | 단위 | 쓰임새 | 원문 위치 | 원문 대조 |
+|---|---|---|---|---|---|---|
+| `svcs_vertical_cooling_water` | cooling_water_flow | 10–15 | L/min | 장치 사양 | — | 아니오 |
+| `svcs_vertical_exhaust_flow` | exhaust_flow | 170 | m^3/h | 장치 사양 | — | 아니오 |
+
 ### `svehla_nasa_tr_r132`
 
 Svehla (1962). Estimated Viscosities and Thermal Conductivities of Gases at High Temperatures. NASA Technical Report R-132.
@@ -1252,6 +1322,18 @@ Swihart, Girshick (1999). Thermochemistry and kinetics of silicon hydride cluste
 | `m220_poly_sih4_flow` | precursor_flow | 120 | sccm | 장치 사양 | 4.2.7 절 11단계 | 아니오 |
 | `m220_poly_temperature` | process_temperature | 610 | degC | 장치 사양 | 4.2.7 절 | 아니오 |
 | `m220_temperature_slope` | temperature_ramp_rate | 10 | degC/min | 장치 사양 | 4.2.7 절 00단계 | 아니오 |
+
+### `tempress_m330_gas_cabinet_manual`
+
+저자 미상 (연도 미상). Tempress gas cabinet manual (M330). Tempress Systems (사본 Univ. of Arizona). — 서지 미확인
+
+- 접근: 무료
+- 받는 방법: Univ. of Arizona 나노제작 센터 장비 문서 m330_01
+
+| id | 종류 | 값 | 단위 | 쓰임새 | 원문 위치 | 원문 대조 |
+|---|---|---|---|---|---|---|
+| `tempress_lpcvd_delivery_pressure` | delivery_pressure | 20 | psig | 장치 사양 | — | 아니오 |
+| `tempress_n2_regulator_pressure` | n2_supply_pressure | 30 | psig | 장치 사양 | — | 아니오 |
 
 ### `timans_jap_1993`
 
@@ -1362,6 +1444,17 @@ Schoof, Kleijn, Van den Akker, Oosterlaken, Terhorst, Huussen (2002). Simulation
 |---|---|---|---|---|---|---|
 | `us6498082_vertical_poly_deposition_rate` | deposition_rate | 100 | angstrom/min | 규모 확인 | US6498082 명세서 본문 | 아니오 |
 
+### `us7109131_patent`
+
+저자 미상 (연도 미상). System and method for hydrogen-rich selective oxidation (US 7,109,131). USPTO. — 서지 미확인
+
+- 접근: 무료
+- 받는 방법: USPTO 에서 US7109131
+
+| id | 종류 | 값 | 단위 | 쓰임새 | 원문 위치 | 원문 대조 |
+|---|---|---|---|---|---|---|
+| `us7109131_exhaust_loss_delay` | exhaust_loss_delay | 10 | s | 장치 사양 | — | 아니오 |
+
 ### `us7575431_patent`
 
 저자 미상 (연도 미상). Vertical heat processing apparatus and method for using the same (US 7,575,431). USPTO. `US7575431`
@@ -1372,6 +1465,29 @@ Schoof, Kleijn, Van den Akker, Oosterlaken, Terhorst, Huussen (2002). Simulation
 | id | 종류 | 값 | 단위 | 쓰임새 | 원문 위치 | 원문 대조 |
 |---|---|---|---|---|---|---|
 | `us7575431_wafers_per_boat_300mm` | wafer_count | 50–100 | 1 | 규모 확인 | US7575431 본문 (실시예: 300 mm 웨이퍼 약 50–100장, 거의 일정한 간격) | 아니오 |
+
+### `us8510790_patent`
+
+저자 미상 (연도 미상). US 8,510,790 종형 기판 처리 장치. USPTO. — 서지 미확인
+
+- 접근: 무료
+- 받는 방법: Google Patents 에서 US8510790
+
+| id | 종류 | 값 | 단위 | 쓰임새 | 원문 위치 | 원문 대조 |
+|---|---|---|---|---|---|---|
+| `us8510790_pod_openers` | pod_openers | 2 | 1 | 장치 사양 | — | 아니오 |
+
+### `us8979469_patent`
+
+저자 미상 (연도 미상). Heat treatment apparatus and method of transferring substrates (US 8,979,469). USPTO. — 서지 미확인
+
+- 접근: 무료
+- 받는 방법: Google Patents 에서 US8979469
+
+| id | 종류 | 값 | 단위 | 쓰임새 | 원문 위치 | 원문 대조 |
+|---|---|---|---|---|---|---|
+| `us8979469_carrier_slots` | carrier_slots | 25 | 1 | 장치 사양 | — | 아니오 |
+| `us8979469_two_fork_150_wafer_time` | transfer_time | 2700 | s | 장치 사양 | — | 아니오 |
 
 ### `us9105591_patent`
 

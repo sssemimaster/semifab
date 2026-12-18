@@ -194,3 +194,170 @@ parameters:
     checked: false
     use: spec
     note: 닫힘–열림. 기체 종류는 확인하지 못함.
+
+  # ---------- 4A: 장비 확장 ----------
+  - id: us8979469_carrier_slots
+    quantity: carrier_slots
+    value: 25
+    unit: "1"
+    source: us8979469_patent
+    locator: null
+    extraction: web_page
+    checked: false
+    use: spec
+
+  - id: us8979469_two_fork_150_wafer_time
+    quantity: transfer_time
+    value: 2700
+    unit: s
+    source: us8979469_patent
+    locator: null
+    extraction: web_page
+    checked: false
+    use: spec
+    note: 150장 약 45분(2포크). 1회 이동 36 s 는 이 값에서 계산.
+
+  - id: us8510790_pod_openers
+    quantity: pod_openers
+    value: 2
+    unit: "1"
+    source: us8510790_patent
+    locator: null
+    extraction: web_page
+    checked: false
+    use: spec
+
+  - id: alpha303i_listing_load_ports
+    quantity: load_ports
+    value: 2
+    unit: "1"
+    source: moov_alpha303i_listing
+    locator: null
+    extraction: web_page
+    checked: false
+    use: spec
+
+  - id: alpha303i_listing_stocker_carriers
+    quantity: stocker_capacity
+    value: 16
+    unit: "1"
+    source: moov_alpha303i_listing
+    locator: null
+    extraction: web_page
+    checked: false
+    use: spec
+
+  - id: alpha303i_listing_forks
+    quantity: transfer_forks
+    value: 5
+    unit: "1"
+    source: moov_alpha303i_listing
+    locator: null
+    extraction: web_page
+    checked: false
+    use: spec
+    note: 5+1 포크.
+
+  - id: alpha303i_listing_product_wafers
+    quantity: product_wafers
+    value: 100
+    unit: "1"
+    source: macquarie_alpha303i_208427
+    locator: null
+    extraction: web_page
+    checked: false
+    use: spec
+
+  - id: matheson_sih4_cylinder_fill
+    quantity: cylinder_fill
+    value: 10
+    unit: kg
+    source: matheson_silane_datasheet
+    locator: null
+    extraction: datasheet
+    checked: false
+    use: spec
+
+  - id: matheson_sih4_cylinder_pressure
+    quantity: cylinder_pressure
+    value: [275, 1250]
+    unit: psig
+    source: matheson_silane_datasheet
+    locator: null
+    extraction: datasheet
+    checked: false
+    use: spec
+    note: 10 kg 과 상한 압력의 짝지음은 가정.
+
+  - id: smc_sih4_cylinder_change_pressure
+    quantity: cylinder_change_pressure
+    value: 200
+    unit: psig
+    source: smc_ap74_guide
+    locator: null
+    extraction: datasheet
+    checked: false
+    use: spec
+    note: 적용 예의 값.
+
+  - id: tempress_lpcvd_delivery_pressure
+    quantity: delivery_pressure
+    value: 20
+    unit: psig
+    source: tempress_m330_gas_cabinet_manual
+    locator: null
+    extraction: web_page
+    checked: false
+    use: spec
+
+  - id: tempress_n2_regulator_pressure
+    quantity: n2_supply_pressure
+    value: 30
+    unit: psig
+    source: tempress_m330_gas_cabinet_manual
+    locator: null
+    extraction: web_page
+    checked: false
+    use: spec
+    note: N2 감압기 설정. 설비 공급압으로 빌려 씀.
+
+  - id: aiga_silane_alarm_level
+    quantity: gas_alarm_level
+    value: 5
+    unit: ppm
+    source: aiga_050_08_silane
+    locator: null
+    extraction: web_page
+    checked: false
+    use: spec
+    note: 배기 구역 밖 경보 상한.
+
+  - id: us7109131_exhaust_loss_delay
+    quantity: exhaust_loss_delay
+    value: 10
+    unit: s
+    source: us7109131_patent
+    locator: null
+    extraction: web_page
+    checked: false
+    use: spec
+
+  - id: svcs_vertical_cooling_water
+    quantity: cooling_water_flow
+    value: [10, 15]
+    unit: L/min
+    source: svcs_vertical_furnace_guide
+    locator: null
+    extraction: web_page
+    checked: false
+    use: spec
+
+  - id: svcs_vertical_exhaust_flow
+    quantity: exhaust_flow
+    value: 170
+    unit: m^3/h
+    source: svcs_vertical_furnace_guide
+    locator: null
+    extraction: web_page
+    checked: false
+    use: spec

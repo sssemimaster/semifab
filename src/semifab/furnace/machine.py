@@ -32,7 +32,7 @@ TABLE = {
     ("ALARM_HOLD", "abort"): "ABORTING",
     ("ABORTING", "ack"): "ABORTING",
 }
-CRITICAL = ("PUMP_FAIL", "EXHAUST_FAIL", "OVERTEMP", "HEATER_SHORT")
+CRITICAL = ("PUMP_FAIL", "EXHAUST_FAIL", "OVERTEMP", "HEATER_SHORT", "GAS_LEAK", "CAB_EXHAUST")
 RESTART_ON_RESUME = ("LEAK_FAIL", "VAC_FAIL", "TEMP_TIMEOUT", "PRESS_TIMEOUT", "BACKFILL_TIMEOUT")
 
 
@@ -111,9 +111,10 @@ class Furnace:
         self.inner = [control.PI(*g["inner"], 0.0, c.power_max) for _ in range(c.zones)]
         self.outer = [control.PI(*g["outer"], -c.spike_trim, c.spike_trim) for _ in range(c.zones)]
         self.press = control.PI(*control.pressure_gains(c), 0.0, 1.0)
-        self.temp_ref = standby_C
-        self.temp_model = standby_C  # profile 지연을 통과시킨 목표 (rev 1 은 temp_ref 그대로)
-        self.ff = 0.0  # spike 설정값 앞먹임 [K]
+        self.zone_ref = [standby_C] * c.zones  # 구역별 목표 궤적
+        self.zone_model = [standby_C] * c.zones  # profile 지연을 통과시킨 목표 (rev 1 은 궤적 그대로)
+        self.zone_ff = [0.0] * c.zones  # spike 설정값 앞먹임 [K]
+        self.hooks = None  # 4A: 장비 확장 (semifab.equipment.Tool). None 이면 3단계 그대로
         self.tau_ff = g["tau1"]
         self.power_ref = [0.0] * c.zones  # 인터록까지 적용한 SCR 지령
         self.heater_break = False
@@ -167,7 +168,24 @@ class Furnace:
     # ------------------------------------------------------------------ 센서
     @property
     def powered(self) -> bool:
-        return "power_fail" not in self.faults
+        return "power_fail" not in self.faults and "emo" not in self.faults
+
+    # 가운데 구역(C)의 값. 구역 보정이 없으면 모든 구역이 같다
+    @property
+    def temp_ref(self) -> float:
+        return self.zone_ref[2]
+
+    @property
+    def temp_model(self) -> float:
+        return self.zone_model[2]
+
+    @property
+    def ff(self) -> float:
+        return self.zone_ff[2]
+
+    def zone_target(self, i: int) -> float:
+        """공정 온도 단계에서 구역 i 의 목표 [°C]."""
+        return self.recipe.temperature_C + self.recipe.zone_offset_C[i]
 
     def read_tc(self, which: str, i: int) -> float | None:
         if self.faults.get("tc_break") == (i, which):
@@ -193,6 +211,8 @@ class Furnace:
     def command(self, name: str, recipe: Recipe | None = None) -> bool:
         new = TABLE.get((self.state, name))
         if new is None:
+            return False
+        if self.hooks is not None and not self.hooks.allow(name):
             return False
         if name == "initialize" and not self.powered:
             return False
@@ -249,6 +269,8 @@ class Furnace:
             gone.discard("HEATER_BREAK")
         if "tc_break" in self.faults:
             gone.discard("TC_BREAK")
+        if self.hooks is not None:
+            gone -= {code for code, active in self.hooks.conditions().items() if active}
         self.latched -= gone
 
     def _reset_step_clock(self) -> None:
@@ -293,13 +315,18 @@ class Furnace:
         want_sih4 = self.recipe.sih4_sccm if step.sih4 and self.state != "ALARM_HOLD" else 0.0
         want_n2, vac, boat = float(step.n2), step.vac, step.boat
         p_sp = self.recipe.pressure_mTorr * MTORR
-        temp_target = self.recipe.temperature_C if step.temp == "process" else self.standby_C
+        if step.temp == "process":
+            targets = [self.zone_target(i) for i in range(cfg.zones)]
+        else:
+            targets = [self.standby_C] * cfg.zones
         ramp = cfg.ramp_C_per_min
         if manual is not None:
             want_sih4, want_n2 = manual.get("sih4", 0.0), manual.get("n2", 0.0)
             vac, boat = manual.get("vac", "closed"), manual.get("boat")
             p_sp = manual.get("p_sp", p_sp)
-            temp_target, ramp = manual.get("temp", temp_target), manual.get("ramp", ramp)
+            if "temp" in manual:
+                targets = [manual["temp"]] * cfg.zones
+            ramp = manual.get("ramp", ramp)
         if self.sih4_override:
             want_sih4 = self.recipe.sih4_sccm
 
@@ -309,6 +336,8 @@ class Furnace:
             target = cfg.boat_travel if boat == "in" else 0.0
             if target < self.boat.pos and self.boat.door_closed and self.chamber.gauge < P_ATM_SWITCH:
                 target = None
+        if self.hooks is not None and self.hooks.boat_locked():
+            target = None  # I22
         was_closed = self.boat.door_closed
         gauge_before = self.chamber.gauge
         self.boat.advance(dt, target)
@@ -317,22 +346,25 @@ class Furnace:
             self.leak_passed = False
 
         # 히터
-        self.ff = 0.0
+        self.zone_ff = [0.0] * cfg.zones
         if powered and self.state != "INIT":
             step_max = ramp / 60.0 * dt
-            diff = temp_target - self.temp_ref
-            if self.revision == 1:
-                self.temp_ref += min(max(diff, -step_max), step_max)
-            elif abs(diff) <= cfg.reference_snap:
-                self.temp_ref = temp_target
-            else:
-                move = min(max(diff * dt / cfg.reference_tau, -step_max), step_max)
-                self.temp_ref += move
-                self.ff = self.tau_ff * move / dt
+            for i in range(cfg.zones):
+                diff = targets[i] - self.zone_ref[i]
+                if self.revision == 1:
+                    self.zone_ref[i] += min(max(diff, -step_max), step_max)
+                elif abs(diff) <= cfg.reference_snap:
+                    self.zone_ref[i] = targets[i]
+                else:
+                    move = min(max(diff * dt / cfg.reference_tau, -step_max), step_max)
+                    self.zone_ref[i] += move
+                    self.zone_ff[i] = self.tau_ff * move / dt
         if self.revision == 1:
-            self.temp_model = self.temp_ref
+            self.zone_model = list(self.zone_ref)
         else:
-            self.temp_model += (self.temp_ref - self.temp_model) * (1.0 - math.exp(-dt / cfg.profile_tau))
+            lag = 1.0 - math.exp(-dt / cfg.profile_tau)
+            for i in range(cfg.zones):
+                self.zone_model[i] += (self.zone_ref[i] - self.zone_model[i]) * lag
         for i in range(cfg.zones):
             v = self.read_tc("spike", i)
             if v is not None and v > cfg.overtemp_C and not self.contactor_open[i]:
@@ -348,8 +380,8 @@ class Furnace:
                     continue
                 inner = self.inner[i]
                 sat = 1 if inner.out >= inner.hi else (-1 if inner.out <= inner.lo else 0)
-                trim = self.outer[i].update(self.temp_model - prof, 1.0, block=sat)
-                self.power_cmd[i] = inner.update(self.temp_ref + self.ff + trim - spike, 1.0)
+                trim = self.outer[i].update(self.zone_model[i] - prof, 1.0, block=sat)
+                self.power_cmd[i] = inner.update(self.zone_ref[i] + self.zone_ff[i] + trim - spike, 1.0)
         for i in range(cfg.zones):
             p = self.power_cmd[i] if heating else 0.0
             if self.read_tc("spike", i) is None or self.read_tc("profile", i) is None:
@@ -372,6 +404,8 @@ class Furnace:
         exhaust_ok = "exhaust_fail" not in self.faults
         i4 = powered and not (pump_ok and exhaust_ok)
         path = vac != "closed" and door_closed and powered and not i4
+        if self.hooks is not None:
+            path = path and self.hooks.vac_ok()  # I19
         soft = path and self.chamber.gauge > cfg.soft_above
         self.vac_open, self.soft_open = path, soft
 
@@ -415,6 +449,8 @@ class Furnace:
             and not critical
             and powered
         )
+        if self.hooks is not None:
+            permit = permit and self.hooks.sih4_ok()  # 가스 캐비닛 공급
         self.sih4_valve = permit and want_sih4 > 0.0
         self.decision = {
             **conditions,
@@ -480,7 +516,7 @@ class Furnace:
             if live and mfc.setpoint > 0 and self.t - mfc.changed_at >= 10.0:
                 mfc_dev |= abs(mfc.flow - mfc.setpoint) > 0.1 * mfc.setpoint
         temps = [self.read_tc("profile", i) for i in range(cfg.zones)]
-        return {
+        found = {
             "PUMP_FAIL": self.powered and "pump_stop" in self.faults,
             "EXHAUST_FAIL": self.powered and "exhaust_fail" in self.faults,
             "OVERTEMP": any(o and r != "short" for o, r in zip(self.contactor_open, self.contactor_reason)),
@@ -489,8 +525,11 @@ class Furnace:
             "TC_BREAK": any(self.read_tc(w, i) is None for w in ("spike", "profile") for i in range(cfg.zones)),
             "MFC_DEV": mfc_dev,
             "PRESS_DEV": dep and self.armed_for >= 120.0 and abs(self.chamber.gauge - p_sp) > 0.05 * p_sp,
-            "TEMP_DEV": dep and any(v is not None and abs(v - self.recipe.temperature_C) > 10.0 for v in temps),
+            "TEMP_DEV": dep and any(v is not None and abs(v - self.zone_target(i)) > 10.0 for i, v in enumerate(temps)),
         }
+        if self.hooks is not None:
+            found.update(self.hooks.conditions())
+        return found
 
     def _alarms(self, p_sp: float) -> None:
         cfg = self.cfg
@@ -557,8 +596,10 @@ class Furnace:
                     self.leak_passed = False  # I3
                     self._hold_for("LEAK_FAIL")
         elif k == "temperature":
-            ok = abs(self.temp_ref - self.recipe.temperature_C) < 1e-9 and all(
-                (v := self.read_tc("profile", i)) is not None and abs(v - self.recipe.temperature_C) <= 1.0
+            ok = all(
+                abs(self.zone_ref[i] - self.zone_target(i)) < 1e-9
+                and (v := self.read_tc("profile", i)) is not None
+                and abs(v - self.zone_target(i)) <= 1.0
                 for i in range(self.cfg.zones)
             )
             self.stable_for = self.stable_for + dt if ok else 0.0

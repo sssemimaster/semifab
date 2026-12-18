@@ -71,6 +71,17 @@ f"IDLE, 단계 {steps}, 경보 {alarms}, {f.t:.0f} s"
 `
 );
 
+coreOk &= await run(
+  "4A 장비 표준 장입 완주 (D3, 시험 A2)",
+  `
+sys.path.insert(0, "/repo/tools")
+import phase4a_judge
+r = phase4a_judge.a2()
+assert r["passed"], r["failures"]
+f"장착 {r['charge_s']:.0f} s, 회수 {r['discharge_s']:.0f} s, 총 {r['total_s']:.0f} s"
+`
+);
+
 for (const [name, mod] of [["chaospy", "chaospy"], ["SALib", "SALib"], ["cantera", "cantera"], ["numba", "numba"]]) {
   await run(
     `후보: ${name}`,
