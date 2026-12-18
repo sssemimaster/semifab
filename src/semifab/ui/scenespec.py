@@ -11,7 +11,7 @@ from semifab import deposition as dp
 from semifab.equipment.config import BOAT_SLOTS, MONITOR_SLOTS, EquipmentConfig, slot_kind
 
 BANNER = "2단계 조건부 완료: 독립 검증 없음. 엔진은 소진 자료에서의 일관성만 확인됨."
-NOTE = "3D 장면의 치수는 실제 장비 도면이 아니라 문헌의 대략값과 정한 값입니다([가정]). 장비 상태와 물리는 파이썬 엔진이 계산하고, 이 화면은 그 결과를 그리기만 합니다."
+NOTE = "입체 장면의 치수는 실제 장비 도면이 아니라 문헌의 대략값과 정한 값입니다([가정]). 장비 상태와 물리는 파이썬 엔진이 계산하고, 이 화면은 그 결과를 그리기만 합니다."
 
 
 def _d(value: float, unit: str, conf: str, note: str, source: str | None = None) -> dict:
