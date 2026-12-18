@@ -267,27 +267,29 @@ def e5(rig, pg) -> dict:
 
 
 # ====================================================================== E4 고장 회복
-def e4_case(pg, drv, name, how, where, fixed) -> tuple[dict, list]:
+def e4_case(pg, drv, name, how, where, fixed, v2=False, site_b=False, cab_always=False) -> tuple[dict, list]:
     row: dict = {}
     fails: list = []
     try:
         J.test_op(pg, "goto", state="EXECUTING")
         drv.screen = None
         done = 0
+        n_moves, dep_s = (5, 1200.0) if site_b else (3, 600.0)
         if where == "moves3":
-            row["site"] = "이송기 이동 3번째"
-            while drv.info()["robot_moves"] < 3 and done < 4000:
+            row["site"] = f"이송기 이동 {n_moves}번째"
+            while drv.info()["robot_moves"] < n_moves and done < 4000:
                 drv.step(2)
                 done += 2
         else:
-            row["site"] = "S14 시작 600 s 뒤"
-            while not (drv.info()["step"] == "S14_DEPOSIT" and drv.info()["step_time"] >= 600.0) and done < 40000:
+            row["site"] = f"S14 시작 {int(dep_s)} s 뒤"
+            while not (drv.info()["step"] == "S14_DEPOSIT" and drv.info()["step_time"] >= dep_s) and done < 40000:
                 drv.step(200)
                 done += 200
         J.inject(pg, how)
-        r = SC.recover_fault(drv, how, fixed=fixed)
+        r = SC.recover_fault_v2(drv, how, cab_always=cab_always) if v2 else SC.recover_fault(drv, how, fixed=fixed)
         info = r["end"]
         row["path"] = r["path"]
+        row["sim_t_end"] = info.get("t")
         total = SC.wafer_total(info)
         if info["state"] != "IDLE":
             fails.append(f"{name}: 끝 상태 {info['state']}")
@@ -320,6 +322,26 @@ def e4(rig) -> dict:
     return result(fails, cases=cases, after_fix_not_counted={
         "설명": "사전 등록 순서로 못 끝난 고장만, 공급 차단 복귀·도중에 다시 정지하면 중단·끝에 남은 래치 경보 리셋·시간 제한 두 배를 더해 다시 돌린 결과(합격으로 세지 않음)",
         "cases": fixed_cases})
+
+
+def e4b(rig) -> dict:
+    """docs/phase4d_e4b_preregistration.md: 개정 순서, 지점 A(E4 와 같음)·B(새 지점). 합격 = 두 지점 모두 19/19."""
+    fails, sites, fixed_cases = [], {}, {}
+    pg = rig.page()
+    drv = BrowserDriver(pg)
+    for site, site_b in (("A", False), ("B", True)):
+        cases, sfails = {}, []
+        for name, how, where in J.FAULTS:
+            row, f = e4_case(pg, drv, name, how, where, fixed=False, v2=True, site_b=site_b)
+            cases[name] = row
+            sfails += f
+            if f:  # 사전 등록 순서로 못 끝난 고장만 "수정 후"(캐비닛 무조건 리셋)로 따로 돌린다 — 합격에 세지 않음
+                row2, f2 = e4_case(pg, drv, name, how, where, fixed=False, v2=True, site_b=site_b, cab_always=True)
+                fixed_cases[f"{site}:{name}"] = row2 | {"끝까지 갔나": not f2, "남은 실패": f2}
+        sites[site] = {"통과": len(J.FAULTS) - len({x.split(":")[0] for x in sfails}), "전체": len(J.FAULTS), "cases": cases}
+        fails += [f"지점 {site} {x}" for x in sfails]
+    rig.close_page(pg)
+    return result(fails, sites=sites, after_fix_not_counted={"설명": "못 끝난 고장만 3단계를 조건 없는 cab.reset 으로 바꿔 다시 돌린 결과(합격으로 세지 않음)", "cases": fixed_cases}, 설명="개정 순서(사전 등록 문서 2절). 지점 A 는 E4 와 같은 지점이라 독립 증거가 아니고, 지점 B 만 새 증거")
 
 
 # ====================================================================== R1 회귀 (4C 판정 전체 + 기존 시험)
@@ -382,6 +404,12 @@ def main() -> int:
                 rec("E4", e4(rig))
             except Exception as exc:  # noqa: BLE001
                 rec("E4", result([f"판정 스크립트 오류: {type(exc).__name__}: {exc}"]))
+        if want("E4B"):
+            print("[E4b] 개정 순서 19가지 × 지점 A·B ...", flush=True)
+            try:
+                rec("E4B", e4b(rig))
+            except Exception as exc:  # noqa: BLE001
+                rec("E4B", result([f"판정 스크립트 오류: {type(exc).__name__}: {exc}"]))
         if want("R1"):
             print("[R1] 4C 판정 전체 재실행 ...", flush=True)
             try:

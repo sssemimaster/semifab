@@ -145,6 +145,58 @@ def recover_fault(d, name: str, limit_ticks: int = 20000, fixed: bool = False) -
     return {"path": path, "end": info}
 
 
+def recover_fault_v2(d, name: str, limit_ticks: int = 40000, cab_always: bool = False) -> dict:
+    """docs/phase4d_e4b_preregistration.md 2절(고정). 시간 제한은 시뮬레이션 20000 s(틱 0.5 s 기준 40000 틱).
+
+    ① 확인 ② 원인 해제(+이송기 복구, 초기화) ③ SUPPLY_LOST 가 있으면 공급 차단 복귀 ④ 재개/중단
+    ⑤ IDLE 까지(다시 정지하면 중단) ⑥ 웨이퍼 회수 ⑦ 래치 경보가 남으면 리셋 한 번."""
+    path = []
+    d.step(4)
+    d.press("alarm.ack")
+    if name == "emo":
+        need(d.press("emo.release"), "EMO 풀기")
+    elif name.startswith("defect:"):
+        path.append("결함 FOUP 은 시뮬레이터로 되돌릴 수 없음")
+    else:
+        d.sim("clear", name)
+    d.step(8)
+    if d.info()["robot_state"] == "FAULT":
+        path.append("이송기 복구" if d.press("robot.recover") else "이송기 복구 거부")
+    if d.info()["state"] == "INIT":
+        need(d.press("cmd.initialize"), "초기화")
+        path.append("초기화")
+    if cab_always:  # "수정 후" 변형(판정에 세지 않음): 조건 없이 캐비닛을 리셋하고 밸브를 다시 연다
+        d.press("cab.reset")
+        d.press("cab.open_cylinder")
+        d.press("cab.open_av")
+        path.append("캐비닛 리셋(무조건)")
+    elif "SUPPLY_LOST" in d.info()["alarms"]:
+        need(d.press("cab.reset"), "공급 차단 복귀")
+        d.press("cab.open_cylinder")
+        d.press("cab.open_av")
+        path.append("공급 차단 복귀")
+    state = d.info()["state"]
+    if state == "EXECUTING":
+        path.append("경보가 저절로 풀려 계속")
+    elif state == "ABORTING":
+        path.append("중단 중")
+    elif d.press("cmd.resume"):
+        path.append("재개")
+    else:
+        need(d.press("cmd.abort"), "중단")
+        path.append("중단")
+    info = run_to_idle(d, limit_ticks, abort_on_hold=True)
+    if info["boat_count"] > 0:
+        need(d.press("wafers.recover"), "웨이퍼 회수")
+        path.append("웨이퍼 회수")
+        info = run_to_idle(d, limit_ticks, abort_on_hold=True)
+    if info["alarms"]:
+        path.append("리셋" if d.press("cmd.reset") else "리셋 거부")
+        d.step(8)
+        info = d.info()
+    return {"path": path, "end": info, "sim_t": info.get("t")}
+
+
 class SessionDriver:
     """`Session` 을 직접 부르는 드라이버(CPython 쪽 기준)."""
 
