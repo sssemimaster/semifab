@@ -55,3 +55,17 @@ def test_api_scene_spec_matches():
     out = api.call("engine", "scene_spec")
     assert out["banner"] == scenespec.BANNER and out["note"]
     assert len(out["slot_kinds"]) == 120 and out["preview"] is True
+
+
+def test_scene_state_is_read_only_and_maps_rules():
+    from semifab.ui.session import Session
+
+    s = Session()
+    before = s.trace.hexdigest()
+    a = scenespec.state(s)
+    b = scenespec.state(s)
+    assert a == b and s.trace.hexdigest() == before  # 읽기만 함
+    assert a["boat_pos"] == a["boat_travel"] and a["shutter_closed"] is False  # 처음엔 보트가 올라가 있고 셔터는 열림
+    assert a["heater_bucket"] == [scenespec.heater_bucket(t) for t in a["heater_C"]]
+    assert a["lamp"] in ("red", "yellow", "green", "blue")
+    assert a["limits"]["move_s"] == 36.0 and a["limits"]["stocker"] == 16
