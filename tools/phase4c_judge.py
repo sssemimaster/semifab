@@ -67,7 +67,7 @@ class Rig:
         pg.errors = []
         pg.on("pageerror", lambda e: pg.errors.append(str(e)))
         pg.console_log = []
-        pg.on("console", lambda m: pg.console_log.append(f"{m.type}: {m.text}"[:300]))
+        pg.on("console", lambda m: pg.console_log.append(f"{m.type}: {m.text}"[:900]))
         pg.on("requestfailed", lambda r: pg.console_log.append(f"요청 실패: {r.url} {r.failure}"[:300]))
         pg.goto(f"{self.base}/web/index.html" + ("?engine=bridge" if self.engine == "bridge" else ""))
         # 시작하지 못했다는 화면이 뜨면 10분을 기다리지 않고 바로 원인을 적는다
@@ -76,7 +76,7 @@ class Rig:
         except Exception as exc:  # noqa: BLE001
             raise RuntimeError("5분 안에 화면이 준비되지 않음: " + pg.inner_text("#screen")[:300] + " | 콘솔 " + " / ".join(pg.console_log[-8:]) + " | 오류 " + " / ".join(pg.errors[-3:])) from exc
         if not pg.evaluate("window.__test.ready"):
-            raise RuntimeError("화면이 시작하지 못함: " + pg.inner_text("#screen")[:400] + " | 콘솔 " + " / ".join(pg.console_log[-8:]) + " | 오류 " + " / ".join(pg.errors[-3:]))
+            raise RuntimeError("화면이 시작하지 못함: " + pg.inner_text("#screen")[:1500] + " | 콘솔 " + " / ".join(pg.console_log[-8:]) + " | 오류 " + " / ".join(pg.errors[-3:]))
         pg.evaluate("__test.setManual(true)")
         self.pages.append(pg)
         return pg
