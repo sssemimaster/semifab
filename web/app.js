@@ -293,6 +293,7 @@ async function refresh() {
   const r = await call("engine", "view", { screen: isDep(screen) ? "main" : screen });
   applyResult(r);
   renderAll();
+  await sceneSync();
 }
 
 async function advance(n, stopAt, stop) {
@@ -304,6 +305,7 @@ async function advance(n, stopAt, stop) {
   applyResult(r);
   renderAll();
   noteAlarms(t0);
+  await sceneSync();
   return r.adv;
 }
 
@@ -458,6 +460,11 @@ setInterval(() => {
 
 // ------------------------------------------------------------------ 5단계: 3D 장비 장면(조작 화면 위에 겹침). 물리는 파이썬, 여기서는 그리기만.
 let scene3d = null, scene3dOpen = false, scene3dLoading = null;
+// 장면이 열려 있을 때만 엔진 상태를 읽어 장면에 준다. 읽기 호출이라 엔진 상태는 바뀌지 않는다.
+async function sceneSync() {
+  if (!scene3d || !scene3dOpen) return;
+  try { scene3d.apply(await call("engine", "scene_state")); } catch (e) { console.error(e); }
+}
 async function openScene3d() {
   scene3dOpen = true;
   $("scene3d").hidden = false; document.body.classList.add("scene-open"); $("scene3d-btn").setAttribute("aria-pressed", "true");
@@ -471,6 +478,7 @@ async function openScene3d() {
           scene3d = await mod.createScene($("scene3d-view"), spec, {});
           $("scene3d-note").textContent = spec.banner + " " + spec.note;
           $("scene3d-msg").textContent = "";
+          await sceneSync();
         } catch (e) {
           console.error(e);
           $("scene3d-msg").textContent = "3D 장면을 시작하지 못했습니다: " + (e.message || e) + " (그래픽 가속이 켜진 크롬에서 열어 주세요.)";
@@ -514,6 +522,8 @@ window.__test = {
   commLost: () => commLost,
   pushDeposit: () => pushDeposit(),
   openScene3d, closeScene3d, scene3d: () => scene3d,
+  scene: () => (scene3d ? scene3d.readout() : null),
+  sceneSync: () => queued(sceneSync),
   waitDeposit: async (timeoutMs) => { const t0 = performance.now(); while (performance.now() - t0 < timeoutMs) { if (depProgress.total > 0 && depProgress.done >= depProgress.total && depProgress.version === engineVersion) return true; await new Promise((r) => setTimeout(r, 200)); } return false; },
 };
 

@@ -47,6 +47,9 @@ def call(worker: str, method: str, args: dict | None = None):
             if method == "scene_spec":  # 5단계 3D 장면의 치수·부품 사양(정적)
                 from semifab.ui import scenespec
                 return scenespec.spec()
+            if method == "scene_state":  # 5C: 장면이 읽는 상태(엔진을 바꾸지 않음)
+                from semifab.ui import scenespec
+                return scenespec.state(s)
             if method == "payload":
                 return s.deposit_payload()
             if method == "internals":
