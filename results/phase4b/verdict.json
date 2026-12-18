@@ -1,0 +1,95 @@
+{
+  "notice": "2단계 조건부 완료: 독립 검증 없음. 엔진은 소진 자료에서의 일관성만 확인됨.",
+  "preregistration": "docs/phase4b_preregistration.md",
+  "passed": false,
+  "d3_note": "D3(Pyodide)은 CI 의 Pyodide 점검 결과로 판정한다.",
+  "tests": {
+    "A1": {
+      "passed": true,
+      "failures": [],
+      "n_failures": 0,
+      "thickness_rel": 0.0,
+      "profile_rel": 0.0
+    },
+    "A2": {
+      "passed": true,
+      "failures": [],
+      "n_failures": 0,
+      "calls_checked": 71,
+      "si_error": 8.96109496239089e-15,
+      "h_error": 3.693862224199611e-16,
+      "integral_rel": 2.9481024085046926e-05
+    },
+    "A3": {
+      "passed": true,
+      "failures": [],
+      "n_failures": 0,
+      "buckets": 71
+    },
+    "A4": {
+      "passed": false,
+      "failures": [
+        "묶음 오차 0.0119"
+      ],
+      "n_failures": 1,
+      "worst_rel": 0.011914068579561534,
+      "samples": 20
+    },
+    "A5": {
+      "passed": true,
+      "failures": [],
+      "n_failures": 0,
+      "worst_rel": 0.00017573975201147575
+    },
+    "A6": {
+      "passed": true,
+      "failures": [],
+      "n_failures": 0,
+      "log_bytes": 2338
+    },
+    "A7": {
+      "passed": true,
+      "failures": [],
+      "n_failures": 0,
+      "일시 정지_ticks_after": 1200,
+      "경보 정지_ticks_after": 0,
+      "중단_ticks_after": 0
+    },
+    "A8": {
+      "passed": true,
+      "failures": [],
+      "n_failures": 0,
+      "ratio_min": 1.9916620204261282,
+      "ratio_max": 2.00158976474013
+    },
+    "A9": {
+      "passed": true,
+      "failures": [],
+      "n_failures": 0,
+      "gain_slot1_nm": -3.005846553438303,
+      "gain_slot120_nm": 29.013220082026194
+    },
+    "B1": {
+      "passed": true,
+      "failures": [],
+      "n_failures": 0
+    },
+    "D1": {
+      "passed": true,
+      "failures": [],
+      "n_failures": 0,
+      "bytes": 47598
+    },
+    "D2": {
+      "passed": true,
+      "failures": [],
+      "n_failures": 0,
+      "confidence": "[미규명 가설]"
+    },
+    "R1": {
+      "passed": true,
+      "failures": [],
+      "n_failures": 0
+    }
+  }
+}

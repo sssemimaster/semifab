@@ -26,6 +26,12 @@ T_STAR_RANGE = (0.3, 100.0)  # Neufeld 1972 적용 범위
 
 
 @lru_cache(maxsize=None)
+def _all_params() -> dict:
+    """매개변수 파일은 한 번만 읽는다 (부를 때마다 읽으면 확산 계수 한 번에 1초 넘게 걸린다). 읽기 전용."""
+    return {p.id: p for p in load_parameters()}
+
+
+@lru_cache(maxsize=None)
 def _coefficients(kind: str) -> dict[str, float]:
     prefix = f"neufeld1972_{kind}_"
     out = {p.id[len(prefix):]: float(p.value) for p in load_parameters() if p.id.startswith(prefix)}
@@ -157,7 +163,7 @@ def marrero_mason_diffusivity(pair: str, temperature_K: float, pressure_Pa: floa
 
     pair 는 매개변수 id 의 쌍 이름(h2_n2, ar_h2, he_h2, he_ar, he_n2). 압력에는 반비례로 환산한다(1 atm 기준 값).
     """
-    params = {p.id: p for p in load_parameters()}
+    params = _all_params()
     get = lambda q: float(params[f"mm1972_{pair}_{q}"].value)  # noqa: E731
     lo, hi = params[f"mm1972_{pair}_A"].conditions["temperature_K"]
     if not lo <= temperature_K <= hi:
@@ -179,7 +185,7 @@ def sih4_h2_diffusivity(temperature_K: float, pressure_Pa: float) -> Tagged:
 
     95% 범위는 다른 기체 쌍의 실측 비교에서 정한 모형 오차(MODEL_FORM_RANGE_900K). 800–1000 K 에서만 붙인다.
     """
-    params = {p.id: p for p in load_parameters()}
+    params = _all_params()
     m_si = float(params["si_atomic_weight_ciaaw"].value)
     m_h = float(params["h_atomic_weight_ciaaw"].value)
     d = binary_diffusivity(

@@ -82,6 +82,21 @@ f"장착 {r['charge_s']:.0f} s, 회수 {r['discharge_s']:.0f} s, 총 {r['total_s
 `
 );
 
+coreOk &= await run(
+  "4B 증착 연결 기본 런 (D3)",
+  `
+import json, time
+import numpy as np
+import phase4b_judge
+t0 = time.time()
+got = np.array(phase4b_judge.base_result()[0]["thickness_nm"])
+want = np.array(json.load(open("/repo/results/phase4b/default_run.json", encoding="utf-8"))["thickness_nm"])
+worst = float(np.max(np.abs(got - want) / want))
+assert worst <= 1e-6, worst
+f"CPython 저장값과 최대 상대 차 {worst:.1e}, 계산 {time.time() - t0:.0f} s"
+`
+);
+
 for (const [name, mod] of [["chaospy", "chaospy"], ["SALib", "SALib"], ["cantera", "cantera"], ["numba", "numba"]]) {
   await run(
     `후보: ${name}`,

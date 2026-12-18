@@ -1,0 +1,91 @@
+{
+  "notice": "2단계 조건부 완료: 독립 검증 없음. 엔진은 소진 자료에서의 일관성만 확인됨.",
+  "preregistration": "docs/phase4b_preregistration.md",
+  "passed": true,
+  "d3_note": "D3(Pyodide)은 CI 의 Pyodide 점검 결과로 판정한다.",
+  "tests": {
+    "A1": {
+      "passed": true,
+      "failures": [],
+      "n_failures": 0,
+      "thickness_rel": 0.0,
+      "profile_rel": 0.0
+    },
+    "A2": {
+      "passed": true,
+      "failures": [],
+      "n_failures": 0,
+      "calls_checked": 152,
+      "si_error": 2.308621075056636e-14,
+      "h_error": 3.693862224199611e-16,
+      "integral_rel": 2.9567448113104996e-05
+    },
+    "A3": {
+      "passed": true,
+      "failures": [],
+      "n_failures": 0,
+      "buckets": 152
+    },
+    "A4": {
+      "passed": true,
+      "failures": [],
+      "n_failures": 0,
+      "worst_rel": 0.0052975742431626395,
+      "samples": 20
+    },
+    "A5": {
+      "passed": true,
+      "failures": [],
+      "n_failures": 0,
+      "worst_rel": 0.00017573975201147575
+    },
+    "A6": {
+      "passed": true,
+      "failures": [],
+      "n_failures": 0,
+      "log_bytes": 2338
+    },
+    "A7": {
+      "passed": true,
+      "failures": [],
+      "n_failures": 0,
+      "일시 정지_ticks_after": 1200,
+      "경보 정지_ticks_after": 0,
+      "중단_ticks_after": 0
+    },
+    "A8": {
+      "passed": true,
+      "failures": [],
+      "n_failures": 0,
+      "ratio_min": 1.995619490528218,
+      "ratio_max": 2.0018794589001763
+    },
+    "A9": {
+      "passed": true,
+      "failures": [],
+      "n_failures": 0,
+      "gain_slot1_nm": -2.729183282820074,
+      "gain_slot120_nm": 28.87085461258556
+    },
+    "B1": {
+      "passed": true,
+      "failures": [],
+      "n_failures": 0
+    },
+    "D1": {
+      "passed": true,
+      "failures": [],
+      "n_failures": 0,
+      "bytes": 48014
+    },
+    "D2": {
+      "passed": true,
+      "failures": [],
+      "n_failures": 0,
+      "confidence": "[미규명 가설]"
+    }
+  },
+  "kind": "수정 후 (사전 등록 판정 아님, 합격으로 세지 않음)",
+  "original": "results/phase4b/verdict.json (A4 실패)",
+  "change": "묶음 눈금 0.5 K · 0.5 Pa → 0.2 K · 0.2 Pa"
+}
