@@ -93,3 +93,44 @@ def test_session_is_deterministic():
         return out
 
     assert run() == run()
+
+
+# ------------------------------------------------------------------ 4D
+def test_nine_points_axisymmetric_and_interpolated():
+    import numpy as np
+
+    from semifab.ui.depositview import NINE_POINTS, nine_points
+
+    r = np.linspace(0.0, 150.0, 31)
+    prof = 100.0 - 0.001 * r**2
+    v = nine_points(r, prof)
+    assert len(v) == len(NINE_POINTS) == 9
+    assert v[0] == prof[0]
+    assert len({v[1], v[2], v[3], v[4]}) == 1 and len({v[5], v[6], v[7], v[8]}) == 1
+    assert abs(v[1] - (100.0 - 0.001 * 75.0**2)) < 1e-2 and v[0] > v[1] > v[5]
+
+
+def test_monitor_view_without_record_has_conf_and_no_points():
+    from semifab.ui.depositview import DepositSession
+
+    blocks = DepositSession().view("monitor")["blocks"]
+    assert any(b.get("id") == "monitor.none" for b in blocks)
+    assert not any(b.get("type") == "table" for b in blocks)
+
+
+def test_advance_stops_at_ack_and_trace_is_deterministic():
+    from semifab.ui import scenario as SC
+
+    digests = []
+    for _ in range(2):
+        d = SC.SessionDriver()
+        d.login(2)
+        assert d.press("cab.open_cylinder") and d.press("cab.open_av") and d.press("cmd.select_recipe")
+        SC.load_foups(d)
+        assert d.press("cmd.start")
+        n = d.until_ack(20000)
+        info = d.info()
+        assert n < 20000 and info["ack_pending"] and info["state"] == "EXECUTING"
+        assert d.press("cmd.ack")
+        digests.append((info["trace"], info["t"]))
+    assert digests[0] == digests[1]

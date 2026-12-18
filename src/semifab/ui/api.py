@@ -37,7 +37,7 @@ def call(worker: str, method: str, args: dict | None = None):
                 return {"ok": True}
             s = _engine()
             if method == "advance":
-                adv = s.advance(args.get("n", 0), args.get("stop_at"))
+                adv = s.advance(args.get("n", 0), args.get("stop_at"), args.get("stop"))
                 return {"adv": adv, "view": s.view(args.get("screen", "main")), "version": s.version}
             if method == "view":
                 return {"view": s.view(args.get("screen", "main")), "version": s.version}
@@ -47,7 +47,7 @@ def call(worker: str, method: str, args: dict | None = None):
             if method == "payload":
                 return s.deposit_payload()
             if method == "internals":
-                return s.internals()
+                return s.internals(bool(args.get("lite")))
             if method == "test":  # 시험용(판정 스크립트): 장비를 정해진 상태로 놓기
                 from semifab.ui import testing
                 op = args["op"]

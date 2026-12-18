@@ -115,6 +115,7 @@
   "src/semifab/ui/__init__.py",
   "src/semifab/ui/api.py",
   "src/semifab/ui/depositview.py",
+  "src/semifab/ui/scenario.py",
   "src/semifab/ui/server.py",
   "src/semifab/ui/session.py",
   "src/semifab/ui/testing.py",

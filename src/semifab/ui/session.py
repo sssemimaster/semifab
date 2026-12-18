@@ -5,6 +5,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
 import math
 from dataclasses import replace
@@ -67,6 +68,7 @@ class Session:
         self.speed = 1
         self.paused = False
         self.analysis_on = False
+        self.trace = hashlib.sha256()  # 4D 동등성 시험: 틱마다 (상태, 단계, 경보, 시각)
         self.auto_ack = False  # 시뮬레이터 조작: 확인 단계에서 운영 시스템이 자동으로 확인 명령을 보냄(양산 방식)
         self.draft = {"sih4_sccm": 120.0, "temperature_C": 610.0, "pressure_mTorr": 250.0, "dep_time_s": 1800.0,
                       "zone_offset_C": [0.0] * 5}
@@ -88,24 +90,35 @@ class Session:
     def furnace(self):
         return self.tool.furnace
 
-    def advance(self, n: int, stop_at: float | None = None) -> dict:
-        """n 틱 진행. stop_at 시각 이상이 되면 그 틱에서 멈춘다."""
+    def ack_pending(self) -> bool:
+        """작업자의 확인을 기다리는 단계인가(적재·반출 단계는 장비가 알아서 넘어가므로 제외)."""
+        f = self.furnace
+        if f.state not in ("EXECUTING", "ABORTING") or f.ack_flag:
+            return False
+        step = f.current_step()
+        return step.kind == "ack" and step.name not in (CHARGE_STEP, DISCHARGE_STEP)
+
+    def advance(self, n: int, stop_at: float | None = None, stop: str | None = None) -> dict:
+        """n 틱 진행. stop_at 시각 이상이 되면 그 틱에서 멈춘다. stop="ack" 이면 확인을 기다리게 된 틱에서 멈춘다(4D)."""
         done = 0
         f = self.furnace
+        stopped = False
         for _ in range(int(n)):
             before = sum(self.recorder.seconds.values())
-            if self.auto_ack and f.state in ("EXECUTING", "ABORTING") and not f.ack_flag:
-                step = f.current_step()
-                if step.kind == "ack" and step.name not in (CHARGE_STEP, DISCHARGE_STEP):
-                    f.command("ack")
+            if self.auto_ack and self.ack_pending():
+                f.command("ack")
             self.tool.tick()
             if sum(self.recorder.seconds.values()) != before or self.recorder.out_of_scope:
                 self.version += 1
             self._after_tick()
             done += 1
             if stop_at is not None and f.t + 1e-9 >= stop_at:
+                stopped = True
                 break
-        return {"ticks": done, "t": f.t, "stopped": stop_at is not None and f.t + 1e-9 >= stop_at}
+            if stop == "ack" and self.ack_pending():
+                stopped = True
+                break
+        return {"ticks": done, "t": f.t, "stopped": stopped}
 
     def _after_tick(self) -> None:
         f, k = self.furnace, self.tool.cabinet
@@ -117,6 +130,7 @@ class Session:
             if len(self.history) > HISTORY_MAX:
                 del self.history[0]
         active = self.active_codes()
+        self.trace.update(f"{f.state}|{f.step_index}|{','.join(active)}|{f.t:.3f}\n".encode())
         for code in active:
             if code not in self.alarm_since:
                 self.alarm_since[code] = f.t
@@ -705,6 +719,9 @@ class Session:
     def _v_result(self) -> dict:  # 두께 화면은 두께 워커가 만든다
         return {"id": "result", "title": "결과", "blocks": []}
 
+    def _v_monitor(self) -> dict:  # 모니터 웨이퍼 9점 측정 화면도 두께 워커가 만든다(4D)
+        return {"id": "monitor", "title": "모니터 측정", "blocks": []}
+
     # ----- 권한 -----------------------------------------------------------
     def _v_auth(self) -> dict:
         rows = [["명령 8개, FOUP·이송기·웨이퍼 회수, 가스 캐비닛, EMO", "허용", "허용", "허용"],
@@ -744,9 +761,15 @@ class Session:
         return {"version": self.version, "out_of_scope": rec.out_of_scope,
                 "seconds": [[step, list(c.zone_T_K), c.pressure_Pa, c.sih4_sccm, c.n2_sccm, sec] for (step, c), sec in rec.seconds.items()]}
 
-    def internals(self) -> dict:
-        """시험용: 화면 숫자와 비교할 내부 값."""
+    def internals(self, lite: bool = False) -> dict:
+        """시험용: 화면 숫자와 비교할 내부 값. lite 는 4D 시나리오가 자주 부르는 가벼운 부분."""
         f, tool = self.furnace, self.tool
+        if lite:
+            return {"state": f.state, "t": f.t, "step": f.current_step().name, "step_index": f.step_index, "alarms": self.active_codes(),
+                    "carriers": {c.id: {"state": c.state, "count": c.count()} for c in tool.carriers.values()}, "boat_count": tool.boat_count,
+                    "foup_job": tool.foup_job is not None, "ack_pending": self.ack_pending(), "alarm_log_len": len(self.alarm_log),
+                    "trace": self.trace.hexdigest(), "recovering": tool.recovering, "robot_state": tool.robot.state, "emo": tool.cabinet.emo,
+                    "robot_moves": tool.robot.moves_started, "level": self.level, "step_time": f.step_time}
         return {"state": f.state, "t": f.t, "step": f.current_step().name, "step_index": f.step_index, "step_time": f.step_time,
                 "pressure_Pa": f.chamber.gauge, "flow_sih4": f.flow_sih4, "flow_n2": f.flow_n2, "boat_pos": f.boat.pos,
                 "throttle": f.throttle.u, "spike": [f.read_tc("spike", i) for i in range(5)], "profile": [f.read_tc("profile", i) for i in range(5)],
@@ -762,4 +785,5 @@ class Session:
                 "history_len": len(self.history), "speed": self.speed, "auto_ack": self.auto_ack, "start_refusals": list(tool.start_refusals()),
                 "foup_ids": sorted(tool.carriers), "analysis_on": self.analysis_on, "boat": list(tool.boat), "draft": json.loads(json.dumps(self.draft)),
                 "cab": {"door": tool.cabinet.door_open, "cyl": tool.cabinet.cylinder_open, "av": tool.cabinet.av_open, "efs": tool.cabinet.efs_tripped, "locks": sorted(tool.cabinet.locks)},
-                "emo": tool.cabinet.emo, "recovering": tool.recovering, "robot_fault_active": tool.robot_fault_active}
+                "emo": tool.cabinet.emo, "recovering": tool.recovering, "robot_fault_active": tool.robot_fault_active,
+                "trace": self.trace.hexdigest(), "foup_job": tool.foup_job is not None, "ack_pending": self.ack_pending(), "alarm_log_len": len(self.alarm_log)}

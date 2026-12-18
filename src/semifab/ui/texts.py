@@ -90,7 +90,7 @@ FAULT_ARGS = {
 
 NAV = (
     ("main", "메인"), ("transport", "반송"), ("temp", "온도"), ("gas", "가스·진공"), ("cabinet", "가스 캐비닛"),
-    ("utility", "설비"), ("recipe", "레시피"), ("alarm", "경보"), ("trend", "추이·기록"), ("result", "결과"),
+    ("utility", "설비"), ("recipe", "레시피"), ("alarm", "경보"), ("trend", "추이·기록"), ("result", "결과"), ("monitor", "모니터 측정"),
     ("auth", "권한"),
 )
 SCREEN_KO = dict(NAV, analysis="분석 창")

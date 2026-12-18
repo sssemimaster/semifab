@@ -65,6 +65,8 @@ let acc = 0;
 let lastTickAt = performance.now();
 let sentVersion = -1, engineVersion = 0, depBusy = false, depProgress = { done: 0, total: 0, version: -1 };
 let depSlot = null;
+let monSlot = null;
+const isDep = (n) => n === "result" || n === "monitor";
 let lastScreenHtml = "";
 let simOpen = false;
 let lastDownload = null;
@@ -203,7 +205,7 @@ function blockHtml(b) {
 
 function screenBlocks() {
   let blocks = ui.view ? ui.view.blocks.slice() : [];
-  if (screen === "result") blocks = ui.dep ? ui.dep.blocks : [{ type: "text", id: "result.wait", lines: ["두께 계산기를 준비하는 중입니다."] }];
+  if (isDep(screen)) blocks = ui.dep ? ui.dep.blocks : [{ type: "text", id: "result.wait", lines: ["두께 계산기를 준비하는 중입니다."] }];
   if (screen === "analysis" && ui.header && ui.header.analysis_on && ui.header.analysis_allowed) {
     blocks = blocks.concat(ui.dep && ui.dep.analysis ? ui.dep.analysis.blocks : []);
   }
@@ -213,7 +215,7 @@ function screenBlocks() {
 function renderScreen(force) {
   const el = $("screen");
   if (!force && el.contains(document.activeElement) && document.activeElement.tagName === "INPUT") return;
-  const title = screen === "result" ? "결과" : ui.view ? ui.view.title : "";
+  const title = screen === "result" ? "결과" : screen === "monitor" ? "모니터 측정" : ui.view ? ui.view.title : "";
   const html = `<h1>${esc(title)}</h1>` + screenBlocks().map(blockHtml).join("");
   if (html === lastScreenHtml) return;
   const st = el.scrollTop;
@@ -288,14 +290,14 @@ function applyResult(r) {
 
 // ------------------------------------------------------------------ 진행
 async function refresh() {
-  const r = await call("engine", "view", { screen: screen === "result" ? "main" : screen });
+  const r = await call("engine", "view", { screen: isDep(screen) ? "main" : screen });
   applyResult(r);
   renderAll();
 }
 
-async function advance(n, stopAt) {
+async function advance(n, stopAt, stop) {
   const t0 = performance.now();
-  const r = await call("engine", "advance", { n, screen: screen === "result" ? "main" : screen, stop_at: stopAt ?? null });
+  const r = await call("engine", "advance", { n, screen: isDep(screen) ? "main" : screen, stop_at: stopAt ?? null, stop: stop ?? null });
   const dt = performance.now() - t0;
   stats.lastLatency = dt; stats.maxLatency = Math.max(stats.maxLatency, dt);
   stats.ticks += r.adv.ticks; stats.tickWall += dt / 1000;
@@ -358,15 +360,15 @@ async function depLoop() {
       } else {
         await new Promise((r) => setTimeout(r, 300));
       }
-      if (screen === "result" || (screen === "analysis" && ui.header && ui.header.analysis_on)) await refreshDeposit();
+      if (isDep(screen) || (screen === "analysis" && ui.header && ui.header.analysis_on)) await refreshDeposit();
     } catch (e) { console.error(e); await new Promise((r) => setTimeout(r, 500)); }
   }
 }
 
 async function refreshDeposit() {
   const dep = { blocks: [], analysis: null };
-  if (screen === "result") {
-    const r = await call("deposit", "view", { screen: "result", slot: depSlot });
+  if (isDep(screen)) {
+    const r = await call("deposit", "view", { screen, slot: screen === "monitor" ? monSlot : depSlot });
     dep.blocks = r.blocks;
   }
   if (ui.header && ui.header.analysis_on && ui.header.analysis_allowed) {
@@ -378,12 +380,17 @@ async function refreshDeposit() {
 
 // ------------------------------------------------------------------ 조작
 async function act(control, arg) {
+  if (control === "monitor.slot") {
+    monSlot = arg;
+    await refreshDeposit();
+    return { ok: true };
+  }
   if (control === "result.slot") {
     depSlot = arg;
     await refreshDeposit();
     return { ok: true };
   }
-  const r = await call("engine", "act", { control, arg, screen: screen === "result" ? "main" : screen });
+  const r = await call("engine", "act", { control, arg, screen: isDep(screen) ? "main" : screen });
   applyResult(r);
   if (r.download) doDownload(r.download);
   renderAll(true);
@@ -404,9 +411,9 @@ function doDownload(d) {
 async function go(name) {
   screen = name;
   lastScreenHtml = "";
-  if (name === "result" || name === "analysis") await refreshDeposit();
+  if (isDep(name) || name === "analysis") await refreshDeposit();
   await refresh();
-  if (name === "result" || name === "analysis") await refreshDeposit();
+  if (isDep(name) || name === "analysis") await refreshDeposit();
   $("screen").scrollTop = 0;
 }
 
@@ -460,17 +467,18 @@ window.__test = {
   act: (c, a) => queued(() => act(c, a)),
   go,
   refresh: () => queued(refresh),
-  advance: (n, stopAt) => queued(() => advance(n, stopAt)),
+  advance: (n, stopAt, stop) => queued(() => advance(n, stopAt, stop)),
   runTo: (t) => queued(async () => { const h = ui.header; let cur = h ? h.sim_t : 0; while (cur + 1e-9 < t) { const a = await advance(Math.min(2000, Math.ceil((t - cur) / 0.5)), t); cur = a.t; } return cur; }),
   state: () => ({ header: ui.header, commands: ui.commands, view: ui.view, dep: ui.dep, screen, speed, paused }),
   depStatus: () => depProgress,
   depSlot: (n) => { depSlot = n; return refreshDeposit(); },
-  internals: () => call("engine", "internals", {}),
+  internals: (a) => call("engine", "internals", a || {}),
   setSpeed: (s) => queued(() => act("sim.speed", s)),
   lastDownload: () => lastDownload,
   clearAlarmRecs: () => { T.alarmRecs.length = 0; seenCodes.clear(); },
   resetBlock: () => { T.maxBlock = 0; T.longTasks.length = 0; },
   commLost: () => commLost,
+  pushDeposit: () => pushDeposit(),
   waitDeposit: async (timeoutMs) => { const t0 = performance.now(); while (performance.now() - t0 < timeoutMs) { if (depProgress.total > 0 && depProgress.done >= depProgress.total && depProgress.version === engineVersion) return true; await new Promise((r) => setTimeout(r, 200)); } return false; },
 };
 

@@ -1,0 +1,158 @@
+"""4D 하루 시나리오와 고장 회복 순서: 작업자가 화면에서 하는 조작을 순서대로 적은 것.
+
+드라이버(직접 `Session` 을 부르는 것, 브라우저 화면을 누르는 것)가 같은 함수를 실행해야 하므로
+이 파일은 드라이버가 주는 다섯 가지 손잡이만 쓴다. 기준은 docs/phase4d_preregistration.md 7절.
+
+드라이버 손잡이
+    login(level)                       권한 선택
+    edit(field, value)                 레시피 값 입력
+    press(control, arg=None) -> bool   버튼 누르기(받아들여졌으면 True, 비활성이거나 사유 창이 뜨면 False)
+    step(n)                            n 틱 진행
+    until_ack(n) -> int                확인을 기다리게 되면 멈춰서 최대 n 틱 진행, 돈 틱 수를 돌려줌
+    info() -> dict                     `Session.internals(lite=True)`
+"""
+
+from __future__ import annotations
+
+STANDARD = (("product", 4), ("dummy", 1), ("monitor", 1))
+RECIPE_EDITS = (("temperature_C", 615.0), ("dep_time_s", 1500.0))
+CHUNK = 400  # until_ack 한 번에 돌리는 최대 틱
+EJECTABLE = ("STOCK", "DOCKED", "OPEN")
+WAFERS_TOTAL = 150  # 제품 4×25 + 더미 25 + 모니터 25
+
+
+class ScenarioError(Exception):
+    pass
+
+
+def need(ok: bool, what: str) -> None:
+    if not ok:
+        raise ScenarioError(what)
+
+
+def wafer_total(info: dict) -> int:
+    return sum(c["count"] for c in info["carriers"].values()) + info["boat_count"]
+
+
+def load_foups(d, counts=STANDARD, limit: int = 20000) -> int:
+    queue = [kind for kind, n in counts for _ in range(n)]
+    for i in range(limit):
+        while queue and d.press("foup.place", {"kind": queue[0]}):
+            queue.pop(0)
+        info = d.info()
+        if not queue and not info["foup_job"] and all(c["state"] == "STOCK" for c in info["carriers"].values()):
+            return i
+        d.step(1)
+    raise ScenarioError("FOUP 적재가 끝나지 않음")
+
+
+def run_to_idle(d, limit_ticks: int = 40000) -> dict:
+    """확인을 기다리는 단계마다 확인 버튼을 누르며 IDLE 로 돌아올 때까지."""
+    done = 0
+    while done < limit_ticks:
+        done += d.until_ack(CHUNK)
+        info = d.info()
+        if info["ack_pending"]:
+            need(d.press("cmd.ack"), f"확인 버튼이 안 받아들여짐({info['step']})")
+        elif info["state"] == "IDLE":
+            return info
+    raise ScenarioError(f"시간 제한 안에 IDLE 이 안 됨({d.info()['state']}, {d.info()['step']})")
+
+
+def eject_all(d, limit: int = 20000) -> int:
+    for i in range(limit):
+        carriers = d.info()["carriers"]
+        if all(c["state"] == "AWAY" for c in carriers.values()):
+            return i
+        for cid, c in sorted(carriers.items()):
+            if c["state"] == "PORT":
+                d.press("foup.take", cid)
+            elif c["state"] in EJECTABLE:
+                d.press("foup.eject", cid)
+        d.step(1)
+    raise ScenarioError("FOUP 반출이 끝나지 않음")
+
+
+def run_day(d) -> dict:
+    """prereg 7절: 로그인 → 밸브 → 레시피 → FOUP → 시작 → IDLE → 반출."""
+    d.login(2)
+    need(d.press("cab.open_cylinder"), "용기 밸브 열기")
+    need(d.press("cab.open_av"), "공압 밸브 열기")
+    for field, value in RECIPE_EDITS:
+        d.edit(field, value)
+    need(d.press("cmd.select_recipe"), "레시피 선택")
+    loaded_after = load_foups(d)
+    need(d.press("cmd.start"), "시작")
+    run_to_idle(d)
+    ejected_after = eject_all(d)
+    return {"load_iterations": loaded_after, "eject_iterations": ejected_after}
+
+
+def recover_fault(d, name: str, limit_ticks: int = 20000) -> dict:
+    """prereg 7절 E4: ① 경보 확인 ② 원인 해제 ③ 재개 또는 중단 ④ 확인 ⑤ IDLE ⑥ 웨이퍼 회수 ⑦ IDLE.
+
+    돌려주는 값: 어느 길로 갔는지(보고용)."""
+    path = []
+    d.step(4)
+    d.press("alarm.ack")
+    # ② 원인 해제
+    if name == "emo":
+        need(d.press("emo.release"), "EMO 풀기")
+    elif name.startswith("defect:"):
+        path.append("결함 FOUP 은 시뮬레이터로 되돌릴 수 없음")
+    else:
+        d.sim("clear", name)
+    d.step(8)
+    if d.info()["robot_state"] == "FAULT":
+        path.append("이송기 복구" if d.press("robot.recover") else "이송기 복구 거부")
+    if d.info()["state"] == "INIT":
+        need(d.press("cmd.initialize"), "초기화")
+        path.append("초기화")
+    # ③ 재개 또는 중단
+    state = d.info()["state"]
+    if state in ("ALARM_HOLD", "PAUSE"):
+        if d.press("cmd.resume"):
+            path.append("재개")
+        else:
+            need(d.press("cmd.abort"), "중단")
+            path.append("중단")
+    elif state in ("EXECUTING",):
+        path.append("경보가 저절로 풀려 계속")
+    # ④ ⑤
+    info = run_to_idle(d, limit_ticks)
+    # ⑥ ⑦
+    if info["boat_count"] > 0:
+        need(d.press("wafers.recover"), "웨이퍼 회수")
+        path.append("웨이퍼 회수")
+        info = run_to_idle(d, limit_ticks)
+    return {"path": path, "end": info}
+
+
+class SessionDriver:
+    """`Session` 을 직접 부르는 드라이버(CPython 쪽 기준)."""
+
+    def __init__(self, session=None):
+        from semifab.ui.session import Session
+
+        self.s = session or Session()
+
+    def login(self, level):
+        return self.s.act("auth.login", level).get("ok", False)
+
+    def edit(self, field, value):
+        need(self.s.act("recipe.edit", {"field": field, "value": value}).get("ok", False), f"레시피 입력 {field}")
+
+    def press(self, control, arg=None):
+        return bool(self.s.act(control, arg).get("ok", False))
+
+    def sim(self, name, arg=None):
+        return self.s.act(f"sim.{name}", arg)
+
+    def step(self, n):
+        self.s.advance(n)
+
+    def until_ack(self, n):
+        return self.s.advance(n, stop="ack")["ticks"]
+
+    def info(self):
+        return self.s.internals(lite=True)
