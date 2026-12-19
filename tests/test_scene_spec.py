@@ -1,0 +1,57 @@
+"""5단계 3D 장면 사양(scenespec) 시험. docs/phase5_preregistration.md F7·F4(수치 쪽)."""
+import re
+
+from semifab.ui import api, scenespec
+
+HANGUL = re.compile(r"[가-힣]")
+
+
+def test_every_dim_has_confidence_and_note():
+    for k, v in scenespec.dims().items():
+        assert v["conf"] in ("[자료]", "[가정]"), k
+        assert v["note"], k
+        assert isinstance(v["value"], (int, float)), k
+
+
+def test_assumed_dims_say_assumed_and_engine_dims_come_from_engine():
+    d = scenespec.dims()
+    assert d["boat_slots"]["value"] == 120 and d["boat_slots"]["conf"] == "[자료]"
+    assert abs(d["wafer_pitch"]["value"] - 6.86) < 1e-9
+    assert d["heater_zones"]["value"] == 5
+    assert d["frame_h"]["conf"] == "[가정]"
+
+
+def test_parts_are_korean_and_unique():
+    ids = [p[0] for p in scenespec.PARTS]
+    assert len(ids) == len(set(ids))
+    for i, name, desc, group in scenespec.PARTS:
+        for t in (name, desc, group):
+            assert HANGUL.search(t), (i, t)
+
+
+def test_geometry_inequalities():
+    d = {k: v["value"] for k, v in scenespec.dims().items()}
+    # 웨이퍼 가장자리와 보트 기둥 표면 사이 ≥ 5 mm, 기둥과 내관 안벽 사이 ≥ 5 mm (F4 의 수치 쪽)
+    assert d["boat_rod_center_radius"] - d["boat_rod_radius"] - d["wafer_radius"] >= 5.0
+    assert d["liner_inner_radius"] - (d["boat_rod_center_radius"] + d["boat_rod_radius"]) >= 5.0
+    assert d["tube_inner_radius"] - d["liner_inner_radius"] - d["liner_wall"] >= 1.0
+    assert d["heater_inner_radius"] > d["tube_inner_radius"] + d["tube_wall"]
+    boat_h = d["boat_slots"] * d["wafer_pitch"]
+    # 보트를 올렸을 때 받침과 보트가 외관 높이 안에 들어간다
+    assert d["flange_y"] + d["manifold_height"] + d["tube_height"] > d["flange_y"] + d["pedestal_height"] + boat_h + 50.0
+    assert d["frame_h"] > d["flange_y"] + d["manifold_height"] + d["tube_height"]
+    # 보트를 올렸을 때 맨 위 웨이퍼가 반응관 곧은 부분 안에 5 mm 이상 여유(5B F4 첫 실행 실패 뒤 추가)
+    top_wafer = d["flange_y"] + d["pedestal_height"] + 8 + 16 + boat_h
+    straight_top = d["flange_y"] + d["manifold_height"] + d["tube_height"] - d["tube_inner_radius"]
+    assert straight_top - top_wafer >= 5.0
+
+
+def test_heater_bucket_monotonic_and_bounded():
+    xs = [scenespec.heater_bucket(t) for t in (0, 25, 150, 450, 615, 700, 900)]
+    assert xs == sorted(xs) and xs[0] == 0 and xs[-1] == 9
+
+
+def test_api_scene_spec_matches():
+    out = api.call("engine", "scene_spec")
+    assert out["banner"] == scenespec.BANNER and out["note"]
+    assert len(out["slot_kinds"]) == 120 and out["preview"] is True

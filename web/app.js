@@ -456,6 +456,40 @@ setInterval(() => {
   if (lost !== commLost) { commLost = lost; $("commlost").hidden = !lost; if (ui.header) $("st-online").textContent = lost ? "끊김" : ui.header.online; }
 }, 200);
 
+// ------------------------------------------------------------------ 5단계: 3D 장비 장면(조작 화면 위에 겹침). 물리는 파이썬, 여기서는 그리기만.
+let scene3d = null, scene3dOpen = false, scene3dLoading = null;
+async function openScene3d() {
+  scene3dOpen = true;
+  $("scene3d").hidden = false; document.body.classList.add("scene-open"); $("scene3d-btn").setAttribute("aria-pressed", "true");
+  if (!scene3d) {
+    if (!scene3dLoading) {
+      scene3dLoading = (async () => {
+        try {
+          $("scene3d-msg").textContent = "입체 장면을 준비하는 중입니다.";
+          const spec = await call("engine", "scene_spec");
+          const mod = await import("./scene3d.js");
+          scene3d = await mod.createScene($("scene3d-view"), spec, {});
+          $("scene3d-note").textContent = spec.banner + " " + spec.note;
+          $("scene3d-msg").textContent = "";
+        } catch (e) {
+          console.error(e);
+          $("scene3d-msg").textContent = "입체 장면을 시작하지 못했습니다: " + (e.message || e) + " (그래픽 가속이 켜진 크롬에서 열어 주세요.)";
+          scene3dLoading = null;
+          throw e;
+        }
+      })();
+    }
+    await scene3dLoading;
+  }
+  if (scene3dOpen && scene3d) scene3d.start();
+}
+function closeScene3d() {
+  scene3dOpen = false;
+  $("scene3d").hidden = true; document.body.classList.remove("scene-open"); $("scene3d-btn").setAttribute("aria-pressed", "false");
+  if (scene3d) scene3d.stop();
+}
+$("scene3d-btn").addEventListener("click", () => { (scene3dOpen ? Promise.resolve(closeScene3d()) : openScene3d()).catch(() => {}); });
+
 // ------------------------------------------------------------------ 시험 손잡이
 window.__test = {
   ready: false,
@@ -479,6 +513,7 @@ window.__test = {
   resetBlock: () => { T.maxBlock = 0; T.longTasks.length = 0; },
   commLost: () => commLost,
   pushDeposit: () => pushDeposit(),
+  openScene3d, closeScene3d, scene3d: () => scene3d,
   waitDeposit: async (timeoutMs) => { const t0 = performance.now(); while (performance.now() - t0 < timeoutMs) { if (depProgress.total > 0 && depProgress.done >= depProgress.total && depProgress.version === engineVersion) return true; await new Promise((r) => setTimeout(r, 200)); } return false; },
 };
 

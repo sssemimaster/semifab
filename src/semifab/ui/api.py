@@ -44,6 +44,9 @@ def call(worker: str, method: str, args: dict | None = None):
             if method == "act":
                 out = s.act(args["control"], args.get("arg"))
                 return {**out, "view": s.view(args.get("screen", "main")), "version": s.version}
+            if method == "scene_spec":  # 5단계 3D 장면의 치수·부품 사양(정적)
+                from semifab.ui import scenespec
+                return scenespec.spec()
             if method == "payload":
                 return s.deposit_payload()
             if method == "internals":
