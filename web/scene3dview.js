@@ -6,16 +6,18 @@ export function addViewFeatures(S, ctx) {
   const partName = new Map(spec.parts.map((p) => [p.id, p.name]));
 
   // ------------------------------------------------------------ 부품 식별
+  const foupIdOf = (g) => { for (const [cid, rec] of S.foupMeshes) if (rec.group === g) return `foup.${cid}`; return null; };
   const partOf = (obj) => {
-    // FOUP 은 foup.<id> 그룹 이름까지 올라가서 식별자를 얻는다.
+    // FOUP 은 장면의 FOUP 묶음이 지금 어느 운반체(엔진 id)에 묶여 있는지로 식별자를 얻는다.
     for (let o = obj; o; o = o.parent) {
-      if (o.name && o.name.startsWith("foup.")) return o.name;
-      if (o.userData && o.userData.partId && o.userData.partId !== "foup") return o.userData.partId;
+      if (o.userData && o.userData.partId === "foup") { for (let g = o; g; g = g.parent) { const r = foupIdOf(g); if (r) return r; if (g === rig) break; } return null; }
+      if (o.userData && o.userData.partId) return o.userData.partId;
       if (o === rig) break;
     }
     return null;
   };
   S.partOf = partOf;
+  const visibleDeep = (o) => { for (let p = o; p; p = p.parent) if (!p.visible) return false; return true; };
   const isGlass = (m) => m && m.userData && m.userData.family === "유리";
 
   // ------------------------------------------------------------ G14 숨김
@@ -32,17 +34,20 @@ export function addViewFeatures(S, ctx) {
   const ray = new THREE.Raycaster();
   const ndc = new THREE.Vector2();
   const hitList = [];
+  // 웨이퍼 인스턴스는 상태에 따라 계속 움직이므로, 광선 시험 전에 경계를 다시 계산해야 한다(안 하면 처음 계산한 경계 밖은 못 맞힘).
+  const refreshInstanceBounds = () => { if (S.wafers) { S.wafers.boundingSphere = null; S.wafers.boundingBox = null; } };
   // 광선이 처음 닿는 부품. 유리는 건너뛰고, 투명한 석영은 그 뒤에 불투명 부품이 있으면 그쪽을 고른다.
   S.pickNDC = (x, y) => {
     ndc.set(x, y);
     camera.updateMatrixWorld(); rig.updateMatrixWorld(true);
+    refreshInstanceBounds();
     ray.setFromCamera(ndc, camera);
     hitList.length = 0;
     ray.intersectObject(rig, true, hitList);
     let weak = null;
     for (const h of hitList) {
       const o = h.object;
-      if (!o.visible) continue;
+      if (!visibleDeep(o)) continue;   // 광선 시험은 숨긴 부품도 맞히므로 위쪽 묶음까지 보인다고 확인
       const mats = Array.isArray(o.material) ? o.material : [o.material];
       const m = mats[0];
       if (isGlass(m)) continue;
@@ -66,15 +71,16 @@ export function addViewFeatures(S, ctx) {
   // 부품 중심의 화면 좌표(시험 도구가 클릭 좌표를 만드는 데 씀)
   const box = new THREE.Box3(), cen = new THREE.Vector3();
   S.partBox = (id) => {
-    let o = S.parts.get(id) || rig.getObjectByName(id);
+    let o = S.parts.get(id) || (id.startsWith('foup.') && S.foupMeshes.has(id.slice(5)) ? S.foupMeshes.get(id.slice(5)).group : null);
     if (!o) return null;
-    rig.updateMatrixWorld(true);
+    rig.updateMatrixWorld(true); refreshInstanceBounds();
     box.makeEmpty(); box.expandByObject(o, true);
     return box.isEmpty() ? null : box.clone();
   };
   S.partScreen = (id) => {
     const b = S.partBox(id);
     if (!b) return null;
+    camera.updateMatrixWorld();
     const r = canvas.getBoundingClientRect();
     b.getCenter(cen);
     cen.project(camera);
@@ -84,6 +90,7 @@ export function addViewFeatures(S, ctx) {
   S.partSamples = (id, n = 9) => {
     const b = S.partBox(id);
     if (!b) return [];
+    camera.updateMatrixWorld();
     const r = canvas.getBoundingClientRect(), out = [];
     const v = new THREE.Vector3();
     for (let i = 0; i < n * n * n; i++) {
@@ -201,7 +208,7 @@ export function addViewFeatures(S, ctx) {
   S.goView = (name, instant = false) => {
     const v = name === "home" ? home : VIEWS[name];
     if (!v) return false;
-    if (instant) { camera.position.copy(v.pos); controls.target.copy(v.tgt); controls.update(); tw = null; return true; }
+    if (instant) { camera.position.copy(v.pos); controls.target.copy(v.tgt); controls.update(); camera.updateMatrixWorld(); tw = null; return true; }
     tw = { p0: camera.position.clone(), t0: controls.target.clone(), p1: v.pos.clone(), t1: v.tgt.clone(), t: 0, dur: 0.6 };
     return true;
   };
@@ -213,7 +220,7 @@ export function addViewFeatures(S, ctx) {
     const e = tw.t * tw.t * (3 - 2 * tw.t);
     if (tw.t >= 1) { camera.position.copy(tw.p1); controls.target.copy(tw.t1); tw = null; }
     else { camera.position.lerpVectors(tw.p0, tw.p1, e); controls.target.lerpVectors(tw.t0, tw.t1, e); }
-    controls.update();
+    controls.update(); camera.updateMatrixWorld();
   };
   const baseFrame = S.frame;
   S.frame = (dt) => { S.stepView(dt); S.refreshSelectionBox(); baseFrame(dt); if (S.labelsOn) S.updateLabels(); };

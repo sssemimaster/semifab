@@ -44,7 +44,7 @@ export async function createScene(host, spec, options = {}) {
   controls.dampingFactor = 0.08;
   controls.minDistance = 0.6;
   controls.maxDistance = 14;
-  controls.maxPolarAngle = Math.PI * 0.49;
+  controls.maxPolarAngle = Math.PI * 0.5;
   controls.update();
 
   // 조명: 주 조명(그림자) + 보조 + 뒤쪽 푸른 빛

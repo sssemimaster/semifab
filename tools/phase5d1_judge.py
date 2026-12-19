@@ -150,6 +150,8 @@ def main() -> int:
         f7_dims, f7_banner, f7_text = [], [], []
         for pid in ids:
             found, used = None, None
+            if pid == "wafers":  # 지금 엔진 상태에는 보트에 웨이퍼가 없어서, 5B 와 같이 고정 미리 보기 상태(보트에 웨이퍼 있음)로 클릭한다
+                pg.evaluate("(()=>{const S=__test.scene3d(); S.apply(S.previewState()); S.settle();})()")
             for view, o in ATTEMPTS:
                 pg.evaluate(SET_JS, [view, o])
                 found = pg.evaluate(FIND_JS, pid)
@@ -160,6 +162,8 @@ def main() -> int:
                 f5.append(f"{pid}: 어떤 시점·상태에서도 클릭으로 맞힐 수 없음")
                 continue
             pg.mouse.click(found["x"], found["y"])
+            if pid == "wafers":
+                pass
             try:
                 pg.wait_for_function("(id) => { const p = document.getElementById('scene3d-panel'); const h = p.querySelector('[data-part-name]'); return !p.hidden && h && h.dataset.partName === id; }", arg=pid, timeout=8000)
             except Exception:  # noqa: BLE001
@@ -204,6 +208,9 @@ def main() -> int:
             if not snap["desc"].strip():
                 f5.append(f"{pid}: 설명이 비어 있음")
             pg.evaluate("__test.go('main')")
+            if pid == "wafers":
+                pg.evaluate("__test.sceneSync()")
+                pg.evaluate("(()=>{const S=__test.scene3d(); S.settle(); S.frame(0);})()")
         it["F5"] = {"pass": not f5 and len(clicked) >= 15, "clicked": len(clicked), "tried": len(ids), "rows_checked": rows_checked, "fail": f5, "detail": clicked}
 
         # ------------------------------------------------------------ F7 표시 규칙
@@ -235,13 +242,15 @@ def main() -> int:
 
         # ------------------------------------------------------------ G10 단면
         g10: list = []
+        pg.evaluate("(()=>{const S=__test.scene3d(); S.apply(S.previewState()); S.settle();})()")  # 보트에 웨이퍼가 있는 고정 상태에서 가려짐을 본다
         pg.evaluate("__test.scene3d().resetAll()")
         pg.evaluate("__test.scene3d().goView('all', true)")
+        m10 = pg.evaluate(MATS_JS)
         s0 = pg.evaluate("__test.scene3d().sectionInfo()")
         if s0["enabled"]:
             g10.append("0 % 인데 자르는 면이 켜져 있음")
         # 가려짐: 보트 중심 쪽으로 쏜 광선이 처음 맞히는 부품
-        occl = """() => { const S = __test.scene3d(); const b = S.partBox('boat'); const c = new S.THREE.Vector3(); b.getCenter(c); c.project(S.camera); return S.pickNDC(c.x, c.y); }"""
+        occl = """() => { const S = __test.scene3d(); const b = S.partBox('boat'); S.camera.updateMatrixWorld(); const c = new S.THREE.Vector3(); b.getCenter(c); c.project(S.camera); return S.pickNDC(c.x, c.y); }"""
         first0 = pg.evaluate(occl)
         pg.evaluate("__test.scene3d().setSection(0.5)")
         pg.evaluate("__test.scene3d().setSection(1)")
@@ -251,6 +260,16 @@ def main() -> int:
             g10.append("100 % 인데 자르는 면이 안 켜짐")
         if first1 in OCCLUDERS or first1 is None:
             g10.append(f"100 % 에서 보트 쪽 광선이 처음 맞히는 부품 {first1!r} (외장·반응관·히터면 안 됨)")
+        # 강화(4번째 실행 뒤 추가): 앞에서 보면 외장 앞면이 열려 있어 0 % 에서도 가려지지 않으므로, 위에서 본 시점에서도 확인한다.
+        pg.evaluate("(()=>{const S=__test.scene3d(); S.setSection(0); S.goView('top', true);})()")
+        top0 = pg.evaluate(occl)
+        pg.evaluate("__test.scene3d().setSection(1)")
+        top1 = pg.evaluate(occl)
+        if top0 not in OCCLUDERS:
+            g10.append(f"위에서 본 0 % 에서 보트 쪽 광선이 처음 맞히는 부품 {top0!r}: 가려지지 않아 단면 효과를 보일 수 없음")
+        if top1 in OCCLUDERS or top1 is None:
+            g10.append(f"위에서 본 100 % 에서 보트 쪽 광선이 처음 맞히는 부품 {top1!r} (외장·반응관·히터면 안 됨)")
+        pg.evaluate("(()=>{const S=__test.scene3d(); S.goView('all', true);})()")
         # 단면을 여러 값으로 바꿔도 변환 행렬은 그대로, 0 으로 돌리면 면이 꺼짐
         mats_mid = pg.evaluate(MATS_JS)
         pg.evaluate("__test.scene3d().setSection(0)")
@@ -258,10 +277,12 @@ def main() -> int:
         mats_back = pg.evaluate(MATS_JS)
         if s2["enabled"]:
             g10.append("0 % 로 돌렸는데 자르는 면이 안 꺼짐")
-        if mats_back != init_mats or mats_mid != init_mats:
+        if mats_back != m10 or mats_mid != m10:
             g10.append("단면을 움직인 뒤 부품 변환 행렬이 처음과 다름")
-        it["G10"] = {"pass": not g10, "fail": g10, "first_hit_0": first0, "first_hit_100": first1, "cut_parts": s1["cutParts"], "materials": s1["materials"]}
+        it["G10"] = {"pass": not g10, "fail": g10, "first_hit_0": first0, "first_hit_100": first1, "top_first_hit_0": top0, "top_first_hit_100": top1, "cut_parts": s1["cutParts"], "materials": s1["materials"]}
 
+        pg.evaluate("__test.sceneSync()")
+        pg.evaluate("(()=>{const S=__test.scene3d(); S.settle(); S.frame(0);})()")
         # ------------------------------------------------------------ G6 분해
         g6: list = []
         tab = pg.evaluate("__test.scene3d().explodeTable")

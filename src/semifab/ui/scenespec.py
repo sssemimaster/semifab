@@ -55,7 +55,7 @@ def dims() -> dict[str, dict]:
         "foup_d": _d(400.0, "mm", "[가정]", "FOUP 깊이"),
         "foup_h": _d(335.0, "mm", "[가정]", "FOUP 높이(윗면 로봇 손잡이 제외)"),
         "foup_slots": _d(25, "개", "[가정]", "FOUP 하나에 들어가는 웨이퍼 수"),
-        "load_port_datum_y": _d(900.0, "mm", "[가정]", "로드포트 기준면 높이(SEMI E15.1 에 약 900 mm)", "semi_e15_1_load_port_datum_height"),
+        "load_port_datum_y": _d(900.0, "mm", "[가정]", "로드포트 기준면 높이(SEMI 로드포트 표준에 약 900 mm)", "semi_e15_1_load_port_datum_height"),
         "load_port_width": _d(505.0, "mm", "[가정]", "로드포트 하나의 폭(약)", "semi_e15_1_load_port_width"),
         "robot_reach": _d(560.0, "mm", "[가정]", "웨이퍼 이송기 포크가 뻗는 길이"),
         "cabinet_w": _d(800.0, "mm", "[가정]", "가스 캐비닛 폭"),
