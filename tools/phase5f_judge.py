@@ -257,6 +257,19 @@ H7_JS = """() => {
 }"""
 
 
+def menu_settle(pg, ms=450) -> None:
+    """판정 도구 보강(5G-1 CI 기록): 느린 컴퓨터에서 메뉴 미끄러짐이 450 ms 안에 안 끝나 위치를 중간에 잰다.
+    기본 대기 뒤 메뉴 위치가 두 번 연속 같아질 때까지(최대 4 s) 더 기다린다. 기준 값은 그대로."""
+    pg.wait_for_timeout(ms)
+    last = None
+    for _ in range(26):
+        cur = pg.evaluate("(()=>{const r=document.getElementById('menu').getBoundingClientRect(); return [r.left, r.right];})()")
+        if cur == last:
+            return
+        last = cur
+        pg.wait_for_timeout(150)
+
+
 @guard
 def h7(pg) -> dict:
     wait_scene(pg)
@@ -267,7 +280,7 @@ def h7(pg) -> dict:
     if o["overflow"] > 0:
         f.append(f"장면 화면에서 가로로 넘침 {o['overflow']}")
     pg.locator("#menu-toggle").click()
-    pg.wait_for_timeout(450)
+    menu_settle(pg)
     o2 = pg.evaluate(H7_JS)
     if not o2["open"] or o2["left"] < -1 or o2["width"] > 0.85 * o2["innerW"] + 1 or o2["right"] < 100:
         f.append(f"메뉴가 안 열리거나 너무 넓음 {o2}")
@@ -276,7 +289,7 @@ def h7(pg) -> dict:
     if o2["minH"] < 39.5:
         f.append(f"메뉴 항목 높이 {o2['minH']:.1f} < 40")
     pg.locator('#nav button[data-screen="transport"]').click()
-    pg.wait_for_timeout(450)
+    menu_settle(pg)
     o3 = pg.evaluate(H7_JS)
     if o3["open"]:
         f.append("항목을 눌러도 메뉴가 안 닫힘")
@@ -285,9 +298,9 @@ def h7(pg) -> dict:
     if o3["overflow"] > 0:
         f.append(f"표 화면에서 가로로 넘침 {o3['overflow']}")
     pg.locator("#menu-toggle").click()
-    pg.wait_for_timeout(450)
+    menu_settle(pg)
     pg.locator("#scene3d-btn").click()
-    pg.wait_for_timeout(450)
+    menu_settle(pg)
     o4 = pg.evaluate(H7_JS)
     if o4["open"]:
         f.append("입체 장면 항목을 눌러도 메뉴가 안 닫힘")

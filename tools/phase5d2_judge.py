@@ -79,10 +79,19 @@ def main() -> int:
             prev = got
         # 단계 0: 켠 그림 = 끈 그림
         pg.evaluate(S_SET, 0)
-        pg.evaluate("__test.scene3d().setBloom(true)")
-        a_on = lum(pg.evaluate(SHOT_JS))
-        pg.evaluate("__test.scene3d().setBloom(false)")
-        a_off = lum(pg.evaluate(SHOT_JS))
+        # 판정 도구 보강(5G-1 의 CI 실패 기록): 화면 크기가 늦게 바뀌면(글꼴 로딩 등) 두 장의 크기가 달라 비교가 안 된다.
+        # 크기가 안정될 때까지 기다린 뒤 찍고, 크기가 다르면 다시 찍는다(기준 값은 그대로, 세 번 다 다르면 실패).
+        for _try in range(3):
+            pg.wait_for_timeout(600)
+            pg.evaluate("__test.scene3d().setBloom(true)")
+            a_on = lum(pg.evaluate(SHOT_JS))
+            pg.evaluate("__test.scene3d().setBloom(false)")
+            a_off = lum(pg.evaluate(SHOT_JS))
+            if a_on.shape == a_off.shape:
+                break
+        if a_on.shape != a_off.shape:
+            g5.append(f"단계 0 에서 두 그림 크기가 계속 다름 {a_on.shape} {a_off.shape}")
+            a_off = a_on
         d0 = float(np.abs(a_on - a_off).mean())
         if d0 > 1e-3:
             g5.append(f"단계 0 에서 켠 그림과 끈 그림 차이 {d0:.5f} > 1e-3")

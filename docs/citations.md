@@ -4,7 +4,7 @@
 
 어느 출처에서 어떤 값을 가져왔고, 원문 어디에 있으며, 어디에 쓰는지 정리한 표입니다.
 
-- 출처 194개 중 값을 가져온 출처 104개
+- 출처 227개 중 값을 가져온 출처 104개
 - 파라미터 553개, 실측 표 67개 (원문 대조 완료 452개)
 - 2차 인용 74개 (다른 문헌이 인용한 값을 가져온 것. 원 출처를 따로 적음)
 
@@ -1786,6 +1786,7 @@ Wray, Connolly (1959). Thermal Conductivity of Clear Fused Silica at High Temper
 | `coltrin_kee_evans_1989` | Coltrin, Kee, Evans (1989). A Mathematical Model of the Fluid Mechanics and Gas-Phase Chemistry in a Rotating Disk Chemical Vapor Deposition Reactor. Journal of the Electrochemical Society 136, 819-829. — 서지 미확인 | 유료 | IOPscience(ECS) 유료. 건국대 도서관 → 전자저널에서 'Journal of the Electrochemical Society' 제공 연도에 출판 연도가 들어가는지 확인. 없으면 RISS 해외학술논문 → 원문복사 신청 또는 도서관 상호대차 | 엔진 입력 |
 | `coltrin_kee_miller_1984` | Coltrin, Kee, Miller (1984). (제목 확인 필요). Journal of the Electrochemical Society 131, 425. — 서지 미확인 | 유료 | IOPscience(ECS) 유료. 건국대 도서관 → 전자저널에서 'Journal of the Electrochemical Society' 제공 연도에 출판 연도가 들어가는지 확인. 없으면 RISS 해외학술논문 → 원문복사 신청 또는 도서관 상호대차 | 엔진 입력 |
 | `coltrin_kee_miller_1986` | Coltrin, Kee, Miller (1986). (제목 확인 필요). Journal of the Electrochemical Society 133, 1206. — 서지 미확인 | 유료 | IOPscience(ECS) 유료. 건국대 도서관 → 전자저널에서 'Journal of the Electrochemical Society' 제공 연도에 출판 연도가 들어가는지 확인. 없으면 RISS 해외학술논문 → 원문복사 신청 또는 도서관 상호대차 | 엔진 입력 |
+| `controleng_how_to_design_hmi` | 저자 미상 (연도 미상). How to best design an HMI system(Control Engineering). — 서지 미확인 | 무료 | 웹 검색·요약에서 읽음. 주소는 확인 전이라 비워 둠 | 참고(수치 없음) |
 | `coronell_jensen_1992` | Coronell, Jensen (1992). Analysis of Transition Regime Flows in Low Pressure Chemical Vapor Deposition Reactors Using the Direct Simulation Monte Carlo Method. Journal of the Electrochemical Society 139(8), 2264-2273. `doi:10.1149/1.2221213` | 유료 | IOPscience(ECS) 유료. 건국대 도서관 → 전자저널에서 'Journal of the Electrochemical Society' 제공 연도에 출판 연도가 들어가는지 확인. 없으면 RISS 해외학술논문 → 원문복사 신청 또는 도서관 상호대차 | 문헌 맞춤값(비교용) |
 | `coronell_jensen_1994` | Coronell, Jensen (1994). Monte Carlo Study of Radiation Heat Transfer in the Multiwafer LPCVD Reactor. Journal of the Electrochemical Society 141(2). — 서지 미확인 | 유료 | IOPscience(ECS) 유료. 건국대 도서관 → 전자저널에서 'Journal of the Electrochemical Society' 제공 연도에 출판 연도가 들어가는지 확인. 없으면 RISS 해외학술논문 → 원문복사 신청 또는 도서관 상호대차 | 문헌 맞춤값(비교용) |
 | `coronell_mit_1993` | Coronell (1993). Simulation and Analysis of Rarefied Gas Flows in Chemical Vapor Deposition Processes. MIT, Department of Chemical Engineering (PhD). `hdl:1721.1/12493` | 무료 | 무료: MIT DSpace (스캔본 PDF). 링크가 안 열리면 RISS 해외학위논문에서 'Coronell' 검색 | 문헌 맞춤값(비교용) |
@@ -1803,6 +1804,7 @@ Wray, Connolly (1959). Thermal Conductivity of Clear Fused Silica at High Temper
 | `gueye_et_al_jp4_1991` | Gueye, Scheid, Taurines, Duverneuil, Bielle-Daspet, Couderc (1991). Silicon Deposition from Disilane: Experimental Study and Modelling. Journal de Physique IV 1(C2), 63-. `doi:10.1051/jp4:1991207` | 유료 | 2026-12-13 사용자가 PDF 를 줌(8쪽). 쪽머리글에 서지가, 판권 문구에 DOI 가 인쇄되어 있다. PDF 는 저장소에 넣지 않는다 | 참고(수치 없음) |
 | `heo_snu_ms_lpcvd` | Heo (연도 미상). Multiwafer LPCVD에 대한 박막 증착 모델링. 서울대학교 대학원 기계공학과 (석사, 지도교수 최만수). `hdl:10371/51755` — 서지 미확인 | 확인 필요 | RISS 학위논문에서 제목 검색 → '원문보기' | 문헌 맞춤값(비교용) |
 | `hitchman_tsf_1979` | Hitchman, Kane, Widmer (1979). Polysilicon growth kinetics in a low pressure chemical vapour deposition reactor. Thin Solid Films 59(2), 231-247. `doi:10.1016/0040-6090(79)90296-7` — 서지 미확인 | 유료 | Elsevier 유료. 건국대 도서관 전자저널 또는 RISS 원문복사. 원문을 보지 못함 | 참고(수치 없음) |
+| `hmi_design_semiconductor_aufaitux` | 저자 미상 (연도 미상). 반도체 제조 HMI 설계 모범 사례(Au Fait UX 블로그). — 서지 미확인 | 무료 | 웹 검색·요약에서 읽음. 주소는 확인 전이라 비워 둠 | 참고(수치 없음) |
 | `ho_1994_jpc` | Ho, Coltrin, Breiland (1994). (제목 확인 필요). Journal of Physical Chemistry 98, 10138. | 유료 | ACS Publications. 건국대 ACS 구독(화학 분야라 구독 가능성 높음)과 1994년 백파일 포함 여부 확인 | 엔진 입력 |
 | `hottier_cadoret_jcg_1981` | Hottier, Cadoret (1981). Surface processes in low pressure chemical vapour deposition. Journal of Crystal Growth 52, 199-206. `doi:10.1016/0022-0248(81)90194-9` | 유료 | 2026-12-13 사용자가 PDF 를 줌(원문 대조 완료). PDF 는 저장소에 넣지 않는다 | 참고(수치 없음) |
 | `houf_grcar_breiland_1993` | Houf, Grcar, Breiland (1993). A Model for Low Pressure Chemical Vapor Deposition in a Hot-Wall Tubular Reactor. Materials Science and Engineering B 17, 163-171. `doi:10.1016/0921-5107(93)90100-2` | 유료 | 사용자가 2026-12-14 PDF(9쪽 전문)를 보냄. 저장소에 넣지 않는다 | 문헌 맞춤값(비교용) |
@@ -1837,16 +1839,47 @@ Wray, Connolly (1959). Thermal Conductivity of Clear Fused Silica at High Temper
 | `rosler_sst_1977` | Rosler (1977). Low pressure CVD production processes for poly, nitride and oxide. Solid State Technology 20(4), 63. — 서지 미확인 | 확인 필요 | 원문 서지·DOI 미확인. Crossref 에서 같은 제목이 Microelectronics Reliability 16(5), 554 (doi:10.1016/0026-2714(77)90236-0)로 나오나 초록 목록 항목으로 보임 — 원문 DOI 로 쓰지 않는다. 건국대 도서관 확인 필요 | 검증 |
 | `sandia_sand94_0033` | Creighton, Coltrin (1994). Heterogeneous Reaction Mechanisms and Kinetics Relevant to the CVD of Semiconductor Materials. Sandia National Laboratories. `SAND94-0033; OSTI 10146724` | 무료 | 무료: OSTI (받아서 원문 대조 완료) | 참고(수치 없음) |
 | `semi_e12` | 저자 미상 (연도 미상). SEMI E12 - Guide for Standardized Pressure, Temperature, Density, and Flow Units Used in Mass Flow Meters and Mass Flow Controllers. SEMI. `SEMI E12-0421` — 서지 미확인 | 유료 | 유료 표준 (SEMI 스토어). 원문 커밋 금지 | 장치 사양 |
+| `semi_e95_gui_article_semiconductor_digest` | 저자 미상 (연도 미상). 반도체 업계 표준 GUI SEMI E95-0200 소개 기사(Semiconductor Digest, 2000). — 서지 미확인 | 무료 | 웹 검색·요약에서 읽음. 주소는 확인 전이라 비워 둠 | 참고(수치 없음) |
 | `shimizu_mrs_2002` | Shimizu, Ogino, Sugiyama, Koshi, Shimogaki (2002). Phenomenological and Elementary Reaction Analysis of Poly-crystalline Silicon CVD Process. MRS Proceedings. | 유료 | Cambridge Core MRS Online Proceedings 유료 → 원문복사가 현실적 | 검증 |
 | `sik_jap_1998` | Šik, Hora, Humlíček (1998). Optical functions of silicon at high temperatures. J. Appl. Phys. 84, 6291-6298. `doi:10.1063/1.368951` | 유료 | 값은 refractiveindex.info 데이터베이스에서 무료 | — |
 | `snu_1996_sih4_decomposition` | 저자 미상 (1996). Si 및 BST 박막 제조를 위한 화학 증착 공정에서 반응물의 분해 특성에 관한 연구. 서울대학교 대학원 (박사, 지도교수 문상흡). `hdl:10371/59490` — 서지 미확인 | 확인 필요 | RISS 학위논문에서 제목 검색 → '원문보기' | 엔진 입력 |
 | `tel_evaros_linkedin_post` | 저자 미상 (연도 미상). TEL EVAROS batch thermal processing system for 300 mm wafers (소개 게시글). LinkedIn. — 서지 미확인 | 무료 | LinkedIn 게시글 검색 요약. 제조사 보도자료와 대조하지 않음 | 참고(수치 없음) |
+| `tempress_gas_cabinet_manual_arizona` | 저자 미상 (연도 미상). Tempress 가스 캐비닛 참조 매뉴얼(애리조나대 MNFC 게시). — 서지 미확인 | 무료 | 웹 검색·요약에서 읽음. 주소는 확인 전이라 비워 둠 | 참고(수치 없음) |
 | `threejs_0_187_0_npm` | three.js 저자들 (2026). three.js 0.187.0 (npm 패키지 three@0.187.0, 코어와 애드온 19개). npm registry. `npm:three@0.187.0` | 무료 | tools/vendor_three.py 가 npm pack 으로 받아 web/vendor/three/ 에 복사(코어, 애드온, MIT 라이선스 파일, VERSION.txt) | 참고(수치 없음) |
+| `tystar_mini_tytan_4600_manual_nist` | 저자 미상 (연도 미상). NIST 나노팹 Tystar mini Tytan 4600 사용 설명서. — 서지 미확인 | 무료 | 웹 검색·요약에서 읽음. 주소는 확인 전이라 비워 둠 | 참고(수치 없음) |
+| `us10340168_load_port_efem` | 저자 미상 (연도 미상). 로드포트와 EFEM 특허. USPTO/Google Patents. `US 10340168` — 서지 미확인 | 무료 | 웹 검색 결과에서 요약을 읽음(원문 전체는 읽지 않음). 식별자로 특허청·구글 특허 검색에서 확인 | 참고(수치 없음) |
 | `us10605530_liner_flange_injector` | 저자 미상 (연도 미상). Assembly of a liner and a flange for a vertical furnace as well as the liner and the vertical furnace (US 10,605,530). USPTO. — 서지 미확인 | 무료 | 검색 결과 주소에서 읽은 특허 번호 10605530. 원문 대조 전 | 장치 사양 |
+| `us10883175_vertical_furnace_liner` | 저자 미상 (연도 미상). 수직 로와 라이너 특허. USPTO/Google Patents. `US 10883175` — 서지 미확인 | 무료 | 웹 검색 결과에서 요약을 읽음(원문 전체는 읽지 않음). 식별자로 특허청·구글 특허 검색에서 확인 | 참고(수치 없음) |
+| `us11227782_vertical_batch_furnace_assembly` | 저자 미상 (연도 미상). 수직 배치로 조립체 특허. USPTO/Google Patents. `US 11227782` — 서지 미확인 | 무료 | 웹 검색 결과에서 요약을 읽음(원문 전체는 읽지 않음). 식별자로 특허청·구글 특허 검색에서 확인 | 참고(수치 없음) |
+| `us11348814_transfer_abnormality_mapping` | 저자 미상 (연도 미상). 이송 이상 감지 특허. USPTO/Google Patents. `US 11348814` — 서지 미확인 | 무료 | 웹 검색 결과에서 요약을 읽음(원문 전체는 읽지 않음). 식별자로 특허청·구글 특허 검색에서 확인 | 참고(수치 없음) |
+| `us12009241_cassette_detector` | 저자 미상 (연도 미상). 카세트 감지기가 있는 수직 배치로 특허. USPTO/Google Patents. `US 12009241` — 서지 미확인 | 무료 | 웹 검색 결과에서 요약을 읽음(원문 전체는 읽지 않음). 식별자로 특허청·구글 특허 검색에서 확인 | 참고(수치 없음) |
+| `us12087606_efem_bottom_purge` | 저자 미상 (연도 미상). EFEM 과 비활성 가스 공급량 제어 특허. USPTO/Google Patents. `US 12087606` — 서지 미확인 | 무료 | 웹 검색 결과에서 요약을 읽음(원문 전체는 읽지 않음). 식별자로 특허청·구글 특허 검색에서 확인 | 참고(수치 없음) |
+| `us12467141_injector_reaction_chamber` | 저자 미상 (연도 미상). 반응실 안 주입관 특허. USPTO/Google Patents. `US 12467141` — 서지 미확인 | 무료 | 웹 검색 결과에서 요약을 읽음(원문 전체는 읽지 않음). 식별자로 특허청·구글 특허 검색에서 확인 | 참고(수치 없음) |
+| `us5171972_heat_treating_furnace` | 저자 미상 (연도 미상). 열처리 로 특허. USPTO/Google Patents. `US 5171972` — 서지 미확인 | 무료 | 웹 검색 결과에서 요약을 읽음(원문 전체는 읽지 않음). 식별자로 특허청·구글 특허 검색에서 확인 | 참고(수치 없음) |
+| `us5249960_forced_cooling_apparatus` | 저자 미상 (연도 미상). 열처리 장치 강제 냉각 장치 특허. USPTO/Google Patents. `US 5249960` — 서지 미확인 | 무료 | 웹 검색 결과에서 요약을 읽음(원문 전체는 읽지 않음). 식별자로 특허청·구글 특허 검색에서 확인 | 참고(수치 없음) |
 | `us5310339_heat_treatment_wafer_boat` | 저자 미상 (연도 미상). Heat treatment apparatus having a wafer boat (US 5,310,339). USPTO. — 서지 미확인 | 무료 | 검색 결과 주소에서 읽은 특허 번호 5310339. 원문 대조 전 | 장치 사양 |
+| `us5387265_kokusai_cassette_stocker` | 저자 미상 (연도 미상). 웨이퍼 이송 수단이 있는 반응로 특허(국제전기). USPTO/Google Patents. `US 5387265` — 서지 미확인 | 무료 | 웹 검색 결과에서 요약을 읽음(원문 전체는 읽지 않음). 식별자로 특허청·구글 특허 검색에서 확인 | 참고(수치 없음) |
+| `us5447294_vertical_heat_treatment_boat_section` | 저자 미상 (연도 미상). 수직형 열처리 시스템 특허. USPTO/Google Patents. `US 5447294` — 서지 미확인 | 무료 | 웹 검색 결과에서 요약을 읽음(원문 전체는 읽지 않음). 식별자로 특허청·구글 특허 검색에서 확인 | 참고(수치 없음) |
+| `us5618349_multi_hole_inner_tube` | 저자 미상 (연도 미상). 웨이퍼 안·웨이퍼 사이·배치 사이 균일도 향상 특허. USPTO/Google Patents. `US 5618349` — 서지 미확인 | 무료 | 웹 검색 결과에서 요약을 읽음(원문 전체는 읽지 않음). 식별자로 특허청·구글 특허 검색에서 확인 | 참고(수치 없음) |
+| `us5676869_vertical_heat_treatment_apparatus` | 저자 미상 (연도 미상). 수직 열처리 장치 특허. USPTO/Google Patents. `US 5676869` — 서지 미확인 | 무료 | 웹 검색 결과에서 요약을 읽음(원문 전체는 읽지 않음). 식별자로 특허청·구글 특허 검색에서 확인 | 참고(수치 없음) |
+| `us6027569_lpcvd_gas_injection` | 저자 미상 (연도 미상). LPCVD 로 가스 주입 시스템 특허. USPTO/Google Patents. `US 6027569` — 서지 미확인 | 무료 | 웹 검색 결과에서 요약을 읽음(원문 전체는 읽지 않음). 식별자로 특허청·구글 특허 검색에서 확인 | 참고(수치 없음) |
+| `us6187102_thermal_treatment_double_tube` | 저자 미상 (연도 미상). 열처리 장치 특허(이중관). USPTO/Google Patents. `US 6187102` — 서지 미확인 | 무료 | 웹 검색 결과에서 요약을 읽음(원문 전체는 읽지 않음). 식별자로 특허청·구글 특허 검색에서 확인 | 참고(수치 없음) |
+| `us6197373_lpcvd_gas_injection_methods` | 저자 미상 (연도 미상). LPCVD 로 가스 주입 방법 특허. USPTO/Google Patents. `US 6197373` — 서지 미확인 | 무료 | 웹 검색 결과에서 요약을 읽음(원문 전체는 읽지 않음). 식별자로 특허청·구글 특허 검색에서 확인 | 참고(수치 없음) |
+| `us6407368_flat_zone_profile` | 저자 미상 (연도 미상). 저압 수직 로의 평탄 온도 분포 유지 특허. USPTO/Google Patents. `US 6407368` — 서지 미확인 | 무료 | 웹 검색 결과에서 요약을 읽음(원문 전체는 읽지 않음). 식별자로 특허청·구글 특허 검색에서 확인 | 참고(수치 없음) |
+| `us6692249_hot_liner_fixture` | 저자 미상 (연도 미상). 뜨거운 라이너 삽입·제거 지그 특허. USPTO/Google Patents. `US 6692249` — 서지 미확인 | 무료 | 웹 검색 결과에서 요약을 읽음(원문 전체는 읽지 않음). 식별자로 특허청·구글 특허 검색에서 확인 | 참고(수치 없음) |
+| `us6909993_lpcvd_gas_supply_mfc` | 저자 미상 (연도 미상). 제조 장치 고장 진단 특허(LPCVD). USPTO/Google Patents. `US 6909993` — 서지 미확인 | 무료 | 웹 검색 결과에서 요약을 읽음(원문 전체는 읽지 않음). 식별자로 특허청·구글 특허 검색에서 확인 | 참고(수치 없음) |
+| `us6929699_gas_injectors_vertical_furnace` | 저자 미상 (연도 미상). 수직 로 가스 주입관(injector) 특허. USPTO/Google Patents. `US 6929699` — 서지 미확인 | 무료 | 웹 검색 결과에서 요약을 읽음(원문 전체는 읽지 않음). 식별자로 특허청·구글 특허 검색에서 확인 | 참고(수치 없음) |
+| `us6937963_lpcvd_water_cooled_trap` | 저자 미상 (연도 미상). 생산 설비 불규칙 정지 회피 특허(LPCVD). USPTO/Google Patents. `US 6937963` — 서지 미확인 | 무료 | 웹 검색 결과에서 요약을 읽음(원문 전체는 읽지 않음). 식별자로 특허청·구글 특허 검색에서 확인 | 참고(수치 없음) |
+| `us7305275_silane_lpcvd_gate_valve` | 저자 미상 (연도 미상). 반도체 공장 재료 공급 시스템 특허. USPTO/Google Patents. `US 7305275` — 서지 미확인 | 무료 | 웹 검색 결과에서 요약을 읽음(원문 전체는 읽지 않음). 식별자로 특허청·구글 특허 검색에서 확인 | 참고(수치 없음) |
+| `us7974525_heat_processing_furnace_cooling_air` | 저자 미상 (연도 미상). 열처리 로와 수직형 장치 특허. USPTO/Google Patents. `US 7974525` — 서지 미확인 | 무료 | 웹 검색 결과에서 요약을 읽음(원문 전체는 읽지 않음). 식별자로 특허청·구글 특허 검색에서 확인 | 참고(수치 없음) |
+| `us7981815_cassette_stage_shelves` | 저자 미상 (연도 미상). 반도체 장치 제조 방법·기판 처리 장치 특허. USPTO/Google Patents. `US 7981815` — 서지 미확인 | 무료 | 웹 검색 결과에서 요약을 읽음(원문 전체는 읽지 않음). 식별자로 특허청·구글 특허 검색에서 확인 | 참고(수치 없음) |
+| `us8025739_process_furnace_manifold` | 저자 미상 (연도 미상). 반도체 제조 방법 특허(공정로 구조). USPTO/Google Patents. `US 8025739` — 서지 미확인 | 무료 | 웹 검색 결과에서 요약을 읽음(원문 전체는 읽지 않음). 식별자로 특허청·구글 특허 검색에서 확인 | 참고(수치 없음) |
 | `us8167521_vertical_heat_processing_apparatus` | 저자 미상 (연도 미상). Substrate transfer apparatus and vertical heat processing apparatus (US 8,167,521). USPTO. — 서지 미확인 | 무료 | 검색 결과 주소에서 읽은 특허 번호 8167521. 원문 대조 전 | 장치 사양 |
 | `us8591657_substrate_processing_manifold` | 저자 미상 (연도 미상). Substrate processing apparatus and method of manufacturing semiconductor device (US 8,591,657). USPTO. — 서지 미확인 | 무료 | 검색 결과 주소에서 읽은 특허 번호 8591657. 원문 대조 전 | 장치 사양 |
 | `us8791031_substrate_processing_shutter` | 저자 미상 (연도 미상). Method of manufacturing semiconductor device, method of processing substrate and substrate processing apparatus (US 8,791,031). USPTO. — 서지 미확인 | 무료 | 검색 결과 주소에서 읽은 특허 번호 8791031. 원문 대조 전 | 장치 사양 |
+| `us8821098_load_port_purge_stage` | 저자 미상 (연도 미상). 로드포트 특허. USPTO/Google Patents. `US 8821098` — 서지 미확인 | 무료 | 웹 검색 결과에서 요약을 읽음(원문 전체는 읽지 않음). 식별자로 특허청·구글 특허 검색에서 확인 | 참고(수치 없음) |
+| `us8847343_vertical_hot_wall_furnace` | 저자 미상 (연도 미상). 배치형 수직 핫월 로 특허. USPTO/Google Patents. `US 8847343` — 서지 미확인 | 무료 | 웹 검색 결과에서 요약을 읽음(원문 전체는 읽지 않음). 식별자로 특허청·구글 특허 검색에서 확인 | 참고(수치 없음) |
+| `us9099507_vertical_heat_treatment_cooling` | 저자 미상 (연도 미상). 수직 열처리 장치와 냉각 방법 특허. USPTO/Google Patents. `US 9099507` — 서지 미확인 | 무료 | 웹 검색 결과에서 요약을 읽음(원문 전체는 읽지 않음). 식별자로 특허청·구글 특허 검색에서 확인 | 참고(수치 없음) |
 | `vandenabeele_maex_jap_1992` | Vandenabeele, Maex (1992). (제목 확인 필요). Journal of Applied Physics 72, 5867. — 서지 미확인 | 유료 | AIP Publishing (J. Appl. Phys. 72, 5867). Timans 1993 참고문헌 12 로만 확인. 제목은 원문 확인 필요 | — |
 | `vdi_heat_atlas_2010` | 저자 미상 (2010). VDI Heat Atlas, 2nd ed. (PPDS gas property polynomials). Springer. — 서지 미확인 | 유료 | 책은 유료. 다항식 계수는 chemicals 패키지에 무료로 실려 있음 | — |
 | `view3d_walton` | Walton (2002). View3D view factor program (adaptive integration, NISTIR 6925). NIST (public domain); maintained ports at NREL GitHub and SourceForge. `NISTIR 6925` | 무료 | 무료: GitHub NREL/View3D-3.2 | 참고(수치 없음) |

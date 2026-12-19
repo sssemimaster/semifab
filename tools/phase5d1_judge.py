@@ -47,6 +47,18 @@ EXPECT_ROWS = {
     "tower": ["header.state", "header.alarm", "header.warn"],
     "emo": ["utility.emo"],                                          # 5F 에서 더한 부품(시험 목록 갱신, 기준 불변)
     "console": ["header.state", "header.alarm", "header.warn"],
+    # 5G-1 에서 더한 부품(시험 목록 갱신, 기준 불변): docs/phase5g_preregistration.md
+    "injector": ["gas.sih4.flow", "gas.n2.flow"],
+    "tc.sheath": ["main.zone.L.temp", "main.zone.CL.temp", "main.zone.C.temp", "main.zone.CU.temp", "main.zone.U.temp"],
+    "tc.box": ["main.zone.L.temp", "main.zone.CL.temp", "main.zone.C.temp", "main.zone.CU.temp", "main.zone.U.temp"],
+    "heater.power": ["main.zone.L.set", "main.zone.CL.set", "main.zone.C.set", "main.zone.CU.set", "main.zone.U.set"],
+    "heater.cooling": ["utility.exhaust"],
+    "pedestal.motor": ["main.boat.pos", "main.boat.door"],
+    "cabinet.door": ["cabinet.door"],
+    "cabinet.panel": ["cabinet.cylinder", "cabinet.av", "cabinet.pressure", "utility.n2", "utility.cda", "main.sih4.flow", "main.n2.flow"],
+    "trap": ["gas.pump", "gas.scrubber", "utility.cooling"],
+    "throttle": ["gas.throttle"],
+    "vacgauge": ["gas.pressure"],
 }
 HEADER_DOM = {"header.state": "st-state", "header.alarm": "st-alarm", "header.warn": "st-warn"}
 # 클릭을 시도하는 시점·상태 순서(값을 보기 전에 고정). 처음으로 맞힌 조합을 쓴다.
@@ -188,7 +200,7 @@ def main() -> int:
             elif pid.startswith("foup."):
                 exp = [f"transport.carrier.{pid[5:]}.count"]
             else:  # loadport / opener / stocker: 해당 FOUP 의 웨이퍼 장수 행, 없으면 이송기 상태 행
-                kinds = {"loadport.1": ("PORT", 0), "loadport.2": ("PORT", 1), "opener": ("DOCKED", None), "stocker": ("STOCK", None)}[pid]
+                kinds = {"loadport.1": ("PORT", 0), "loadport.2": ("PORT", 1), "opener": ("DOCKED", None), "opener.door": ("DOCKED", None), "stocker": ("STOCK", None)}[pid]
                 sts = ("DOCKED", "OPEN") if kinds[0] == "DOCKED" else (kinds[0],)
                 cs = sorted([c for c in ss0["carriers"] if c["state"] in sts], key=lambda c: c["order"])
                 if kinds[1] is not None:

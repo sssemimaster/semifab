@@ -2855,3 +2855,434 @@ sources:
     citation_checked: true
     planned_use: [reference]
     note: "MIT 라이선스. 3D 장면을 그리는 라이브러리로만 씀(물리 값의 출처 아님). 외부 모델·이미지는 쓰지 않고 형상·재질·환경광·글자 판은 코드로 만듦."
+
+  # ---------- 5G 기획 조사 (2026-12-19): 실제 수직 LPCVD 구조·조작 화면 ----------
+  us6929699_gas_injectors_vertical_furnace:
+    kind: patent
+    authors: []
+    title: "수직 로 가스 주입관(injector) 특허"
+    publisher: USPTO/Google Patents
+    year: null
+    identifier: "US 6929699"
+    url: null
+    access: open
+    how_to_get: "웹 검색 결과에서 요약을 읽음(원문 전체는 읽지 않음). 식별자로 특허청·구글 특허 검색에서 확인"
+    citation_checked: false
+    planned_use: [reference]
+    note: "외장 하우징·제어판·수직 관·보트 출입구 배치, 내관(liner)·단열 받침(pedestal)·가스 입구/출구 포트·주입관·히터 배치의 일반 구조 (웹 요약에서 읽음, 값으로 쓰지 않고 구조 참고만. 15 단어 미만 인용 없음.)"
+  us10883175_vertical_furnace_liner:
+    kind: patent
+    authors: []
+    title: "수직 로와 라이너 특허"
+    publisher: USPTO/Google Patents
+    year: null
+    identifier: "US 10883175"
+    url: null
+    access: open
+    how_to_get: "웹 검색 결과에서 요약을 읽음(원문 전체는 읽지 않음). 식별자로 특허청·구글 특허 검색에서 확인"
+    citation_checked: false
+    planned_use: [reference]
+    note: "문판(door plate)·플랜지·받침이 열 차폐 역할, 보트와 받침이 모터로 회전 가능, 높이 방향으로 구멍이 뚫린 주입관 (웹 요약에서 읽음, 값으로 쓰지 않고 구조 참고만. 15 단어 미만 인용 없음.)"
+  us12467141_injector_reaction_chamber:
+    kind: patent
+    authors: []
+    title: "반응실 안 주입관 특허"
+    publisher: USPTO/Google Patents
+    year: null
+    identifier: "US 12467141"
+    url: null
+    access: open
+    how_to_get: "웹 검색 결과에서 요약을 읽음(원문 전체는 읽지 않음). 식별자로 특허청·구글 특허 검색에서 확인"
+    citation_checked: false
+    planned_use: [reference]
+    note: "공정관·히터·플랜지(보트 출입 구멍, 가스 입구, 배기 덕트)·수직 이동 문과 받침·실란 계열 전구체 주입, 배기구가 주입구보다 낮아 아래로 흐름 (웹 요약에서 읽음, 값으로 쓰지 않고 구조 참고만. 15 단어 미만 인용 없음.)"
+  us6027569_lpcvd_gas_injection:
+    kind: patent
+    authors: []
+    title: "LPCVD 로 가스 주입 시스템 특허"
+    publisher: USPTO/Google Patents
+    year: null
+    identifier: "US 6027569"
+    url: null
+    access: open
+    how_to_get: "웹 검색 결과에서 요약을 읽음(원문 전체는 읽지 않음). 식별자로 특허청·구글 특허 검색에서 확인"
+    citation_checked: false
+    planned_use: [reference]
+    note: "석영관, 받침에 끼우는 가스 주입관, 위쪽 끝판 가까이까지 뻗은 주입관 출구 (웹 요약에서 읽음, 값으로 쓰지 않고 구조 참고만. 15 단어 미만 인용 없음.)"
+  us6692249_hot_liner_fixture:
+    kind: patent
+    authors: []
+    title: "뜨거운 라이너 삽입·제거 지그 특허"
+    publisher: USPTO/Google Patents
+    year: null
+    identifier: "US 6692249"
+    url: null
+    access: open
+    how_to_get: "웹 검색 결과에서 요약을 읽음(원문 전체는 읽지 않음). 식별자로 특허청·구글 특허 검색에서 확인"
+    citation_checked: false
+    planned_use: [reference]
+    note: "외관·내관 구조, 보트, 내부 열전대와 스파이크 열전대 포트, 매니폴드 배기구, 주입관 연결 포트 (웹 요약에서 읽음, 값으로 쓰지 않고 구조 참고만. 15 단어 미만 인용 없음.)"
+  us6407368_flat_zone_profile:
+    kind: patent
+    authors: []
+    title: "저압 수직 로의 평탄 온도 분포 유지 특허"
+    publisher: USPTO/Google Patents
+    year: null
+    identifier: "US 6407368"
+    url: null
+    access: open
+    how_to_get: "웹 검색 결과에서 요약을 읽음(원문 전체는 읽지 않음). 식별자로 특허청·구글 특허 검색에서 확인"
+    citation_checked: false
+    planned_use: [reference]
+    note: "5구역 온도(종래: 아래 730 ℃ → 위 770 ℃ 경사, 개선: 약 750 ℃ 평탄), 다중 내관, 축 방향 약 5개 온도 센서 (웹 요약에서 읽음, 값으로 쓰지 않고 구조 참고만. 15 단어 미만 인용 없음.)"
+  us6197373_lpcvd_gas_injection_methods:
+    kind: patent
+    authors: []
+    title: "LPCVD 로 가스 주입 방법 특허"
+    publisher: USPTO/Google Patents
+    year: null
+    identifier: "US 6197373"
+    url: null
+    access: open
+    how_to_get: "웹 검색 결과에서 요약을 읽음(원문 전체는 읽지 않음). 식별자로 특허청·구글 특허 검색에서 확인"
+    citation_checked: false
+    planned_use: [reference]
+    note: "받침 위치와 주입관, 상부 단열 블록, 석영 보트, 관 옆면을 따라 내려가는 열전대 칼집 (웹 요약에서 읽음, 값으로 쓰지 않고 구조 참고만. 15 단어 미만 인용 없음.)"
+  us8025739_process_furnace_manifold:
+    kind: patent
+    authors: []
+    title: "반도체 제조 방법 특허(공정로 구조)"
+    publisher: USPTO/Google Patents
+    year: null
+    identifier: "US 8025739"
+    url: null
+    access: open
+    how_to_get: "웹 검색 결과에서 요약을 읽음(원문 전체는 읽지 않음). 식별자로 특허청·구글 특허 검색에서 확인"
+    citation_checked: false
+    planned_use: [reference]
+    note: "내관·외관 아래 스테인리스 매니폴드, 매니폴드 가운데 판(middle plate)과 관통 구멍, 이송 장치가 보트에 웨이퍼를 채움 (웹 요약에서 읽음, 값으로 쓰지 않고 구조 참고만. 15 단어 미만 인용 없음.)"
+  us8847343_vertical_hot_wall_furnace:
+    kind: patent
+    authors: []
+    title: "배치형 수직 핫월 로 특허"
+    publisher: USPTO/Google Patents
+    year: null
+    identifier: "US 8847343"
+    url: null
+    access: open
+    how_to_get: "웹 검색 결과에서 요약을 읽음(원문 전체는 읽지 않음). 식별자로 특허청·구글 특허 검색에서 확인"
+    citation_checked: false
+    planned_use: [reference]
+    note: "반응관과 매니폴드, 보트 엘리베이터가 올라가면 실 캡이 매니폴드 아래를 O링으로 막음 (웹 요약에서 읽음, 값으로 쓰지 않고 구조 참고만. 15 단어 미만 인용 없음.)"
+  us6187102_thermal_treatment_double_tube:
+    kind: patent
+    authors: []
+    title: "열처리 장치 특허(이중관)"
+    publisher: USPTO/Google Patents
+    year: null
+    identifier: "US 6187102"
+    url: null
+    access: open
+    how_to_get: "웹 검색 결과에서 요약을 읽음(원문 전체는 읽지 않음). 식별자로 특허청·구글 특허 검색에서 확인"
+    citation_checked: false
+    planned_use: [reference]
+    note: "내관 위아래 열림, L자 주입관이 매니폴드 옆벽을 지남, 배기부가 내·외관 사이 환형 통로와 연결, 매니폴드 위아래 플랜지 (웹 요약에서 읽음, 값으로 쓰지 않고 구조 참고만. 15 단어 미만 인용 없음.)"
+  us5618349_multi_hole_inner_tube:
+    kind: patent
+    authors: []
+    title: "웨이퍼 안·웨이퍼 사이·배치 사이 균일도 향상 특허"
+    publisher: USPTO/Google Patents
+    year: null
+    identifier: "US 5618349"
+    url: null
+    access: open
+    how_to_get: "웹 검색 결과에서 요약을 읽음(원문 전체는 읽지 않음). 식별자로 특허청·구글 특허 검색에서 확인"
+    citation_checked: false
+    planned_use: [reference]
+    note: "내관 벽의 여러 구멍과 나뉜 외관, 배기관이 관 아래쪽 (웹 요약에서 읽음, 값으로 쓰지 않고 구조 참고만. 15 단어 미만 인용 없음.)"
+  us5387265_kokusai_cassette_stocker:
+    kind: patent
+    authors: []
+    title: "웨이퍼 이송 수단이 있는 반응로 특허(국제전기)"
+    publisher: USPTO/Google Patents
+    year: null
+    identifier: "US 5387265"
+    url: null
+    access: open
+    how_to_get: "웹 검색 결과에서 요약을 읽음(원문 전체는 읽지 않음). 식별자로 특허청·구글 특허 검색에서 확인"
+    citation_checked: false
+    planned_use: [reference]
+    note: "반응로 아래 보트 엘리베이터, 옆에 웨이퍼 이송 시스템과 2열 5단 카세트 스토커, 완충 스토커와 카세트 수취 장치 (웹 요약에서 읽음, 값으로 쓰지 않고 구조 참고만. 15 단어 미만 인용 없음.)"
+  us7981815_cassette_stage_shelves:
+    kind: patent
+    authors: []
+    title: "반도체 장치 제조 방법·기판 처리 장치 특허"
+    publisher: USPTO/Google Patents
+    year: null
+    identifier: "US 7981815"
+    url: null
+    access: open
+    how_to_get: "웹 검색 결과에서 요약을 읽음(원문 전체는 읽지 않음). 식별자로 특허청·구글 특허 검색에서 확인"
+    citation_checked: false
+    planned_use: [reference]
+    note: "카세트 스테이지·선반·보조 선반 사이를 카세트 엘리베이터와 이송 기구가 연속 동작으로 옮김, 웨이퍼 이송 장치가 선반 뒤, 공정로는 뒤 위쪽, 보트 엘리베이터는 그 아래 (웹 요약에서 읽음, 값으로 쓰지 않고 구조 참고만. 15 단어 미만 인용 없음.)"
+  us11227782_vertical_batch_furnace_assembly:
+    kind: patent
+    authors: []
+    title: "수직 배치로 조립체 특허"
+    publisher: USPTO/Google Patents
+    year: null
+    identifier: "US 11227782"
+    url: null
+    access: open
+    how_to_get: "웹 검색 결과에서 요약을 읽음(원문 전체는 읽지 않음). 식별자로 특허청·구글 특허 검색에서 확인"
+    citation_checked: false
+    planned_use: [reference]
+    note: "카세트 취급 공간, 입출력 포트, 저장, 웨이퍼 이송 위치, 엘리베이터와 로봇 팔의 조합 (웹 요약에서 읽음, 값으로 쓰지 않고 구조 참고만. 15 단어 미만 인용 없음.)"
+  us12009241_cassette_detector:
+    kind: patent
+    authors: []
+    title: "카세트 감지기가 있는 수직 배치로 특허"
+    publisher: USPTO/Google Patents
+    year: null
+    identifier: "US 12009241"
+    url: null
+    access: open
+    how_to_get: "웹 검색 결과에서 요약을 읽음(원문 전체는 읽지 않음). 식별자로 특허청·구글 특허 검색에서 확인"
+    citation_checked: false
+    planned_use: [reference]
+    note: "카세트 문 오프너, 웨이퍼 핸들러, 보트 이송 위치, 공정실 아래 보트 취급 장치 (웹 요약에서 읽음, 값으로 쓰지 않고 구조 참고만. 15 단어 미만 인용 없음.)"
+  us5447294_vertical_heat_treatment_boat_section:
+    kind: patent
+    authors: []
+    title: "수직형 열처리 시스템 특허"
+    publisher: USPTO/Google Patents
+    year: null
+    identifier: "US 5447294"
+    url: null
+    access: open
+    how_to_get: "웹 검색 결과에서 요약을 읽음(원문 전체는 읽지 않음). 식별자로 특허청·구글 특허 검색에서 확인"
+    citation_checked: false
+    planned_use: [reference]
+    note: "보트 구역의 가스 순환·냉각·청정, 패스박스, 보트를 엘리베이터로 올려 투입, 보트 구역에 비산화 가스 공급 (웹 요약에서 읽음, 값으로 쓰지 않고 구조 참고만. 15 단어 미만 인용 없음.)"
+  us5171972_heat_treating_furnace:
+    kind: patent
+    authors: []
+    title: "열처리 로 특허"
+    publisher: USPTO/Google Patents
+    year: null
+    identifier: "US 5171972"
+    url: null
+    access: open
+    how_to_get: "웹 검색 결과에서 요약을 읽음(원문 전체는 읽지 않음). 식별자로 특허청·구글 특허 검색에서 확인"
+    citation_checked: false
+    planned_use: [reference]
+    note: "3구역 또는 5구역 저항 히터, 공정관 안 열전대 감지부, 터미널 박스, 강제 공냉의 대류·입자 문제 (웹 요약에서 읽음, 값으로 쓰지 않고 구조 참고만. 15 단어 미만 인용 없음.)"
+  us9099507_vertical_heat_treatment_cooling:
+    kind: patent
+    authors: []
+    title: "수직 열처리 장치와 냉각 방법 특허"
+    publisher: USPTO/Google Patents
+    year: null
+    identifier: "US 9099507"
+    url: null
+    access: open
+    how_to_get: "웹 검색 결과에서 요약을 읽음(원문 전체는 읽지 않음). 식별자로 특허청·구글 특허 검색에서 확인"
+    citation_checked: false
+    planned_use: [reference]
+    note: "공기 공급·배기 라인 계통을 가진 수직 로 냉각 (웹 요약에서 읽음, 값으로 쓰지 않고 구조 참고만. 15 단어 미만 인용 없음.)"
+  us5249960_forced_cooling_apparatus:
+    kind: patent
+    authors: []
+    title: "열처리 장치 강제 냉각 장치 특허"
+    publisher: USPTO/Google Patents
+    year: null
+    identifier: "US 5249960"
+    url: null
+    access: open
+    how_to_get: "웹 검색 결과에서 요약을 읽음(원문 전체는 읽지 않음). 식별자로 특허청·구글 특허 검색에서 확인"
+    citation_checked: false
+    planned_use: [reference]
+    note: "히터 부분과 공정관 사이 틈으로 공기를 흘려 냉각, 로 입구 쪽 여러 배기관 (웹 요약에서 읽음, 값으로 쓰지 않고 구조 참고만. 15 단어 미만 인용 없음.)"
+  us5676869_vertical_heat_treatment_apparatus:
+    kind: patent
+    authors: []
+    title: "수직 열처리 장치 특허"
+    publisher: USPTO/Google Patents
+    year: null
+    identifier: "US 5676869"
+    url: null
+    access: open
+    how_to_get: "웹 검색 결과에서 요약을 읽음(원문 전체는 읽지 않음). 식별자로 특허청·구글 특허 검색에서 확인"
+    citation_checked: false
+    planned_use: [reference]
+    note: "원통 단열층과 안쪽 둘레의 저항 발열체, 절연 보호관 끝의 열전대 (웹 요약에서 읽음, 값으로 쓰지 않고 구조 참고만. 15 단어 미만 인용 없음.)"
+  us7974525_heat_processing_furnace_cooling_air:
+    kind: patent
+    authors: []
+    title: "열처리 로와 수직형 장치 특허"
+    publisher: USPTO/Google Patents
+    year: null
+    identifier: "US 7974525"
+    url: null
+    access: open
+    how_to_get: "웹 검색 결과에서 요약을 읽음(원문 전체는 읽지 않음). 식별자로 특허청·구글 특허 검색에서 확인"
+    citation_checked: false
+    planned_use: [reference]
+    note: "발열 저항선이 선반형 단열재에 놓이고 선반마다 강제 냉각 공기 구멍 (웹 요약에서 읽음, 값으로 쓰지 않고 구조 참고만. 15 단어 미만 인용 없음.)"
+  us10340168_load_port_efem:
+    kind: patent
+    authors: []
+    title: "로드포트와 EFEM 특허"
+    publisher: USPTO/Google Patents
+    year: null
+    identifier: "US 10340168"
+    url: null
+    access: open
+    how_to_get: "웹 검색 결과에서 요약을 읽음(원문 전체는 읽지 않음). 식별자로 특허청·구글 특허 검색에서 확인"
+    citation_checked: false
+    planned_use: [reference]
+    note: "웨이퍼 이송실 앞면에 로드포트 세 개, 로드포트 패널, 이송 장치로 FOUP 과 공정 장치 사이 웨이퍼 이송 (웹 요약에서 읽음, 값으로 쓰지 않고 구조 참고만. 15 단어 미만 인용 없음.)"
+  us8821098_load_port_purge_stage:
+    kind: patent
+    authors: []
+    title: "로드포트 특허"
+    publisher: USPTO/Google Patents
+    year: null
+    identifier: "US 8821098"
+    url: null
+    access: open
+    how_to_get: "웹 검색 결과에서 요약을 읽음(원문 전체는 읽지 않음). 식별자로 특허청·구글 특허 검색에서 확인"
+    citation_checked: false
+    planned_use: [reference]
+    note: "FOUP 쪽 문이 밀착해 열리고 닫힘, 정화 스테이지와 오프너 스테이지, FOUP 을 두 스테이지 사이로 옮기는 기구, 질소 정화 (웹 요약에서 읽음, 값으로 쓰지 않고 구조 참고만. 15 단어 미만 인용 없음.)"
+  us12087606_efem_bottom_purge:
+    kind: patent
+    authors: []
+    title: "EFEM 과 비활성 가스 공급량 제어 특허"
+    publisher: USPTO/Google Patents
+    year: null
+    identifier: "US 12087606"
+    url: null
+    access: open
+    how_to_get: "웹 검색 결과에서 요약을 읽음(원문 전체는 읽지 않음). 식별자로 특허청·구글 특허 검색에서 확인"
+    citation_checked: false
+    planned_use: [reference]
+    note: "로드포트 문이 FOUP 문과 함께 움직임(닫힘·열림 위치), 바닥 정화 장치가 FOUP 안을 질소로 치환 (웹 요약에서 읽음, 값으로 쓰지 않고 구조 참고만. 15 단어 미만 인용 없음.)"
+  us11348814_transfer_abnormality_mapping:
+    kind: patent
+    authors: []
+    title: "이송 이상 감지 특허"
+    publisher: USPTO/Google Patents
+    year: null
+    identifier: "US 11348814"
+    url: null
+    access: open
+    how_to_get: "웹 검색 결과에서 요약을 읽음(원문 전체는 읽지 않음). 식별자로 특허청·구글 특허 검색에서 확인"
+    citation_checked: false
+    planned_use: [reference]
+    note: "바닥 정화 과정, 정화 중 배기구 역할 포트, 뚜껑 결합 → FOUP 문 열림 → 웨이퍼 위치 맵핑 → 로봇 이송 순서 (웹 요약에서 읽음, 값으로 쓰지 않고 구조 참고만. 15 단어 미만 인용 없음.)"
+  us6937963_lpcvd_water_cooled_trap:
+    kind: patent
+    authors: []
+    title: "생산 설비 불규칙 정지 회피 특허(LPCVD)"
+    publisher: USPTO/Google Patents
+    year: null
+    identifier: "US 6937963"
+    url: null
+    access: open
+    how_to_get: "웹 검색 결과에서 요약을 읽음(원문 전체는 읽지 않음). 식별자로 특허청·구글 특허 검색에서 확인"
+    citation_checked: false
+    planned_use: [reference]
+    note: "반응실 → 수냉 트랩(고체 부산물 포집) → 압력 제어 밸브 → 진공 펌프 순서의 배기 계통 (웹 요약에서 읽음, 값으로 쓰지 않고 구조 참고만. 15 단어 미만 인용 없음.)"
+  us6909993_lpcvd_gas_supply_mfc:
+    kind: patent
+    authors: []
+    title: "제조 장치 고장 진단 특허(LPCVD)"
+    publisher: USPTO/Google Patents
+    year: null
+    identifier: "US 6909993"
+    url: null
+    access: open
+    how_to_get: "웹 검색 결과에서 요약을 읽음(원문 전체는 읽지 않음). 식별자로 특허청·구글 특허 검색에서 확인"
+    citation_checked: false
+    planned_use: [reference]
+    note: "질량유량 제어기(MFC) 여러 개로 가스 공급, 압력 제어 밸브가 배기 전도도 조절, 수냉 트랩이 부산물이 밸브·펌프에 붙는 것을 줄임 (웹 요약에서 읽음, 값으로 쓰지 않고 구조 참고만. 15 단어 미만 인용 없음.)"
+  us7305275_silane_lpcvd_gate_valve:
+    kind: patent
+    authors: []
+    title: "반도체 공장 재료 공급 시스템 특허"
+    publisher: USPTO/Google Patents
+    year: null
+    identifier: "US 7305275"
+    url: null
+    access: open
+    how_to_get: "웹 검색 결과에서 요약을 읽음(원문 전체는 읽지 않음). 식별자로 특허청·구글 특허 검색에서 확인"
+    citation_checked: false
+    planned_use: [reference]
+    note: "모노실란 LPCVD: 게이트 밸브가 압력 조절과 차단을 겸함, 바닥 아래 진공 펌프, 장비 제어기가 밸브·히터·펌프·제독 장치 제어 (웹 요약에서 읽음, 값으로 쓰지 않고 구조 참고만. 15 단어 미만 인용 없음.)"
+  tystar_mini_tytan_4600_manual_nist:
+    kind: web_page
+    authors: []
+    title: "NIST 나노팹 Tystar mini Tytan 4600 사용 설명서"
+    publisher: null
+    year: null
+    identifier: null
+    url: null
+    access: open
+    how_to_get: "웹 검색·요약에서 읽음. 주소는 확인 전이라 비워 둠"
+    citation_checked: false
+    planned_use: [reference]
+    note: "튜브별 전용 제어기(FCS-10), 단계별 표준 레시피 운용, 사용자 인증 수준(레벨 1: 표준 레시피만) (웹 요약에서 읽음, 값으로 쓰지 않고 구조 참고만. 15 단어 미만 인용 없음.)"
+  tempress_gas_cabinet_manual_arizona:
+    kind: web_page
+    authors: []
+    title: "Tempress 가스 캐비닛 참조 매뉴얼(애리조나대 MNFC 게시)"
+    publisher: null
+    year: null
+    identifier: null
+    url: null
+    access: open
+    how_to_get: "웹 검색·요약에서 읽음. 주소는 확인 전이라 비워 둠"
+    citation_checked: false
+    planned_use: [reference]
+    note: "압력계·조절기·수동 차단 밸브·공압 밸브·미세 유량 밸브·체크 밸브·MFC·인라인 필터·유량계·디지털 압력 스위치·냉 트랩·진공 펌프 (웹 요약에서 읽음, 값으로 쓰지 않고 구조 참고만. 15 단어 미만 인용 없음.)"
+  semi_e95_gui_article_semiconductor_digest:
+    kind: web_page
+    authors: []
+    title: "반도체 업계 표준 GUI SEMI E95-0200 소개 기사(Semiconductor Digest, 2000)"
+    publisher: null
+    year: null
+    identifier: null
+    url: null
+    access: open
+    how_to_get: "웹 검색·요약에서 읽음. 주소는 확인 전이라 비워 둠"
+    citation_checked: false
+    planned_use: [reference]
+    note: "제목 줄은 항상 표시(시각·현재 화면 이름·로그인 등), 이동 막대는 처리·시스템·레시피·기록·경보로 묶임, 전역 명령은 명령 패널, 터치 화면에 맞춤 (웹 요약에서 읽음, 값으로 쓰지 않고 구조 참고만. 15 단어 미만 인용 없음.)"
+  hmi_design_semiconductor_aufaitux:
+    kind: web_page
+    authors: []
+    title: "반도체 제조 HMI 설계 모범 사례(Au Fait UX 블로그)"
+    publisher: null
+    year: null
+    identifier: null
+    url: null
+    access: open
+    how_to_get: "웹 검색·요약에서 읽음. 주소는 확인 전이라 비워 둠"
+    citation_checked: false
+    planned_use: [reference]
+    note: "2차 자료. 일반 원칙이며 값으로 쓰지 않음 (웹 요약에서 읽음, 값으로 쓰지 않고 구조 참고만. 15 단어 미만 인용 없음.)"
+  controleng_how_to_design_hmi:
+    kind: web_page
+    authors: []
+    title: "How to best design an HMI system(Control Engineering)"
+    publisher: null
+    year: null
+    identifier: null
+    url: null
+    access: open
+    how_to_get: "웹 검색·요약에서 읽음. 주소는 확인 전이라 비워 둠"
+    citation_checked: false
+    planned_use: [reference]
+    note: "2차 자료. 일반 원칙이며 값으로 쓰지 않음 (웹 요약에서 읽음, 값으로 쓰지 않고 구조 참고만. 15 단어 미만 인용 없음.)"

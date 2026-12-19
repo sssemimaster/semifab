@@ -1,0 +1,233 @@
+{
+  "banner": "2단계 조건부 완료: 독립 검증 없음. 엔진은 소진 자료에서의 일관성만 확인됨.",
+  "stage": "5G-1",
+  "items": {
+    "S7": {
+      "pass": true,
+      "fail": []
+    },
+    "S1": {
+      "pass": true,
+      "fail": [],
+      "elements": {
+        "injector": 12,
+        "tc.sheath": 21,
+        "tc.box": 21,
+        "heater.power": 16,
+        "heater.cooling": 8,
+        "pedestal.motor": 10,
+        "cabinet.door": 12,
+        "cabinet.panel": 43,
+        "trap": 15,
+        "throttle": 8,
+        "vacgauge": 10,
+        "opener.door": 8
+      }
+    },
+    "S3": {
+      "pass": true,
+      "fail": [],
+      "worst_mm": 0.0,
+      "ports": 10
+    },
+    "S6": {
+      "pass": true,
+      "fail": [],
+      "objects": 298,
+      "triangles": 233334,
+      "ready_to_scene_s": 2.39,
+      "baseline": {
+        "objects": 254,
+        "triangles": 211502
+      }
+    },
+    "S2": {
+      "pass": true,
+      "fail": [],
+      "detail": {
+        "문 0°·처음": {
+          "elements": 444,
+          "violations": {}
+        },
+        "문 100°·READY": {
+          "elements": 444,
+          "violations": {}
+        }
+      }
+    },
+    "S4": {
+      "pass": true,
+      "fail": [],
+      "cases": [
+        {
+          "case": "처음",
+          "ok": true,
+          "door": 0.0,
+          "vac": 135.0
+        },
+        {
+          "case": "FOUP 적재",
+          "ok": true,
+          "door": 0.0,
+          "vac": 135.0
+        },
+        {
+          "case": "가동 중",
+          "ok": true,
+          "door": 0.0,
+          "vac": 135.0
+        },
+        {
+          "case": "가동 중+20틱",
+          "ok": true,
+          "door": 0.0,
+          "vac": 135.0
+        },
+        {
+          "case": "이송기 고장",
+          "ok": true,
+          "door": 0.0,
+          "vac": 135.0
+        },
+        {
+          "case": "EMO 누름",
+          "ok": true,
+          "door": 0.0,
+          "vac": 135.0
+        },
+        {
+          "case": "로드포트 가득",
+          "ok": true,
+          "door": 0.0,
+          "vac": 135.0
+        },
+        {
+          "case": "READY",
+          "ok": true,
+          "door": 0.0,
+          "vac": 135.0
+        },
+        {
+          "case": "조작 cab.open_door",
+          "ok": true,
+          "door": 100.0,
+          "vac": 135.0
+        },
+        {
+          "case": "조작 cab.open_cylinder",
+          "ok": true,
+          "door": 100.0,
+          "vac": 135.0
+        },
+        {
+          "case": "조작 cab.open_av",
+          "ok": true,
+          "door": 100.0,
+          "vac": 135.0
+        },
+        {
+          "case": "조작 cab.close_av",
+          "ok": true,
+          "door": 100.0,
+          "vac": 135.0
+        },
+        {
+          "case": "조작 cab.close_cylinder",
+          "ok": true,
+          "door": 100.0,
+          "vac": 135.0
+        },
+        {
+          "case": "조작 cab.close_door",
+          "ok": true,
+          "door": 0.0,
+          "vac": 135.0
+        },
+        {
+          "case": "조작 emo.press",
+          "ok": true,
+          "door": 0.0,
+          "vac": 135.0
+        },
+        {
+          "case": "조작 emo.release",
+          "ok": true,
+          "door": 0.0,
+          "vac": 135.0
+        },
+        {
+          "case": "DOCKED 캐리어",
+          "ok": true,
+          "door": 0.0,
+          "vac": 135.0
+        },
+        {
+          "case": "OPEN 캐리어",
+          "ok": true,
+          "door": 0.0,
+          "vac": 135.0
+        }
+      ]
+    },
+    "S5": {
+      "pass": true,
+      "fail": [],
+      "grid_hits": {
+        "① 반응관 가까이": {
+          "injector": 3,
+          "tc.sheath": 11,
+          "heater.cooling": 37
+        },
+        "② 매니폴드": {
+          "manifold": 17,
+          "pedestal.motor": 10
+        },
+        "③ 캐비닛 열림": {
+          "cabinet.panel": 93,
+          "cabinet.door": 44
+        },
+        "④ 배기": {
+          "trap": 42,
+          "throttle": 16,
+          "vacgauge": 3
+        },
+        "⑤ 로드포트": {
+          "loadport.1": 63,
+          "opener.door": 2
+        },
+        "⑥ 이송": {
+          "robot": 6,
+          "handler": 29
+        }
+      }
+    },
+    "S8": {
+      "pass": true,
+      "fail": [],
+      "clicked": [
+        "injector",
+        "tc.sheath",
+        "tc.box",
+        "heater.power",
+        "heater.cooling",
+        "pedestal.motor",
+        "cabinet.door",
+        "cabinet.panel",
+        "trap",
+        "throttle",
+        "vacgauge",
+        "opener.door"
+      ]
+    },
+    "NO_ENGINE_EFFECT": {
+      "pass": true,
+      "fail": []
+    },
+    "ERRORS": {
+      "pass": true,
+      "errors": []
+    }
+  },
+  "seconds": 657.3,
+  "pass": true
+}
