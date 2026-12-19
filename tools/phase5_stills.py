@@ -31,6 +31,7 @@ def main() -> int:
         pg.evaluate("__test.openScene3d()")
         pg.wait_for_function("window.__test.scene3d() !== null", timeout=120_000)
         time.sleep(1.0)
+        pg.evaluate("(()=>{const S=__test.scene3d(); S.apply(S.previewState()); S.settle(); S.render();})()")
         msg = pg.inner_text("#scene3d-msg")
         print("메시지:", msg or "(없음)", "오류:", pg.errors[:2], "콘솔:", pg.console_log[-3:])
         for name, (cam, tgt) in VIEWS.items():

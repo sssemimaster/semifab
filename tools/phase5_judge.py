@@ -61,6 +61,7 @@ def main() -> int:
         pg.evaluate("__test.openScene3d()")
         pg.wait_for_function("window.__test.scene3d() !== null", timeout=180_000)
         pg.wait_for_timeout(800)
+        pg.evaluate("(()=>{const S=__test.scene3d(); S.apply(S.previewState()); S.settle(); S.render();})()")  # 5C 이후: 엔진 상태 대신 고정 미리 보기 상태로 판정
         info = pg.evaluate("__test.scene3d().info()")
         res["info"] = info
 

@@ -58,7 +58,7 @@
       "pass": true,
       "poses": {
         "대기(보트 내림)": {
-          "rodToWafer": 9,
+          "rodToWafer": 8.999999999999972,
           "rodToLiner": 9,
           "waferToLiner": 30,
           "waferTopToTube": 1602.0599853515625,
@@ -66,7 +66,7 @@
           "pass": true
         },
         "증착(보트 올림)": {
-          "rodToWafer": 9,
+          "rodToWafer": 8.999999999999972,
           "rodToLiner": 9,
           "waferToLiner": 30,
           "waferTopToTube": 102.06010742187482,
@@ -79,11 +79,11 @@
     },
     "G13": {
       "pass": true,
-      "meshes": 247,
-      "instances": 1263,
-      "meshes_plus_instances": 1510,
-      "bolts": 542,
-      "nameplates": 18,
+      "meshes": 251,
+      "instances": 1279,
+      "meshes_plus_instances": 1530,
+      "bolts": 558,
+      "nameplates": 15,
       "gauges": 3,
       "pipes": 5,
       "note": "금속 마감 거칠기·반사 차이는 재질 정의에서 확인(스테인리스 0.32, 알루미늄 0.42, 도장 0.5 등). 모양의 좋고 나쁨은 U1."
@@ -93,19 +93,19 @@
       "stills": {
         "전체": {
           "black_frac": 0.0,
-          "lum_std": 0.25409415205648367,
+          "lum_std": 0.25472148563480357,
           "clipped_frac": 0.0,
           "pass": true
         },
         "정면": {
           "black_frac": 0.0,
-          "lum_std": 0.27604989383017925,
+          "lum_std": 0.27647242454308996,
           "clipped_frac": 2.8969957081545066e-05,
           "pass": true
         },
         "반응로": {
           "black_frac": 0.0,
-          "lum_std": 0.2732589128501327,
+          "lum_std": 0.2743791579941878,
           "clipped_frac": 8.047210300429185e-06,
           "pass": true
         }
@@ -149,16 +149,16 @@
       "글자 판"
     ],
     "stats": {
-      "meshes": 247,
-      "instances": 1263,
-      "bolts": 542,
-      "nameplates": 18,
+      "meshes": 251,
+      "instances": 1279,
+      "bolts": 558,
+      "nameplates": 15,
       "gauges": 3,
       "pipes": 5
     },
     "wafers": 150,
-    "drawCalls": 444,
-    "triangles": 343184
+    "drawCalls": 452,
+    "triangles": 349960
   },
   "judged": [
     "G1",
@@ -192,5 +192,5 @@
     "U1",
     "F4 나머지 4자세"
   ],
-  "time": "2026-12-18 22:26:10"
+  "time": "2026-12-19 07:38:53"
 }

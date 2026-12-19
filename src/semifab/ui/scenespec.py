@@ -100,7 +100,7 @@ def layout() -> dict[str, dict]:
         "frame": {"box": [-fw / 2, 0.0, -fd * 0.40, fw / 2, d["frame_h"], fd * 0.60]},
         "robot": {"pos": [0.0, 0.0, 700.0]},
         "opener": {"pos": [800.0, 0.0, 700.0]},
-        "stocker": {"pos": [-780.0, 0.0, 560.0]},
+        "stocker": {"pos": [-900.0, 0.0, 700.0]},
         "loadport.1": {"pos": [-430.0, 0.0, fd * 0.60 - 0.0]},
         "loadport.2": {"pos": [430.0, 0.0, fd * 0.60 - 0.0]},
         "cabinet": {"pos": [fw / 2 + 700.0, 0.0, -300.0]},
@@ -139,3 +139,30 @@ def heater_bucket(temp_c: float) -> int:
         if temp_c >= t:
             n = i + 1
     return min(n, 9)
+
+
+# ---------------------------------------------------------------------- 5C: 엔진 상태 → 장면 상태 (읽기만 함)
+def state(session) -> dict:
+    """장면이 그릴 상태. 엔진을 바꾸지 않는다(읽기 전용). 규칙은 docs/phase5c_preregistration.md 1절."""
+    f, tool = session.furnace, session.tool
+    hdr = session.header()
+    r = tool.robot
+    move = None
+    if r.move is not None:
+        m = r.move
+        move = {"op": m["op"], "carrier": m["carrier"], "src": list(m["src"]), "dst": list(m["dst"]),
+                "progress": min(1.0, m["elapsed"] / tool.cfg.move_s), "wafers": list(tool.fork)}
+    carriers = []
+    for c in sorted(tool.carriers.values(), key=lambda c: (c.order, c.id)):
+        carriers.append({"id": c.id, "kind": c.kind, "state": c.state, "order": c.order, "slots": list(c.slots)})
+    temps = [t - 273.15 for t in f.thermal.T]
+    return {
+        "t": f.t, "state_code": f.state, "lamp": hdr["lamp"],
+        "boat_pos": f.boat.pos, "boat_travel": f.cfg.boat_travel,
+        "shutter_closed": f.boat.pos <= 0.0,
+        "heater_C": temps, "heater_bucket": [heater_bucket(t) for t in temps],
+        "robot": {"state": r.state, "move": move}, "fork": list(tool.fork),
+        "boat": list(tool.boat), "carriers": carriers,
+        "limits": {"load_ports": tool.cfg.load_ports, "openers": tool.cfg.openers, "stocker": tool.cfg.stocker,
+                   "carrier_slots": tool.cfg.carrier_slots, "forks": tool.cfg.forks, "move_s": tool.cfg.move_s},
+    }

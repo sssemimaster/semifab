@@ -1,0 +1,102 @@
+{
+  "banner": "2단계 조건부 완료: 독립 검증 없음. 엔진은 소진 자료에서의 일관성만 확인됨.",
+  "stage": "5C",
+  "items": {
+    "F1": {
+      "pass": true,
+      "samples": 119,
+      "triggers": {
+        "t600": 19,
+        "alarm": 0,
+        "move_start": 88,
+        "move_end": 14
+      },
+      "mismatches": 0,
+      "first": [],
+      "base": []
+    },
+    "F2": {
+      "pass": true,
+      "violations": 0,
+      "first": [],
+      "extra": [],
+      "max_total": 150
+    },
+    "F3": {
+      "pass": true,
+      "fails": [],
+      "trace_on": "ddfd99c980aebc37",
+      "trace_off": "ddfd99c980aebc37",
+      "t_on": 11953,
+      "t_off": 11953,
+      "thickness_compared": true,
+      "seconds_on": 67.7,
+      "seconds_off": 46.2
+    },
+    "F4": {
+      "pass": true,
+      "fails": [],
+      "poses": {
+        "대기": {
+          "n": 1,
+          "min_mm": {
+            "rodToLiner": 9
+          },
+          "pass": true
+        },
+        "로딩 중": {
+          "n": 202,
+          "min_mm": {
+            "rodToWafer": 9.0,
+            "columnToWafer": 80.0,
+            "ledgeTipToFork": 63.45
+          },
+          "pass": true
+        },
+        "보트 인": {
+          "n": 10,
+          "min_mm": {
+            "rodToWafer": 9.0,
+            "rodToLiner": 9,
+            "waferToLiner": 30,
+            "waferTopToTube": 109.56
+          },
+          "pass": true
+        },
+        "증착": {
+          "n": 103,
+          "min_mm": {
+            "rodToWafer": 9.0,
+            "rodToLiner": 9,
+            "waferToLiner": 30,
+            "waferTopToTube": 102.06
+          },
+          "pass": true
+        },
+        "언로딩": {
+          "n": 202,
+          "min_mm": {
+            "rodToWafer": 9.0,
+            "columnToWafer": 80.0,
+            "ledgeTipToFork": 63.45
+          },
+          "pass": true
+        },
+        "이송 중": {
+          "n": 404,
+          "min_mm": {
+            "rodToWafer": 9.0,
+            "columnToWafer": 80.0,
+            "ledgeTipToFork": 63.45
+          },
+          "pass": true
+        }
+      },
+      "min_mm": 5.0,
+      "note": "정지 자세(대기·증착·보트 인)는 clearances(), 움직이는 자세는 moveClearances() 로 장면에 놓인 물체 위치에서 잼. 오프너·로드포트 창, 기둥, 보트 기둥, 받침턱까지의 간격."
+    }
+  },
+  "failed": [],
+  "all_passed": true,
+  "time": "2026-12-19 07:27:11"
+}
