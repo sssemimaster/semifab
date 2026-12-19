@@ -1,0 +1,45 @@
+name: 시뮬레이터 화면을 GitHub Pages 에 올리기
+
+# main 에 합쳐질 때마다 웹 화면(web/)과 브라우저가 받아 쓰는 파이썬 소스(src/semifab)·자료(data/)를 올린다.
+# 주소: https://<사용자>.github.io/<저장소>/web/index.html
+# 한 번만 저장소 Settings → Pages → Source 를 "GitHub Actions" 로 바꿔야 한다.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: 올릴 폴더 만들기
+        run: |
+          set -e
+          test -f web/index.html || { echo "web/index.html 이 아직 main 에 없음: 화면 PR 을 먼저 합쳐야 함"; exit 1; }
+          mkdir -p _site
+          cp -r web _site/web
+          mkdir -p _site/src && cp -r src/semifab _site/src/semifab
+          cp -r data _site/data
+          find _site -name "__pycache__" -type d -prune -exec rm -rf {} +
+          touch _site/.nojekyll
+          printf '<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=web/index.html"><title>반도체 장비 시뮬레이터</title><a href="web/index.html">시뮬레이터 열기</a>\n' > _site/index.html
+          if [ -f web/manifest.json ]; then python3 tools/make_web_manifest.py --check; fi
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deploy
+        uses: actions/deploy-pages@v4
