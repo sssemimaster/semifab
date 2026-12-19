@@ -5,6 +5,10 @@
 const params = new URLSearchParams(location.search);
 const MODE = params.get("engine") === "bridge" ? "bridge" : "pyodide";
 const $ = (id) => document.getElementById(id);
+// 5F: 기본은 입체 장면으로 시작. ?scene=0 이면 표 화면으로 시작(4C·4D 판정이 씀), ?scenefail=1 은 장면 시작 실패를 시험하는 인자.
+const START_SCENE = params.get("scene") !== "0";
+if (!START_SCENE) { document.body.classList.remove("scene-open"); $("scene3d-btn").setAttribute("aria-pressed", "false"); }
+else import("./scene3d.js").catch(() => {});   // 엔진이 준비되는 동안 장면 코드를 미리 받아 둠
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
 // ------------------------------------------------------------------ 통신
@@ -81,8 +85,10 @@ setInterval(() => { const now = performance.now(); T.maxBlock = Math.max(T.maxBl
 
 const engineInflight = new Map();
 let inflightId = 0;
+const rpcLog = [];   // 시험용(읽기 전용): 페이지가 엔진에 보낸 호출
 async function call(worker, method, args) {
   const id = ++inflightId;
+  if (rpcLog.length < 20000) rpcLog.push({ worker, method, args: args === undefined ? null : JSON.parse(JSON.stringify(args)) });
   if (worker === "engine") engineInflight.set(id, performance.now());
   try {
     const r = await rpc(worker, method, args);
@@ -245,9 +251,9 @@ function renderChrome() {
   $("commlost").hidden = !commLost;
   $("st-online").textContent = commLost ? "끊김" : h.online;
   const cb = $("cmdbar");
-  const cmds = `<span class="lab">명령</span>` + ui.commands.map(ctlHtml).join("");
+  const cmds = ui.commands.map(ctlHtml).join("");
   if (cb.dataset.h !== cmds) { cb.innerHTML = cmds; cb.dataset.h = cmds; }
-  const nav = ui.nav.map((n) => `<button type="button" data-screen="${esc(n.screen)}"${n.screen === screen ? ' class="cur"' : ""}>${esc(n.label)}</button>`).join("");
+  const nav = ui.nav.map((n) => `<button type="button" data-screen="${esc(n.screen)}"${n.screen === screen && !scene3dOpen ? ' class="cur"' : ""}>${esc(n.label)}</button>`).join("");
   const nv = $("nav");
   if (nv.dataset.h !== nav) { nv.innerHTML = nav; nv.dataset.h = nav; }
   renderSim();
@@ -398,6 +404,11 @@ async function act(control, arg) {
   renderAll(true);
   if (r.dialog) showDialog(r.dialog);
   if (control.startsWith("analysis.") || control.startsWith("auth.")) await refreshDeposit();
+  if (scene3d && scene3dOpen) {
+    await sceneSync();
+    // 5F: 올린 FOUP 은 자동으로 선택되어 바로 내리기·반출 요청을 누를 수 있음
+    if (control === "foup.place" && r.ok && r.id) scene3d.select("foup." + r.id);
+  }
   return r;
 }
 
@@ -422,13 +433,22 @@ async function go(name) {
 document.addEventListener("click", (e) => {
   const b = e.target.closest("button");
   if (!b || b.disabled) return;
-  if (b.id === "sim-toggle") { simOpen = !simOpen; renderSim(); return; }
-  if (b.dataset.screen) { go(b.dataset.screen); return; }
+  if (b.id === "sim-toggle") { simOpen = !simOpen; b.setAttribute("aria-pressed", String(simOpen)); renderSim(); setMenu(false); return; }
+  if (b.dataset.screen) { closeScene3d(); setMenu(false); go(b.dataset.screen); return; }
   if (b.dataset.control) {
     const arg = JSON.parse(b.dataset.arg || "null");
     queued(() => act(b.dataset.control, arg));
+    if (b.closest("#menu")) setMenu(false);
   }
 });
+// 폰: 왼쪽에서 밀려 나오는 메뉴
+function setMenu(open) {
+  document.body.classList.toggle("menu-open", open);
+  const t = $("menu-toggle"); t.setAttribute("aria-expanded", String(open));
+  $("menu-backdrop").hidden = !open;
+}
+$("menu-toggle").addEventListener("click", () => setMenu(!document.body.classList.contains("menu-open")));
+$("menu-backdrop").addEventListener("click", () => setMenu(false));
 
 document.addEventListener("change", (e) => {
   const i = e.target;
@@ -463,27 +483,34 @@ let scene3d = null, scene3dOpen = false, scene3dLoading = null;
 // 장면이 열려 있을 때만 엔진 상태를 읽어 장면에 준다. 읽기 호출이라 엔진 상태는 바뀌지 않는다.
 async function sceneSync() {
   if (!scene3d || !scene3dOpen) return;
-  try { scene3d.apply(await call("engine", "scene_state")); } catch (e) { console.error(e); return; }
+  try {
+    scene3d.apply(await call("engine", "scene_state"));
+    scene3d.opsIds = new Set((await call("engine", "ops_parts")).ids);   // 5F: 지금 조작할 수 있는 부품(포인터 표시용)
+  } catch (e) { console.error(e); return; }
   if (scene3d.selected) await renderPanel();
 }
 async function openScene3d() {
   scene3dOpen = true;
+  $("scene-fail").hidden = true;
   $("scene3d").hidden = false; document.body.classList.add("scene-open"); $("scene3d-btn").setAttribute("aria-pressed", "true");
+  if (ui.nav) renderChrome();
   if (!scene3d) {
     if (!scene3dLoading) {
       scene3dLoading = (async () => {
         try {
           $("scene3d-msg").textContent = "입체 장면을 준비하는 중입니다.";
+          if (params.get("scenefail") === "1") throw new Error("시험용으로 장면 시작을 막음");
           const spec = await call("engine", "scene_spec");
           const mod = await import("./scene3d.js");
           scene3d = await mod.createScene($("scene3d-view"), spec, {});
           bindSceneTools();
+          T.sceneAt = performance.now();
           $("scene3d-note").textContent = spec.banner + " " + spec.note;
           $("scene3d-msg").textContent = "";
           await sceneSync();
         } catch (e) {
           console.error(e);
-          $("scene3d-msg").textContent = "입체 장면을 시작하지 못했습니다: " + (e.message || e) + " (그래픽 가속이 켜진 크롬에서 열어 주세요.)";
+          $("scene3d-msg").textContent = "입체 장면을 시작하지 못했습니다. 그래픽 가속이 켜진 크롬에서 열어 주세요.";
           scene3dLoading = null;
           throw e;
         }
@@ -494,21 +521,42 @@ async function openScene3d() {
   if (scene3dOpen && scene3d) scene3d.start();
 }
 function closeScene3d() {
+  if (!scene3dOpen && !document.body.classList.contains("scene-open")) return;
   scene3dOpen = false;
   $("scene3d").hidden = true; document.body.classList.remove("scene-open"); $("scene3d-btn").setAttribute("aria-pressed", "false");
   if (scene3d) scene3d.stop();
+  if (ui.nav) renderChrome();
+  lastScreenHtml = ""; if (ui.view) renderScreen(true);
+}
+// 장면을 열되 못 열면 표 화면으로 물러나 안내를 보여 줌(화면이 막히지 않게)
+async function startScene() {
+  try { await openScene3d(); }
+  catch (e) {
+    closeScene3d();
+    const f = $("scene-fail");
+    f.textContent = "입체 장면을 시작하지 못해 표 화면으로 열었습니다. 왼쪽 메뉴에서 화면을 고르세요. 그래픽 가속이 켜진 크롬에서 열면 입체 장면이 보입니다.";
+    f.hidden = false;
+  }
 }
 // 5D-1: 보기 도구와 부품 정보 패널. 값은 파이썬 part_info 가 4C 화면 행에서 그대로 가져온다.
 let panelHtml = "";
+// 5F: 부품 카드의 조작 구역. 버튼은 표 화면과 같은 ctlHtml 이라 같은 길(data-control)로 엔진에 간다.
+function opsHtml(ops) {
+  if (!ops || (!ops.groups.length && !ops.nav.length)) return "";
+  const gs = ops.groups.map((g) => `<div class="opg"><div class="opt">${esc(g.title)}</div><div class="opb">${g.items.map(ctlHtml).join("")}</div></div>`).join("");
+  const nv = ops.nav.map((n) => `<button type="button" data-screen="${esc(n.screen)}">${esc(n.label)}</button>`).join("");
+  return `<h4>조작</h4><div class="ops" data-ops="${esc(ops.id)}">${gs}${nv ? `<div class="opg"><div class="opb">${nv}</div></div>` : ""}</div>`;
+}
 async function renderPanel() {
   const pn = $("scene3d-panel"), id = scene3d && scene3d.selected;
   if (!id) { pn.hidden = true; panelHtml = ""; return; }
-  let info;
-  try { info = await call("engine", "part_info", { part: id }); } catch (e) { console.error(e); return; }
+  let info, ops;
+  try { info = await call("engine", "part_info", { part: id }); ops = await call("engine", "part_ops", { part: id }); } catch (e) { console.error(e); return; }
   const rows = info.rows.map((r) => `<div class="l">${esc(r.label)}</div><div class="v"><span data-part-row="${esc(r.id)}">${r.missing ? "—" : esc(r.value)}</span>${r.unit ? `<span class="u" data-part-unit="${esc(r.id)}">${esc(r.unit)}</span>` : ""}</div>`).join("");
   const dims = info.dims.map((d) => `<div class="l">${esc(d.label)}</div><div class="v"><span data-part-dim="${esc(d.key)}">${esc(String(d.value))}</span><span class="u">${esc(d.unit)}</span><span class="tag" ${d.source ? `title="${esc(d.source)}"` : ""}>${esc(d.conf)}${d.source ? " 출처 표기" : ""}</span></div>`).join("");
   const html = `<button type="button" class="close" id="scene3d-panel-close" aria-label="닫기">✕</button><h3 data-part-name="${esc(info.id)}">${esc(info.name)}</h3><div class="desc">${esc(info.desc)}</div>`
     + `<h4>지금 값 (조작 화면과 같은 값)</h4><div class="kv">${rows}</div>`
+    + opsHtml(ops)
     + (dims ? `<h4>치수</h4><div class="kv">${dims}</div>` : "")
     + `<div class="banner">${esc(info.banner)}</div>`;
   if (html !== panelHtml) { panelHtml = html; pn.innerHTML = html; }
@@ -568,7 +616,7 @@ function bindSceneTools() {
     if (r) $("sc-perf").textContent = `기록 평균 ${r.avgFps.toFixed(1)} 프레임/초 · ${r.seconds.toFixed(0)}초 · 화질 ${LBL[r.preset]}`;
   });
 }
-$("scene3d-btn").addEventListener("click", () => { (scene3dOpen ? Promise.resolve(closeScene3d()) : openScene3d()).catch(() => {}); });
+$("scene3d-btn").addEventListener("click", () => { setMenu(false); if (!scene3dOpen) startScene(); });
 
 // ------------------------------------------------------------------ 시험 손잡이
 window.__test = {
@@ -593,7 +641,8 @@ window.__test = {
   resetBlock: () => { T.maxBlock = 0; T.longTasks.length = 0; },
   commLost: () => commLost,
   pushDeposit: () => pushDeposit(),
-  openScene3d, closeScene3d, scene3d: () => scene3d,
+  openScene3d, closeScene3d, startScene, scene3d: () => scene3d,
+  rpcLog: () => rpcLog.slice(), clearRpcLog: () => { rpcLog.length = 0; },
   scene: () => (scene3d ? scene3d.readout() : null),
   renderPanel: () => queued(renderPanel),
   sceneSync: () => queued(sceneSync),
@@ -605,12 +654,14 @@ window.__test = {
     $("screen").innerHTML = `<h1>준비 중</h1><div class="block wide txt"><div>파이썬 엔진을 준비하는 중입니다. 처음에는 1분 안팎 걸릴 수 있습니다.</div></div>`;
     await startWorkers();
     await refresh();
-    window.__test.ready = true;
+    window.__test.ready = true; T.readyAt = performance.now();
     lastOk = performance.now();
     setInterval(loop, 100);
     depLoop();
+    if (START_SCENE) await startScene();   // 5F: 기본 화면은 입체 장면
   } catch (e) {
     console.error(e);
+    document.body.classList.remove("scene-open");
     $("screen").innerHTML = `<h1>시작하지 못했습니다</h1><div class="block wide txt"><div>${esc(e.message)}</div></div>`;
   }
 })();

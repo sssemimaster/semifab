@@ -386,6 +386,42 @@ export async function createScene(host, spec, options = {}) {
     S.lamps.green.emissiveIntensity = 1.8; // 미리 보기: 정상(녹색) 점등
   }
 
+  // ---------------------------------------------------------------- 5F: 조작 모니터(받침대 팔 + 화면)와 비상 정지 버튼. 치수는 [가정].
+  {
+    const cg = grp("console", rig);
+    const [cx, cy, cz] = L.console.pos, W = D.console_w, H = D.console_h, T = D.console_d;
+    const zf = L.frame.box[5];
+    box(70, 70, cz - zf - 10, M.paintDark, cg, [cx, cy - 20, (zf + cz) / 2 - 5], { round: 8 });     // 외장에서 나온 받침대 팔
+    const head = new THREE.Group(); head.position.set(cx, cy, cz); head.rotation.x = -0.14; cg.add(head);  // 살짝 뒤로 눕힘
+    box(W, H, T, M.paintDark, head, [0, 0, 0], { round: 10 });
+    const [c, g] = cvs(512, 384);
+    const gr = g.createLinearGradient(0, 0, 0, 384); gr.addColorStop(0, "#14304d"); gr.addColorStop(1, "#0a1622");
+    g.fillStyle = gr; g.fillRect(0, 0, 512, 384);
+    g.fillStyle = "#1f5f9e"; g.fillRect(0, 0, 512, 54);
+    g.fillStyle = "#eef4fa"; g.font = `700 28px ${FONT}`; g.textBaseline = "middle"; g.textAlign = "left"; g.fillText("조작 모니터", 18, 28);
+    const names = ["초기화", "레시피 선택", "시작", "일시 정지", "이어서", "중단", "확인", "복귀"];
+    names.forEach((n, i) => {
+      const x = 18 + (i % 2) * 244, y = 74 + Math.floor(i / 2) * 74;
+      g.fillStyle = "#2a4a68"; g.fillRect(x, y, 232, 60); g.strokeStyle = "#79b8f2"; g.lineWidth = 2; g.strokeRect(x, y, 232, 60);
+      g.fillStyle = "#eef4fa"; g.font = `600 24px ${FONT}`; g.textAlign = "center"; g.fillText(n, x + 116, y + 31);
+    });
+    const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
+    const scr = new THREE.Mesh(new THREE.PlaneGeometry(W - 36, (W - 36) * 0.75 > H - 36 ? H - 36 : (W - 36) * 0.75), new THREE.MeshStandardMaterial({ map: tex, emissive: 0xffffff, emissiveMap: tex, emissiveIntensity: 0.55, roughness: 0.3 }));
+    scr.position.set(0, 0, T / 2 + 1); scr.userData.family = "글자 판"; S.families.add("글자 판"); head.add(scr); S.stats.meshes++;
+    S.consoleScreen = scr;
+
+    const eg = grp("emo", rig);
+    const [ex, ey, ez] = L.emo.pos, BR = D.emo_base_radius, KR = D.emo_button_radius;
+    const yellow = fam("도장 패널", new THREE.MeshStandardMaterial({ color: 0xf2c200, roughness: 0.45, metalness: 0.1 }));
+    const red = fam("고분자", new THREE.MeshStandardMaterial({ color: 0xd8161b, roughness: 0.28, metalness: 0.05, emissive: 0x330000, emissiveIntensity: 0.5 }));
+    cyl(BR, 22, yellow, eg, [ex, ey, ez - 11], { rot: [Math.PI / 2, 0, 0], seg: 40 });
+    cyl(KR * 0.55, 30, M.steelDark, eg, [ex, ey, ez + 8], { rot: [Math.PI / 2, 0, 0], seg: 24 });
+    const btn = new THREE.Group(); btn.position.set(ex, ey, ez); eg.add(btn);
+    cyl(KR, 36, red, btn, [0, 0, 22], { rot: [Math.PI / 2, 0, 0], seg: 40, r2: KR * 0.92 });
+    const dome = sph(KR * 0.92, red, btn, [0, 0, 40]); dome.scale.set(1, 1, 0.38);
+    S.emoButton = btn; S.emoRestZ = 0;
+  }
+
   // ---------------------------------------------------------------- 웨이퍼 이송기(포크 5개, 승강 기둥)
   const robot = grp("robot");
   const RX = L.robot.pos[0], RZ = L.robot.pos[2];
@@ -534,6 +570,7 @@ export async function createScene(host, spec, options = {}) {
   S.errors = [];
   S.lastState = null;
   S.heaterBuckets = [0, 0, 0, 0, 0];
+  S.dropIn = true; S.dropHeight = 500;   // 5F: 처음 나타나는 FOUP 이 목표 자리 500 mm 위에서 내려앉음
   const BUCKET_COLORS = [0x000000, 0x3a0d05, 0x6a1405, 0x9a2208, 0xc4380a, 0xe85a10, 0xff8a1e, 0xffb14a, 0xffd27a, 0xfff0c8];
   S.setHeaterBucket = (z, b) => {
     S.heaterBuckets[z] = b;
@@ -575,6 +612,7 @@ export async function createScene(host, spec, options = {}) {
     const frac = Math.min(1, Math.max(0, st.boat_pos / st.boat_travel));
     lift.position.y = lowY + frac * (hiY - lowY);
     S.shutterClosed = !!st.shutter_closed;
+    if (S.emoButton) S.emoButton.position.z = L.emo.pos[2] - (st.emo ? 20 : 0);   // 눌리면 안으로 들어감
     S.shutterPivot.rotation.y = S.shutterClosed ? 0 : 2.0;
     st.heater_bucket.forEach((b, z) => S.setHeaterBucket(z, b));
     S.setLamp(st.lamp);
@@ -598,7 +636,11 @@ export async function createScene(host, spec, options = {}) {
     for (const [cid, rec] of S.foupMeshes) {
       if (!seen.has(cid)) { rec.group.visible = false; rec.cell = null; S.cellOf.delete(cid); }
     }
-    for (const c of st.carriers) {
+    // 새 자리는 FOUP 이 처음 나타난 순서대로 배정한다(미리보기 상태를 거쳐도 같은 배치가 되도록 순서를 기억)
+    if (!S.seenOrder) S.seenOrder = new Map();
+    for (const c of st.carriers) if (!S.seenOrder.has(c.id) && kindOfState(c.state) !== null) S.seenOrder.set(c.id, S.seenOrder.size);
+    const byFirstSeen = [...st.carriers].sort((a, b) => (S.seenOrder.get(a.id) ?? 1e9) - (S.seenOrder.get(b.id) ?? 1e9));
+    for (const c of byFirstSeen) {
       const kind = kindOfState(c.state); if (kind === null) continue;
       const rec = S.foupMeshes.get(c.id);
       if (!rec.cell) {
@@ -610,7 +652,8 @@ export async function createScene(host, spec, options = {}) {
       const target = new THREE.Vector3(cell.pos[0], cell.pos[1], cell.pos[2]);
       const firstShow = !rec.group.visible;
       rec.target = { pos: target, rotY: cell.rotY };
-      if (firstShow || !S.running) { rec.group.position.copy(target); rec.group.rotation.y = cell.rotY; }   // 그리기 반복이 멈춰 있으면(시험) 보간 없이 바로 놓음
+      if (firstShow && S.dropIn) { rec.group.position.copy(target); rec.group.position.y += S.dropHeight; rec.group.rotation.y = cell.rotY; }   // 5F: 새 FOUP 은 위에서 내려앉음
+      else if (firstShow || !S.running) { rec.group.position.copy(target); rec.group.rotation.y = cell.rotY; }   // 그리기 반복이 멈춰 있으면(시험) 보간 없이 바로 놓음
       rec.group.visible = true;
       rec.group.userData.door.visible = c.state !== "OPEN";
     }
@@ -623,7 +666,7 @@ export async function createScene(host, spec, options = {}) {
     st.boat.forEach((id, i) => { if (id) place(id, { zone: "boat", slot: i + 1 }); });
     const mv = st.robot.move;
     (st.fork || []).forEach((id, k) => place(id, { zone: "fork", k }));
-    for (const c of st.carriers) c.slots.forEach((id, i) => { if (id) place(id, c.state === "AWAY" ? { zone: "away", carrier: c.id, slot: i + 1 } : { zone: "foup", carrier: c.id, slot: i + 1 }); });
+    for (const c of byFirstSeen) c.slots.forEach((id, i) => { if (id) place(id, c.state === "AWAY" ? { zone: "away", carrier: c.id, slot: i + 1 } : { zone: "foup", carrier: c.id, slot: i + 1 }); });
     // 더 이상 없는 웨이퍼의 번호를 풀고, 새 웨이퍼에 빈 번호를 준다(같은 id 는 같은 번호를 유지)
     for (const id of [...S.waferIndex.keys()]) if (!S.where.has(id)) S.waferIndex.delete(id);
     const taken = new Set(S.waferIndex.values());
@@ -760,7 +803,7 @@ export async function createScene(host, spec, options = {}) {
   S.stop = () => { S.running = false; cancelAnimationFrame(S.raf); };
   S.THREE = THREE; S.scene = scene; S.camera = camera; S.renderer = renderer; S.controls = controls; S.rig = rig;
   S.setPreset(options.preset || "standard");
-  new ResizeObserver(() => S.resize()).observe(host);
+  new ResizeObserver(() => { if (!(S.photoState && S.photoState.uiHidden)) S.resize(); }).observe(host);   // 사진을 찍는 동안에는 크기를 되돌리지 않음
   // F4: 장면에 실제로 만들어진 물체의 위치에서 최소 간격(mm)을 잰다
   S.clearances = () => {
     const out = { rodToWafer: Infinity, rodToLiner: Infinity, waferToLiner: Infinity, waferTopToTube: Infinity, bad: [] };

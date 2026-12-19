@@ -1,0 +1,315 @@
+{
+  "banner": "2단계 조건부 완료: 독립 검증 없음. 엔진은 소진 자료에서의 일관성만 확인됨.",
+  "stage": "5F",
+  "items": {
+    "S1": {
+      "pass": true,
+      "fail": [],
+      "n_part_ops_calls": 190,
+      "controls_covered": 25
+    },
+    "H1": {
+      "pass": true,
+      "fail": [],
+      "ready_to_scene_s": 2.47
+    },
+    "H3": {
+      "pass": true,
+      "fail": [],
+      "geometry": {
+        "left": 0,
+        "width": 232,
+        "bottom": 900,
+        "innerH": 900,
+        "leftSpread": 0,
+        "overlap": 0,
+        "nScene": 1,
+        "nCmd": 8,
+        "nNav": 13,
+        "inMenu": true,
+        "column": true
+      }
+    },
+    "H4": {
+      "pass": true,
+      "fail": [],
+      "n_cmd": 8,
+      "n_nav": 13
+    },
+    "H5": {
+      "pass": true,
+      "fail": [],
+      "screens": 13
+    },
+    "H6": {
+      "pass": true,
+      "fail": [],
+      "dialog": {
+        "t": "시작 거부",
+        "l": [
+          "용기 밸브 닫힘",
+          "공압 밸브 닫힘",
+          "제품 웨이퍼 없음",
+          "모니터 웨이퍼 부족",
+          "더미 웨이퍼 부족"
+        ]
+      }
+    },
+    "H2": {
+      "pass": true,
+      "fail": [],
+      "menu_ok": 13,
+      "menu_total": 13
+    },
+    "H7": {
+      "pass": true,
+      "fail": [],
+      "closed": {
+        "right": -6,
+        "left": -306,
+        "width": 300,
+        "toggle": 53.921875,
+        "toggleVisible": true,
+        "overflow": 0,
+        "innerW": 420,
+        "open": false,
+        "minH": 42
+      },
+      "open": {
+        "right": 300,
+        "left": 0,
+        "width": 300,
+        "toggle": 53.921875,
+        "toggleVisible": true,
+        "overflow": 0,
+        "innerW": 420,
+        "open": true,
+        "minH": 42
+      },
+      "card_phone": {
+        "minH": 42,
+        "left": 14,
+        "right": 362,
+        "top": 188.875,
+        "bottom": 508.546875,
+        "w": 420,
+        "h": 860,
+        "over": 0
+      }
+    },
+    "S2": {
+      "pass": true,
+      "n": 25,
+      "n_pass": 25,
+      "fail": [],
+      "detail": [
+        {
+          "name": "foup.place 제품",
+          "part": "loadport.1",
+          "ok": true
+        },
+        {
+          "name": "foup.place 더미",
+          "part": "loadport.2",
+          "ok": true
+        },
+        {
+          "name": "foup.place 모니터",
+          "part": "loadport.2",
+          "ok": true
+        },
+        {
+          "name": "foup.take",
+          "part": "foup.제품1",
+          "ok": true
+        },
+        {
+          "name": "foup.eject",
+          "part": "foup.제품1",
+          "ok": true
+        },
+        {
+          "name": "robot.recover",
+          "part": "handler",
+          "ok": true
+        },
+        {
+          "name": "wafers.recover",
+          "part": "boat",
+          "ok": true
+        },
+        {
+          "name": "cab.open_door",
+          "part": "cabinet",
+          "ok": true
+        },
+        {
+          "name": "cab.close_door",
+          "part": "cabinet",
+          "ok": true
+        },
+        {
+          "name": "cab.open_cylinder",
+          "part": "cabinet",
+          "ok": true
+        },
+        {
+          "name": "cab.close_cylinder",
+          "part": "cabinet",
+          "ok": true
+        },
+        {
+          "name": "cab.open_av",
+          "part": "cabinet",
+          "ok": true
+        },
+        {
+          "name": "cab.close_av",
+          "part": "cabinet",
+          "ok": true
+        },
+        {
+          "name": "cab.reset",
+          "part": "cabinet",
+          "ok": true
+        },
+        {
+          "name": "emo.press",
+          "part": "emo",
+          "ok": true
+        },
+        {
+          "name": "emo.release",
+          "part": "emo",
+          "ok": true
+        },
+        {
+          "name": "alarm.ack",
+          "part": "tower",
+          "ok": true
+        },
+        {
+          "name": "cmd.initialize",
+          "part": "console",
+          "ok": true
+        },
+        {
+          "name": "cmd.select_recipe",
+          "part": "console",
+          "ok": true
+        },
+        {
+          "name": "cmd.start",
+          "part": "console",
+          "ok": true
+        },
+        {
+          "name": "cmd.hold",
+          "part": "console",
+          "ok": true
+        },
+        {
+          "name": "cmd.resume",
+          "part": "console",
+          "ok": true
+        },
+        {
+          "name": "cmd.abort",
+          "part": "console",
+          "ok": true
+        },
+        {
+          "name": "cmd.ack",
+          "part": "console",
+          "ok": true
+        },
+        {
+          "name": "cmd.reset",
+          "part": "console",
+          "ok": true
+        }
+      ]
+    },
+    "S3A": {
+      "pass": true,
+      "n": 3,
+      "n_pass": 3,
+      "fail": [],
+      "detail": [
+        {
+          "name": "FOUP 없이 시작",
+          "part": "console",
+          "ok": true
+        },
+        {
+          "name": "EMO 잠김에서 공압 밸브 열기",
+          "part": "cabinet",
+          "ok": true
+        },
+        {
+          "name": "실행 중 확인",
+          "part": "console",
+          "ok": true
+        }
+      ]
+    },
+    "S3B": {
+      "pass": true,
+      "n": 3,
+      "n_pass": 3,
+      "fail": [],
+      "detail": [
+        {
+          "name": "cab.close_door(처음)",
+          "part": "cabinet",
+          "ok": true
+        },
+        {
+          "name": "emo.release(처음)",
+          "part": "emo",
+          "ok": true
+        },
+        {
+          "name": "robot.recover(이상 아님)",
+          "part": "handler",
+          "ok": true
+        }
+      ]
+    },
+    "S4": {
+      "pass": false,
+      "fail": [
+        "처음 높이가 목표보다 200 mm 이상 위가 아님: {'y0': 900, 'ty': 900, 'vis': True}"
+      ],
+      "start_above_mm": 0,
+      "end_error_mm": 0
+    },
+    "S5": {
+      "pass": true,
+      "fail": []
+    },
+    "S7": {
+      "pass": true,
+      "fail": [],
+      "parts_selected": 7
+    },
+    "S8": {
+      "pass": true,
+      "fail": [],
+      "hover_checked": [
+        "cabinet",
+        "console",
+        "emo",
+        "foup.제품1",
+        "loadport.2",
+        "tower"
+      ]
+    },
+    "ERRORS": {
+      "pass": true,
+      "errors": []
+    }
+  },
+  "seconds": 373.8,
+  "pass": false
+}

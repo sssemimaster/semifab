@@ -1,0 +1,82 @@
+{
+  "banner": "2단계 조건부 완료: 독립 검증 없음. 엔진은 소진 자료에서의 일관성만 확인됨.",
+  "stage": "5D-2",
+  "items": {
+    "G5": {
+      "pass": true,
+      "fail": [],
+      "detail": {
+        "bloom": {
+          "step0_diff": 0.0,
+          "step9_window_on": 0.8015190252541803,
+          "step9_window_off": 0.5817451308194906
+        },
+        "dof": {
+          "focus": [
+            [
+              "cabinet",
+              7.456785738052887
+            ],
+            [
+              "boat",
+              8.67337250891567
+            ]
+          ],
+          "image_diff": 0.04286291603499968
+        }
+      }
+    },
+    "G7": {
+      "pass": false,
+      "fail": [
+        "이미지 1368×844 < 2 × 장면 1368×844"
+      ],
+      "detail": {
+        "width": 1368,
+        "height": 844,
+        "hostW": 1368,
+        "hostH": 844,
+        "bytes": 5291440,
+        "uiDuring": true,
+        "uiAfter": false,
+        "cls": false,
+        "std": 0.28493169099092075,
+        "vis": [
+          [
+            "hidden",
+            "hidden",
+            "hidden"
+          ]
+        ],
+        "hlAfter": true,
+        "sizeAfter": [
+          1710,
+          1055
+        ]
+      }
+    },
+    "F6": {
+      "pass": true,
+      "fail": [],
+      "frame_ms_software_gl_recorded_only": {
+        "high": 5.366666666697711,
+        "standard": 18.36666666669771,
+        "low": 7.799999999968956
+      },
+      "note": "30 fps 기준은 비보북 16 에서 사용자가 확인(U1)"
+    },
+    "NO_ENGINE_EFFECT": {
+      "pass": true
+    },
+    "ERRORS": {
+      "pass": true,
+      "errors": []
+    },
+    "F7_5D2": {
+      "pass": true,
+      "bad": []
+    }
+  },
+  "seconds": 36.7,
+  "pass": false
+}

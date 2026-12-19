@@ -134,6 +134,34 @@ export function addViewFeatures(S, ctx) {
     S.select(S.pickPx(e.clientX, e.clientY));
   });
 
+  // ------------------------------------------------------------ 5F 포인터 올림: 조작할 수 있는 부품이면 손 모양 커서와 옅은 테두리
+  const hv = new THREE.Box3Helper(new THREE.Box3(), 0x7fe0c8);
+  hv.visible = false; hv.material.depthTest = false; hv.renderOrder = 998;
+  scene.add(hv);
+  S.hoverId = null;
+  S.opsIds = new Set();      // 앱이 엔진의 ops_parts 로 채움
+  S.setHover = (id) => {
+    S.hoverId = id || null;
+    const op = !!id && S.opsIds.has(id);
+    canvas.style.cursor = op ? "pointer" : "";
+    const b = op && id !== S.selected ? S.partBox(id) : null;
+    if (b) { hv.box.copy(b); hv.visible = true; } else hv.visible = false;
+  };
+  S.hoverAt = (x, y) => {
+    const keep = S.lastHit;
+    const id = S.pickPx(x, y);
+    S.lastHit = keep;
+    S.setHover(id);
+    return id;
+  };
+  let hvRaf = 0, hvEv = null;
+  canvas.addEventListener("pointermove", (e) => {
+    if (e.buttons) return;
+    hvEv = e;
+    if (!hvRaf) hvRaf = requestAnimationFrame(() => { hvRaf = 0; if (hvEv) S.hoverAt(hvEv.clientX, hvEv.clientY); });
+  });
+  canvas.addEventListener("pointerleave", () => { hvEv = null; S.setHover(null); });
+
   // ------------------------------------------------------------ G10 단면 (앞 절반을 걷어 냄)
   const CUT_PARTS = ["frame", "tube.outer", "heater.z1", "heater.z2", "heater.z3", "heater.z4", "heater.z5", "heater.cap"];
   const plane = new THREE.Plane(new THREE.Vector3(0, 0, -1), 0);

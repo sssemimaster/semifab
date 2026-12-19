@@ -53,6 +53,12 @@ def call(worker: str, method: str, args: dict | None = None):
             if method == "part_info":  # 5D-1: 부품 정보 패널(4C 화면 행과 같은 문자열, 읽기 전용)
                 from semifab.ui import scenespec
                 return scenespec.part_info(s, args["part"])
+            if method == "part_ops":  # 5F: 부품을 눌렀을 때의 조작(4C 제어 항목 그대로, 읽기 전용)
+                from semifab.ui import scenespec
+                return scenespec.part_ops(s, args["part"])
+            if method == "ops_parts":  # 5F: 지금 조작할 수 있는 부품 목록(포인터 표시용)
+                from semifab.ui import scenespec
+                return {"ids": scenespec.ops_part_ids(s)}
             if method == "payload":
                 return s.deposit_payload()
             if method == "internals":

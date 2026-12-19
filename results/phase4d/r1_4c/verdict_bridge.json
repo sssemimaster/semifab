@@ -8,14 +8,14 @@
    "n_failures": 0,
    "combinations": 64,
    "clicks": 64,
-   "seconds": 18.5
+   "seconds": 16.4
   },
   "A2": {
    "passed": true,
    "failures": [],
    "n_failures": 0,
    "cases": 18,
-   "seconds": 11.9
+   "seconds": 10.4
   },
   "A9": {
    "passed": true,
@@ -23,14 +23,14 @@
    "n_failures": 0,
    "controls_checked": 25,
    "permission_checks": 36,
-   "seconds": 41.0
+   "seconds": 35.5
   },
   "A11": {
    "passed": true,
    "failures": [],
    "n_failures": 0,
-   "shown_after_s": 1.1,
-   "seconds": 4.9
+   "shown_after_s": 1.14,
+   "seconds": 4.8
   },
   "A4": {
    "passed": true,
@@ -38,7 +38,7 @@
    "n_failures": 0,
    "cases": {
     "G1": {
-     "alarm_sim_t": 198.5,
+     "alarm_sim_t": 198,
      "60x": {
       "code": "CAB_EXHAUST",
       "latency_s": 0.009,
@@ -54,7 +54,7 @@
      "alarm_sim_t": 192.5,
      "60x": {
       "code": "GAS_LEAK",
-      "latency_s": 0.006,
+      "latency_s": 0.007,
       "cause_action_ko": true
      },
      "1x": {
@@ -64,7 +64,7 @@
      }
     },
     "G3": {
-     "alarm_sim_t": 192.5,
+     "alarm_sim_t": 192,
      "60x": {
       "code": "EXCESS_FLOW",
       "latency_s": 0.006,
@@ -72,7 +72,7 @@
      },
      "1x": {
       "code": "EXCESS_FLOW",
-      "latency_s": 0.005,
+      "latency_s": 0.004,
       "cause_action_ko": true
      }
     },
@@ -93,7 +93,7 @@
      "alarm_sim_t": 192,
      "60x": {
       "code": "N2_LOW",
-      "latency_s": 0.008,
+      "latency_s": 0.006,
       "cause_action_ko": true
      },
      "1x": {
@@ -106,12 +106,12 @@
      "alarm_sim_t": 192.5,
      "60x": {
       "code": "CDA_LOW",
-      "latency_s": 0.009,
+      "latency_s": 0.006,
       "cause_action_ko": true
      },
      "1x": {
       "code": "CDA_LOW",
-      "latency_s": 0.004,
+      "latency_s": 0.005,
       "cause_action_ko": true
      }
     },
@@ -119,12 +119,12 @@
      "alarm_sim_t": 192.5,
      "60x": {
       "code": "EMO",
-      "latency_s": 0.009,
+      "latency_s": 0.007,
       "cause_action_ko": true
      },
      "1x": {
       "code": "EMO",
-      "latency_s": 0.006,
+      "latency_s": 0.005,
       "cause_action_ko": true
      }
     },
@@ -137,7 +137,7 @@
      },
      "1x": {
       "code": "WAFER_SHORT",
-      "latency_s": 0.007,
+      "latency_s": 0.006,
       "cause_action_ko": true
      }
     },
@@ -145,12 +145,12 @@
      "alarm_sim_t": 2422.5,
      "60x": {
       "code": "WAFER_SHORT",
-      "latency_s": 0.009,
+      "latency_s": 0.007,
       "cause_action_ko": true
      },
      "1x": {
       "code": "WAFER_SHORT",
-      "latency_s": 0.006,
+      "latency_s": 0.007,
       "cause_action_ko": true
      }
     },
@@ -158,12 +158,12 @@
      "alarm_sim_t": 610.5,
      "60x": {
       "code": "TRANSFER_ERR",
-      "latency_s": 0.006,
+      "latency_s": 0.005,
       "cause_action_ko": true
      },
      "1x": {
       "code": "TRANSFER_ERR",
-      "latency_s": 0.005,
+      "latency_s": 0.004,
       "cause_action_ko": true
      }
     },
@@ -171,12 +171,12 @@
      "alarm_sim_t": 6292.5,
      "60x": {
       "code": "TC_BREAK",
-      "latency_s": 0.012,
+      "latency_s": 0.007,
       "cause_action_ko": true
      },
      "1x": {
       "code": "TC_BREAK",
-      "latency_s": 0.009,
+      "latency_s": 0.008,
       "cause_action_ko": true
      }
     },
@@ -184,12 +184,12 @@
      "alarm_sim_t": 6292.5,
      "60x": {
       "code": "HEATER_BREAK",
-      "latency_s": 0.01,
+      "latency_s": 0.008,
       "cause_action_ko": true
      },
      "1x": {
       "code": "HEATER_BREAK",
-      "latency_s": 0.007,
+      "latency_s": 0.009,
       "cause_action_ko": true
      }
     },
@@ -197,12 +197,12 @@
      "alarm_sim_t": 6292.5,
      "60x": {
       "code": "HEATER_SHORT",
-      "latency_s": 0.011,
+      "latency_s": 0.007,
       "cause_action_ko": true
      },
      "1x": {
       "code": "HEATER_SHORT",
-      "latency_s": 0.007,
+      "latency_s": 0.006,
       "cause_action_ko": true
      }
     },
@@ -210,12 +210,12 @@
      "alarm_sim_t": 6292.5,
      "60x": {
       "code": "MFC_DEV",
-      "latency_s": 0.011,
+      "latency_s": 0.007,
       "cause_action_ko": true
      },
      "1x": {
       "code": "MFC_DEV",
-      "latency_s": 0.01,
+      "latency_s": 0.009,
       "cause_action_ko": true
      }
     },
@@ -228,7 +228,7 @@
      },
      "1x": {
       "code": "PRESS_DEV",
-      "latency_s": 0.008,
+      "latency_s": 0.009,
       "cause_action_ko": true
      }
     },
@@ -236,12 +236,12 @@
      "alarm_sim_t": 6292.5,
      "60x": {
       "code": "PRESS_DEV",
-      "latency_s": 0.008,
+      "latency_s": 0.014,
       "cause_action_ko": true
      },
      "1x": {
       "code": "PRESS_DEV",
-      "latency_s": 0.008,
+      "latency_s": 0.009,
       "cause_action_ko": true
      }
     },
@@ -249,20 +249,20 @@
      "alarm_sim_t": 6292.5,
      "60x": {
       "code": "EXHAUST_FAIL",
-      "latency_s": 0.01,
+      "latency_s": 0.009,
       "cause_action_ko": true
      },
      "1x": {
       "code": "EXHAUST_FAIL",
-      "latency_s": 0.012,
+      "latency_s": 0.007,
       "cause_action_ko": true
      }
     },
     "F8": {
-     "alarm_sim_t": 4392.5,
+     "alarm_sim_t": 4392,
      "60x": {
       "code": "LEAK_FAIL",
-      "latency_s": 0.008,
+      "latency_s": 0.007,
       "cause_action_ko": true
      },
      "1x": {
@@ -275,17 +275,17 @@
      "alarm_sim_t": 6292.5,
      "60x": {
       "code": "POWER_FAIL",
-      "latency_s": 0.007,
+      "latency_s": 0.006,
       "cause_action_ko": true
      },
      "1x": {
       "code": "POWER_FAIL",
-      "latency_s": 0.007,
+      "latency_s": 0.009,
       "cause_action_ko": true
      }
     }
    },
-   "seconds": 251.8
+   "seconds": 232.9
   },
   "A3": {
    "passed": true,
@@ -296,24 +296,24 @@
    "compared": 3579,
    "mismatch": 0,
    "text_values": 873,
-   "seconds": 17.0
+   "seconds": 14.5
   },
   "D1": {
    "passed": true,
    "failures": [],
    "n_failures": 0,
    "digest": "3e2568c4888bd54b",
-   "seconds": 8.0
+   "seconds": 6.8
   },
   "A8": {
    "passed": true,
    "failures": [],
    "n_failures": 0,
-   "max_block_ms": 13.6,
+   "max_block_ms": 12.2,
    "longtask_ms": 0,
-   "real_s": 201.9,
-   "sim_s": 12107.5,
-   "seconds": 431.9
+   "real_s": 201.6,
+   "sim_s": 12101.5,
+   "seconds": 371.2
   },
   "A10": {
    "passed": false,
@@ -323,9 +323,9 @@
    "n_failures": 1,
    "worst_rel_diff": 0.0020988259660257263,
    "progress_samples": [
-    "계산 중 99/154",
-    "계산 중 100/154",
-    "계산 중 100/154",
+    "계산 중 126/154",
+    "계산 중 127/154",
+    "계산 중 128/154",
     "계산 중 152/154",
     "계산 중 153/154"
    ],
@@ -336,7 +336,7 @@
     "worst_rel_diff_vs_same_run_cpython": 6.959103209007332e-07,
     "same_run_vs_4B_stored_worst_rel_diff": 0.002098966981790987
    },
-   "seconds": 431.9
+   "seconds": 371.2
   },
   "A5": {
    "passed": true,
@@ -418,28 +418,28 @@
    "n_failures": 0,
    "pytest_tail": [
     ".................................................................        [100%]",
-    "65 passed in 980.85s (0:16:20)"
+    "65 passed in 816.38s (0:13:36)"
    ],
-   "seconds": 981.5
+   "seconds": 816.8
   }
  },
  "report": {
   "full_run": {
    "run_finished": true,
-   "real_s": 201.9,
-   "sim_s": 12107.5,
-   "ticks_per_real_s": 119.9,
-   "max_block_ms": 13.6,
+   "real_s": 201.6,
+   "sim_s": 12101.5,
+   "ticks_per_real_s": 120.0,
+   "max_block_ms": 12.2,
    "max_longtask_ms": 0,
    "py_init_s": {},
-   "advance_latency_max_ms": 56.4,
+   "advance_latency_max_ms": 40.8,
    "page_errors": [],
-   "deposit_total_s_after_run": 60.3,
-   "deposit_total_s_worker": 166.2
+   "deposit_total_s_after_run": 25.9,
+   "deposit_total_s_worker": 132.6
   },
   "speeds": {
    "1x": {
-    "ticks_per_real_s": 2.0,
+    "ticks_per_real_s": 1.8,
     "target": 2
    },
    "10x": {
@@ -447,15 +447,16 @@
     "target": 20
    },
    "60x": {
-    "ticks_per_real_s": 119.5,
+    "ticks_per_real_s": 119.6,
     "target": 120
    },
    "600x": {
-    "ticks_per_real_s": 1195.9,
+    "ticks_per_real_s": 1196.0,
     "target": 1200
    }
   }
  },
- "seconds": 1806.6,
- "all_passed": false
+ "seconds": 1548.1,
+ "all_passed": false,
+ "only_known_failures": false
 }

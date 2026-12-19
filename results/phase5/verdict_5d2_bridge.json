@@ -8,21 +8,21 @@
       "detail": {
         "bloom": {
           "step0_diff": 0.0,
-          "step9_window_on": 0.776255287794904,
-          "step9_window_off": 0.5699082463562967
+          "step9_window_on": 0.8015186361731855,
+          "step9_window_off": 0.5817449662442511
         },
         "dof": {
           "focus": [
             [
               "cabinet",
-              7.456785968782447
+              7.456785738052887
             ],
             [
               "boat",
-              8.673373277415822
+              8.67337250891567
             ]
           ],
-          "image_diff": 0.04102662958091391
+          "image_diff": 0.04286396126232317
         }
       }
     },
@@ -30,15 +30,15 @@
       "pass": true,
       "fail": [],
       "detail": {
-        "width": 3200,
-        "height": 1492,
-        "hostW": 1600,
-        "hostH": 746,
-        "bytes": 5637650,
+        "width": 2736,
+        "height": 1688,
+        "hostW": 1368,
+        "hostH": 844,
+        "bytes": 5291448,
         "uiDuring": true,
         "uiAfter": false,
         "cls": false,
-        "std": 0.28080746227196496,
+        "std": 0.28485167110532467,
         "vis": [
           [
             "hidden",
@@ -48,8 +48,8 @@
         ],
         "hlAfter": true,
         "sizeAfter": [
-          2000,
-          932
+          1710,
+          1055
         ]
       }
     },
@@ -57,9 +57,9 @@
       "pass": true,
       "fail": [],
       "frame_ms_software_gl_recorded_only": {
-        "high": 7.5,
-        "standard": 9.09999999999612,
-        "low": 3.2999999999980596
+        "high": 7.300000000124176,
+        "standard": 8.199999999875823,
+        "low": 6.0666666667287545
       },
       "note": "30 fps 기준은 비보북 16 에서 사용자가 확인(U1)"
     },
@@ -75,6 +75,6 @@
       "bad": []
     }
   },
-  "seconds": 39.7,
+  "seconds": 38.6,
   "pass": true
 }

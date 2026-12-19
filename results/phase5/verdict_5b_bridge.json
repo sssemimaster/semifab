@@ -79,9 +79,9 @@
     },
     "G13": {
       "pass": true,
-      "meshes": 251,
+      "meshes": 258,
       "instances": 1279,
-      "meshes_plus_instances": 1530,
+      "meshes_plus_instances": 1537,
       "bolts": 558,
       "nameplates": 15,
       "gauges": 3,
@@ -92,21 +92,21 @@
       "pass": true,
       "stills": {
         "전체": {
-          "black_frac": 0.0,
-          "lum_std": 0.25472148563480357,
-          "clipped_frac": 0.0,
+          "black_frac": 0.2073113272913722,
+          "lum_std": 0.2805053752647473,
+          "clipped_frac": 3.2149884981014936e-05,
           "pass": true
         },
         "정면": {
-          "black_frac": 0.0,
-          "lum_std": 0.27647242454308996,
-          "clipped_frac": 2.8969957081545066e-05,
+          "black_frac": 0.1572589451511876,
+          "lum_std": 0.31593570957805955,
+          "clipped_frac": 0.0006213796735123749,
           "pass": true
         },
         "반응로": {
-          "black_frac": 0.0,
-          "lum_std": 0.2743791579941878,
-          "clipped_frac": 8.047210300429185e-06,
+          "black_frac": 0.021222249937640308,
+          "lum_std": 0.2113428395756842,
+          "clipped_frac": 0.0003863529281339209,
           "pass": true
         }
       },
@@ -149,7 +149,7 @@
       "글자 판"
     ],
     "stats": {
-      "meshes": 251,
+      "meshes": 258,
       "instances": 1279,
       "bolts": 558,
       "nameplates": 15,
@@ -157,8 +157,8 @@
       "pipes": 5
     },
     "wafers": 150,
-    "drawCalls": 452,
-    "triangles": 349960
+    "drawCalls": 1,
+    "triangles": 1
   },
   "judged": [
     "G1",
@@ -192,5 +192,5 @@
     "U1",
     "F4 나머지 4자세"
   ],
-  "time": "2026-12-19 07:38:53"
+  "time": "2026-12-19 18:30:19"
 }
