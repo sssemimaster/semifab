@@ -484,10 +484,112 @@ let scene3d = null, scene3dOpen = false, scene3dLoading = null;
 async function sceneSync() {
   if (!scene3d || !scene3dOpen) return;
   try {
-    scene3d.apply(await call("engine", "scene_state"));
+    const st = await call("engine", "scene_state");
+    scene3d.apply(st);
+    renderOps(st);
     scene3d.opsIds = new Set((await call("engine", "ops_parts")).ids);   // 5F: 지금 조작할 수 있는 부품(포인터 표시용)
   } catch (e) { console.error(e); return; }
   if (scene3d.selected) await renderPanel();
+}
+// ------------------------------------------------------------------ 5G-2: 다음에 할 일 · 시작 점검표 · 경보 상자 · 값 표시 (규칙은 파이썬 guide.py, 여기서는 보여 주기만)
+const OPS = { st: null, badgesOn: false, built: false, alarmOpen: false, key: "" };
+const GUIDE_KIND = { do: "다음", fix: "먼저", cause: "원인", wait: "대기", alarm: "경보", done: "끝" };
+function opsSelect(part) {
+  if (!scene3d || !part) return;
+  // 부품 카드가 열리면 아래쪽을 덮으므로 점검표·경보 목록은 접는다
+  $("check-panel").hidden = true; $("check-btn").setAttribute("aria-expanded", "false"); OPS.key = "";
+  OPS.alarmOpen = false; $("alarm-box").dataset.html = "";
+  scene3d.select(part);
+  if (OPS.st) renderOps(OPS.st);
+}
+function renderOps(st) {
+  if (!st || !st.guide) return;
+  OPS.st = st;
+  const g = st.guide, hud = $("scene3d-hud");
+  $("ops-col").style.top = (hud.offsetTop + hud.offsetHeight + 8) + "px";
+  $("guide-bar").dataset.kind = g.kind;
+  $("guide-bar").dataset.part = g.part;
+  $("guide-text").textContent = g.text;
+  const gd = $("guide-do");
+  gd.disabled = !g.control;
+  gd.textContent = g.control ? "실행" : (g.kind === "wait" ? "대기" : "—");
+  gd.dataset.control = g.control || "";
+  // 시작 점검표
+  const open = st.checklist.filter((c) => !c.ok);
+  $("check-n").textContent = open.length ? `(${open.length})` : "";
+  const cp = $("check-panel");
+  if (!cp.hidden) {
+    const html = `<ul>${st.checklist.map((c, i) => `<li class="${c.ok ? "ok" : "no"}" data-reason="${esc(c.reason)}" data-ok="${c.ok}"><button type="button" class="row" data-part="${esc(c.part)}"><span class="mk">${c.ok ? "✓" : "✗"}</span><span>${esc(c.ok ? c.reason : c.text)}</span></button>${!c.ok && c.control ? `<button type="button" class="go" data-i="${i}">하기</button>` : ""}</li>`).join("")}</ul>`;
+    if (html !== OPS.key) { OPS.key = html; cp.innerHTML = html; }
+  }
+  // 경보 상자
+  const ab = $("alarm-box");
+  ab.hidden = !st.alarms.length;
+  if (st.alarms.length) {
+    const top = st.alarms[0];
+    const list = OPS.alarmOpen ? st.alarms.map((a) => `<div class="al" data-code="${esc(a.code)}"><button type="button" data-part="${esc(a.part)}"><b>${esc(a.name)}</b> <span class="sv">${esc(a.severity)}</span><div class="tx">${esc(a.cause)}</div><div class="tx">${esc(a.action)}</div></button></div>`).join("") : "";
+    const html = `<button type="button" class="al-head" aria-expanded="${OPS.alarmOpen}">경보 ${st.alarms.length}건 — ${esc(top.name)}</button>${list}`;
+    if (html !== ab.dataset.html) { ab.dataset.html = html; ab.innerHTML = html; }
+  }
+  // 값 표시
+  const layer = $("badge-layer");
+  if (!OPS.built) {
+    OPS.built = true;
+    for (const b of st.badges) { const el = document.createElement("div"); el.className = "vbadge"; el.dataset.id = b.id; el.hidden = true; layer.appendChild(el); }
+  }
+  for (const b of st.badges) {
+    const el = layer.querySelector(`.vbadge[data-id="${b.id}"]`);
+    if (!el) continue;
+    el.textContent = `${b.label} ${b.text}`;
+    el.dataset.status = b.status || "";
+    el.dataset.part = b.part;
+    el.hidden = !OPS.badgesOn;
+  }
+  placeBadges();
+}
+function placeBadges() {
+  if (!OPS.st || !OPS.badgesOn || !scene3d) return;
+  const layer = $("badge-layer"), lr = layer.getBoundingClientRect(), cnt = {}, tot = {};
+  for (const b of OPS.st.badges) tot[b.part] = (tot[b.part] || 0) + 1;
+  for (const b of OPS.st.badges) {
+    const el = layer.querySelector(`.vbadge[data-id="${b.id}"]`);
+    if (!el) continue;
+    const p = scene3d.partScreen(b.part), k = (cnt[b.part] = (cnt[b.part] || 0) + 1) - 1;
+    if (!p || p.behind) { el.style.visibility = "hidden"; continue; }
+    const x = Math.min(Math.max(p.x - lr.left, 40), lr.width - 40), y = p.y - lr.top + (k - (tot[b.part] - 1) / 2) * 22;
+    el.style.visibility = (y < 0 || y > lr.height) ? "hidden" : "visible";
+    el.style.left = x + "px"; el.style.top = y + "px";
+  }
+}
+function bindOps() {
+  $("guide-part").addEventListener("click", () => opsSelect($("guide-bar").dataset.part));
+  $("guide-do").addEventListener("click", async () => {
+    const g = OPS.st && OPS.st.guide;
+    if (!g || !g.control) return;
+    await act(g.control, g.arg);
+  });
+  $("check-btn").addEventListener("click", () => {
+    const cp = $("check-panel"), on = cp.hidden;
+    cp.hidden = !on; $("check-btn").setAttribute("aria-expanded", String(on)); OPS.key = "";
+    if (OPS.st) renderOps(OPS.st);
+  });
+  $("check-panel").addEventListener("click", async (e) => {
+    const go = e.target.closest("button.go");
+    if (go && OPS.st) { const c = OPS.st.checklist[Number(go.dataset.i)]; if (c && c.control) await act(c.control, c.arg); return; }
+    const row = e.target.closest("button.row");
+    if (row) opsSelect(row.dataset.part);
+  });
+  $("alarm-box").addEventListener("click", (e) => {
+    if (e.target.closest(".al-head")) { OPS.alarmOpen = !OPS.alarmOpen; if (OPS.st) { $("alarm-box").dataset.html = ""; renderOps(OPS.st); } return; }
+    const b = e.target.closest(".al button");
+    if (b) opsSelect(b.dataset.part);
+  });
+  $("badge-toggle").addEventListener("click", () => {
+    OPS.badgesOn = !OPS.badgesOn;
+    $("badge-toggle").setAttribute("aria-pressed", String(OPS.badgesOn));
+    if (OPS.st) renderOps(OPS.st);
+  });
+  if (scene3d) scene3d.onAfterRender = placeBadges;
 }
 async function openScene3d() {
   scene3dOpen = true;
@@ -504,6 +606,7 @@ async function openScene3d() {
           const mod = await import("./scene3d.js");
           scene3d = await mod.createScene($("scene3d-view"), spec, {});
           bindSceneTools();
+          bindOps();
           T.sceneAt = performance.now();
           $("scene3d-note").textContent = spec.banner + " " + spec.note;
           $("scene3d-msg").textContent = "";

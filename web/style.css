@@ -158,3 +158,31 @@ body.scene-open #scene3d { display:block; }
 #scene3d-panel .ops button:active:not(:disabled) { transform:translateY(1px); }
 #scene3d-panel .ops button:disabled { opacity:.35; box-shadow:none; background:rgba(255,255,255,.08); cursor:not-allowed; }
 #scene3d-panel .ops button.on { background:linear-gradient(135deg,#2f7d57,#3da36f); }
+
+/* ---- 5G-2: 다음에 할 일 · 시작 점검표 · 경보 상자 · 값 표시 ---- */
+#ops-col { position:absolute; left:14px; top:112px; z-index:3; width:min(348px,calc(100% - 28px)); display:flex; flex-direction:column; gap:8px; pointer-events:none; }
+#ops-col > * { pointer-events:auto; }
+#guide-bar { display:flex; align-items:stretch; gap:8px; padding:8px; border-radius:14px; background:var(--gl); border:1px solid var(--gl2); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); box-shadow:0 8px 24px rgba(0,0,0,.35); }
+#guide-bar[data-kind="alarm"] { border-color:#d9534f; } #guide-bar[data-kind="fix"], #guide-bar[data-kind="cause"] { border-color:var(--wr); }
+#guide-part { flex:1; min-width:0; display:flex; align-items:center; gap:8px; text-align:left; padding:4px 6px !important; min-height:40px; font-size:14px; line-height:1.35; }
+#guide-part .gk { flex:none; width:8px; height:8px; border-radius:50%; background:var(--ac); }
+#guide-bar[data-kind="alarm"] .gk { background:#d9534f; } #guide-bar[data-kind="fix"] .gk, #guide-bar[data-kind="cause"] .gk { background:var(--wr); } #guide-bar[data-kind="wait"] .gk { background:var(--dm); }
+#guide-do { flex:none; min-width:64px; min-height:40px; padding:0 14px !important; font-weight:700; font-size:14px; background:linear-gradient(135deg,#2c6fb0,#2a8f86) !important; color:#fff; }
+#guide-do:disabled { background:rgba(255,255,255,.08) !important; color:var(--dm); cursor:default; }
+.ops-btns { display:flex; gap:8px; }
+.ops-btns button { flex:1; min-height:40px; padding:0 12px !important; font-size:13.5px; font-weight:600; background:var(--gl) !important; border:1px solid var(--gl2) !important; backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); }
+.ops-btns button[aria-pressed="true"], .ops-btns button[aria-expanded="true"] { background:linear-gradient(135deg,#2c6fb0,#2a8f86) !important; color:#fff; }
+#check-n { color:var(--wr); font-variant-numeric:tabular-nums; }
+#check-panel, #alarm-box { max-height:34vh; overflow-y:auto; overscroll-behavior:contain; padding:8px; border-radius:14px; background:var(--gl); border:1px solid var(--gl2); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); box-shadow:0 8px 24px rgba(0,0,0,.35); font-size:13px; }
+#check-panel[hidden], #alarm-box[hidden] { display:none; }
+#check-panel ul { list-style:none; margin:0; padding:0; } #check-panel li { display:flex; gap:6px; align-items:center; }
+#check-panel li button.row { flex:1; min-height:40px; text-align:left; padding:4px 8px !important; display:flex; gap:8px; align-items:center; }
+#check-panel li.ok button.row { opacity:.55; } #check-panel .mk { flex:none; width:18px; text-align:center; font-weight:700; } #check-panel li.no .mk { color:var(--wr); } #check-panel li.ok .mk { color:var(--ac2); }
+#check-panel li button.go { flex:none; min-height:40px; padding:0 12px !important; background:rgba(255,255,255,.1) !important; font-weight:600; }
+#alarm-box .al-head { width:100%; min-height:40px; text-align:left; padding:4px 8px !important; font-weight:700; color:#ffb4a8; }
+#alarm-box .al { padding:6px 8px 8px; border-top:1px solid var(--gl2); } #alarm-box .al button { width:100%; text-align:left; min-height:40px; padding:4px 0 !important; }
+#alarm-box .al b { color:#ffb4a8; } #alarm-box .al .sv { color:var(--dm); font-size:12px; } #alarm-box .al .tx { color:var(--dm); line-height:1.45; }
+#badge-layer { position:absolute; inset:0; z-index:2; pointer-events:none; overflow:hidden; }
+.vbadge { position:absolute; transform:translate(-50%,-50%); padding:2px 7px; border-radius:9px; font-size:11.5px; line-height:1.3; white-space:nowrap; color:var(--tx); background:rgba(13,19,27,.82); border:1px solid rgba(255,255,255,.18); font-variant-numeric:tabular-nums; }
+.vbadge[data-status="ok"] { border-color:#3fb98a; } .vbadge[data-status="warn"] { border-color:var(--wr); color:#ffe29a; } .vbadge[data-status="bad"] { border-color:#d9534f; background:rgba(120,24,20,.88); }
+.vbadge[hidden] { display:none; }

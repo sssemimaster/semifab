@@ -1130,7 +1130,7 @@ export async function createScene(host, spec, options = {}) {
   S.render = () => { controls.update(); renderer.render(scene, camera); };
   S.dispose = () => { renderer.dispose(); canvas.remove(); };
   let lastT = performance.now();
-  const loop = () => { if (S.running) { const n = performance.now(); const real = (n - lastT) / 1000; S.frame(Math.min(0.1, real)); lastT = n; S.render(); S.perfFeed(real); S.raf = requestAnimationFrame(loop); } };
+  const loop = () => { if (S.running) { const n = performance.now(); const real = (n - lastT) / 1000; S.frame(Math.min(0.1, real)); lastT = n; S.render(); if (S.onAfterRender) S.onAfterRender(); S.perfFeed(real); S.raf = requestAnimationFrame(loop); } };
   S.start = () => { if (!S.running) { S.running = true; lastT = performance.now(); S.raf = requestAnimationFrame(loop); } };
   S.stop = () => { S.running = false; cancelAnimationFrame(S.raf); };
   S.THREE = THREE; S.scene = scene; S.camera = camera; S.renderer = renderer; S.controls = controls; S.rig = rig;
