@@ -1,0 +1,154 @@
+{
+  "banner": "2단계 조건부 완료: 독립 검증 없음. 엔진은 소진 자료에서의 일관성만 확인됨.",
+  "stage": "5F",
+  "items": {
+    "S1": {
+      "pass": true,
+      "fail": [],
+      "n_part_ops_calls": 190,
+      "controls_covered": 25
+    },
+    "H1": {
+      "pass": true,
+      "fail": [],
+      "ready_to_scene_s": 2.42
+    },
+    "H3": {
+      "pass": true,
+      "fail": [],
+      "geometry": {
+        "left": 0,
+        "width": 232,
+        "bottom": 900,
+        "innerH": 900,
+        "leftSpread": 0,
+        "overlap": 0,
+        "nScene": 1,
+        "nCmd": 8,
+        "nNav": 13,
+        "inMenu": true,
+        "column": true
+      }
+    },
+    "H4": {
+      "pass": true,
+      "fail": [],
+      "n_cmd": 8,
+      "n_nav": 13
+    },
+    "H5": {
+      "pass": true,
+      "fail": [],
+      "screens": 13
+    },
+    "H6": {
+      "pass": false,
+      "fail": [
+        "거부가 엔진 상태를 바꿈"
+      ],
+      "dialog": {
+        "t": "시작 거부",
+        "l": [
+          "용기 밸브 닫힘",
+          "공압 밸브 닫힘",
+          "제품 웨이퍼 없음",
+          "모니터 웨이퍼 부족",
+          "더미 웨이퍼 부족"
+        ]
+      }
+    },
+    "H2": {
+      "pass": true,
+      "fail": [],
+      "menu_ok": 13,
+      "menu_total": 13
+    },
+    "H7": {
+      "pass": true,
+      "fail": [],
+      "closed": {
+        "right": -6,
+        "left": -306,
+        "width": 300,
+        "toggle": 53.921875,
+        "toggleVisible": true,
+        "overflow": 0,
+        "innerW": 420,
+        "open": false,
+        "minH": 42
+      },
+      "open": {
+        "right": 300,
+        "left": 0,
+        "width": 300,
+        "toggle": 53.921875,
+        "toggleVisible": true,
+        "overflow": 0,
+        "innerW": 420,
+        "open": true,
+        "minH": 42
+      },
+      "card_phone": {
+        "minH": 42,
+        "left": 14,
+        "right": 362,
+        "top": 188.875,
+        "bottom": 508.546875,
+        "w": 420,
+        "h": 860,
+        "over": 0
+      }
+    },
+    "S2": {
+      "pass": false,
+      "fail": [
+        "시험 도구 예외: TimeoutError: Locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"#scene3d-panel .ops button[data-control=\\\"foup.place\\\"][data-arg='{\\\"kind\\\": \\\"product\\\"}']\")\n"
+      ]
+    },
+    "S3A": {
+      "pass": false,
+      "fail": [
+        "시험 도구 예외: TimeoutError: Locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"#scene3d-panel .ops button[data-control=\\\"foup.place\\\"][data-arg='{\\\"kind\\\": \\\"product\\\"}']\")\n"
+      ]
+    },
+    "S3B": {
+      "pass": false,
+      "fail": [
+        "시험 도구 예외: TimeoutError: Locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"#scene3d-panel .ops button[data-control=\\\"foup.place\\\"][data-arg='{\\\"kind\\\": \\\"product\\\"}']\")\n"
+      ]
+    },
+    "S4": {
+      "pass": false,
+      "fail": [
+        "시험 도구 예외: TimeoutError: Locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"#scene3d-panel .ops button[data-control=\\\"foup.place\\\"][data-arg='{\\\"kind\\\": \\\"product\\\"}']\")\n"
+      ]
+    },
+    "S5": {
+      "pass": true,
+      "fail": []
+    },
+    "S7": {
+      "pass": true,
+      "fail": [],
+      "parts_selected": 7
+    },
+    "S8": {
+      "pass": true,
+      "fail": [],
+      "hover_checked": [
+        "cabinet",
+        "console",
+        "emo",
+        "foup.제품1",
+        "loadport.2",
+        "tower"
+      ]
+    },
+    "ERRORS": {
+      "pass": true,
+      "errors": []
+    }
+  },
+  "seconds": 226.2,
+  "pass": false
+}

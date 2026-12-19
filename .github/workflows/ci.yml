@@ -122,6 +122,8 @@ jobs:
         run: python tools/phase5d1_judge.py --engine bridge --out results/phase5_ci
       - name: 5D-2 판정 (G5, G7, F6 낮춤 규칙; 30 fps 기준은 비보북에서 사용자가 확인)
         run: python tools/phase5d2_judge.py --engine bridge --out results/phase5_ci
+      - name: 5F 판정 (기본 화면·왼쪽 메뉴·장면 조작; 기준은 사전 등록 그대로)
+        run: python tools/phase5f_judge.py --engine bridge --out results/phase5_ci
       - if: always()
         uses: actions/upload-artifact@v4
         with:

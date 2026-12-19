@@ -7,7 +7,7 @@
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="scene-open">
 <div id="app">
   <header id="top">
     <div id="notice" role="note"></div>
@@ -24,15 +24,25 @@
       <span id="holdflow" class="flag" hidden></span>
       <span id="commlost" class="flag bad" hidden>통신 끊김</span>
       <span id="buzzer" class="flag bad" hidden>부저 울림</span>
-      <button id="sim-toggle" class="mini" type="button">시뮬레이터 조작</button>
-      <button id="scene3d-btn" class="mini" type="button" aria-pressed="false">입체 장면</button>
+      <button id="menu-toggle" class="mini" type="button" aria-expanded="false" aria-controls="menu">메뉴</button>
     </div>
     <div id="sim" hidden></div>
   </header>
+  <div id="menu-backdrop" hidden></div>
+  <aside id="menu" aria-label="메뉴">
+    <div class="mn-scroll">
+      <div class="mn-sec"><button id="scene3d-btn" class="mn-scene" type="button" aria-pressed="true">입체 장면</button></div>
+      <div class="mn-sec"><h2 class="mn-h">명령</h2><div id="cmdbar" role="toolbar" aria-label="명령 버튼"></div></div>
+      <div class="mn-sec"><h2 class="mn-h">화면</h2><nav id="nav" aria-label="화면 이동"></nav></div>
+    </div>
+    <div class="mn-foot"><button id="sim-toggle" type="button" aria-pressed="false">시뮬레이터 조작</button></div>
+  </aside>
+  <div id="stage">
+  <div id="scene-fail" role="status" hidden></div>
   <main id="screen" tabindex="-1"></main>
-  <section id="scene3d" hidden aria-label="입체 장비 장면">
+  <section id="scene3d" aria-label="입체 장비 장면">
     <div id="scene3d-view"></div>
-    <div id="scene3d-msg" role="status"></div>
+    <div id="scene3d-msg" role="status">파이썬 엔진을 준비하는 중입니다. 처음에는 1분 안팎 걸릴 수 있습니다.</div>
     <div id="scene3d-hud">
       <div class="hud-title"><span class="dot"></span>입체 장면</div>
       <div id="sc-perf" role="status">화면 속도 —</div>
@@ -77,8 +87,7 @@
     </div>
     <aside id="scene3d-panel" aria-label="부품 정보" hidden></aside>
   </section>
-  <div id="cmdbar" role="toolbar" aria-label="명령 버튼"></div>
-  <nav id="nav" aria-label="화면 이동"></nav>
+  </div>
 </div>
 <div id="dialog" hidden><div class="box" role="dialog" aria-modal="true"><h2 id="dlg-title"></h2><div id="dlg-body"></div><button id="dlg-ok" type="button">확인</button></div></div>
 <script type="importmap">{"imports":{"three":"./vendor/three/three.module.js","three/addons/":"./vendor/three/addons/"}}</script>

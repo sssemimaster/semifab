@@ -61,6 +61,13 @@ def dims() -> dict[str, dict]:
         "cabinet_w": _d(800.0, "mm", "[가정]", "가스 캐비닛 폭"),
         "cabinet_d": _d(700.0, "mm", "[가정]", "가스 캐비닛 깊이"),
         "cabinet_h": _d(2000.0, "mm", "[가정]", "가스 캐비닛 높이"),
+        "console_w": _d(420.0, "mm", "[가정]", "조작 모니터 폭"),
+        "console_h": _d(310.0, "mm", "[가정]", "조작 모니터 높이"),
+        "console_d": _d(60.0, "mm", "[가정]", "조작 모니터 두께"),
+        "console_y": _d(1450.0, "mm", "[가정]", "조작 모니터 중심 높이(선 사람 눈높이 근처)"),
+        "emo_base_radius": _d(62.0, "mm", "[가정]", "비상 정지 버튼 노란 받침 반지름"),
+        "emo_button_radius": _d(42.0, "mm", "[가정]", "비상 정지 버튼 빨간 머리 반지름"),
+        "emo_y": _d(1100.0, "mm", "[가정]", "비상 정지 버튼 중심 높이"),
     }
     return D
 
@@ -89,6 +96,8 @@ PARTS: list[tuple[str, str, str, str]] = [
     ("stocker", "보관 선반", "FOUP 을 임시로 보관하는 선반입니다.", "캐리어"),
     ("cabinet", "가스 캐비닛", "SiH4 가스통과 밸브, 압력계가 들어 있습니다.", "공급"),
     ("tower", "신호등", "장비 상태를 색으로 알려 줍니다.", "표시"),
+    ("emo", "비상 정지 버튼", "누르면 장비가 즉시 안전한 상태로 멈춥니다. 돌려서 풀 때까지 눌린 채로 있습니다.", "표시"),
+    ("console", "조작 모니터", "장비에 명령을 내리는 화면입니다. 초기화, 레시피 선택, 시작, 정지 같은 명령 버튼이 있습니다.", "표시"),
     ("pump", "진공 펌프", "반응관 안을 진공으로 만듭니다.", "공급"),
 ]
 
@@ -105,6 +114,9 @@ def layout() -> dict[str, dict]:
         "loadport.2": {"pos": [430.0, 0.0, fd * 0.60 - 0.0]},
         "cabinet": {"pos": [fw / 2 + 700.0, 0.0, -300.0]},
         "pump": {"pos": [-fw / 2 - 600.0, 0.0, -600.0]},
+        # 조작자 쪽(앞) 오른쪽: 받침대 팔에 조작 모니터, 그 아래 비상 정지 버튼
+        "console": {"pos": [900.0, d["console_y"], fd * 0.60 + 190.0]},
+        "emo": {"pos": [900.0, d["emo_y"], fd * 0.60 + 40.0]},
     }
 
 
@@ -157,7 +169,7 @@ def state(session) -> dict:
         carriers.append({"id": c.id, "kind": c.kind, "state": c.state, "order": c.order, "slots": list(c.slots)})
     temps = [t - 273.15 for t in f.thermal.T]
     return {
-        "t": f.t, "state_code": f.state, "lamp": hdr["lamp"],
+        "t": f.t, "state_code": f.state, "lamp": hdr["lamp"], "emo": bool(session.tool.cabinet.emo),
         "boat_pos": f.boat.pos, "boat_travel": f.cfg.boat_travel,
         "shutter_closed": f.boat.pos <= 0.0,
         "heater_C": temps, "heater_bucket": [heater_bucket(t) for t in temps],
@@ -191,6 +203,8 @@ PART_ROWS: dict[str, list[str]] = {
     "pump": ["gas.pump", "gas.scrubber", "gas.leak"],
     "frame": ["utility.cooling", "utility.exhaust", "utility.n2", "utility.cda"],
     "tower": ["header.state", "header.alarm", "header.warn"],
+    "emo": ["utility.emo"],
+    "console": ["header.state", "header.alarm", "header.warn"],
 }
 PART_DIMS: dict[str, list[str]] = {
     "frame": ["frame_w", "frame_d", "frame_h", "lower_chamber_h"],
@@ -211,6 +225,8 @@ PART_DIMS: dict[str, list[str]] = {
     "loadport.2": ["load_port_datum_y", "load_port_width", "load_ports"],
     "foup": ["foup_w", "foup_d", "foup_h", "foup_slots"],
     "cabinet": ["cabinet_w", "cabinet_d", "cabinet_h"],
+    "console": ["console_w", "console_h", "console_d", "console_y"],
+    "emo": ["emo_base_radius", "emo_button_radius", "emo_y"],
 }
 _HEADER_ROWS = {
     "header.state": ("st-state", "장비 상태"),
@@ -286,3 +302,100 @@ def selectable_ids(session) -> list[str]:
     ids = [i for i, *_ in PARTS]
     ids += [f"foup.{c['id']}" for c in state(session)["carriers"] if c["state"] != "AWAY"]
     return ids
+
+
+# ---------------------------------------------------------------------- 5F: 장면에서 직접 조작 (docs/phase5f_preregistration.md 2절)
+# 조작 항목은 새로 만들지 않고 4C 화면 모델(session._v_*, session.commands)의 제어 항목을 그대로 가져온다.
+# 그래서 이름·켜짐·인자가 표 화면의 버튼과 언제나 같다. 엔진을 바꾸지 않는다.
+_OPS_SCREENS = ("transport", "cabinet", "utility", "alarm")
+_PLACE_KINDS = ("product", "dummy", "monitor")
+
+
+def _arg_key(arg) -> str:
+    import json
+    return json.dumps(arg, sort_keys=True, ensure_ascii=False)
+
+
+def _ctl_index(session) -> dict[tuple[str, str], dict]:
+    idx: dict[tuple[str, str], dict] = {}
+
+    def add(c: dict) -> None:
+        idx[(c["id"], _arg_key(c.get("arg")))] = c
+
+    for scr in _OPS_SCREENS:
+        for b in getattr(session, f"_v_{scr}")().get("blocks", []):
+            if b.get("type") == "controls":
+                for c in b["items"]:
+                    add(c)
+            elif b.get("type") == "table":
+                for row in b.get("rows", []):
+                    for cell in row if isinstance(row, list) else row.get("cells", []):
+                        if isinstance(cell, dict) and "control" in cell:
+                            add(cell["control"])
+    for c in session.commands():
+        add(c)
+    return idx
+
+
+def _carrier_ops(idx: dict, cid: str) -> dict:
+    return {"title": f"FOUP {cid}", "items": [c for c in (idx.get(("foup.take", _arg_key(cid))), idx.get(("foup.eject", _arg_key(cid)))) if c]}
+
+
+def part_ops(session, part_id: str, idx: dict | None = None) -> dict:
+    """부품 하나를 눌렀을 때 카드에 뜨는 조작. 항목은 4C 화면의 제어 항목과 완전히 같다(읽기 전용)."""
+    idx = idx if idx is not None else _ctl_index(session)
+    cars = state(session)["carriers"]
+    groups: list[dict] = []
+    nav: list[dict] = []
+
+    def get(cid: str, arg=None):
+        return idx.get((cid, _arg_key(arg)))
+
+    def grp(title: str, items: list) -> None:
+        items = [c for c in items if c]
+        if items:
+            groups.append({"title": title, "items": items})
+
+    if part_id.startswith("foup."):
+        grp(f"FOUP {part_id[5:]}", _carrier_ops(idx, part_id[5:])["items"])
+    elif part_id in ("loadport.1", "loadport.2"):
+        n = int(part_id[-1]) - 1
+        port = sorted([c for c in cars if c["state"] == "PORT"], key=lambda c: c["order"])
+        if n < len(port):
+            g = _carrier_ops(idx, port[n]["id"])
+            grp(g["title"], g["items"])
+        else:
+            grp("FOUP 올리기", [get("foup.place", {"kind": k}) for k in _PLACE_KINDS])
+    elif part_id in ("opener", "stocker"):
+        want = ("DOCKED", "OPEN") if part_id == "opener" else ("STOCK",)
+        for c in sorted([c for c in cars if c["state"] in want], key=lambda c: c["order"]):
+            g = _carrier_ops(idx, c["id"])
+            grp(g["title"], g["items"])
+    elif part_id in ("handler", "robot"):
+        grp("이송기", [get("robot.recover")])
+    elif part_id in ("boat", "wafers"):
+        grp("웨이퍼", [get("wafers.recover")])
+    elif part_id == "cabinet":
+        grp("문", [get("cab.open_door"), get("cab.close_door")])
+        grp("용기 밸브", [get("cab.open_cylinder"), get("cab.close_cylinder")])
+        grp("공압 밸브", [get("cab.open_av"), get("cab.close_av")])
+        grp("차단", [get("cab.reset")])
+    elif part_id == "emo":
+        grp("비상 정지", [get("emo.press"), get("emo.release")])
+    elif part_id == "tower":
+        grp("경보", [get("alarm.ack")])
+    elif part_id == "console":
+        grp("명령", [get(f"cmd.{c}") for c in ("initialize", "select_recipe", "start", "hold", "resume", "abort", "ack", "reset")])
+        nav.append({"screen": "recipe", "label": "레시피 편집 화면 열기"})
+    return {"id": part_id, "groups": groups, "nav": nav}
+
+
+def ops_part_ids(session) -> list[str]:
+    """지금 조작 항목이 있는 부품(포인터 올림 표시용)."""
+    idx = _ctl_index(session)
+    out = []
+    for pid in selectable_ids(session):
+        o = part_ops(session, pid, idx)
+        if o["groups"] or o["nav"]:
+            out.append(pid)
+    return out

@@ -58,7 +58,9 @@ class Rig:
         self.browser = self.pw.chromium.launch(**kw)
         self.pages = []
 
-    def page(self, size=SIZES[0]):
+    def page(self, size=SIZES[0], query: str = "scene=0"):
+        """query: 5F 부터 기본 화면이 입체 장면이라, 표 화면에서 시작하는 시험들은 scene=0 을 쓴다(열기 부분만의 변경, 기준 불변).
+        기본 화면을 보는 5F 판정은 query="" 로 연다."""
         if self.engine == "bridge":
             api.call("engine", "reset")
             api.call("deposit", "reset")
@@ -69,7 +71,8 @@ class Rig:
         pg.console_log = []
         pg.on("console", lambda m: pg.console_log.append(f"{m.type}: {m.text}"[:900]))
         pg.on("requestfailed", lambda r: pg.console_log.append(f"요청 실패: {r.url} {r.failure}"[:300]))
-        pg.goto(f"{self.base}/web/index.html" + ("?engine=bridge" if self.engine == "bridge" else ""))
+        qs = [q for q in (("engine=bridge" if self.engine == "bridge" else ""), query) if q]
+        pg.goto(f"{self.base}/web/index.html" + ("?" + "&".join(qs) if qs else ""))
         # 시작하지 못했다는 화면이 뜨면 10분을 기다리지 않고 바로 원인을 적는다
         try:
             pg.wait_for_function("window.__test && (window.__test.ready || (document.querySelector('h1') && document.querySelector('h1').textContent.includes('시작하지')))", timeout=300_000)
@@ -550,7 +553,9 @@ LAYOUT_JS = """() => {
   if (de.scrollWidth > innerWidth + 1) out.overflow.push('문서 ' + de.scrollWidth + '>' + innerWidth);
   const sc = document.getElementById('screen');
   if (sc.scrollWidth > sc.clientWidth + 1) out.overflow.push('화면 영역 ' + sc.scrollWidth + '>' + sc.clientWidth);
-  for (const id of ['top', 'cmdbar', 'nav']) {
+  // 5F 보정 1: 아래 막대(#cmdbar, #nav)가 왼쪽 메뉴(#menu) 안으로 옮겨 감. 좁은 화면에서는 메뉴가 닫힌 서랍이므로 열기 단추(#menu-toggle)를 대신 본다.
+  const narrow = innerWidth < 760;
+  for (const id of ['top', narrow ? 'menu-toggle' : 'menu']) {
     const r = document.getElementById(id).getBoundingClientRect();
     if (r.left < -1 || r.right > innerWidth + 1 || r.top < -1 || r.bottom > innerHeight + 1) out.outside.push(id + ' ' + [r.left, r.top, r.right, r.bottom].map(Math.round));
   }

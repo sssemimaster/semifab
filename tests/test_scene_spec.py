@@ -96,3 +96,19 @@ def test_part_info_rows_match_4c_view_and_are_read_only():
             assert d["conf"] in ("[자료]", "[가정]"), (pid, d["key"])
     after = json.dumps(s.view("main"), sort_keys=True, default=str) + json.dumps(sp.state(s), sort_keys=True)
     assert before == after
+
+
+def test_part_ops_cards_use_only_engine_controls_and_korean():
+    """5F S1: 부품 조작 카드의 단추는 엔진이 내는 조작과 같은 것만 쓰고 한국어 이름을 가진다."""
+    eng = api._engine()
+    sess = eng.session if hasattr(eng, "session") else eng
+    ids = scenespec.ops_part_ids(sess)
+    assert "console" in ids and "emo" in ids
+    for pid in ids:
+        card = scenespec.part_ops(sess, pid)
+        assert card["id"] == pid
+        for g in card["groups"]:
+            assert HANGUL.search(g["title"]), (pid, g["title"])
+            for c in g["items"]:
+                assert HANGUL.search(c["label"]), (pid, c["id"])
+                assert "enabled" in c

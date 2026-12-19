@@ -45,6 +45,8 @@ EXPECT_ROWS = {
     "pump": ["gas.pump", "gas.scrubber", "gas.leak"],
     "frame": ["utility.cooling", "utility.exhaust", "utility.n2", "utility.cda"],
     "tower": ["header.state", "header.alarm", "header.warn"],
+    "emo": ["utility.emo"],                                          # 5F 에서 더한 부품(시험 목록 갱신, 기준 불변)
+    "console": ["header.state", "header.alarm", "header.warn"],
 }
 HEADER_DOM = {"header.state": "st-state", "header.alarm": "st-alarm", "header.warn": "st-warn"}
 # 클릭을 시도하는 시점·상태 순서(값을 보기 전에 고정). 처음으로 맞힌 조합을 쓴다.
@@ -82,6 +84,8 @@ SET_JS = """([view, o]) => {
 }"""
 
 MATS_JS = """() => { const S = __test.scene3d(); S.rig.updateMatrixWorld(true); const out = []; S.rig.traverse((o) => { out.push(o.matrixWorld.elements.join(',')); if (o.isInstancedMesh) { out.push('i' + o.count + ':' + Array.from(o.instanceMatrix.array.slice(0, 16 * Math.min(o.count, 4))).join(',')); } }); return out.join('|'); }"""
+
+NAMED_JS = """() => { const S = __test.scene3d(); S.rig.updateMatrixWorld(true); const out = []; S.rig.traverse((o) => { out.push([o.name || o.type, o.parent && (o.parent.name || o.parent.type), o.matrixWorld.elements.join(',')]); }); return out; }"""
 
 
 def panel_snapshot(pg) -> dict:
@@ -143,6 +147,7 @@ def main() -> int:
         res["setup"] = {"parts": len(spec_parts), "foups": foups, "t": ss0["t"]}
         init_mats = pg.evaluate(MATS_JS)
         init_pos = pg.evaluate("__test.scene3d().partPositions()")
+        init_named = pg.evaluate(NAMED_JS)   # 5F 진단용
         home = pg.evaluate("(()=>{const S=__test.scene3d(); return {p:S.camera.position.toArray(), t:S.controls.target.toArray()};})()")
 
         # ------------------------------------------------------------ F5 / F7(패널)
@@ -302,7 +307,8 @@ def main() -> int:
         pg.evaluate("__test.scene3d().setExplode(0)")
         pos_back = pg.evaluate("__test.scene3d().partPositions()")
         if json.dumps(pos_back, sort_keys=True) != json.dumps(init_pos, sort_keys=True) or pg.evaluate(MATS_JS) != init_mats:
-            g6.append("0 으로 되돌렸는데 부품 위치가 처음과 비트까지 같지 않음")
+            diff = [k for k in init_pos if init_pos[k] != pos_back.get(k)][:4]   # 5F: 진단용 — 어느 부품이 달라졌는지 기록(판정 기준은 그대로)
+            g6.append("0 으로 되돌렸는데 부품 위치가 처음과 비트까지 같지 않음" + (f" (달라진 부품 {diff})" if diff else " (변환 행렬만 다름: " + str([(a[0], a[1]) for a, b in zip(init_named, pg.evaluate(NAMED_JS)) if a[2] != b[2]][:6]) + ")"))
         it["G6"] = {"pass": not g6, "fail": g6, "parts": len(tab)}
 
         # ------------------------------------------------------------ G12 시점

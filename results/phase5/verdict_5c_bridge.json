@@ -30,8 +30,8 @@
       "t_on": 11953,
       "t_off": 11953,
       "thickness_compared": true,
-      "seconds_on": 65.2,
-      "seconds_off": 43.7
+      "seconds_on": 1321.2,
+      "seconds_off": 60.5
     },
     "F4": {
       "pass": true,
@@ -139,5 +139,5 @@
   },
   "failed": [],
   "all_passed": true,
-  "time": "2026-12-19 07:35:04"
+  "time": "2026-12-19 19:03:57"
 }
