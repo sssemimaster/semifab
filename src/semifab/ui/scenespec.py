@@ -166,3 +166,123 @@ def state(session) -> dict:
         "limits": {"load_ports": tool.cfg.load_ports, "openers": tool.cfg.openers, "stocker": tool.cfg.stocker,
                    "carrier_slots": tool.cfg.carrier_slots, "forks": tool.cfg.forks, "move_s": tool.cfg.move_s},
     }
+
+
+# ---------------------------------------------------------------------- 5D-1: 부품 정보 패널 (docs/phase5d_preregistration.md 1절)
+# 부품 → 4C 화면 행. 값 문자열은 4C 화면 모델(session.view)에서 그대로 가져온다(JS 가 다시 만들지 않음).
+_ZONES = ["U", "CU", "C", "CL", "L"]  # 위 → 아래
+PART_ROWS: dict[str, list[str]] = {
+    "heater.z1": ["main.zone.L.temp", "main.zone.L.set"],
+    "heater.z2": ["main.zone.CL.temp", "main.zone.CL.set"],
+    "heater.z3": ["main.zone.C.temp", "main.zone.C.set"],
+    "heater.z4": ["main.zone.CU.temp", "main.zone.CU.set"],
+    "heater.z5": ["main.zone.U.temp", "main.zone.U.set"],
+    "tube.outer": ["main.pressure", "gas.pressure"],
+    "tube.inner": ["main.pressure", "gas.pressure"],
+    "manifold": ["gas.pressure", "gas.throttle", "gas.vac"],
+    "sealcap": ["main.boat.pos", "main.boat.door"],
+    "boat": ["main.boat.pos", "main.boat.door", "transport.boat.count"],
+    "wafers": ["main.boat.pos", "main.boat.door", "transport.boat.count"],
+    "shutter": ["main.boat.pos", "main.boat.door"],
+    "elevator": ["main.boat.pos"],
+    "robot": ["transport.robot.state", "transport.robot.move", "transport.robot.moves", "transport.robot.time"],
+    "handler": ["transport.robot.state"],
+    "cabinet": ["cabinet.mass", "cabinet.pressure", "cabinet.ppm", "cabinet.door", "cabinet.cylinder"],
+    "pump": ["gas.pump", "gas.scrubber", "gas.leak"],
+    "frame": ["utility.cooling", "utility.exhaust", "utility.n2", "utility.cda"],
+    "tower": ["header.state", "header.alarm", "header.warn"],
+}
+PART_DIMS: dict[str, list[str]] = {
+    "frame": ["frame_w", "frame_d", "frame_h", "lower_chamber_h"],
+    "tube.outer": ["tube_inner_radius", "tube_wall", "tube_height"],
+    "tube.inner": ["liner_inner_radius", "liner_wall"],
+    "heater.z1": ["heater_inner_radius", "heater_outer_radius", "heater_zone_height", "heater_zones"],
+    "heater.z2": ["heater_inner_radius", "heater_outer_radius", "heater_zone_height", "heater_zones"],
+    "heater.z3": ["heater_inner_radius", "heater_outer_radius", "heater_zone_height", "heater_zones"],
+    "heater.z4": ["heater_inner_radius", "heater_outer_radius", "heater_zone_height", "heater_zones"],
+    "heater.z5": ["heater_inner_radius", "heater_outer_radius", "heater_zone_height", "heater_zones"],
+    "manifold": ["manifold_height", "manifold_outer_radius", "flange_y"],
+    "sealcap": ["flange_y", "elevator_low_y"],
+    "boat": ["boat_slots", "wafer_pitch", "boat_rod_radius", "boat_rod_center_radius", "boat_ledge", "pedestal_height"],
+    "wafers": ["wafer_radius", "wafer_thickness_visual", "wafer_pitch"],
+    "elevator": ["elevator_low_y", "flange_y"],
+    "robot": ["robot_reach"],
+    "loadport.1": ["load_port_datum_y", "load_port_width", "load_ports"],
+    "loadport.2": ["load_port_datum_y", "load_port_width", "load_ports"],
+    "foup": ["foup_w", "foup_d", "foup_h", "foup_slots"],
+    "cabinet": ["cabinet_w", "cabinet_d", "cabinet_h"],
+}
+_HEADER_ROWS = {
+    "header.state": ("st-state", "장비 상태"),
+    "header.alarm": ("st-alarm", "경보 수"),
+    "header.warn": ("st-warn", "주의 수"),
+}
+_SCREENS = ("main", "transport", "gas", "cabinet", "utility")
+
+
+def _row_index(session) -> dict[str, dict]:
+    idx: dict[str, dict] = {}
+    for scr in _SCREENS:
+        for b in session.view(scr)["screen"].get("blocks", []):
+            for r in b.get("rows", []) if b.get("type") == "kv" else []:
+                idx[r["id"]] = r
+            if b.get("type") == "table":  # 반송 화면 FOUP 표: 웨이퍼 장수 칸의 data-id 는 transport.carrier.<id>.count
+                for row in b.get("rows", []):
+                    for c in row if isinstance(row, list) else row.get("cells", []):
+                        if isinstance(c, dict) and c.get("id"):
+                            idx[c["id"]] = {"id": c["id"], "label": "웨이퍼(장)", "value": c["text"], "unit": "", "state": None, "conf": None}
+    return idx
+
+
+def part_info(session, part_id: str) -> dict:
+    """부품 하나의 정보 패널 내용. 엔진을 바꾸지 않는다. 값 문자열은 4C 화면 행과 같다."""
+    spec_parts = {i: (n, t, g) for i, n, t, g in PARTS}
+    base = part_id
+    carrier = None
+    if part_id.startswith("foup."):
+        base, carrier = "foup", part_id[5:]
+        name, desc, group = "FOUP " + carrier, "웨이퍼를 담은 밀폐 운반 용기입니다.", "캐리어"
+    elif part_id in spec_parts:
+        name, desc, group = spec_parts[part_id]
+    else:
+        raise KeyError(part_id)
+    idx = _row_index(session)
+    hdr = session.header()
+    rows: list[dict] = []
+    ids: list[str] = list(PART_ROWS.get(part_id, []))
+    st = state(session)
+    cars = st["carriers"]
+
+    def carrier_rows(sel: list[dict]) -> list[str]:
+        return [f"transport.carrier.{c['id']}.count" for c in sel]
+
+    if carrier is not None:
+        ids = carrier_rows([c for c in cars if c["id"] == carrier]) or ["transport.robot.state"]
+    elif part_id in ("loadport.1", "loadport.2"):
+        n = int(part_id[-1]) - 1
+        port = sorted([c for c in cars if c["state"] == "PORT"], key=lambda c: c["order"])
+        ids = carrier_rows(port[n:n + 1]) or ["transport.robot.state"]
+    elif part_id == "opener":
+        ids = carrier_rows([c for c in cars if c["state"] in ("DOCKED", "OPEN")]) or ["transport.robot.state"]
+    elif part_id == "stocker":
+        ids = carrier_rows([c for c in cars if c["state"] == "STOCK"]) or ["transport.robot.state"]
+    for rid in ids:
+        if rid in _HEADER_ROWS:
+            dom, label = _HEADER_ROWS[rid]
+            val = {"st-state": hdr["state"], "st-alarm": str(hdr["alarm_count"]), "st-warn": str(hdr["warning_count"])}[dom]
+            rows.append({"id": rid, "label": label, "value": val, "unit": "", "conf": None, "dom": dom})
+        elif rid in idx:
+            r = idx[rid]
+            rows.append({"id": rid, "label": r["label"], "value": r["value"], "unit": r["unit"], "conf": r.get("conf"), "dom": None})
+        else:  # 대응표에 있는데 4C 에 없음 → 시험이 불일치로 센다
+            rows.append({"id": rid, "label": rid, "value": None, "unit": "", "conf": None, "dom": None, "missing": True})
+    D = dims()
+    dd = [{"key": k, "label": D[k]["note"], **{x: D[k][x] for x in ("value", "unit", "conf", "source")}} for k in PART_DIMS.get(base if carrier else part_id, []) if k in D]
+    return {"id": part_id, "name": name, "desc": desc, "group": group, "rows": rows, "dims": dd, "banner": BANNER}
+
+
+def selectable_ids(session) -> list[str]:
+    """패널이 있는 부품 식별자(FOUP 은 지금 장면에 있는 것)."""
+    ids = [i for i, *_ in PARTS]
+    ids += [f"foup.{c['id']}" for c in state(session)["carriers"] if c["state"] != "AWAY"]
+    return ids

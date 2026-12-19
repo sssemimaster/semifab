@@ -49,3 +49,24 @@ body.scene-open #screen { visibility:hidden; }
 #scene3d-msg { position:absolute; left:14px; top:12px; color:#cfe3f5; font-size:14px; text-shadow:0 1px 3px #000; pointer-events:none; }
 #scene3d-note { position:absolute; left:0; right:0; bottom:0; padding:6px 12px; font-size:12px; color:#b6c4d2; background:linear-gradient(transparent, rgba(8,12,16,.85)); pointer-events:none; }
 #scene3d-btn[aria-pressed="true"] { background:#1f5f9e; border-color:#79b8f2; }
+
+/* 5D-1: 입체 장면 보기 도구·부품 정보·이름표 */
+#scene3d-tools { position:absolute; left:8px; right:8px; top:6px; display:flex; flex-wrap:wrap; gap:6px 12px; align-items:center; pointer-events:none; z-index:3; }
+#scene3d-tools .grp { display:inline-flex; gap:4px; align-items:center; background:rgba(10,16,22,.78); border:1px solid #2c3b4b; border-radius:6px; padding:3px 6px; pointer-events:auto; color:#cfe3f5; font-size:13px; }
+#scene3d-tools button { font-size:13px; padding:3px 8px; min-height:28px; }
+#scene3d-tools button[aria-pressed="true"] { background:#1f5f9e; border-color:#79b8f2; }
+#scene3d-tools input[type=range] { width:96px; }
+#scene3d-tools output { min-width:40px; text-align:right; font-variant-numeric:tabular-nums; }
+#scene3d-panel { position:absolute; right:8px; top:84px; width:min(330px,46vw); max-height:calc(100% - 140px); overflow:auto; background:rgba(10,16,22,.9); border:1px solid #3a5068; border-radius:8px; padding:8px 10px; color:#dbe8f3; font-size:13px; z-index:3; }
+#scene3d-panel[hidden] { display:none; }
+#scene3d-panel h3 { margin:0 0 2px; font-size:15px; } #scene3d-panel .desc { color:#a9bccd; margin-bottom:6px; }
+#scene3d-panel .kv { display:grid; grid-template-columns:1fr auto; gap:2px 8px; margin:4px 0 8px; }
+#scene3d-panel .kv .l { color:#9fb2c4; } #scene3d-panel .kv .v { text-align:right; font-variant-numeric:tabular-nums; }
+#scene3d-panel .u { margin-left:4px; color:#8da2b6; } #scene3d-panel .tag { margin-left:6px; font-size:11px; color:#f2b632; }
+#scene3d-panel h4 { margin:6px 0 2px; font-size:12px; color:#7fd0ff; font-weight:600; }
+#scene3d-panel .banner { margin-top:6px; font-size:11px; color:#f2b632; }
+#scene3d-panel .close { float:right; min-height:24px; padding:0 8px; }
+.scene-labels { position:absolute; inset:0; pointer-events:none; overflow:hidden; z-index:2; } .scene-labels[hidden] { display:none; }
+.scene-leaders { position:absolute; left:0; top:0; } .scene-leaders line { stroke:#7fd0ff; stroke-width:1; opacity:.8; }
+.scene-label { position:absolute; padding:1px 7px; font-size:12px; line-height:18px; color:#eaf4fb; background:rgba(14,24,34,.88); border:1px solid #4d7aa3; border-radius:4px; white-space:nowrap; }
+.scene-label.sel { border-color:#ffd24a; color:#ffd24a; }

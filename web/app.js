@@ -463,7 +463,8 @@ let scene3d = null, scene3dOpen = false, scene3dLoading = null;
 // 장면이 열려 있을 때만 엔진 상태를 읽어 장면에 준다. 읽기 호출이라 엔진 상태는 바뀌지 않는다.
 async function sceneSync() {
   if (!scene3d || !scene3dOpen) return;
-  try { scene3d.apply(await call("engine", "scene_state")); } catch (e) { console.error(e); }
+  try { scene3d.apply(await call("engine", "scene_state")); } catch (e) { console.error(e); return; }
+  if (scene3d.selected) await renderPanel();
 }
 async function openScene3d() {
   scene3dOpen = true;
@@ -476,6 +477,7 @@ async function openScene3d() {
           const spec = await call("engine", "scene_spec");
           const mod = await import("./scene3d.js");
           scene3d = await mod.createScene($("scene3d-view"), spec, {});
+          bindSceneTools();
           $("scene3d-note").textContent = spec.banner + " " + spec.note;
           $("scene3d-msg").textContent = "";
           await sceneSync();
@@ -495,6 +497,37 @@ function closeScene3d() {
   scene3dOpen = false;
   $("scene3d").hidden = true; document.body.classList.remove("scene-open"); $("scene3d-btn").setAttribute("aria-pressed", "false");
   if (scene3d) scene3d.stop();
+}
+// 5D-1: 보기 도구와 부품 정보 패널. 값은 파이썬 part_info 가 4C 화면 행에서 그대로 가져온다.
+let panelHtml = "";
+async function renderPanel() {
+  const pn = $("scene3d-panel"), id = scene3d && scene3d.selected;
+  if (!id) { pn.hidden = true; panelHtml = ""; return; }
+  let info;
+  try { info = await call("engine", "part_info", { part: id }); } catch (e) { console.error(e); return; }
+  const rows = info.rows.map((r) => `<div class="l">${esc(r.label)}</div><div class="v"><span data-part-row="${esc(r.id)}">${r.missing ? "—" : esc(r.value)}</span>${r.unit ? `<span class="u" data-part-unit="${esc(r.id)}">${esc(r.unit)}</span>` : ""}</div>`).join("");
+  const dims = info.dims.map((d) => `<div class="l">${esc(d.label)}</div><div class="v"><span data-part-dim="${esc(d.key)}">${esc(String(d.value))}</span><span class="u">${esc(d.unit)}</span><span class="tag" ${d.source ? `title="${esc(d.source)}"` : ""}>${esc(d.conf)}${d.source ? " 출처 표기" : ""}</span></div>`).join("");
+  const html = `<button type="button" class="close" id="scene3d-panel-close">닫기</button><h3 data-part-name="${esc(info.id)}">${esc(info.name)}</h3><div class="desc">${esc(info.desc)}</div>`
+    + `<h4>지금 값 (조작 화면과 같은 값)</h4><div class="kv">${rows}</div>`
+    + (dims ? `<h4>치수</h4><div class="kv">${dims}</div>` : "")
+    + `<div class="banner">${esc(info.banner)}</div>`;
+  if (html !== panelHtml) { panelHtml = html; pn.innerHTML = html; }
+  pn.hidden = false;
+}
+function bindSceneTools() {
+  const s = scene3d;
+  s.onSelect = () => { panelHtml = ""; renderPanel(); };
+  s.onLabels = (on) => $("sc-labels").setAttribute("aria-pressed", String(on));
+  for (const b of document.querySelectorAll("#sc-views button")) b.addEventListener("click", () => s.goView(b.dataset.view));
+  $("sc-hide-frame").addEventListener("click", () => { const on = $("sc-hide-frame").getAttribute("aria-pressed") !== "true"; $("sc-hide-frame").setAttribute("aria-pressed", String(on)); s.setHidden("frame", on); });
+  $("sc-labels").addEventListener("click", () => { s.setLabels($("sc-labels").getAttribute("aria-pressed") !== "true"); $("sc-labels").setAttribute("aria-pressed", String(s.labelsOn)); });
+  $("sc-reset").addEventListener("click", () => {
+    s.resetAll(); $("sc-section").value = 0; $("sc-explode").value = 0; $("sc-section-v").textContent = "0 %"; $("sc-explode-v").textContent = "0 %";
+    $("sc-hide-frame").setAttribute("aria-pressed", "false"); $("sc-labels").setAttribute("aria-pressed", "false");
+  });
+  $("sc-section").addEventListener("input", () => { const v = Number($("sc-section").value); s.setSection(v / 100); $("sc-section-v").textContent = v + " %"; });
+  $("sc-explode").addEventListener("input", () => { const v = Number($("sc-explode").value); s.setExplode(v / 100); $("sc-explode-v").textContent = v + " %"; });
+  $("scene3d-panel").addEventListener("click", (e) => { if (e.target.id === "scene3d-panel-close") s.select(null); });
 }
 $("scene3d-btn").addEventListener("click", () => { (scene3dOpen ? Promise.resolve(closeScene3d()) : openScene3d()).catch(() => {}); });
 
@@ -523,6 +556,7 @@ window.__test = {
   pushDeposit: () => pushDeposit(),
   openScene3d, closeScene3d, scene3d: () => scene3d,
   scene: () => (scene3d ? scene3d.readout() : null),
+  renderPanel: () => queued(renderPanel),
   sceneSync: () => queued(sceneSync),
   waitDeposit: async (timeoutMs) => { const t0 = performance.now(); while (performance.now() - t0 < timeoutMs) { if (depProgress.total > 0 && depProgress.done >= depProgress.total && depProgress.version === engineVersion) return true; await new Promise((r) => setTimeout(r, 200)); } return false; },
 };
