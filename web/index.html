@@ -33,14 +33,47 @@
   <section id="scene3d" hidden aria-label="입체 장비 장면">
     <div id="scene3d-view"></div>
     <div id="scene3d-msg" role="status"></div>
+    <div id="scene3d-hud">
+      <div class="hud-title"><span class="dot"></span>입체 장면</div>
+      <div id="sc-perf" role="status">화면 속도 —</div>
+      <div class="hud-hint">끌어서 돌리기 · 휠로 확대 · 부품을 누르면 정보</div>
+    </div>
+    <button type="button" id="sc-drawer-toggle" aria-expanded="true" aria-controls="scene3d-tools" title="도구 열기·닫기"><span class="bars"></span>도구</button>
     <div id="scene3d-note"></div>
     <div id="scene3d-tools" role="toolbar" aria-label="보기 도구">
-      <span class="grp" id="sc-views"><button type="button" data-view="all">전체</button><button type="button" data-view="front">정면</button><button type="button" data-view="back">후면</button><button type="button" data-view="top">위</button><button type="button" data-view="home" id="sc-home">처음 시점</button></span>
-      <span class="grp"><button type="button" id="sc-hide-frame" aria-pressed="false">외장 숨김</button><button type="button" id="sc-labels" aria-pressed="false">이름표</button><button type="button" id="sc-reset">모두 처음으로</button></span>
-      <span class="grp"><button type="button" id="sc-bloom" aria-pressed="true">발광</button><button type="button" id="sc-dof" aria-pressed="false">초점 흐림</button><button type="button" id="sc-photo">사진 저장</button></span>
-      <span class="grp"><label for="sc-preset">화질</label><select id="sc-preset"><option value="high">높음</option><option value="standard" selected>표준</option><option value="low">낮음</option></select><button type="button" id="sc-rec" aria-pressed="false">속도 기록 시작</button><span id="sc-perf" role="status">화면 속도 —</span></span>
-      <span class="grp"><label for="sc-section">단면</label><input id="sc-section" type="range" min="0" max="100" step="1" value="0"><output id="sc-section-v">0 %</output></span>
-      <span class="grp"><label for="sc-explode">분해</label><input id="sc-explode" type="range" min="0" max="100" step="1" value="0"><output id="sc-explode-v">0 %</output></span>
+      <div class="scroll">
+        <section class="sec">
+          <h4>시점</h4>
+          <div class="seg" id="sc-views"><button type="button" data-view="all">전체</button><button type="button" data-view="front">정면</button><button type="button" data-view="back">후면</button><button type="button" data-view="top">위</button></div>
+          <button type="button" class="link" data-view="home" id="sc-home">처음 시점으로 돌아가기</button>
+        </section>
+        <section class="sec">
+          <h4>속을 들여다보기</h4>
+          <label class="sl" for="sc-section"><span class="t">단면</span><output id="sc-section-v">0 %</output></label>
+          <input id="sc-section" type="range" min="0" max="100" step="1" value="0">
+          <p class="hint">앞쪽 절반을 걷어 안을 보여 줍니다.</p>
+          <label class="sl" for="sc-explode"><span class="t">분해</span><output id="sc-explode-v">0 %</output></label>
+          <input id="sc-explode" type="range" min="0" max="100" step="1" value="0">
+          <p class="hint">반응관·히터·매니폴드를 벌려 보여 줍니다.</p>
+        </section>
+        <section class="sec">
+          <h4>보기</h4>
+          <button type="button" class="sw" id="sc-hide-frame" aria-pressed="false"><span class="t">외장 숨김</span><span class="knob"></span></button>
+          <button type="button" class="sw" id="sc-labels" aria-pressed="false"><span class="t">이름표와 설명선</span><span class="knob"></span></button>
+        </section>
+        <section class="sec">
+          <h4>효과</h4>
+          <button type="button" class="sw" id="sc-bloom" aria-pressed="true"><span class="t">히터 발광</span><span class="knob"></span></button>
+          <button type="button" class="sw" id="sc-dof" aria-pressed="false"><span class="t">초점 흐림</span><span class="knob"></span></button>
+          <div class="row"><label for="sc-preset" class="t">화질</label><select id="sc-preset"><option value="high">높음</option><option value="standard" selected>표준</option><option value="low">낮음</option></select></div>
+        </section>
+        <section class="sec">
+          <h4>사진과 속도</h4>
+          <button type="button" class="act" id="sc-photo">사진 저장 (2배 크기)</button>
+          <button type="button" class="act" id="sc-rec" aria-pressed="false">속도 기록 시작</button>
+        </section>
+      </div>
+      <div class="foot"><button type="button" id="sc-reset">모두 처음으로</button></div>
     </div>
     <aside id="scene3d-panel" aria-label="부품 정보" hidden></aside>
   </section>

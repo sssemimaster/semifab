@@ -507,7 +507,7 @@ async function renderPanel() {
   try { info = await call("engine", "part_info", { part: id }); } catch (e) { console.error(e); return; }
   const rows = info.rows.map((r) => `<div class="l">${esc(r.label)}</div><div class="v"><span data-part-row="${esc(r.id)}">${r.missing ? "—" : esc(r.value)}</span>${r.unit ? `<span class="u" data-part-unit="${esc(r.id)}">${esc(r.unit)}</span>` : ""}</div>`).join("");
   const dims = info.dims.map((d) => `<div class="l">${esc(d.label)}</div><div class="v"><span data-part-dim="${esc(d.key)}">${esc(String(d.value))}</span><span class="u">${esc(d.unit)}</span><span class="tag" ${d.source ? `title="${esc(d.source)}"` : ""}>${esc(d.conf)}${d.source ? " 출처 표기" : ""}</span></div>`).join("");
-  const html = `<button type="button" class="close" id="scene3d-panel-close">닫기</button><h3 data-part-name="${esc(info.id)}">${esc(info.name)}</h3><div class="desc">${esc(info.desc)}</div>`
+  const html = `<button type="button" class="close" id="scene3d-panel-close" aria-label="닫기">✕</button><h3 data-part-name="${esc(info.id)}">${esc(info.name)}</h3><div class="desc">${esc(info.desc)}</div>`
     + `<h4>지금 값 (조작 화면과 같은 값)</h4><div class="kv">${rows}</div>`
     + (dims ? `<h4>치수</h4><div class="kv">${dims}</div>` : "")
     + `<div class="banner">${esc(info.banner)}</div>`;
@@ -518,11 +518,25 @@ function bindSceneTools() {
   const s = scene3d;
   s.onSelect = () => { panelHtml = ""; renderPanel(); };
   s.onLabels = (on) => $("sc-labels").setAttribute("aria-pressed", String(on));
-  for (const b of document.querySelectorAll("#sc-views button")) b.addEventListener("click", () => s.goView(b.dataset.view));
+  const segs = [...document.querySelectorAll("#scene3d-tools [data-view]")];
+  const markView = (name) => { for (const b of segs) b.classList.toggle("cur", b.dataset.view === name && name !== "home"); };
+  for (const b of segs) b.addEventListener("click", () => { s.goView(b.dataset.view); markView(b.dataset.view); });
+  s.controls.addEventListener("start", () => markView(null));   // 손으로 돌리면 현재 시점 표시를 지움
+  // 서랍: 좁은 화면에서는 처음에 닫아 장면을 가리지 않음. 슬라이더 위에서 휠을 굴리면 값이 바뀜(서랍 스크롤은 그 밖의 곳에서)
+  const drawer = $("scene3d-tools"), tg = $("sc-drawer-toggle");
+  const setDrawer = (open) => { drawer.classList.toggle("closed", !open); tg.setAttribute("aria-expanded", String(open)); };
+  setDrawer(window.innerWidth > 760);
+  tg.addEventListener("click", () => setDrawer(drawer.classList.contains("closed")));
+  const paint = (el) => el.style.setProperty("--p", el.value + "%");
+  for (const id of ["sc-section", "sc-explode"]) {
+    const el = $(id); paint(el);
+    el.addEventListener("input", () => paint(el));
+    el.addEventListener("wheel", (e) => { e.preventDefault(); el.value = String(Math.max(0, Math.min(100, Number(el.value) + (e.deltaY < 0 ? 3 : -3)))); paint(el); el.dispatchEvent(new Event("input", { bubbles: true })); }, { passive: false });
+  }
   $("sc-hide-frame").addEventListener("click", () => { const on = $("sc-hide-frame").getAttribute("aria-pressed") !== "true"; $("sc-hide-frame").setAttribute("aria-pressed", String(on)); s.setHidden("frame", on); });
   $("sc-labels").addEventListener("click", () => { s.setLabels($("sc-labels").getAttribute("aria-pressed") !== "true"); $("sc-labels").setAttribute("aria-pressed", String(s.labelsOn)); });
   $("sc-reset").addEventListener("click", () => {
-    s.resetAll(); $("sc-section").value = 0; $("sc-explode").value = 0; $("sc-section-v").textContent = "0 %"; $("sc-explode-v").textContent = "0 %";
+    s.resetAll(); markView(null); $("sc-section").value = 0; $("sc-explode").value = 0; paint($("sc-section")); paint($("sc-explode")); $("sc-section-v").textContent = "0 %"; $("sc-explode-v").textContent = "0 %";
     $("sc-hide-frame").setAttribute("aria-pressed", "false"); $("sc-labels").setAttribute("aria-pressed", "false");
   });
   $("sc-section").addEventListener("input", () => { const v = Number($("sc-section").value); s.setSection(v / 100); $("sc-section-v").textContent = v + " %"; });
@@ -548,10 +562,10 @@ function bindSceneTools() {
     setTimeout(() => URL.revokeObjectURL(a.href), 2000);
   });
   $("sc-rec").addEventListener("click", () => {
-    if (!s.recActive()) { s.recStart(); $("sc-rec").setAttribute("aria-pressed", "true"); $("sc-rec").textContent = "속도 기록 끝"; return; }
+    if (!s.recActive()) { s.recStart(); $("sc-rec").setAttribute("aria-pressed", "true"); $("sc-rec").textContent = "속도 기록 끝내기"; return; }
     const r = s.recStop();
     $("sc-rec").setAttribute("aria-pressed", "false"); $("sc-rec").textContent = "속도 기록 시작";
-    if (r) $("sc-perf").textContent = `기록: 평균 ${r.avgFps.toFixed(1)} 프레임/초 · ${r.seconds.toFixed(0)}초 · 화질 ${LBL[r.preset]}`;
+    if (r) $("sc-perf").textContent = `기록 평균 ${r.avgFps.toFixed(1)} 프레임/초 · ${r.seconds.toFixed(0)}초 · 화질 ${LBL[r.preset]}`;
   });
 }
 $("scene3d-btn").addEventListener("click", () => { (scene3dOpen ? Promise.resolve(closeScene3d()) : openScene3d()).catch(() => {}); });
