@@ -2645,3 +2645,199 @@ sources:
     access: open
     how_to_get: "SVCS 제품 안내서"
     citation_checked: false
+
+  us8167521_vertical_heat_processing_apparatus:
+    kind: patent
+    authors: []
+    title: "Substrate transfer apparatus and vertical heat processing apparatus (US 8,167,521)"
+    publisher: USPTO
+    year: null
+    identifier: null
+    url: null
+    access: open
+    how_to_get: "검색 결과 주소에서 읽은 특허 번호 8167521. 원문 대조 전"
+    citation_checked: false
+    planned_use: ['spec']
+    note: "수직 열처리 장치의 전체 배치: 하우징 위쪽에 가열로, 아래쪽 작업 영역에 보트 승강 기구와 웨이퍼 이송기, 이송기가 FOUP 과 보트 사이를 옮김. 5단계 장면 배치의 근거."
+
+  us5316472_vertical_boat_heat_treatment:
+    kind: patent
+    authors: []
+    title: "Vertical boat used for heat treatment of semiconductor wafer and vertical heat treatment apparatus (US 5,316,472)"
+    publisher: USPTO
+    year: null
+    identifier: null
+    url: null
+    access: open
+    how_to_get: "검색 결과 주소에서 읽은 특허 번호 5316472. 원문 대조 전"
+    citation_checked: false
+    planned_use: ['spec']
+    note: "수직 CVD 장비 예시에서 히터를 길이 방향 3구역으로 나누고 구역마다 온도를 따로 제어."
+
+  us5310339_heat_treatment_wafer_boat:
+    kind: patent
+    authors: []
+    title: "Heat treatment apparatus having a wafer boat (US 5,310,339)"
+    publisher: USPTO
+    year: null
+    identifier: null
+    url: null
+    access: open
+    how_to_get: "검색 결과 주소에서 읽은 특허 번호 5310339. 원문 대조 전"
+    citation_checked: false
+    planned_use: ['spec']
+    note: "공정부가 위, 웨이퍼 이송부가 아래인 수직 CVD 배치. 코일 히터는 온도 균일을 위해 최소 3구역."
+
+  us6344387_wafer_boat_film_formation:
+    kind: patent
+    authors: []
+    title: "Wafer boat and film formation method (US 6,344,387)"
+    publisher: USPTO
+    year: null
+    identifier: null
+    url: null
+    access: open
+    how_to_get: "검색 결과 주소에서 읽은 특허 번호 6344387. 원문 대조 전"
+    citation_checked: false
+    planned_use: ['spec']
+    note: "수직 열처리로 구성(석영 외관·내관, 단열통, 보트)과 보트 웨이퍼 50~150장, 8인치용 간격 약 10 mm."
+
+  us5820366_dual_vertical_furnace:
+    kind: patent
+    authors: []
+    title: "Dual vertical thermal processing furnace (US 5,820,366)"
+    publisher: USPTO
+    year: null
+    identifier: null
+    url: null
+    access: open
+    how_to_get: "검색 결과 주소에서 읽은 특허 번호 5820366. 원문 대조 전"
+    citation_checked: false
+    planned_use: ['spec']
+    note: "웨이퍼 간격 범위: 기존 일반 설계는 3~5 mm, 이 특허는 10~20 mm 를 권함. 보트 장수 50~100."
+
+  us8591657_substrate_processing_manifold:
+    kind: patent
+    authors: []
+    title: "Substrate processing apparatus and method of manufacturing semiconductor device (US 8,591,657)"
+    publisher: USPTO
+    year: null
+    identifier: null
+    url: null
+    access: open
+    how_to_get: "검색 결과 주소에서 읽은 특허 번호 8591657. 원문 대조 전"
+    citation_checked: false
+    planned_use: ['spec']
+    note: "석영 내관·외관, 그 아래 매니폴드(스테인리스), O링 밀봉, 매니폴드의 배기관과 노즐 위치."
+
+  us8791031_substrate_processing_shutter:
+    kind: patent
+    authors: []
+    title: "Method of manufacturing semiconductor device, method of processing substrate and substrate processing apparatus (US 8,791,031)"
+    publisher: USPTO
+    year: null
+    identifier: null
+    url: null
+    access: open
+    how_to_get: "검색 결과 주소에서 읽은 특허 번호 8791031. 원문 대조 전"
+    citation_checked: false
+    planned_use: ['spec']
+    note: "노구 셔터가 열린 뒤 보트 엘리베이터가 실 캡을 올려 보트를 노 안에 넣는 순서."
+
+  us10605530_liner_flange_injector:
+    kind: patent
+    authors: []
+    title: "Assembly of a liner and a flange for a vertical furnace as well as the liner and the vertical furnace (US 10,605,530)"
+    publisher: USPTO
+    year: null
+    identifier: null
+    url: null
+    access: open
+    how_to_get: "검색 결과 주소에서 읽은 특허 번호 10605530. 원문 대조 전"
+    citation_checked: false
+    planned_use: ['spec']
+    note: "세로로 구멍이 난 가스 주입관(구멍 간격이 위로 갈수록 좁아짐)과 플랜지의 배기 덕트."
+
+  us9834378_loader_buffer_e15:
+    kind: patent
+    authors: []
+    title: "Loader and buffer for reduced lot size (US 9,834,378)"
+    publisher: USPTO
+    year: null
+    identifier: null
+    url: null
+    access: open
+    how_to_get: "검색 결과 주소에서 읽은 특허 번호 9834378. 원문 대조 전"
+    citation_checked: false
+    planned_use: ['spec']
+    note: "SEMI E15.1: 로드포트 수평 기준면이 바닥에서 약 900 mm."
+
+  us7648327_wafer_engine_efem:
+    kind: patent
+    authors: []
+    title: "Wafer engine (US 7,648,327)"
+    publisher: USPTO
+    year: null
+    identifier: null
+    url: null
+    access: open
+    how_to_get: "검색 결과 주소에서 읽은 특허 번호 7648327. 원문 대조 전"
+    citation_checked: false
+    planned_use: ['spec']
+    note: "300 mm EFEM 구성과 SEMI E15.1 로드포트: 바닥에서 최대 1386 mm 높이, 로드포트당 폭 약 505 mm, 보통 로드포트 2~4개."
+
+  tel_alpha8_spec_sheet:
+    kind: datasheet
+    authors: []
+    title: "Technical spec for vertical furnace TS4000 / TEL Alpha 8 series (model ALPHA-8S-C), 매각 공고용 사양서"
+    publisher: "공매 사이트(openbare-verkopen.be) 게시 PDF"
+    year: null
+    identifier: null
+    url: null
+    access: open
+    how_to_get: "검색 결과로 확인한 공매 공고 PDF. 주소는 원문 대조 전이라 적지 않음"
+    citation_checked: false
+    planned_use: [spec]
+    note: "히터 5구역, 보트 170슬롯·제품 웨이퍼 150장, 보트 회전, 캐리어 버퍼 구성(제품 캐리어 2×6, 모니터·더미 4). 6인치 구성 사양이라 300 mm 값으로 쓰지 않고 구성(구역·슬롯 수) 참고용."
+
+  jtekt_vertical_furnace_page:
+    kind: web_page
+    authors: []
+    title: "Vertical furnace (VF-5900, VF-5700, VF-5300 stocker type)"
+    publisher: JTEKT
+    year: null
+    identifier: null
+    url: null
+    access: open
+    how_to_get: "JTEKT 반도체 장비 소개 페이지(검색 결과 요약에서 읽음)"
+    citation_checked: false
+    planned_use: [reference]
+    note: "300 mm 수직 퍼니스에 대용량 스토커 달린 기종과 스토커 없는 소형 기종이 있음. 우리 장비의 보관 선반(STOCK) 구성의 근거."
+
+  tel_evaros_linkedin_post:
+    kind: web_page
+    authors: []
+    title: "TEL EVAROS batch thermal processing system for 300 mm wafers (소개 게시글)"
+    publisher: LinkedIn
+    year: null
+    identifier: null
+    url: null
+    access: open
+    how_to_get: "LinkedIn 게시글 검색 요약. 제조사 보도자료와 대조하지 않음"
+    citation_checked: false
+    planned_use: [reference]
+    note: "최신 배치 장비는 한 배치 최대 200장, 다구역 히터, 큰 배기 배관. 2차 게시글이라 값으로 쓰지 않고 배치 규모 감각만 참고."
+
+  waltech_rubin_graphics_reference:
+    kind: web_page
+    authors: []
+    title: "VERA RUBIN STUDIO (월텍남 3D 데이터센터) 인터랙티브 3D 페이지"
+    publisher: waltech.up.railway.app
+    year: 2026
+    identifier: null
+    url: "https://waltech.up.railway.app/rubin"
+    access: open
+    how_to_get: "사용자가 그래픽 수준 참고용으로 알려 준 페이지. 하드웨어 가속 Chrome 이 필요"
+    citation_checked: false
+    planned_use: [reference]
+    note: "그래픽 품질 목표를 정하는 참고만 함. 내용·장면·이미지·코드는 저장소에 넣지 않고 따라 만들지 않음. 페이지 설명에 따르면 스튜디오 HDRI 환경광, PBR 재질, 초점(피사계 심도) 효과, 분해 슬라이더, 사진 모드, 부품 이름 표시, 도면과 나란히 보기가 있음(작업 환경에 GPU 가 없어 직접 렌더링은 못 봄). 페이지의 '자료 기준' 설명에 따르면 데이터 홀 3D 원본은 NVIDIA SimReady DSX 데이터셋(CC BY 4.0)을 OpenUSD 에서 glTF 로 바꾸고 축·재질·음영·부품 분리를 손본 것이고, 조명·바닥 텍스처는 Poly Haven 자료다. 칩 내부와 배선은 원리 설명용으로 다시 만든 것. 사용자가 보낸 화면 캡처 3장으로 품질 수준 확인(채팅에서만 봄, 저장소에 없음)."

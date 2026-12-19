@@ -77,6 +77,7 @@
   "data/parameters/reactor_model.yaml",
   "data/parameters/reference_reactors.yaml",
   "data/parameters/reference_recipes.yaml",
+  "data/parameters/scene_layout.yaml",
   "data/parameters/thermo.yaml",
   "data/parameters/transport.yaml",
   "data/parameters/vertical_furnace_scale.yaml",

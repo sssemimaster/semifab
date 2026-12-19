@@ -1,0 +1,104 @@
+# 5단계 3D 장면 배치·치수의 근거 값. 모두 검색 결과 요약에서 읽은 것이라 checked: false(원문 대조 전).
+# 이 값은 장면의 [가정] 치수를 정할 때 참고만 하고, 엔진 물리 입력으로 쓰지 않는다.
+
+parameters:
+  - id: tel_alpha8_heater_zone_count
+    quantity: heater_zone_count
+    value: 5
+    unit: "1"
+    source: tel_alpha8_spec_sheet
+    locator: null
+    extraction: datasheet
+    checked: false
+    use: spec
+    note: "TEL Alpha 8 series 6인치 구성 사양서의 히터 종류 5구역."
+
+  - id: tel_alpha8_boat_slot_count
+    quantity: boat_slot_count
+    value: 170
+    unit: "1"
+    source: tel_alpha8_spec_sheet
+    locator: null
+    extraction: datasheet
+    checked: false
+    use: spec
+    note: "같은 사양서의 보트: 170슬롯, 제품 웨이퍼 150장(나머지는 모니터·더미)."
+
+  - id: tel_alpha8_boat_production_wafers
+    quantity: boat_production_wafer_count
+    value: 150
+    unit: "1"
+    source: tel_alpha8_spec_sheet
+    locator: null
+    extraction: datasheet
+    checked: false
+    use: spec
+    note: "170슬롯 보트에 제품 웨이퍼 150장."
+
+  - id: us5316472_heater_zone_count_example
+    quantity: heater_zone_count
+    value: 3
+    unit: "1"
+    source: us5316472_vertical_boat_heat_treatment
+    locator: null
+    extraction: full_text
+    checked: false
+    use: spec
+    note: "수직 CVD 장비 예시에서 길이 방향 3구역, 구역별 독립 온도 제어."
+
+  - id: us6344387_wafer_pitch_8inch
+    quantity: boat_wafer_pitch
+    value: 10
+    unit: mm
+    conditions:
+      wafer_diameter_inch: 8
+    source: us6344387_wafer_boat_film_formation
+    locator: null
+    extraction: full_text
+    checked: false
+    use: spec
+    note: "8인치 웨이퍼용 보트 간격 약 10 mm, 보트 슬롯 50~150개. 300 mm 값 아님."
+
+  - id: us5820366_wafer_pitch_conventional_range
+    quantity: boat_wafer_pitch
+    value: [3, 5]
+    unit: mm
+    source: us5820366_dual_vertical_furnace
+    locator: null
+    extraction: full_text
+    checked: false
+    use: spec
+    note: "특허가 기존 일반 설계의 간격으로 든 범위. 이 특허 자신은 10~20 mm 를 권함."
+
+  - id: semi_e15_1_load_port_datum_height
+    quantity: load_port_datum_height
+    value: 900
+    unit: mm
+    source: us9834378_loader_buffer_e15
+    locator: null
+    extraction: full_text
+    checked: false
+    use: spec
+    note: "SEMI E15.1 로드포트 수평 기준면 높이(바닥 기준, 약)."
+
+  - id: semi_e15_1_load_port_width
+    quantity: load_port_width
+    value: 505
+    unit: mm
+    source: us7648327_wafer_engine_efem
+    locator: null
+    extraction: full_text
+    checked: false
+    use: spec
+    note: "로드포트 하나당 폭(약)."
+
+  - id: semi_e15_1_load_port_max_height
+    quantity: load_port_max_height
+    value: 1386
+    unit: mm
+    source: us7648327_wafer_engine_efem
+    locator: null
+    extraction: full_text
+    checked: false
+    use: spec
+    note: "로드포트가 바닥에서 올라가는 최대 높이."
