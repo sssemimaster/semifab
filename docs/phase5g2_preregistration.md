@@ -10,7 +10,7 @@
 
 - 새 파일 `src/semifab/ui/guide.py`: `next_step(session)`, `checklist(session)`, `alarm_cards(session)`, `badges(session)`. 모두 읽기 전용(엔진 상태를 바꾸지 않음).
 - `scenespec.state()` 에 키 4개 추가: `guide`, `checklist`, `alarms`, `badges`. 기존 키는 그대로.
-- `scenespec.state()["plant"]` 에 읽기 전용 값 추가: `cooling`(냉각수 L/min), `tool_exhaust`(m³/h), `ppm`(SiH4 검지), `mfc_set`(SiH4 MFC 설정 sccm).
+- `scenespec.state()["plant"]` 에 읽기 전용 값 추가: `cooling`(냉각수 L/min), `tool_exhaust`(m³/h), `ppm`(SiH4 검지), `mfc_set`(SiH4 MFC 설정 sccm), `mfc_age`(설정이 바뀐 뒤 경과 s), `sih4_valve`(SiH4 밸브 열림).
 - 화면(장면 화면 안, 폰 폭에서도 쓰기 좋게): 위쪽 안내 줄 `#guide-bar`(글 `#guide-text`, 실행 단추 `#guide-do`, 부품 보기 `#guide-part`), 점검표 `#check-btn` → `#check-panel`, 경보 상자 `#alarm-box`, 값 표시 켜기 `#badge-toggle` 와 값 표시 `.vbadge[data-id]`.
 - 안내 줄의 실행 단추는 안내가 가리키는 조작 하나를 `Session.act` 로 그대로 보낸다(4C 화면의 같은 조작과 같은 경로). 위험한 조작(`cmd.abort`, `emo.press`)은 안내가 가리키지 않는다.
 
@@ -98,14 +98,14 @@ kind 가 `fix` 여도 조작이 꺼져 있으면 2.1 의 `wait` 처리를 한다
 
 | id | 부품 | 값(출처) | 형식 | 색 규칙 |
 |---|---|---|---|---|
-| T1–T5 | heater.z1–z5 | 구역 온도 `heater_C[i]` | "{x:.1f} °C" | 단계 S11–S14 에서만: |온도−`zone_target(i)`| > 10 → bad, 아니면 ok. 그 밖 단계는 null |
+| T1–T5 | heater.z1–z5 | 구역 온도 `heater_C[i]` | "{x:.1f} °C" | 증착 단계 S14 에서만(엔진 `dep` 조건): |온도−`zone_target(i)`| > 10 → bad, 아니면 ok. 그 밖은 null (보정 2) |
 | P1 | cabinet.panel | SiH4 용기압 `psig.sih4` | "{x:.0f} psig" | ≤ `delivery_psig`(20) bad, ≤ `cylinder_change_psig`(200) warn, 아니면 ok |
 | P2 | cabinet.panel | N2 공급압 `psig.n2` | "{x:.0f} psig" | < `n2_low_psig`(20) bad, < `n2_normal_psig`(30) warn, 아니면 ok |
 | P3 | cabinet.panel | 압축공기압 `psig.cda` | "{x:.0f} psig" | < `cda_low_psig`(60) bad, < `cda_normal_psig`(80) warn, 아니면 ok |
 | G1 | cabinet | SiH4 검지 `ppm` | "{x:.1f} ppm" | ≥ `gas_trip_ppm`(5) bad, ≥ `gas_warn_ppm`(2.5) warn, 아니면 ok |
 | U1 | heater.cooling | 냉각수 `cooling` | "{x:.1f} L/min" | < `cooling_low`(10) bad, < `cooling_normal`(12) warn, 아니면 ok |
 | U2 | cabinet | 장비 배기 `tool_exhaust` | "{x:.0f} m³/h" | < `tool_exhaust_low`(120) bad, < `tool_exhaust_normal`(170) warn, 아니면 ok |
-| M1 | injector | SiH4 유량 `mfc.sih4[0]` / 설정 `mfc_set` | "{x:.1f} sccm" | 설정 > 0 이고 |유량−설정| > 0.1×설정 → bad, 아니면 ok. 설정 0 이면 null |
+| M1 | injector | SiH4 유량 `mfc.sih4[0]` / 설정 `mfc_set` | "{x:.1f} sccm" | SiH4 밸브가 열려 있고 설정 > 0 이고 설정이 바뀐 지 10 s 이상일 때만(엔진 `MFC_DEV` 조건): |유량−설정| > 0.1×설정 → bad, 아니면 ok. 그 밖은 null (보정 2) |
 | V1 | vacgauge | 반응관 압력 `chamber_Pa` | 100 Pa 이상 "{x:.0f} Pa", 미만 "{x:.2f} Pa" | null(색 없음) |
 | B1 | elevator | 보트 위치 `boat_pos` | "{x:.0f} mm" | null |
 
@@ -146,3 +146,4 @@ kind 가 `fix` 여도 조작이 꺼져 있으면 2.1 의 `wait` 처리를 한다
 ## 6. 보정 (판정을 돌리기 전에만 적는다)
 
 1. (코드 작성 중, 판정 전, 2026-12-20) **R2 조건 보정.** `alarm.ack` 는 부저만 끄는 조작이고(`session.buzzer`), 경보가 남아 있는 동안 계속 켜져 있어 그대로 두면 안내가 영원히 R2 에 머문다. R2 를 "활성 경보가 있고 부저가 울리는 중(`buzzer` 참, `alarm.ack` 켜짐)"으로 좁힌다. 부저가 꺼진 뒤에는 상태 규칙(R4–R12)으로 내려가고, 경보 이름·원인·조치는 경보 상자(`alarm_cards`)가 계속 보인다. 다른 규칙·표·판정 기준은 그대로다.
+2. (코드 작성 중, 판정 전, 2026-12-20) **값 표시 색 조건을 엔진의 경보 조건과 똑같이 맞춤.** 엔진 `_conditions` 는 온도 편차를 증착 단계(`kind == "deposit"`, S14)에서만, MFC 편차를 밸브가 열려 있고 설정 > 0 이며 설정이 바뀐 지 10 s 뒤에만 판정한다. 2.4 표에서 온도의 "S11–S14" 를 "S14 만"으로, M1 에 밸브·10 s 조건을 더했다. 새 임계값을 만들지 않는다는 원칙을 지키기 위한 것이며 숫자 기준(10 °C, 10 %)은 그대로다. N6 의 "온도 안정" 상황은 온도 색이 null 임을 확인하는 사례가 된다.
