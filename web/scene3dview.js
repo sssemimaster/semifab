@@ -59,10 +59,12 @@ export function addViewFeatures(S, ctx) {
       const id = partOf(o);
       if (!id || id === "floor") continue;
       const transparent = m && m.transparent && m.opacity < 0.5;
-      if (transparent) { if (!weak) weak = id; continue; }
+      if (transparent) { if (!weak) weak = { id, d: h.distance }; continue; }
+      S.lastHit = { id, distance: h.distance };
       return id;
     }
-    return weak;
+    S.lastHit = weak ? { id: weak.id, distance: weak.d } : null;
+    return weak ? weak.id : null;
   };
   S.pickPx = (px, py) => {
     const r = canvas.getBoundingClientRect();
@@ -105,6 +107,8 @@ export function addViewFeatures(S, ctx) {
   const hl = new THREE.Box3Helper(new THREE.Box3(), 0xffd24a);
   hl.visible = false; hl.material.depthTest = false; hl.renderOrder = 999;
   scene.add(hl);
+  S.hl = hl;
+  S.lastHit = null;
   S.selected = null;
   S.onSelect = null;
   S.select = (id) => {

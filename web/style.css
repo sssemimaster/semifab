@@ -70,3 +70,7 @@ body.scene-open #screen { visibility:hidden; }
 .scene-leaders { position:absolute; left:0; top:0; } .scene-leaders line { stroke:#7fd0ff; stroke-width:1; opacity:.8; }
 .scene-label { position:absolute; padding:1px 7px; font-size:12px; line-height:18px; color:#eaf4fb; background:rgba(14,24,34,.88); border:1px solid #4d7aa3; border-radius:4px; white-space:nowrap; }
 .scene-label.sel { border-color:#ffd24a; color:#ffd24a; }
+
+/* 5D-2: 사진 모드에서는 보기 도구·패널·이름표·문구를 숨김 */
+#scene3d.photo #scene3d-tools, #scene3d.photo #scene3d-panel, #scene3d.photo #scene3d-note, #scene3d.photo .scene-labels, #scene3d.photo #scene3d-msg { visibility:hidden; }
+#sc-perf { min-width:150px; font-variant-numeric:tabular-nums; } #scene3d-tools select { font-size:13px; }
