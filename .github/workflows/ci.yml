@@ -109,6 +109,8 @@ jobs:
         run: python tools/phase5_judge.py --engine bridge --out results/phase5_ci
       - name: 5C 판정 (F1–F4, 소프트웨어 렌더링; 기준은 사전 등록 그대로)
         run: python tools/phase5c_judge.py --engine bridge --out results/phase5_ci
+      - name: 5D-1 판정 (F5, F7, G6, G8, G10–G12, G14; 기준은 사전 등록 그대로)
+        run: python tools/phase5d1_judge.py --engine bridge --out results/phase5_ci
       - if: always()
         uses: actions/upload-artifact@v4
         with:

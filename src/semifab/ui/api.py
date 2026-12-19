@@ -50,6 +50,9 @@ def call(worker: str, method: str, args: dict | None = None):
             if method == "scene_state":  # 5C: 장면이 읽는 상태(엔진을 바꾸지 않음)
                 from semifab.ui import scenespec
                 return scenespec.state(s)
+            if method == "part_info":  # 5D-1: 부품 정보 패널(4C 화면 행과 같은 문자열, 읽기 전용)
+                from semifab.ui import scenespec
+                return scenespec.part_info(s, args["part"])
             if method == "payload":
                 return s.deposit_payload()
             if method == "internals":

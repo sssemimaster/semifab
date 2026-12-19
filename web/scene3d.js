@@ -6,6 +6,7 @@ import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
+import { addViewFeatures } from "./scene3dview.js";
 
 const MM = 0.001;
 const PRESETS = {
@@ -43,7 +44,7 @@ export async function createScene(host, spec, options = {}) {
   controls.dampingFactor = 0.08;
   controls.minDistance = 0.6;
   controls.maxDistance = 14;
-  controls.maxPolarAngle = Math.PI * 0.49;
+  controls.maxPolarAngle = Math.PI * 0.5;
   controls.update();
 
   // 조명: 주 조명(그림자) + 보조 + 뒤쪽 푸른 빛
@@ -840,5 +841,6 @@ export async function createScene(host, spec, options = {}) {
     pixelRatio: renderer.getPixelRatio(), preset: S.preset, presets: Object.keys(PRESETS),
     families: [...S.families], stats: { ...S.stats }, wafers: 150, drawCalls: renderer.info.render.calls, triangles: renderer.info.render.triangles,
   });
+  addViewFeatures(S, { THREE, host, renderer, camera, controls, scene, rig, canvas, spec });
   return S;
 }

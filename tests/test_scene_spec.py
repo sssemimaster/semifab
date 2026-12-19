@@ -69,3 +69,30 @@ def test_scene_state_is_read_only_and_maps_rules():
     assert a["heater_bucket"] == [scenespec.heater_bucket(t) for t in a["heater_C"]]
     assert a["lamp"] in ("red", "yellow", "green", "blue")
     assert a["limits"]["move_s"] == 36.0 and a["limits"]["stocker"] == 16
+
+
+def test_part_info_rows_match_4c_view_and_are_read_only():
+    """5D-1: 정보 패널 행은 4C 화면 행과 같은 문자열이고, 부르는 것으로 엔진이 바뀌지 않는다."""
+    import json
+    from semifab.ui import scenespec as sp
+    from semifab.ui.session import Session
+
+    s = Session()
+    s.act("foup.place", {"kind": "product"})
+    before = json.dumps(s.view("main"), sort_keys=True, default=str) + json.dumps(sp.state(s), sort_keys=True)
+    seen = {}
+    for scr in ("main", "transport", "gas", "cabinet", "utility"):
+        for b in s.view(scr)["screen"]["blocks"]:
+            for r in b.get("rows", []) if b.get("type") == "kv" else []:
+                seen[r["id"]] = r
+    for pid in sp.selectable_ids(s):
+        info = sp.part_info(s, pid)
+        assert info["name"] and info["desc"] and info["banner"] == sp.BANNER
+        for r in info["rows"]:
+            assert not r.get("missing"), (pid, r["id"])
+            if r["id"] in seen:
+                assert r["value"] == seen[r["id"]]["value"] and r["unit"] == seen[r["id"]]["unit"], (pid, r["id"])
+        for d in info["dims"]:
+            assert d["conf"] in ("[자료]", "[가정]"), (pid, d["key"])
+    after = json.dumps(s.view("main"), sort_keys=True, default=str) + json.dumps(sp.state(s), sort_keys=True)
+    assert before == after

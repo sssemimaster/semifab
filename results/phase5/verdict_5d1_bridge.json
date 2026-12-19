@@ -1,0 +1,323 @@
+{
+  "banner": "2단계 조건부 완료: 독립 검증 없음. 엔진은 소진 자료에서의 일관성만 확인됨.",
+  "stage": "5D-1",
+  "items": {
+    "F5": {
+      "pass": true,
+      "clicked": 25,
+      "tried": 25,
+      "rows_checked": 54,
+      "fail": [],
+      "detail": [
+        {
+          "id": "frame",
+          "view": "all",
+          "state": {},
+          "at": [
+            778,
+            401
+          ]
+        },
+        {
+          "id": "tube.outer",
+          "view": "all",
+          "state": {},
+          "at": [
+            796,
+            280
+          ]
+        },
+        {
+          "id": "tube.inner",
+          "view": "all",
+          "state": {},
+          "at": [
+            811,
+            311
+          ]
+        },
+        {
+          "id": "heater.z1",
+          "view": "all",
+          "state": {},
+          "at": [
+            818,
+            362
+          ]
+        },
+        {
+          "id": "heater.z2",
+          "view": "all",
+          "state": {},
+          "at": [
+            818,
+            330
+          ]
+        },
+        {
+          "id": "heater.z3",
+          "view": "all",
+          "state": {},
+          "at": [
+            818,
+            297
+          ]
+        },
+        {
+          "id": "heater.z4",
+          "view": "all",
+          "state": {},
+          "at": [
+            818,
+            264
+          ]
+        },
+        {
+          "id": "heater.z5",
+          "view": "all",
+          "state": {},
+          "at": [
+            819,
+            230
+          ]
+        },
+        {
+          "id": "manifold",
+          "view": "all",
+          "state": {},
+          "at": [
+            820,
+            397
+          ]
+        },
+        {
+          "id": "sealcap",
+          "view": "all",
+          "state": {},
+          "at": [
+            819,
+            408
+          ]
+        },
+        {
+          "id": "shutter",
+          "view": "all",
+          "state": {},
+          "at": [
+            811,
+            425
+          ]
+        },
+        {
+          "id": "boat",
+          "view": "all",
+          "state": {},
+          "at": [
+            803,
+            324
+          ]
+        },
+        {
+          "id": "wafers",
+          "view": "all",
+          "state": {},
+          "at": [
+            804,
+            526
+          ]
+        },
+        {
+          "id": "elevator",
+          "view": "all",
+          "state": {},
+          "at": [
+            861,
+            499
+          ]
+        },
+        {
+          "id": "robot",
+          "view": "all",
+          "state": {},
+          "at": [
+            763,
+            527
+          ]
+        },
+        {
+          "id": "handler",
+          "view": "all",
+          "state": {},
+          "at": [
+            713,
+            515
+          ]
+        },
+        {
+          "id": "loadport.1",
+          "view": "all",
+          "state": {},
+          "at": [
+            629,
+            584
+          ]
+        },
+        {
+          "id": "loadport.2",
+          "view": "all",
+          "state": {},
+          "at": [
+            715,
+            612
+          ]
+        },
+        {
+          "id": "opener",
+          "view": "all",
+          "state": {},
+          "at": [
+            838,
+            584
+          ]
+        },
+        {
+          "id": "stocker",
+          "view": "all",
+          "state": {},
+          "at": [
+            675,
+            510
+          ]
+        },
+        {
+          "id": "cabinet",
+          "view": "all",
+          "state": {},
+          "at": [
+            1039,
+            535
+          ]
+        },
+        {
+          "id": "tower",
+          "view": "all",
+          "state": {},
+          "at": [
+            776,
+            142
+          ]
+        },
+        {
+          "id": "pump",
+          "view": "all",
+          "state": {},
+          "at": [
+            716,
+            507
+          ]
+        },
+        {
+          "id": "foup.더미1",
+          "view": "all",
+          "state": {},
+          "at": [
+            608,
+            528
+          ]
+        },
+        {
+          "id": "foup.제품1",
+          "view": "all",
+          "state": {},
+          "at": [
+            696,
+            554
+          ]
+        }
+      ]
+    },
+    "F7": {
+      "pass": true,
+      "fail": [],
+      "words_checked": 14
+    },
+    "G10": {
+      "pass": true,
+      "fail": [],
+      "first_hit_0": "wafers",
+      "first_hit_100": "wafers",
+      "top_first_hit_0": "frame",
+      "top_first_hit_100": "manifold",
+      "cut_parts": [
+        "frame",
+        "tube.outer",
+        "heater.z1",
+        "heater.z2",
+        "heater.z3",
+        "heater.z4",
+        "heater.z5",
+        "heater.cap"
+      ],
+      "materials": 56
+    },
+    "G6": {
+      "pass": true,
+      "fail": [],
+      "parts": 12
+    },
+    "G12": {
+      "pass": true,
+      "fail": [],
+      "detail": {
+        "all": {
+          "frames": 18,
+          "max_step_frac": null,
+          "frame_extent": 0.8398330445252965
+        },
+        "front": {
+          "frames": 18,
+          "max_step_frac": 0.08299039780521276,
+          "frame_extent": 0.7558385247361168
+        },
+        "back": {
+          "frames": 18,
+          "max_step_frac": 0.08299039780521268,
+          "frame_extent": 0.6951424126255593
+        },
+        "top": {
+          "frames": 18,
+          "max_step_frac": 0.08299039780521271,
+          "frame_extent": 0.6332701816737311
+        }
+      }
+    },
+    "G14": {
+      "pass": true,
+      "fail": []
+    },
+    "G8_G11": {
+      "pass": true,
+      "fail": [],
+      "labels_shown": 23
+    },
+    "NO_ENGINE_EFFECT": {
+      "pass": true,
+      "t0": 20,
+      "t1": 20
+    },
+    "ERRORS": {
+      "pass": true,
+      "errors": []
+    }
+  },
+  "setup": {
+    "parts": 23,
+    "foups": [
+      "더미1",
+      "제품1"
+    ],
+    "t": 20
+  },
+  "seconds": 56.1,
+  "pass": true
+}
