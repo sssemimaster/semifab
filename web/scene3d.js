@@ -7,6 +7,7 @@ import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
 import { addViewFeatures } from "./scene3dview.js";
+import { addEffects } from "./scene3dfx.js";
 
 const MM = 0.001;
 const PRESETS = {
@@ -754,8 +755,8 @@ export async function createScene(host, spec, options = {}) {
   S.render = () => { controls.update(); renderer.render(scene, camera); };
   S.dispose = () => { renderer.dispose(); canvas.remove(); };
   let lastT = performance.now();
-  const loop = () => { if (S.running) { const n = performance.now(); S.frame(Math.min(0.1, (n - lastT) / 1000)); lastT = n; S.render(); S.raf = requestAnimationFrame(loop); } };
-  S.start = () => { if (!S.running) { S.running = true; S.raf = requestAnimationFrame(loop); } };
+  const loop = () => { if (S.running) { const n = performance.now(); const real = (n - lastT) / 1000; S.frame(Math.min(0.1, real)); lastT = n; S.render(); S.perfFeed(real); S.raf = requestAnimationFrame(loop); } };
+  S.start = () => { if (!S.running) { S.running = true; lastT = performance.now(); S.raf = requestAnimationFrame(loop); } };
   S.stop = () => { S.running = false; cancelAnimationFrame(S.raf); };
   S.THREE = THREE; S.scene = scene; S.camera = camera; S.renderer = renderer; S.controls = controls; S.rig = rig;
   S.setPreset(options.preset || "standard");
@@ -842,5 +843,6 @@ export async function createScene(host, spec, options = {}) {
     families: [...S.families], stats: { ...S.stats }, wafers: 150, drawCalls: renderer.info.render.calls, triangles: renderer.info.render.triangles,
   });
   addViewFeatures(S, { THREE, host, renderer, camera, controls, scene, rig, canvas, spec });
+  addEffects(S, { THREE, host, renderer, camera, controls, scene, canvas });
   return S;
 }

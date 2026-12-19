@@ -528,6 +528,31 @@ function bindSceneTools() {
   $("sc-section").addEventListener("input", () => { const v = Number($("sc-section").value); s.setSection(v / 100); $("sc-section-v").textContent = v + " %"; });
   $("sc-explode").addEventListener("input", () => { const v = Number($("sc-explode").value); s.setExplode(v / 100); $("sc-explode-v").textContent = v + " %"; });
   $("scene3d-panel").addEventListener("click", (e) => { if (e.target.id === "scene3d-panel-close") s.select(null); });
+  // 5D-2: 발광·초점·사진·화질·속도 기록
+  const LBL = { high: "높음", standard: "표준", low: "낮음" };
+  s.onFx = (fx) => { $("sc-bloom").setAttribute("aria-pressed", String(fx.bloom)); $("sc-dof").setAttribute("aria-pressed", String(fx.dof)); $("sc-preset").value = s.preset; };
+  s.onDof = (on) => $("sc-dof").setAttribute("aria-pressed", String(on));
+  s.onPerf = (fps, preset) => { $("sc-perf").textContent = `화면 속도 ${fps.toFixed(0)} 프레임/초 · 화질 ${LBL[preset]}`; $("sc-preset").value = preset; };
+  s.onPhotoUi = (hidden) => $("scene3d").classList.toggle("photo", hidden);
+  s.onFx(s.fx);
+  $("sc-bloom").addEventListener("click", () => { s.setBloom(!s.fx.bloom); s.onFx(s.fx); });
+  $("sc-dof").addEventListener("click", () => { s.setDof(!s.fx.dof); });
+  $("sc-preset").addEventListener("change", () => { s.setPreset($("sc-preset").value); });
+  $("sc-photo").addEventListener("click", async () => {
+    const r = await s.photo(2);
+    if (!r.blob) return;
+    const d = new Date(), z = (n) => String(n).padStart(2, "0");
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(r.blob); a.download = `입체장면_${d.getFullYear()}${z(d.getMonth() + 1)}${z(d.getDate())}_${z(d.getHours())}${z(d.getMinutes())}${z(d.getSeconds())}.png`;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  });
+  $("sc-rec").addEventListener("click", () => {
+    if (!s.recActive()) { s.recStart(); $("sc-rec").setAttribute("aria-pressed", "true"); $("sc-rec").textContent = "속도 기록 끝"; return; }
+    const r = s.recStop();
+    $("sc-rec").setAttribute("aria-pressed", "false"); $("sc-rec").textContent = "속도 기록 시작";
+    if (r) $("sc-perf").textContent = `기록: 평균 ${r.avgFps.toFixed(1)} 프레임/초 · ${r.seconds.toFixed(0)}초 · 화질 ${LBL[r.preset]}`;
+  });
 }
 $("scene3d-btn").addEventListener("click", () => { (scene3dOpen ? Promise.resolve(closeScene3d()) : openScene3d()).catch(() => {}); });
 

@@ -37,6 +37,8 @@
     <div id="scene3d-tools" role="toolbar" aria-label="보기 도구">
       <span class="grp" id="sc-views"><button type="button" data-view="all">전체</button><button type="button" data-view="front">정면</button><button type="button" data-view="back">후면</button><button type="button" data-view="top">위</button><button type="button" data-view="home" id="sc-home">처음 시점</button></span>
       <span class="grp"><button type="button" id="sc-hide-frame" aria-pressed="false">외장 숨김</button><button type="button" id="sc-labels" aria-pressed="false">이름표</button><button type="button" id="sc-reset">모두 처음으로</button></span>
+      <span class="grp"><button type="button" id="sc-bloom" aria-pressed="true">발광</button><button type="button" id="sc-dof" aria-pressed="false">초점 흐림</button><button type="button" id="sc-photo">사진 저장</button></span>
+      <span class="grp"><label for="sc-preset">화질</label><select id="sc-preset"><option value="high">높음</option><option value="standard" selected>표준</option><option value="low">낮음</option></select><button type="button" id="sc-rec" aria-pressed="false">속도 기록 시작</button><span id="sc-perf" role="status">화면 속도 —</span></span>
       <span class="grp"><label for="sc-section">단면</label><input id="sc-section" type="range" min="0" max="100" step="1" value="0"><output id="sc-section-v">0 %</output></span>
       <span class="grp"><label for="sc-explode">분해</label><input id="sc-explode" type="range" min="0" max="100" step="1" value="0"><output id="sc-explode-v">0 %</output></span>
     </div>
