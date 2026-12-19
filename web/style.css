@@ -186,3 +186,4 @@ body.scene-open #scene3d { display:block; }
 .vbadge { position:absolute; transform:translate(-50%,-50%); padding:2px 7px; border-radius:9px; font-size:11.5px; line-height:1.3; white-space:nowrap; color:var(--tx); background:rgba(13,19,27,.82); border:1px solid rgba(255,255,255,.18); font-variant-numeric:tabular-nums; }
 .vbadge[data-status="ok"] { border-color:#3fb98a; } .vbadge[data-status="warn"] { border-color:var(--wr); color:#ffe29a; } .vbadge[data-status="bad"] { border-color:#d9534f; background:rgba(120,24,20,.88); }
 .vbadge[hidden] { display:none; }
+@media (max-width: 760px) { #scene3d.has-card #ops-col, #scene3d.has-card #badge-layer { display:none; } }   /* 폰에서는 부품 카드가 열리면 안내 줄·값 표시를 잠시 가린다 */

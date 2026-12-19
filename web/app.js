@@ -679,7 +679,7 @@ function opsHtml(ops) {
 }
 async function renderPanel() {
   const pn = $("scene3d-panel"), id = scene3d && scene3d.selected;
-  if (!id) { pn.hidden = true; panelHtml = ""; return; }
+  if (!id) { pn.hidden = true; panelHtml = ""; $("scene3d").classList.remove("has-card"); return; }
   let info, ops;
   try { info = await call("engine", "part_info", { part: id }); ops = await call("engine", "part_ops", { part: id }); } catch (e) { console.error(e); return; }
   const rows = info.rows.map((r) => `<div class="l">${esc(r.label)}</div><div class="v"><span data-part-row="${esc(r.id)}">${r.missing ? "—" : esc(r.value)}</span>${r.unit ? `<span class="u" data-part-unit="${esc(r.id)}">${esc(r.unit)}</span>` : ""}</div>`).join("");
@@ -691,6 +691,7 @@ async function renderPanel() {
     + `<div class="banner">${esc(info.banner)}</div>`;
   if (html !== panelHtml) { panelHtml = html; pn.innerHTML = html; }
   pn.hidden = false;
+  $("scene3d").classList.add("has-card");
 }
 function bindSceneTools() {
   const s = scene3d;
