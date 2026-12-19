@@ -293,6 +293,7 @@ async function refresh() {
   const r = await call("engine", "view", { screen: isDep(screen) ? "main" : screen });
   applyResult(r);
   renderAll();
+  await sceneSync();
 }
 
 async function advance(n, stopAt, stop) {
@@ -304,6 +305,7 @@ async function advance(n, stopAt, stop) {
   applyResult(r);
   renderAll();
   noteAlarms(t0);
+  await sceneSync();
   return r.adv;
 }
 
@@ -456,6 +458,104 @@ setInterval(() => {
   if (lost !== commLost) { commLost = lost; $("commlost").hidden = !lost; if (ui.header) $("st-online").textContent = lost ? "끊김" : ui.header.online; }
 }, 200);
 
+// ------------------------------------------------------------------ 5단계: 3D 장비 장면(조작 화면 위에 겹침). 물리는 파이썬, 여기서는 그리기만.
+let scene3d = null, scene3dOpen = false, scene3dLoading = null;
+// 장면이 열려 있을 때만 엔진 상태를 읽어 장면에 준다. 읽기 호출이라 엔진 상태는 바뀌지 않는다.
+async function sceneSync() {
+  if (!scene3d || !scene3dOpen) return;
+  try { scene3d.apply(await call("engine", "scene_state")); } catch (e) { console.error(e); return; }
+  if (scene3d.selected) await renderPanel();
+}
+async function openScene3d() {
+  scene3dOpen = true;
+  $("scene3d").hidden = false; document.body.classList.add("scene-open"); $("scene3d-btn").setAttribute("aria-pressed", "true");
+  if (!scene3d) {
+    if (!scene3dLoading) {
+      scene3dLoading = (async () => {
+        try {
+          $("scene3d-msg").textContent = "입체 장면을 준비하는 중입니다.";
+          const spec = await call("engine", "scene_spec");
+          const mod = await import("./scene3d.js");
+          scene3d = await mod.createScene($("scene3d-view"), spec, {});
+          bindSceneTools();
+          $("scene3d-note").textContent = spec.banner + " " + spec.note;
+          $("scene3d-msg").textContent = "";
+          await sceneSync();
+        } catch (e) {
+          console.error(e);
+          $("scene3d-msg").textContent = "입체 장면을 시작하지 못했습니다: " + (e.message || e) + " (그래픽 가속이 켜진 크롬에서 열어 주세요.)";
+          scene3dLoading = null;
+          throw e;
+        }
+      })();
+    }
+    await scene3dLoading;
+  }
+  if (scene3dOpen && scene3d) scene3d.start();
+}
+function closeScene3d() {
+  scene3dOpen = false;
+  $("scene3d").hidden = true; document.body.classList.remove("scene-open"); $("scene3d-btn").setAttribute("aria-pressed", "false");
+  if (scene3d) scene3d.stop();
+}
+// 5D-1: 보기 도구와 부품 정보 패널. 값은 파이썬 part_info 가 4C 화면 행에서 그대로 가져온다.
+let panelHtml = "";
+async function renderPanel() {
+  const pn = $("scene3d-panel"), id = scene3d && scene3d.selected;
+  if (!id) { pn.hidden = true; panelHtml = ""; return; }
+  let info;
+  try { info = await call("engine", "part_info", { part: id }); } catch (e) { console.error(e); return; }
+  const rows = info.rows.map((r) => `<div class="l">${esc(r.label)}</div><div class="v"><span data-part-row="${esc(r.id)}">${r.missing ? "—" : esc(r.value)}</span>${r.unit ? `<span class="u" data-part-unit="${esc(r.id)}">${esc(r.unit)}</span>` : ""}</div>`).join("");
+  const dims = info.dims.map((d) => `<div class="l">${esc(d.label)}</div><div class="v"><span data-part-dim="${esc(d.key)}">${esc(String(d.value))}</span><span class="u">${esc(d.unit)}</span><span class="tag" ${d.source ? `title="${esc(d.source)}"` : ""}>${esc(d.conf)}${d.source ? " 출처 표기" : ""}</span></div>`).join("");
+  const html = `<button type="button" class="close" id="scene3d-panel-close">닫기</button><h3 data-part-name="${esc(info.id)}">${esc(info.name)}</h3><div class="desc">${esc(info.desc)}</div>`
+    + `<h4>지금 값 (조작 화면과 같은 값)</h4><div class="kv">${rows}</div>`
+    + (dims ? `<h4>치수</h4><div class="kv">${dims}</div>` : "")
+    + `<div class="banner">${esc(info.banner)}</div>`;
+  if (html !== panelHtml) { panelHtml = html; pn.innerHTML = html; }
+  pn.hidden = false;
+}
+function bindSceneTools() {
+  const s = scene3d;
+  s.onSelect = () => { panelHtml = ""; renderPanel(); };
+  s.onLabels = (on) => $("sc-labels").setAttribute("aria-pressed", String(on));
+  for (const b of document.querySelectorAll("#sc-views button")) b.addEventListener("click", () => s.goView(b.dataset.view));
+  $("sc-hide-frame").addEventListener("click", () => { const on = $("sc-hide-frame").getAttribute("aria-pressed") !== "true"; $("sc-hide-frame").setAttribute("aria-pressed", String(on)); s.setHidden("frame", on); });
+  $("sc-labels").addEventListener("click", () => { s.setLabels($("sc-labels").getAttribute("aria-pressed") !== "true"); $("sc-labels").setAttribute("aria-pressed", String(s.labelsOn)); });
+  $("sc-reset").addEventListener("click", () => {
+    s.resetAll(); $("sc-section").value = 0; $("sc-explode").value = 0; $("sc-section-v").textContent = "0 %"; $("sc-explode-v").textContent = "0 %";
+    $("sc-hide-frame").setAttribute("aria-pressed", "false"); $("sc-labels").setAttribute("aria-pressed", "false");
+  });
+  $("sc-section").addEventListener("input", () => { const v = Number($("sc-section").value); s.setSection(v / 100); $("sc-section-v").textContent = v + " %"; });
+  $("sc-explode").addEventListener("input", () => { const v = Number($("sc-explode").value); s.setExplode(v / 100); $("sc-explode-v").textContent = v + " %"; });
+  $("scene3d-panel").addEventListener("click", (e) => { if (e.target.id === "scene3d-panel-close") s.select(null); });
+  // 5D-2: 발광·초점·사진·화질·속도 기록
+  const LBL = { high: "높음", standard: "표준", low: "낮음" };
+  s.onFx = (fx) => { $("sc-bloom").setAttribute("aria-pressed", String(fx.bloom)); $("sc-dof").setAttribute("aria-pressed", String(fx.dof)); $("sc-preset").value = s.preset; };
+  s.onDof = (on) => $("sc-dof").setAttribute("aria-pressed", String(on));
+  s.onPerf = (fps, preset) => { $("sc-perf").textContent = `화면 속도 ${fps.toFixed(0)} 프레임/초 · 화질 ${LBL[preset]}`; $("sc-preset").value = preset; };
+  s.onPhotoUi = (hidden) => $("scene3d").classList.toggle("photo", hidden);
+  s.onFx(s.fx);
+  $("sc-bloom").addEventListener("click", () => { s.setBloom(!s.fx.bloom); s.onFx(s.fx); });
+  $("sc-dof").addEventListener("click", () => { s.setDof(!s.fx.dof); });
+  $("sc-preset").addEventListener("change", () => { s.setPreset($("sc-preset").value); });
+  $("sc-photo").addEventListener("click", async () => {
+    const r = await s.photo(2);
+    if (!r.blob) return;
+    const d = new Date(), z = (n) => String(n).padStart(2, "0");
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(r.blob); a.download = `입체장면_${d.getFullYear()}${z(d.getMonth() + 1)}${z(d.getDate())}_${z(d.getHours())}${z(d.getMinutes())}${z(d.getSeconds())}.png`;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  });
+  $("sc-rec").addEventListener("click", () => {
+    if (!s.recActive()) { s.recStart(); $("sc-rec").setAttribute("aria-pressed", "true"); $("sc-rec").textContent = "속도 기록 끝"; return; }
+    const r = s.recStop();
+    $("sc-rec").setAttribute("aria-pressed", "false"); $("sc-rec").textContent = "속도 기록 시작";
+    if (r) $("sc-perf").textContent = `기록: 평균 ${r.avgFps.toFixed(1)} 프레임/초 · ${r.seconds.toFixed(0)}초 · 화질 ${LBL[r.preset]}`;
+  });
+}
+$("scene3d-btn").addEventListener("click", () => { (scene3dOpen ? Promise.resolve(closeScene3d()) : openScene3d()).catch(() => {}); });
+
 // ------------------------------------------------------------------ 시험 손잡이
 window.__test = {
   ready: false,
@@ -479,6 +579,10 @@ window.__test = {
   resetBlock: () => { T.maxBlock = 0; T.longTasks.length = 0; },
   commLost: () => commLost,
   pushDeposit: () => pushDeposit(),
+  openScene3d, closeScene3d, scene3d: () => scene3d,
+  scene: () => (scene3d ? scene3d.readout() : null),
+  renderPanel: () => queued(renderPanel),
+  sceneSync: () => queued(sceneSync),
   waitDeposit: async (timeoutMs) => { const t0 = performance.now(); while (performance.now() - t0 < timeoutMs) { if (depProgress.total > 0 && depProgress.done >= depProgress.total && depProgress.version === engineVersion) return true; await new Promise((r) => setTimeout(r, 200)); } return false; },
 };
 

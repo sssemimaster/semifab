@@ -1,0 +1,198 @@
+{
+  "banner": "2단계 조건부 완료: 독립 검증 없음. 엔진은 소진 자료에서의 일관성만 확인됨.",
+  "stage": "5B",
+  "items": {
+    "G1": {
+      "pass": true,
+      "families": [
+        "석영",
+        "스테인리스",
+        "알루미늄",
+        "도장 패널",
+        "세라믹",
+        "실리콘 웨이퍼",
+        "고분자",
+        "고무",
+        "구리",
+        "유리",
+        "단열재",
+        "콘크리트"
+      ]
+    },
+    "G2": {
+      "pass": true,
+      "environment": true
+    },
+    "G3": {
+      "pass": true,
+      "shadow_map": 2048
+    },
+    "G4": {
+      "pass": true,
+      "tone": "ACES",
+      "space": "srgb"
+    },
+    "G9": {
+      "pass": true,
+      "antialias": true,
+      "presets": {
+        "high": {
+          "shadow_map": 4096,
+          "pixel_ratio": 2,
+          "preset": "high"
+        },
+        "standard": {
+          "shadow_map": 2048,
+          "pixel_ratio": 1.25,
+          "preset": "standard"
+        },
+        "low": {
+          "shadow_map": 1024,
+          "pixel_ratio": 1,
+          "preset": "low"
+        }
+      },
+      "note": "후처리(bloom·피사계 심도)는 5D 에서 붙이므로 프리셋이 바꾸는 값은 그림자 크기·픽셀 비율뿐(사전 등록의 '후처리'는 G5, 5D)."
+    },
+    "F4": {
+      "pass": false,
+      "poses": {
+        "대기(보트 내림)": {
+          "rodToWafer": 9,
+          "rodToLiner": 9,
+          "waferToLiner": 30,
+          "waferTopToTube": 1482.0599853515625,
+          "bad": [],
+          "pass": true
+        },
+        "증착(보트 올림)": {
+          "rodToWafer": 9,
+          "rodToLiner": 9,
+          "waferToLiner": 30,
+          "waferTopToTube": -17.939892578125182,
+          "bad": [],
+          "pass": false
+        }
+      },
+      "min_mm": 5.0,
+      "note": "5B 에서는 정지 자세 2가지(대기·증착)만. 로딩 중·보트 인·언로딩·이송 중과 포크 간격은 5C(상태 연결 뒤)에서 판정 — 아직 통과로 세지 않음."
+    },
+    "G13": {
+      "pass": true,
+      "meshes": 247,
+      "instances": 1263,
+      "meshes_plus_instances": 1510,
+      "bolts": 542,
+      "nameplates": 18,
+      "gauges": 3,
+      "pipes": 5,
+      "note": "금속 마감 거칠기·반사 차이는 재질 정의에서 확인(스테인리스 0.32, 알루미늄 0.42, 도장 0.5 등). 모양의 좋고 나쁨은 U1."
+    },
+    "STILL": {
+      "pass": true,
+      "stills": {
+        "전체": {
+          "black_frac": 0.0,
+          "lum_std": 0.2541459463968822,
+          "clipped_frac": 0.0,
+          "pass": true
+        },
+        "정면": {
+          "black_frac": 0.0,
+          "lum_std": 0.2755206320716961,
+          "clipped_frac": 2.03862660944206e-05,
+          "pass": true
+        },
+        "반응로": {
+          "black_frac": 0.0,
+          "lum_std": 0.2721089851830582,
+          "clipped_frac": 8.047210300429185e-06,
+          "pass": true
+        }
+      },
+      "rule": "검은 픽셀 <40 %, 밝기 표준편차 ≥0.08, 흰색 날림 <2 %"
+    },
+    "errors": {
+      "pass": true,
+      "page_errors": []
+    }
+  },
+  "info": {
+    "toneMapping": "ACES",
+    "outputColorSpace": "srgb",
+    "shadowsEnabled": true,
+    "keyCastsShadow": true,
+    "shadowMap": 2048,
+    "environment": true,
+    "antialias": true,
+    "pixelRatio": 1.25,
+    "preset": "standard",
+    "presets": [
+      "high",
+      "standard",
+      "low"
+    ],
+    "families": [
+      "석영",
+      "스테인리스",
+      "알루미늄",
+      "도장 패널",
+      "세라믹",
+      "실리콘 웨이퍼",
+      "고분자",
+      "고무",
+      "구리",
+      "유리",
+      "단열재",
+      "콘크리트",
+      "발광",
+      "글자 판"
+    ],
+    "stats": {
+      "meshes": 247,
+      "instances": 1263,
+      "bolts": 542,
+      "nameplates": 18,
+      "gauges": 3,
+      "pipes": 5
+    },
+    "wafers": 150,
+    "drawCalls": 444,
+    "triangles": 343184
+  },
+  "judged": [
+    "G1",
+    "G2",
+    "G3",
+    "G4",
+    "G9",
+    "F4",
+    "G13",
+    "STILL",
+    "errors"
+  ],
+  "failed": [
+    "F4"
+  ],
+  "all_passed": false,
+  "not_judged_in_5B": [
+    "F1",
+    "F2",
+    "F3",
+    "F5",
+    "F6",
+    "F7",
+    "G5",
+    "G6",
+    "G7",
+    "G8",
+    "G10",
+    "G11",
+    "G12",
+    "G14",
+    "R1",
+    "U1",
+    "F4 나머지 4자세"
+  ],
+  "time": "2026-12-18 22:25:05"
+}

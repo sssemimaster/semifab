@@ -85,7 +85,7 @@ jobs:
           - engine: bridge
             only: ""
           - engine: pyodide
-            only: "E1,E2,E3,E4,E5"
+            only: "E1,E2,E3,E4,E4B,E5"
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -102,3 +102,28 @@ jobs:
           path: |
             verdict4d_${{ matrix.engine }}.json
             results/phase4d/screens
+
+  scene3d:
+    name: 5단계 3D 장면 판정 (bridge)
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install -e ".[dev]" playwright pillow
+      - run: playwright install --with-deps chromium
+      - name: 5B 판정 (G1–G4, G9, G13, 렌더 이미지, F4 정지 자세)
+        run: python tools/phase5_judge.py --engine bridge --out results/phase5_ci
+      - name: 5C 판정 (F1–F4, 소프트웨어 렌더링; 기준은 사전 등록 그대로)
+        run: python tools/phase5c_judge.py --engine bridge --out results/phase5_ci
+      - name: 5D-1 판정 (F5, F7, G6, G8, G10–G12, G14; 기준은 사전 등록 그대로)
+        run: python tools/phase5d1_judge.py --engine bridge --out results/phase5_ci
+      - name: 5D-2 판정 (G5, G7, F6 낮춤 규칙; 30 fps 기준은 비보북에서 사용자가 확인)
+        run: python tools/phase5d2_judge.py --engine bridge --out results/phase5_ci
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: phase5-bridge
+          path: results/phase5_ci

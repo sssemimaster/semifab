@@ -4,8 +4,8 @@
 
 어느 출처에서 어떤 값을 가져왔고, 원문 어디에 있으며, 어디에 쓰는지 정리한 표입니다.
 
-- 출처 179개 중 값을 가져온 출처 98개
-- 파라미터 544개, 실측 표 67개 (원문 대조 완료 452개)
+- 출처 194개 중 값을 가져온 출처 104개
+- 파라미터 553개, 실측 표 67개 (원문 대조 완료 452개)
 - 2차 인용 74개 (다른 문헌이 인용한 값을 가져온 것. 원 출처를 따로 적음)
 
 쓰임새: `model_input` 엔진 입력, `validation` 검증, `scale_check` 규모 확인, `spec` 장치 사양, `literature_fit` 문헌 맞춤값(비교용), `reference` 참고(수치 없음)
@@ -1305,6 +1305,19 @@ Swihart, Girshick (1999). Thermochemistry and kinetics of silicon hydride cluste
 |---|---|---|---|---|---|---|
 | `si3h8_silylene_elimination_prefactor_swihart` | arrhenius_prefactor | 2e+15 | 1/s | 규모 확인 | 표 3 (WebFetch 요약이 p.68 로 적음) | 아니오 |
 
+### `tel_alpha8_spec_sheet`
+
+저자 미상 (연도 미상). Technical spec for vertical furnace TS4000 / TEL Alpha 8 series (model ALPHA-8S-C), 매각 공고용 사양서. 공매 사이트(openbare-verkopen.be) 게시 PDF. — 서지 미확인
+
+- 접근: 무료
+- 받는 방법: 검색 결과로 확인한 공매 공고 PDF. 주소는 원문 대조 전이라 적지 않음
+
+| id | 종류 | 값 | 단위 | 쓰임새 | 원문 위치 | 원문 대조 |
+|---|---|---|---|---|---|---|
+| `tel_alpha8_boat_production_wafers` | boat_production_wafer_count | 150 | 1 | 장치 사양 | — | 아니오 |
+| `tel_alpha8_boat_slot_count` | boat_slot_count | 170 | 1 | 장치 사양 | — | 아니오 |
+| `tel_alpha8_heater_zone_count` | heater_zone_count | 5 | 1 | 장치 사양 | — | 아니오 |
+
 ### `tempress_m220_process_manual`
 
 저자 미상 (연도 미상). Tempress M220 Process Manual (M220_383_02), horizontal diffusion/LPCVD furnace. Tempress Systems (사본 Univ. of Arizona 클린룸). `M220_383_02` — 서지 미확인
@@ -1422,6 +1435,17 @@ Schoof, Kleijn, Van den Akker, Oosterlaken, Terhorst, Huussen (2002). Simulation
 | `us4897360_leak_check_limit` | leak_rate_upper_bound | 10 | mTorr/min | 장치 사양 | US4897360 명세서 본문 (운전 절차) | 아니오 |
 | `us4897360_silane_mfc_correction_factor` | mfc_gas_correction_factor | 0.6 | 1 | 장치 사양 | US4897360 명세서 본문 | 아니오 |
 
+### `us5316472_vertical_boat_heat_treatment`
+
+저자 미상 (연도 미상). Vertical boat used for heat treatment of semiconductor wafer and vertical heat treatment apparatus (US 5,316,472). USPTO. — 서지 미확인
+
+- 접근: 무료
+- 받는 방법: 검색 결과 주소에서 읽은 특허 번호 5316472. 원문 대조 전
+
+| id | 종류 | 값 | 단위 | 쓰임새 | 원문 위치 | 원문 대조 |
+|---|---|---|---|---|---|---|
+| `us5316472_heater_zone_count_example` | heater_zone_count | 3 | 1 | 장치 사양 | — | 아니오 |
+
 ### `us5561087_patent`
 
 저자 미상 (연도 미상). Method of forming a uniform thin film by cooling wafers during CVD (US 5,561,087). USPTO. `US5561087`
@@ -1432,6 +1456,28 @@ Schoof, Kleijn, Van den Akker, Oosterlaken, Terhorst, Huussen (2002). Simulation
 | id | 종류 | 값 | 단위 | 쓰임새 | 원문 위치 | 원문 대조 |
 |---|---|---|---|---|---|---|
 | `us5561087_center_edge_dT_during_ramp` | wafer_center_edge_temperature_difference | 30 | degC | 규모 확인 | US5561087 / US5702531 본문, 그림 4 설명 | 아니오 |
+
+### `us5820366_dual_vertical_furnace`
+
+저자 미상 (연도 미상). Dual vertical thermal processing furnace (US 5,820,366). USPTO. — 서지 미확인
+
+- 접근: 무료
+- 받는 방법: 검색 결과 주소에서 읽은 특허 번호 5820366. 원문 대조 전
+
+| id | 종류 | 값 | 단위 | 쓰임새 | 원문 위치 | 원문 대조 |
+|---|---|---|---|---|---|---|
+| `us5820366_wafer_pitch_conventional_range` | boat_wafer_pitch | 3–5 | mm | 장치 사양 | — | 아니오 |
+
+### `us6344387_wafer_boat_film_formation`
+
+저자 미상 (연도 미상). Wafer boat and film formation method (US 6,344,387). USPTO. — 서지 미확인
+
+- 접근: 무료
+- 받는 방법: 검색 결과 주소에서 읽은 특허 번호 6344387. 원문 대조 전
+
+| id | 종류 | 값 | 단위 | 쓰임새 | 원문 위치 | 원문 대조 |
+|---|---|---|---|---|---|---|
+| `us6344387_wafer_pitch_8inch` | boat_wafer_pitch | 10 | mm | 장치 사양 | — | 아니오 |
 
 ### `us6498082_patent`
 
@@ -1466,6 +1512,18 @@ Schoof, Kleijn, Van den Akker, Oosterlaken, Terhorst, Huussen (2002). Simulation
 |---|---|---|---|---|---|---|
 | `us7575431_wafers_per_boat_300mm` | wafer_count | 50–100 | 1 | 규모 확인 | US7575431 본문 (실시예: 300 mm 웨이퍼 약 50–100장, 거의 일정한 간격) | 아니오 |
 
+### `us7648327_wafer_engine_efem`
+
+저자 미상 (연도 미상). Wafer engine (US 7,648,327). USPTO. — 서지 미확인
+
+- 접근: 무료
+- 받는 방법: 검색 결과 주소에서 읽은 특허 번호 7648327. 원문 대조 전
+
+| id | 종류 | 값 | 단위 | 쓰임새 | 원문 위치 | 원문 대조 |
+|---|---|---|---|---|---|---|
+| `semi_e15_1_load_port_max_height` | load_port_max_height | 1386 | mm | 장치 사양 | — | 아니오 |
+| `semi_e15_1_load_port_width` | load_port_width | 505 | mm | 장치 사양 | — | 아니오 |
+
 ### `us8510790_patent`
 
 저자 미상 (연도 미상). US 8,510,790 종형 기판 처리 장치. USPTO. — 서지 미확인
@@ -1499,6 +1557,17 @@ Schoof, Kleijn, Van den Akker, Oosterlaken, Terhorst, Huussen (2002). Simulation
 | id | 종류 | 값 | 단위 | 쓰임새 | 원문 위치 | 원문 대조 |
 |---|---|---|---|---|---|---|
 | `us9105591_sidewall_heater_zones` | heater_zone_count | 5 | 1 | 규모 확인 | US9105591 배경 기술, 그림 1 설명 | 아니오 |
+
+### `us9834378_loader_buffer_e15`
+
+저자 미상 (연도 미상). Loader and buffer for reduced lot size (US 9,834,378). USPTO. — 서지 미확인
+
+- 접근: 무료
+- 받는 방법: 검색 결과 주소에서 읽은 특허 번호 9834378. 원문 대조 전
+
+| id | 종류 | 값 | 단위 | 쓰임새 | 원문 위치 | 원문 대조 |
+|---|---|---|---|---|---|---|
+| `semi_e15_1_load_port_datum_height` | load_port_datum_height | 900 | mm | 장치 사양 | — | 아니오 |
 
 ### `vandenbrekel_bollen_jcg_1981`
 
@@ -1743,6 +1812,7 @@ Wray, Connolly (1959). Thermal Conductivity of Clear Fused Silica at High Temper
 | `jensen_graves_1983` | Jensen, Graves (1983). Modeling and Analysis of Low Pressure CVD Reactors. Journal of the Electrochemical Society 130(9), 1950-1957. | 유료 | IOPscience(ECS) 유료. 건국대 도서관 → 전자저널에서 'Journal of the Electrochemical Society' 제공 연도에 출판 연도가 들어가는지 확인. 없으면 RISS 해외학술논문 → 원문복사 신청 또는 도서관 상호대차 | 엔진 입력 |
 | `jes_1974_silane_si111_beam` | 저자 미상 (1974). Kinetics of silane pyrolysis on a silicon (111) surface by molecular beam sampling. Journal of the Electrochemical Society 121(7), 899. `doi:10.1149/1.2401950` — 서지 미확인 | 유료 | IOP 서지 페이지에서 초록만 봄. 저자·제목 정확한 문구 미확인 | 참고(수치 없음) |
 | `jes_1989_vlpcvd_epitaxy` | 저자 미상 (1989). Chemical Vapor Deposition of Epitaxial Silicon from Silane at Low Temperatures I. Very Low Pressure Deposition. Journal of the Electrochemical Society. — 서지 미확인 | 유료 | 저자·권·쪽 모두 미확인. scilit 검색 결과로 제목과 초록만 봄. 건국대 전자저널에서 제목으로 찾기 | 참고(수치 없음) |
+| `jtekt_vertical_furnace_page` | 저자 미상 (연도 미상). Vertical furnace (VF-5900, VF-5700, VF-5300 stocker type). JTEKT. — 서지 미확인 | 무료 | JTEKT 반도체 장비 소개 페이지(검색 결과 요약에서 읽음) | 참고(수치 없음) |
 | `kaist_poly_growth_mechanism` | 저자 미상 (연도 미상). Growth Mechanism of Polycrystalline Silicon Using Silane Gases by LPCVD (사일렌 가스를 사용하여 저압화학증착법으로 증착한 다결정 실리콘의 성장에 관한 연구). KAIST. `hdl:10203/47223` — 서지 미확인 | 확인 필요 | RISS 학위논문에서 제목 검색. KAIST DSpace 에는 파일이 없음 | 검증 |
 | `kitamura_ao_2007` | Kitamura, Pilon, Jonasz (2007). Optical constants of silica glass from extreme ultraviolet to far infrared at near room temperature. Appl. Opt. 46, 8118-8133. `doi:10.1364/AO.46.008118` | 확인 필요 | 값은 refractiveindex.info 데이터베이스에서 무료 | — |
 | `kleijn_jes_1991` | Kleijn (1991). A Mathematical Model for the Hydrodynamics and Gas Phase Reactions in Silicon LPCVD in a Single-Wafer Reactor. Journal of The Electrochemical Society. `J. Electrochem. Soc. 138(7), 2190–2200` | 유료 | 2026-12 사용자가 PDF 를 구해 줌. 저장소에 넣지 않는다 | 참고(수치 없음) |
@@ -1770,10 +1840,18 @@ Wray, Connolly (1959). Thermal Conductivity of Clear Fused Silica at High Temper
 | `shimizu_mrs_2002` | Shimizu, Ogino, Sugiyama, Koshi, Shimogaki (2002). Phenomenological and Elementary Reaction Analysis of Poly-crystalline Silicon CVD Process. MRS Proceedings. | 유료 | Cambridge Core MRS Online Proceedings 유료 → 원문복사가 현실적 | 검증 |
 | `sik_jap_1998` | Šik, Hora, Humlíček (1998). Optical functions of silicon at high temperatures. J. Appl. Phys. 84, 6291-6298. `doi:10.1063/1.368951` | 유료 | 값은 refractiveindex.info 데이터베이스에서 무료 | — |
 | `snu_1996_sih4_decomposition` | 저자 미상 (1996). Si 및 BST 박막 제조를 위한 화학 증착 공정에서 반응물의 분해 특성에 관한 연구. 서울대학교 대학원 (박사, 지도교수 문상흡). `hdl:10371/59490` — 서지 미확인 | 확인 필요 | RISS 학위논문에서 제목 검색 → '원문보기' | 엔진 입력 |
+| `tel_evaros_linkedin_post` | 저자 미상 (연도 미상). TEL EVAROS batch thermal processing system for 300 mm wafers (소개 게시글). LinkedIn. — 서지 미확인 | 무료 | LinkedIn 게시글 검색 요약. 제조사 보도자료와 대조하지 않음 | 참고(수치 없음) |
+| `threejs_0_187_0_npm` | three.js 저자들 (2026). three.js 0.187.0 (npm 패키지 three@0.187.0, 코어와 애드온 19개). npm registry. `npm:three@0.187.0` | 무료 | tools/vendor_three.py 가 npm pack 으로 받아 web/vendor/three/ 에 복사(코어, 애드온, MIT 라이선스 파일, VERSION.txt) | 참고(수치 없음) |
+| `us10605530_liner_flange_injector` | 저자 미상 (연도 미상). Assembly of a liner and a flange for a vertical furnace as well as the liner and the vertical furnace (US 10,605,530). USPTO. — 서지 미확인 | 무료 | 검색 결과 주소에서 읽은 특허 번호 10605530. 원문 대조 전 | 장치 사양 |
+| `us5310339_heat_treatment_wafer_boat` | 저자 미상 (연도 미상). Heat treatment apparatus having a wafer boat (US 5,310,339). USPTO. — 서지 미확인 | 무료 | 검색 결과 주소에서 읽은 특허 번호 5310339. 원문 대조 전 | 장치 사양 |
+| `us8167521_vertical_heat_processing_apparatus` | 저자 미상 (연도 미상). Substrate transfer apparatus and vertical heat processing apparatus (US 8,167,521). USPTO. — 서지 미확인 | 무료 | 검색 결과 주소에서 읽은 특허 번호 8167521. 원문 대조 전 | 장치 사양 |
+| `us8591657_substrate_processing_manifold` | 저자 미상 (연도 미상). Substrate processing apparatus and method of manufacturing semiconductor device (US 8,591,657). USPTO. — 서지 미확인 | 무료 | 검색 결과 주소에서 읽은 특허 번호 8591657. 원문 대조 전 | 장치 사양 |
+| `us8791031_substrate_processing_shutter` | 저자 미상 (연도 미상). Method of manufacturing semiconductor device, method of processing substrate and substrate processing apparatus (US 8,791,031). USPTO. — 서지 미확인 | 무료 | 검색 결과 주소에서 읽은 특허 번호 8791031. 원문 대조 전 | 장치 사양 |
 | `vandenabeele_maex_jap_1992` | Vandenabeele, Maex (1992). (제목 확인 필요). Journal of Applied Physics 72, 5867. — 서지 미확인 | 유료 | AIP Publishing (J. Appl. Phys. 72, 5867). Timans 1993 참고문헌 12 로만 확인. 제목은 원문 확인 필요 | — |
 | `vdi_heat_atlas_2010` | 저자 미상 (2010). VDI Heat Atlas, 2nd ed. (PPDS gas property polynomials). Springer. — 서지 미확인 | 유료 | 책은 유료. 다항식 계수는 chemicals 패키지에 무료로 실려 있음 | — |
 | `view3d_walton` | Walton (2002). View3D view factor program (adaptive integration, NISTIR 6925). NIST (public domain); maintained ports at NREL GitHub and SourceForge. `NISTIR 6925` | 무료 | 무료: GitHub NREL/View3D-3.2 | 참고(수치 없음) |
 | `vuye_tsf_1993` | Vuye, Fisson, Nguyen Van, Wang, Rivory, Abelès (1993). Temperature dependence of the dielectric function of silicon using in situ spectroscopic ellipsometry. Thin Solid Films 233, 166-170. `doi:10.1016/0040-6090(93)90082-Z` | 유료 | 값은 refractiveindex.info 데이터베이스에서 무료 | — |
+| `waltech_rubin_graphics_reference` | 저자 미상 (2026). VERA RUBIN STUDIO (월텍남 3D 데이터센터) 인터랙티브 3D 페이지. waltech.up.railway.app. — 서지 미확인 | 무료 | 사용자가 그래픽 수준 참고용으로 알려 준 페이지. 하드웨어 가속 Chrome 이 필요 | 참고(수치 없음) |
 | `weerts_decroon_marin` | Weerts, de Croon, Marin (1997). Low-Pressure Chemical Vapor Deposition of Polycrystalline Silicon: Analysis of Nonuniform Growth in an Industrial-Scale Reactor. Journal of the Electrochemical Society 144(9), 3213-3221. | 무료 | TU/e 연구 포털(research.tue.nl)에 공개본 다운로드 기록이 있음 → 논문 페이지에서 PDF 받기. 없으면 IOPscience(ECS) 유료. 건국대 도서관 → 전자저널에서 'Journal of the Electrochemical Society' 제공 연도에 출판 연도가 들어가는지 확인. 없으면 RISS 해외학술논문 → 원문복사 신청 또는 도서관 상호대차 | 검증 |
 | `weerts_idis_report_1995` | Weerts, de Wild, de Croon (1995). Polysilicon Deposition, LPCVD Reactor Modelling and Design: Final Report of the Interreg-IDIS Programme. Eindhoven University of Technology, Chemische Reactor Technologie. | 확인 필요 | TU/e 포털에 PDF 없음. 필요하면 TU/e 도서관에 문의 | 참고(수치 없음) |
 | `weerts_jes_1997` | Weerts, de Croon, Marin (1997). Low-Pressure Chemical Vapor Deposition of Polycrystalline Silicon: Analysis of Nonuniform Growth in an Industrial-Scale Reactor. Journal of the Electrochemical Society 144(9), 3213-3221. `doi:10.1149/1.1837986` | 유료 | 2026-12-13 사용자가 PDF 를 줌(원문 대조 완료). PDF 는 저장소에 넣지 않는다 | 참고(수치 없음) |
