@@ -101,8 +101,10 @@ export async function createScene(host, spec, options = {}) {
     }
     g.fillStyle = "#222"; g.font = `700 22px ${FONT}`; g.textAlign = "center"; g.fillText(label, 128, 178);
     g.font = `600 16px ${FONT}`; g.fillText(String(lo), 64, 214); g.fillText(String(hi), 192, 214);
-    const a = Math.PI * 0.75 + frac * Math.PI * 1.5;
-    g.strokeStyle = "#c01818"; g.lineWidth = 5; g.beginPath(); g.moveTo(128, 128); g.lineTo(128 + Math.cos(a) * 88, 128 + Math.sin(a) * 88); g.stroke();
+    if (frac !== null) {
+      const a = Math.PI * 0.75 + frac * Math.PI * 1.5;
+      g.strokeStyle = "#c01818"; g.lineWidth = 5; g.beginPath(); g.moveTo(128, 128); g.lineTo(128 + Math.cos(a) * 88, 128 + Math.sin(a) * 88); g.stroke();
+    }
     g.fillStyle = "#222"; g.beginPath(); g.arc(128, 128, 9, 0, Math.PI * 2); g.fill();
     const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
   };
@@ -130,9 +132,11 @@ export async function createScene(host, spec, options = {}) {
     floor: fam("콘크리트", new THREE.MeshStandardMaterial({ map: noiseTex(1024, 1024, "#4a5058", 26, 8), roughness: 0.82, metalness: 0.05 })),
   };
   M.floor.map.repeat.set(10, 10);
+  M.needle = fam("도장 패널", new THREE.MeshStandardMaterial({ color: 0xc01818, roughness: 0.4, metalness: 0.1 }));
   const glowMat = (hex, i = 1.6) => fam("발광", new THREE.MeshStandardMaterial({ color: 0x111111, emissive: hex, emissiveIntensity: i, roughness: 0.5 }));
 
   // ---------------------------------------------------------------- 부품 등록·형상 도우미(mm)
+  const _t0 = performance.now();
   const rig = new THREE.Group();
   rig.scale.setScalar(MM);
   scene.add(rig);
@@ -190,9 +194,37 @@ export async function createScene(host, spec, options = {}) {
     const g = new THREE.Group(); g.position.set(...pos); if (rot) g.rotation.set(...rot); parent.add(g);
     mesh(new THREE.TorusGeometry(R, R * 0.12, 12, 40), M.steel, g, [0, 0, 0]);
     mesh(new THREE.CircleGeometry(R, 40), new THREE.MeshStandardMaterial({ map: dialTexture(label, lo, hi, frac), roughness: 0.3 }), g, [0, 0, 2], { cast: false });
+    let needle = null;
+    if (frac === null) {   // 5G-1: 엔진 값에 따라 도는 바늘(화면 판에 그려 넣지 않고 따로 둔다)
+      needle = new THREE.Group(); needle.position.set(0, 0, 3.5); g.add(needle);
+      mesh(new THREE.BoxGeometry(R * 0.07, R * 0.8, 1.6), M.needle, needle, [0, R * 0.34, 0], { cast: false });
+      setNeedle(needle, 0);
+    }
     mesh(new THREE.CircleGeometry(R * 0.98, 40), new THREE.MeshPhysicalMaterial({ color: 0xffffff, transparent: true, opacity: 0.1, roughness: 0.02, clearcoat: 1, depthWrite: false }), g, [0, 0, 5], { cast: false });
     S.stats.gauges++;
+    return { group: g, needle };
   };
+  // ---------------------------------------------------------------- 5G-1: 곧은 관·방향 있는 원통 도우미, 포트 마디
+  const UPV = new THREE.Vector3(0, 1, 0);
+  const axial = (parent, mat, r, len, center, dir, seg = 20, r2) => {
+    const d = new THREE.Vector3(...dir).normalize();
+    const m = cyl(r, len, mat, parent, center, { seg, r2 });
+    m.quaternion.setFromUnitVectors(UPV, d);
+    return m;
+  };
+  const pipe = (pts, r, mat, parent, seg = 16) => {
+    for (let i = 0; i < pts.length - 1; i++) {
+      const a = new THREE.Vector3(...pts[i]), b = new THREE.Vector3(...pts[i + 1]);
+      const d = b.clone().sub(a), len = d.length();
+      axial(parent, mat, r, len, [(a.x + b.x) / 2, (a.y + b.y) / 2, (a.z + b.z) / 2], [d.x, d.y, d.z], seg);
+      if (i > 0) sph(r * 1.02, mat, parent, pts[i]);
+    }
+    S.stats.pipes++;
+  };
+  S.ports = {};
+  const portNode = (name, p) => { const n = new THREE.Object3D(); n.name = `port:${name}`; n.position.set(p[0], p[1], p[2]); rig.add(n); S.ports[name] = n; };
+  const needleDeg = (n) => (-n.rotation.z * 180) / Math.PI;
+  const setNeedle = (n, frac) => { if (!n) return; n.rotation.z = (-(-135 + 270 * Math.min(1, Math.max(0, frac))) * Math.PI) / 180; };
 
   // ---------------------------------------------------------------- 바닥
   {
@@ -223,11 +255,20 @@ export async function createScene(host, spec, options = {}) {
     cyl(D.liner_inner_radius + D.liner_wall, 1120, M.quartz, liner, [0, tubeBase + 560, 0], { open: true, seg: 72, cast: false });
     cyl(D.liner_inner_radius, 1120, M.quartz, liner, [0, tubeBase + 560, 0], { open: true, seg: 72, cast: false });
     // 가스 주입관(옆에 세로로 선 가는 석영 관, 구멍은 위로 갈수록 촘촘)
-    const inj = new THREE.Group(); liner.add(inj);
-    cyl(11, 1080, M.quartzDense, inj, [-150, tubeBase + 540, -95], { seg: 20, cast: false });
+    const inj = grp("injector", furnace);
+    const IA = (25 * Math.PI) / 180, IR = 162, IU = [Math.sin(IA), Math.cos(IA)], IX = IU[0] * IR, IZ = IU[1] * IR;   // 5G-1: 앞 열린 면쪽(보이는 자리)
+    cyl(D.injector_radius, D.injector_height, M.quartzDense, inj, [IX, tubeBase + D.injector_height / 2, IZ], { seg: 20, cast: false });
+    sph(D.injector_radius * 1.5, M.quartzDense, inj, [IX, tubeBase + 8, IZ]);
+    sph(D.injector_radius * 1.1, M.quartzDense, inj, [IX, tubeBase + D.injector_height, IZ]);
+    cyl(D.injector_radius * 2.4, 70, M.quartzDense, inj, [IX, tubeBase + 40, IZ], { seg: 24, cast: false });   // 5G-1: 아래 받침 마디
+    for (let i = 0; i < 5; i++) cyl(D.injector_radius * 1.9, 14, M.quartzDense, inj, [IX, tubeBase + 220 + i * 190, IZ], { seg: 24, cast: false });   // 석영 지지 고리
     const holes = new THREE.InstancedMesh(new THREE.SphereGeometry(4.5, 8, 6), M.rubber, 26); const mh = new THREE.Matrix4();
-    for (let i = 0; i < 26; i++) { mh.setPosition(-150 + 9.2, tubeBase + 60 + (1000 * Math.pow(i / 25, 0.8)), -95 + 2); holes.setMatrixAt(i, mh); }
+    for (let i = 0; i < 26; i++) { mh.setPosition(IX + IU[0] * 9.2, tubeBase + 60 + (1000 * Math.pow(i / 25, 0.8)), IZ + IU[1] * 9.2); holes.setMatrixAt(i, mh); }
     inj.add(holes); S.stats.instances += 26; S.stats.meshes++;
+    // 5G-1: 아래쪽 가스 공급 관(내관 벽을 지나 앞으로 나와 너트로 끝남)
+    axial(inj, M.quartzDense, 14, 150, [IU[0] * 232, tubeBase + 40, IU[1] * 232], [IU[0], 0, IU[1]], 20);
+    axial(inj, M.steelDark, 30, 42, [IU[0] * 330, tubeBase + 40, IU[1] * 330], [IU[0], 0, IU[1]], 6);   // 육각 너트
+    axial(inj, M.steel, 18, 50, [IU[0] * 372, tubeBase + 40, IU[1] * 372], [IU[0], 0, IU[1]], 20);
     // 매니폴드
     const man = grp("manifold", furnace);
     cyl(D.manifold_outer_radius, D.manifold_height, M.steel, man, [0, manY + D.manifold_height / 2, 0], { seg: 72 });
@@ -268,6 +309,88 @@ export async function createScene(host, spec, options = {}) {
     cyl(D.heater_outer_radius + 10, 70, M.steel, capTop, [0, z0 + zoneH * D.heater_zones + 35, 0], { seg: 72 });
     boltRing(0, z0 + zoneH * D.heater_zones + 73, 0, D.heater_outer_radius - 25, 24, 9);
     cyl(D.heater_outer_radius + 60, 70, M.steelDark, capTop, [0, manY + D.manifold_height - 5, 0], { seg: 72, open: false });
+  }
+
+
+  // ---------------------------------------------------------------- 5G-1: 포트 마디, 열전대, 히터 전력 단자, 냉각 덕트 (치수는 모두 [가정], 구조 개념은 BASIS 의 특허)
+  {
+    for (const [k, p] of Object.entries(spec.ports)) portNode(k, p);
+    const ZH = D.heater_zone_height, Z0 = tubeBase + 30, NZ = D.heater_zones;
+    const zc = (z) => Z0 + ZH * z + ZH / 2;
+    // 매니폴드 포트 노즐(열전대·압력·정화): 옆면에서 바깥으로 나온 짧은 관과 끝 플랜지
+    const man = S.parts.get("manifold");
+    for (const [nm, len] of [["tc.profile", 56], ["pressure", 240], ["purge", 56]]) {   // 압력 포트는 히터 덮개 판 밖까지 길게 뺌
+      const p = spec.ports[nm], d = [p[0], 0, p[2]], n = Math.hypot(d[0], d[2]);
+      const u = [d[0] / n, 0, d[2] / n];
+      axial(man, M.steel, 15, len, [p[0] + u[0] * (len / 2 - 6), p[1], p[2] + u[2] * (len / 2 - 6)], u, 20);
+      axial(man, M.steelDark, 22, 10, [p[0] + u[0] * (len - 6), p[1], p[2] + u[2] * (len - 6)], u, 20);
+    }
+    // O링(매니폴드 위·아래 접합면)과 클램프 링
+    mesh(new THREE.TorusGeometry(215, 5.5, 8, 72), M.rubber, man, [0, manY + D.manifold_height + 2, 0], { rot: [Math.PI / 2, 0, 0], cast: false });
+    mesh(new THREE.TorusGeometry(215, 5.5, 8, 72), M.rubber, man, [0, manY - 2, 0], { rot: [Math.PI / 2, 0, 0], cast: false });
+    mesh(new THREE.TorusGeometry(D.manifold_outer_radius + 38, 9, 10, 72), M.alu, man, [0, manY + D.manifold_height / 2, 0], { rot: [Math.PI / 2, 0, 0] });
+    for (const a of [2.2, -2.2]) {
+      const bx = box(46, 34, 34, M.steelDark, man, [Math.sin(a) * (D.manifold_outer_radius + 52), manY + D.manifold_height / 2, Math.cos(a) * (D.manifold_outer_radius + 52)], { round: 4 });
+      bx.rotation.y = a;
+    }
+
+    // 열전대 칼집
+    const tcs = grp("tc.sheath", furnace);
+    {
+      const ang = (-35 * Math.PI) / 180, rr = 160, sx = Math.sin(ang) * rr, sz = Math.cos(ang) * rr, h = D.injector_height;
+      cyl(D.tc_sheath_radius, h, M.quartzDense, tcs, [sx, tubeBase + h / 2, sz], { seg: 16, cast: false });
+      sph(D.tc_sheath_radius * 1.1, M.quartzDense, tcs, [sx, tubeBase + h, sz]);
+      sph(D.tc_sheath_radius * 1.5, M.quartzDense, tcs, [sx, tubeBase + 6, sz]);
+      for (let z = 0; z < NZ; z++) sph(D.tc_sheath_radius * 1.4, M.copper, tcs, [sx, zc(z), sz]);
+      // 아래쪽 단자관: 내관 벽을 지나 앞으로 나와 너트로 끝남
+      const su = [Math.sin(ang), Math.cos(ang)];
+      axial(tcs, M.quartzDense, 12, 160, [su[0] * 235, tubeBase + 110, su[1] * 235], [su[0], 0, su[1]], 20);
+      axial(tcs, M.steelDark, 26, 40, [su[0] * 335, tubeBase + 110, su[1] * 335], [su[0], 0, su[1]], 6);
+      axial(tcs, M.steel, 16, 50, [su[0] * 376, tubeBase + 110, su[1] * 376], [su[0], 0, su[1]], 20);
+      // 스파이크 열전대: 히터 뒤쪽에서 들어와 끝점이 내관 바깥(반지름 205)에 놓인다
+      const a = (D.tc_spike_angle * Math.PI) / 180, u = [Math.sin(a), 0, Math.cos(a)];
+      for (let k = 1; k <= NZ; k++) {
+        const t = spec.ports[`tc.spike.${k}`], r0 = D.tc_spike_tip_radius, r1 = 375, len = r1 - r0;
+        axial(tcs, M.ceramic, 4.5, len, [u[0] * (r0 + len / 2), t[1], u[2] * (r0 + len / 2)], u, 10);
+        sph(9, M.copper, tcs, t);
+      }
+    }
+    // 열전대 단자함(히터 뒤쪽에 서 있음): 단자 5개와 받침 팔
+    const tbx = grp("tc.box", furnace);
+    {
+      const a = (D.tc_spike_angle * Math.PI) / 180, mid = Z0 + (ZH * NZ) / 2, rc = 420;
+      const g = new THREE.Group(); g.position.set(Math.sin(a) * rc, mid, Math.cos(a) * rc); g.rotation.y = a; tbx.add(g);
+      box(260, ZH * NZ + 50, 90, M.paintDark, g, [0, 0, 0], { round: 8 });
+      for (let z = 0; z < NZ; z++) { box(70, 36, 24, M.steel, g, [0, zc(z) - mid, -57], { round: 3 }); cyl(7, 14, M.copper, g, [-22, zc(z) - mid, -72], { rot: [Math.PI / 2, 0, 0], seg: 12 }); cyl(7, 14, M.copper, g, [22, zc(z) - mid, -72], { rot: [Math.PI / 2, 0, 0], seg: 12 }); }
+      for (const sy of [-1, 1]) for (const sx of [-80, 80]) box(24, 24, 70, M.steelDark, g, [sx, sy * ((ZH * NZ) / 2 - 60), -78], { round: 3 });
+      plate("열전대 단자함", "구역 1–5", 220, 62, g, [0, 560, 46]);
+    }
+    // 히터 전력 단자: 왼쪽 옆면에 구역마다 하나. 전력이 들어가는 구역만 표시등이 켜진다.
+    const hp = grp("heater.power", furnace);
+    S.powerLamps = [];
+    {
+      const xr = -(D.heater_outer_radius + 35);
+      for (let z = 0; z < NZ; z++) {
+        box(70, 90, 60, M.paintDark, hp, [xr, zc(z) - 15, 0], { round: 6 });
+        axial(hp, M.copper, 12, 36, [xr - 53, zc(z) - 15, 0], [1, 0, 0], 16);
+        const lm = glowMat(0xffb020, 0.0); lm.emissiveIntensity = 0; S.powerLamps.push(lm);
+        sph(11, lm, hp, [xr, zc(z) + 48, 0]);
+      }
+      box(18, ZH * NZ - 60, 18, M.copper, hp, [xr - 90, Z0 + (ZH * NZ) / 2, 0], { round: 3 });
+    }
+    // 냉각 공기: 히터 윗덮개의 덕트와 옆의 송풍기 상자
+    const hc = grp("heater.cooling", furnace);
+    {
+      const top = Z0 + ZH * NZ + 70, dr = D.cooling_duct_radius;
+      cyl(dr, 160, M.steel, hc, [0, top + 80, 0], { seg: 40 });
+      cyl(dr + 14, 16, M.steelDark, hc, [0, top + 8, 0], { seg: 40 });
+      cyl(dr + 14, 16, M.steelDark, hc, [0, top + 152, 0], { seg: 40 });
+      pipe([[0, top + 100, 0], [-D.blower_w - 220, top + 100, 0]], 70, M.steel, hc, 24);
+      box(D.blower_w, 260, 300, M.paint, hc, [-D.blower_w / 2 - 440, top + 40, 0], { round: 10 });
+      axial(hc, M.paintBlue, 100, 140, [-D.blower_w - 510, top + 40, 0], [1, 0, 0], 32);
+      box(300, 40, 200, M.alu, hc, [-D.blower_w / 2 - 440, top + 190, 0], { round: 6 });
+      plate("냉각 송풍기", "히터 식힘", 260, 70, hc, [-D.blower_w / 2 - 440, top + 40, 153]);
+    }
   }
 
   // ---------------------------------------------------------------- 실 캡·받침·보트·웨이퍼·엘리베이터·셔터
@@ -318,6 +441,16 @@ export async function createScene(host, spec, options = {}) {
     wafers.castShadow = true; wafers.receiveShadow = true; wafers.userData.partId = "wafers"; wafers.name = "wafers";
     rig.add(wafers); S.wafers = wafers; S.parts.set("wafers", wafers); S.stats.instances += 150; S.stats.meshes++;
   }
+  // 5G-1: 보트 회전 모터. 승강대 팔 옆에 붙은 감속기와 가로 모터가 실 캡과 함께 오르내린다(구동축은 실 캡 아래 덮개 속).
+  {
+    const pm = grp("pedestal.motor", lift), mz = -120, mr = D.motor_radius;
+    box(120, 110, 110, M.paintDark, pm, [135, -150, mz], { round: 6 });                          // 감속기(팔 옆면에 닿음)
+    axial(pm, M.paintBlue, mr, 220, [305, -150, mz], [1, 0, 0], 32);                              // 모터 몸통
+    for (let i = 0; i < 5; i++) axial(pm, M.steel, mr + 3, 6, [215 + i * 40, -150, mz], [1, 0, 0], 32);   // 냉각 날개
+    axial(pm, M.steelDark, mr + 6, 12, [198, -150, mz], [1, 0, 0], 32);
+    box(46, 40, 46, M.steelDark, pm, [330, -150 + mr + 18, mz], { round: 4 });                    // 단자 상자
+    axial(pm, M.steelDark, 16, 60, [135, -150 + 85, mz], [0, 1, 0], 16);                            // 위로 나가는 구동축 덮개
+  }
   // 보트 칸 번호 → 보트 묶음 안의 좌표(mm). 1번이 맨 아래.
   S.boatSlotLocal = (slot) => new THREE.Vector3(0, S.boatBaseY + 16 + (slot - 1) * D.wafer_pitch + D.wafer_thickness_visual / 2, 0);
   S.boatSlotWorldMM = (slot) => S.boatSlotLocal(slot).add(new THREE.Vector3(0, lift.position.y, 0));
@@ -327,12 +460,14 @@ export async function createScene(host, spec, options = {}) {
     const bx = 0, bz = -(D.manifold_outer_radius + 330);
     for (const sx of [-90, 90]) { cyl(18, 1700, M.steelDark, elev, [bx + sx, 850 + 100, bz], { seg: 16 }); box(60, 1700, 24, M.alu, elev, [bx + sx * 2.3, 950, bz - 20]); }
     cyl(30, 1650, M.steel, elev, [bx, 900, bz + 10], { seg: 24 });
-    box(420, 340, 260, M.paintDark, elev, [bx, 120, bz], { round: 10 });
-    plate("보트 엘리베이터", "승강 나사", 300, 70, elev, [bx, 120, bz + 133]);
-    boltGrid(bx, 120, bz + 131, 360, 280, 5, 4, "z", 6);
+    box(420, 250, 260, M.paintDark, elev, [bx, 125, bz], { round: 10 });
+    plate("보트 엘리베이터", "승강 나사", 300, 70, elev, [bx, 125, bz + 133]);
+    boltGrid(bx, 125, bz + 131, 360, 190, 5, 3, "z", 6);
     S.elevCarriage = grp("elevator.carriage", lift);
-    box(150, 70, Math.abs(bz) - 20, M.alu, S.elevCarriage, [0, -70, bz / 2 - 30], { round: 6 });
-    box(210, 150, 170, M.paintDark, S.elevCarriage, [bx, -70, bz + 40], { round: 8 });
+    // 5G-1: 겹침 없이 다시 놓음. 팔은 실 캡 바로 아래(닿기만 함), 너트 블록은 나사 앞쪽, 연결판이 둘을 이음
+    box(150, 50, Math.abs(bz) - 250, M.alu, S.elevCarriage, [0, -71, bz + 380], { round: 3 });
+    box(150, 150, 30, M.alu, S.elevCarriage, [0, -21, bz + 195], { round: 3 });
+    box(210, 150, 170, M.paintDark, S.elevCarriage, [bx, -10, bz + 125], { round: 8 });
   }
   // 노구 셔터: 매니폴드 아래에서 옆으로 돌아 열리고 닫히는 원판
   const shutter = grp("shutter", rig);
@@ -430,6 +565,8 @@ export async function createScene(host, spec, options = {}) {
     box(420, 120, 420, M.paintDark, base, [0, 160, 0], { round: 12 });
     cyl(60, 1560, M.alu, base, [0, 920, 0], { seg: 40 });
     cyl(150, 40, M.steelDark, base, [0, 1720, 0], { seg: 40 });
+    for (const sx of [-45, 45]) box(26, 1500, 10, M.steelDark, base, [sx, 920, 64], { round: 2 });   // 5G-1: 승강 안내 레일
+    box(140, 40, 20, M.steel, base, [0, 190, 120], { round: 3 });
     const head = new THREE.Group(); head.position.set(0, 900, 0); base.add(head);   // 위아래로 움직임
     const turn = new THREE.Group(); head.add(turn);                                   // 돌아서 웨이퍼 쪽을 향함
     box(240, 70, 300, M.paint, turn, [0, -40, 0], { round: 8 });
@@ -438,8 +575,9 @@ export async function createScene(host, spec, options = {}) {
     S.forks = [];
     for (let i = 0; i < 5; i++) {
       const fk = new THREE.Group(); forkGroup.add(fk); S.forks.push(fk);
-      box(60, 3, 260, M.alu, fk, [0, 0, 130]);
-      box(120, 3, 120, M.alu, fk, [0, 0, 0]);
+      for (const sx of [-55, 55]) { box(24, 3, 300, M.alu, fk, [sx, 0, 40], { round: 1 }); box(24, 1.4, 14, M.rubber, fk, [sx, 2, -100], { cast: false }); }   // 5G-1: U 자 끝판(웨이퍼 아래로 두 갈래)과 미끄럼 패드
+      box(134, 3, 40, M.alu, fk, [0, 0, 210]);
+      box(60, 3, 40, M.alu, fk, [0, 0, 250]);
     }
     S.robotBase = base; S.robotHead = head; S.robotTurn = turn; S.forkGroup = forkGroup;
     boltGrid(RX, 160, RZ + 211, 360, 0, 5, 1, "z", 6);
@@ -459,6 +597,7 @@ export async function createScene(host, spec, options = {}) {
     box(160, 28, 210, M.paintDark, g, [0, FOUP_H + 14, 0], { round: 10 });
     box(180, 10, 120, M.alu, g, [0, FOUP_H + 33, 0], { round: 4 });
     for (const sx of [-1, 1]) box(18, 60, 130, M.paintDark, g, [sx * (FOUP_W / 2 + 6), FOUP_H * 0.6, 0], { round: 6 });
+    if (S.bake) { g.traverse((o) => { if (o.isMesh && !o.userData.partId) o.userData.partId = "foup"; }); S.bake(g); }
     return g;
   };
   S.makeFoup = makeFoup;
@@ -477,6 +616,9 @@ export async function createScene(host, spec, options = {}) {
     box(D.load_port_width - 40, 40, 360, M.paint, lg, [px, D.load_port_datum_y - 20, pz + 20], { round: 6 }); // 이동판
     for (const k of [-1, 0, 1]) cyl(8, 14, M.steel, lg, [px + k * 120, D.load_port_datum_y + 7, pz + 20], { seg: 16 }); // 위치 핀
     plate(`로드포트 ${n}`, "FOUP 올리는 자리", 330, 90, lg, [px, 560, pz - 188]);
+    const ledMat = glowMat(0x2ade5a, 0.0); ledMat.emissiveIntensity = 0; (S.portLeds = S.portLeds || []).push(ledMat);   // 5G-1: FOUP 감지 표시등
+    sph(12, ledMat, lg, [px + 190, 700, pz - 186]);
+    for (const sx of [-175, 175]) cyl(7, 22, M.copper, lg, [px + sx, D.load_port_datum_y + 11, pz + 80], { seg: 12 });   // 아래 정화 노즐
     boltGrid(px, 500, pz - 188, 430, 780, 4, 3, "z", 6);
     S.cells.port.push({ pos: [px, D.load_port_datum_y, pz + 20], rotY: Math.PI });
     lps.push([px, pz]);
@@ -491,6 +633,18 @@ export async function createScene(host, spec, options = {}) {
       box(380, y - 40, 40, M.paintDark, opener, [ox + 20, (y - 40) / 2, z], { round: 8 });            // 받침 몸체(위쪽은 아래 오프너 위)
       plate("FOUP 오프너", String(lv + 1), 200, 62, opener, [ox - 250, y + 20, z + FOUP_W / 2 + 20], [0, -Math.PI / 2, 0]);
       S.cells.opener.push({ pos: [ox + 20, y, z], rotY: -Math.PI / 2 });
+    }
+  }
+  const od = grp("opener.door"); S.openerDoors = [];
+  {
+    const [ox, , oz] = L.opener.pos;
+    for (let lv = 0; lv < 2; lv++) {
+      const y = 555 + lv * 450;
+      const pv = new THREE.Group(); pv.position.set(ox - 202, y + FOUP_H / 2, oz); od.add(pv); pv.userData.baseY = y + FOUP_H / 2;
+      box(12, 330, 330, M.paint, pv, [0, 0, 0], { round: 3 });
+      for (const sz of [-100, 100]) cyl(8, 6, M.steel, pv, [-8, 0, sz], { rot: [0, 0, Math.PI / 2], seg: 14 });
+      box(14, 14, 200, M.copper, pv, [-9, 150, 0], { round: 2 });
+      S.openerDoors.push(pv);
     }
   }
   const stocker = grp("stocker");
@@ -515,22 +669,68 @@ export async function createScene(host, spec, options = {}) {
     box(1300, 60, 70, M.alu, handler, [0, 1480, hz], { round: 6 });
     box(300, 50, 60, M.steel, handler, [0, 1380, hz - 90]);
     plate("FOUP 이송 장치", "레일 + 잡는 팔", 300, 80, handler, [0, 1000, hz + 57]);
+    box(1300, 16, 16, M.steelDark, handler, [0, 1540, hz], { round: 2 });   // 5G-1: 보조 레일, 이동 몸체, 잡는 갈고리, 끝 멈춤쇠
+    box(220, 110, 100, M.paintDark, handler, [0, 1480, hz - 20], { round: 6 });
+    for (const sx of [-140, 140]) box(18, 130, 50, M.steel, handler, [sx, 1310, hz - 90], { round: 2 });
+    for (const sx of [-640, 640]) box(40, 110, 110, M.paintDark, handler, [sx, 1480, hz], { round: 4 });
   }
   // ---------------------------------------------------------------- 가스 캐비닛·진공 펌프
   const cabinet = grp("cabinet");
+  S.cabNeedles = {}; S.cabLamps = {}; S.mfcFill = {};
   {
-    const [cx, , cz] = L.cabinet.pos;
-    box(D.cabinet_w, D.cabinet_h, D.cabinet_d, M.paint, cabinet, [cx, D.cabinet_h / 2, cz], { round: 10 });
-    box(D.cabinet_w - 80, D.cabinet_h - 400, 18, M.glass, cabinet, [cx, D.cabinet_h / 2 + 60, cz + D.cabinet_d / 2 + 14], { cast: false });
-    for (const sx of [-1, 1]) cyl(10, 160, M.steel, cabinet, [cx + sx * 330, D.cabinet_h / 2 + 60, cz + D.cabinet_d / 2 + 40], { seg: 16 });
-    plate("가스 캐비닛", "SiH4 · N2 · 압축공기", 520, 150, cabinet, [cx, D.cabinet_h - 150, cz + D.cabinet_d / 2 + 12]);
-    gauge(cabinet, [cx - 200, 1280, cz + D.cabinet_d / 2 + 18], [0, 0, 0], "SiH4", 0, 100, 0.62);
-    gauge(cabinet, [cx, 1280, cz + D.cabinet_d / 2 + 18], [0, 0, 0], "N2", 0, 100, 0.74);
-    gauge(cabinet, [cx + 200, 1280, cz + D.cabinet_d / 2 + 18], [0, 0, 0], "압축공기", 0, 100, 0.82);
-    // 실린더 밸브 줄
-    for (let i = 0; i < 4; i++) { cyl(20, 120, M.steel, cabinet, [cx - 240 + i * 160, 560, cz + D.cabinet_d / 2 + 30], { seg: 16 }); sph(34, M.paintBlue, cabinet, [cx - 240 + i * 160, 650, cz + D.cabinet_d / 2 + 30]); }
-    boltGrid(cx, D.cabinet_h / 2, cz + D.cabinet_d / 2 + 4, D.cabinet_w - 40, D.cabinet_h - 60, 6, 10, "z", 5);
+    const [cx, , cz] = L.cabinet.pos, W = D.cabinet_w, H = D.cabinet_h, zf = cz + D.cabinet_d / 2;
+    box(W, H, D.cabinet_d, M.paint, cabinet, [cx, H / 2, cz], { round: 10 });
+    boltGrid(cx, H / 2, zf + 4, W - 40, H - 60, 6, 10, "z", 5);
+    // 가스 패널: 앞판 위에 가스 줄 4개(SiH4·SiH4 공압 줄·N2·압축공기), 밸브, 조절기, 필터, 압력계, MFC
+    const pn = grp("cabinet.panel");
+    box(W - 100, 1500, 16, M.paintDark, pn, [cx, 1000, zf + 8], { round: 4 });
+    const xs = [-240, 0, 240];
+    xs.forEach((xo) => {
+      cyl(9, 1300, M.steel, pn, [cx + xo, 1000, zf + 40], { seg: 14 });
+      cyl(20, 120, M.steel, pn, [cx + xo, 560, zf + 40], { seg: 16 });
+      sph(34, M.paintBlue, pn, [cx + xo, 650, zf + 40]);
+      cyl(34, 90, M.paintBlue, pn, [cx + xo, 800, zf + 40], { seg: 20 });
+      cyl(26, 130, M.alu, pn, [cx + xo, 960, zf + 40], { seg: 20 });
+    });
+    const gx = [[-240, "SiH4", "sih4", 2000, D.cabinet_gauge_full_sih4], [0, "N2", "n2", 100, D.cabinet_gauge_full_n2], [240, "압축공기", "cda", 150, D.cabinet_gauge_full_cda]];
+    for (const [xo, nm, key, , full] of gx) {
+      const g = gauge(pn, [cx + xo, 1280, zf + 70], [0, 0, 0], `${nm} psig`, 0, full, null, 55);
+      S.cabNeedles[key] = g.needle;
+      cyl(6, 40, M.steel, pn, [cx + xo, 1220, zf + 52], { seg: 10, rot: [Math.PI / 2, 0, 0] });
+    }
+    // 유량 조절기(MFC) 2개: 막대 길이 = 흐름 / 최대 유량
+    const trackH = 170, fillMat = glowMat(0x2ade5a, 1.1);
+    for (const [xo, key] of [[-240, "sih4"], [0, "n2"]]) {
+      box(100, 220, 80, M.paintDark, pn, [cx + xo, 1530, zf + 60], { round: 5 });
+      box(12, trackH, 5, M.steelDark, pn, [cx + xo, 1530, zf + 101], { cast: false });
+      const fg = new THREE.BoxGeometry(12, trackH, 5); fg.translate(0, trackH / 2, 0);
+      const fm = mesh(fg, fillMat, pn, [cx + xo, 1530 - trackH / 2, zf + 103], { cast: false });
+      S.mfcFill[key] = fm;
+    }
+    // 밸브 열림 표시등: 용기 밸브(SiH4 줄), 공압 밸브(공압 줄)
+    for (const [yy, key] of [[700, "cyl"], [1090, "av"]]) {   // SiH4 줄: 용기 밸브(아래), 공압 밸브(위)
+      const lm = glowMat(0x2ade5a, 0.0); lm.emissiveIntensity = 0; S.cabLamps[key] = lm;
+      mesh(new THREE.CylinderGeometry(14, 14, 10, 20), lm, pn, [cx - 240 + 48, yy, zf + 70], { rot: [Math.PI / 2, 0, 0], cast: false });
+    }
+    xs.forEach((xo) => box(34, 48, 34, M.steelDark, pn, [cx + xo - 48, 1130, zf + 55], { round: 4 }));   // 압력 스위치
+    plate("가스 패널", "SiH4 · N2 · 압축공기", 360, 100, pn, [cx, 1700 - 10, zf + 20]);
+    // 문: 왼쪽 경첩, 유리 창, 손잡이. 열림 각도는 엔진 `door_open` 에서
+    const dr = grp("cabinet.door");
+    const piv = new THREE.Group(); piv.position.set(cx - W / 2 + 15, 0, zf + 120); dr.add(piv);
+    S.cabDoor = piv;
+    const LW = W - 30;
+    box(LW, 350, 24, M.paint, piv, [LW / 2, 325, 0], { round: 4 });
+    box(LW, 200, 24, M.paint, piv, [LW / 2, 1800, 0], { round: 4 });
+    for (const sx of [30, LW - 30]) box(60, 1200, 24, M.paint, piv, [sx, 1100, 0], { round: 4 });
+    box(LW - 120, 1200, 6, M.glass, piv, [LW / 2, 1100, 0], { cast: false });
+    cyl(10, 170, M.steel, piv, [LW - 45, 1000, 30], { seg: 14 });
+    for (const sy of [-60, 60]) cyl(7, 30, M.steel, piv, [LW - 45, 1000 + sy, 17], { seg: 10, rot: [Math.PI / 2, 0, 0] });
+    for (const sy of [300, 1000, 1700]) cyl(12, 90, M.steelDark, piv, [0, sy, 0], { seg: 14 });
+    plate("가스 캐비닛", "SiH4 · N2 · 압축공기", 520, 150, piv, [LW / 2, 1800, 14]);
+    boltGrid(LW / 2, 325, 13, LW - 80, 250, 6, 3, "z", 5);
   }
+
+  // 5G-1: 진공 펌프 보강(모터·배기 출구·흡입 플랜지)
   const pump = grp("pump");
   {
     const [px, , pz] = L.pump.pos;
@@ -539,6 +739,52 @@ export async function createScene(host, spec, options = {}) {
     box(300, 140, 300, M.paintDark, pump, [px + 220, 830, pz], { round: 10 });
     plate("진공 펌프", "건식", 360, 100, pump, [px, 380, pz + 313]);
     boltGrid(px, 380, pz + 311, 820, 600, 6, 5, "z", 5);
+    axial(pump, M.paintBlue, 130, 260, [px - 580, 380, pz], [1, 0, 0], 32);
+    for (let i = 0; i < 5; i++) axial(pump, M.steelDark, 134, 8, [px - 650 + i * 38, 380, pz], [1, 0, 0], 32);
+    axial(pump, M.steel, 45, 260, [px + 220, 1030, pz], [0, 1, 0], 20);
+    axial(pump, M.steelDark, 62, 14, [px + 220, 1165, pz], [0, 1, 0], 20);
+    axial(pump, M.steelDark, 62, 30, [px + 465, 330, pz], [1, 0, 0], 24);
+  }
+  // 5G-1: 배기 계통 — 매니폴드 배기구 → 수냉 트랩 → 스로틀 밸브 → 진공 펌프. 진공 압력계는 매니폴드 압력 포트에 달림.
+  const trap = grp("trap"), thr = grp("throttle"), vgp = grp("vacgauge");
+  S.throttlePivot = null; S.vacNeedle = null;
+  {
+    const [tx, ty, tz] = L.trap.pos, th = D.trap_height, tr = D.trap_radius;
+    const ex = D.manifold_outer_radius + 200, exy = manY + 62;
+    pipe([[ex, exy, -60], [tx, exy, -60], [tx, exy, tz], [tx, ty + th / 2 - 13, tz]], 30, M.steel, rig);
+    cyl(tr, th, M.steel, trap, [tx, ty, tz], { seg: 48 });
+    for (const sy of [-1, 1]) cyl(tr + 10, 26, M.steelDark, trap, [tx, ty + sy * (th / 2 - 13), tz], { seg: 48 });
+    for (let i = 0; i < 3; i++) mesh(new THREE.TorusGeometry(tr + 2, 5, 8, 48), M.copper, trap, [tx, ty - 120 + i * 120, tz], { rot: [Math.PI / 2, 0, 0], cast: false });
+    for (const [sy, mat, off] of [[100, M.paintBlue, 0], [-100, M.copper, 30]]) {
+      axial(trap, mat, 12, 80, [tx + tr + 40, ty + sy, tz + off], [1, 0, 0], 12);
+      sph(18, mat, trap, [tx + tr + 82, ty + sy, tz + off]);
+    }
+    for (const sx of [-1, 1]) for (const sz of [-1, 1]) box(30, 120, 30, M.paintDark, trap, [tx + sx * (tr - 30), ty - th / 2 - 50, tz + sz * (tr - 30)], { round: 3 });
+    plate("수냉 트랩", "부산물 포집", 220, 60, trap, [tx, ty + 60, tz + tr + 2]);
+    // 스로틀 밸브(절개 모양: 안의 나비판이 보이도록 앞쪽 일부가 열려 있음)
+    const [vx, vy, vz] = L.throttle.pos, vr = D.throttle_radius, openA = (110 * Math.PI) / 180;
+    pipe([[tx, ty - th / 2 + 13, tz], [tx, vy + 76, vz]], 30, M.steel, rig);
+    const bodyGeo = new THREE.CylinderGeometry(vr, vr, 120, 40, 1, true, openA / 2, Math.PI * 2 - openA);
+    const bm = M.steel.clone(); bm.side = THREE.DoubleSide;
+    mesh(bodyGeo, bm, thr, [vx, vy, vz]);
+    for (const sy of [-1, 1]) cyl(vr + 28, 20, M.steelDark, thr, [vx, vy + sy * 70, vz], { seg: 40 });
+    boltRing(vx, vy + 82, vz, vr + 14, 8, 6); boltRing(vx, vy - 82, vz, vr + 14, 8, 6);
+    const pv = new THREE.Group(); pv.position.set(vx, vy, vz); thr.add(pv); S.throttlePivot = pv;
+    cyl(vr - 4, 6, M.alu, pv, [0, 0, 0], { seg: 40, rot: [Math.PI / 2, 0, 0] });
+    axial(pv, M.steelDark, 8, vr * 2 + 80, [0, 0, 0], [1, 0, 0], 12);
+    box(130, 110, 170, M.paintDark, thr, [vx + vr + 95, vy, vz], { round: 8 });
+    axial(thr, M.steelDark, 40, 70, [vx + vr + 195, vy, vz], [1, 0, 0], 20);
+    plate("스로틀", "압력", 120, 44, thr, [vx + vr + 95, vy, vz + 88]);
+    // 스로틀 → 펌프
+    const [px, , pz] = L.pump.pos;
+    pipe([[vx, vy - 76, vz], [vx, 330, vz], [vx, 330, -1000], [px + 480, 330, -1000], [px + 480, 330, pz]], 30, M.steel, rig);
+    // 진공 압력계: 매니폴드 압력 포트에서 가는 관으로
+    const [gx, gy, gz] = L.vacgauge.pos, pp = spec.ports.pressure;
+    const pu = [pp[0] / Math.hypot(pp[0], pp[2]), pp[2] / Math.hypot(pp[0], pp[2])];
+    pipe([[pp[0] + pu[0] * 270, pp[1], pp[2] + pu[1] * 270], [gx - 60, pp[1], pp[2] + pu[1] * 270], [gx, pp[1], gz], [gx, gy + D.vacgauge_radius - 4, gz]], 6, M.steel, vgp, 10);
+    const g = gauge(vgp, [gx, gy, gz], [0, 0, 0], "진공 Pa", "0.1", "1e5", null, D.vacgauge_radius);
+    S.vacNeedle = g.needle;
+    cyl(8, 40, M.steel, vgp, [gx, gy, gz - 30], { seg: 10, rot: [Math.PI / 2, 0, 0] });
   }
 
   // ---------------------------------------------------------------- 배관(가스·배기·냉각수)
@@ -547,8 +793,6 @@ export async function createScene(host, spec, options = {}) {
     const manX = -D.manifold_outer_radius - 110;
     tube([[gx - 300, 1500, gz + 200], [gx - 700, 2300, gz + 100], [-1000, 2500, 300], [-700, 2500, -120], [manX, manY + 70, -120]], 16, M.steel, rig);
     tube([[gx - 300, 1450, gz + 240], [gx - 650, 2150, gz + 120], [-1060, 2400, 360], [-760, 2400, 0], [manX, manY + 70, -100]], 11, M.paintBlue, rig);
-    const ex = D.manifold_outer_radius + 190;
-    tube([[ex, manY + 62, -60], [ex + 260, manY + 62, -60], [ex + 260, 700, -60], [1100, 400, -80], [L.pump.pos[0] + 400, 800, L.pump.pos[2]]], 30, M.steel, rig, { tension: 0.2 });
     tube([[-800, 400, -900], [-300, 400, -900], [300, 700, -900], [900, 700, -600]], 24, M.paintBlue, rig, { tension: 0.2 });
     tube([[-800, 460, -900], [-300, 460, -900], [300, 760, -900], [900, 760, -600]], 24, M.copper, rig, { tension: 0.2 });
   }
@@ -605,6 +849,7 @@ export async function createScene(host, spec, options = {}) {
   const cellFor = (id, kind) => S.cells[kind];
   const kindOfState = (st) => (st === "PORT" ? "port" : st === "STOCK" ? "stock" : st === "DOCKED" || st === "OPEN" ? "opener" : null);
 
+  const NEUTRAL_PLANT = { cab_door: false, cab_cyl: false, cab_av: false, psig: { sih4: 0, n2: 0, cda: 0 }, mfc: { sih4: [0, 1], n2: [0, 1] }, throttle_u: 1, chamber_Pa: 101325, power: [0, 0, 0, 0, 0] };
   S.apply = (st) => {
     S.lastState = st;
     S.errors.length = 0;
@@ -657,6 +902,26 @@ export async function createScene(host, spec, options = {}) {
       rec.group.visible = true;
       rec.group.userData.door.visible = c.state !== "OPEN";
     }
+    // 5G-1: 새 부품의 움직임. 엔진 값에서 규칙대로 계산(읽기만 함). 미리 보기 상태에는 plant 가 없어 중립 값을 쓴다.
+    const pl = st.plant || NEUTRAL_PLANT, cl = (x) => Math.min(1, Math.max(0, x));
+    S.cabDoorTarget = pl.cab_door ? D.cabinet_door_open_deg : 0;
+    S.cabLamps.cyl.emissiveIntensity = pl.cab_cyl ? 1.6 : 0;
+    S.cabLamps.av.emissiveIntensity = pl.cab_av ? 1.6 : 0;
+    setNeedle(S.cabNeedles.sih4, pl.psig.sih4 / D.cabinet_gauge_full_sih4);
+    setNeedle(S.cabNeedles.n2, pl.psig.n2 / D.cabinet_gauge_full_n2);
+    setNeedle(S.cabNeedles.cda, pl.psig.cda / D.cabinet_gauge_full_cda);
+    for (const k of ["sih4", "n2"]) S.mfcFill[k].scale.y = Math.max(0.0005, cl(pl.mfc[k][0] / pl.mfc[k][1]));
+    S.throttlePivot.rotation.x = (Math.PI / 2) * (1 - cl(pl.throttle_u));
+    setNeedle(S.vacNeedle, (Math.log10(Math.max(pl.chamber_Pa, 1e-9)) - D.vacgauge_log_lo) / (D.vacgauge_log_hi - D.vacgauge_log_lo));
+    pl.power.forEach((w, z) => { S.powerLamps[z].emissiveIntensity = w > 0 ? 1.8 : 0; });
+    const openLv = new Set(), portN = new Set();
+    for (const c of st.carriers) {
+      const ce = S.cellOf.get(c.id); if (!ce) continue;
+      if (c.state === "OPEN" && ce.kind === "opener") openLv.add(ce.index);
+      if (c.state === "PORT" && ce.kind === "port") portN.add(ce.index);
+    }
+    S.openerDoors.forEach((pv, lv) => { pv.position.y = pv.userData.baseY - (openLv.has(lv) ? D.opener_door_travel : 0); });
+    S.portLeds.forEach((m, n) => { m.emissiveIntensity = portN.has(n) ? 1.8 : 0; });
     // 웨이퍼: 엔진이 아는 id 마다 인스턴스 하나
     S.where.clear();
     const place = (id, w) => {
@@ -693,6 +958,11 @@ export async function createScene(host, spec, options = {}) {
   // 한 장면 프레임: FOUP 이동(보기용 보간), 웨이퍼 위치, 이송기 자세. S.settle() 은 보간을 건너뛰고 목표에 바로 놓는다.
   const tmp = new THREE.Vector3(), q0 = new THREE.Quaternion(), s1 = new THREE.Vector3(1, 1, 1), m4 = new THREE.Matrix4();
   S.frame = (dt) => {
+    if (S.cabDoor) {   // 5G-1: 캐비닛 문은 목표 각도로 부드럽게(그리기 반복이 멈춰 있으면 바로)
+      const cur = -S.cabDoor.rotation.y * 180 / Math.PI, tg = S.cabDoorTarget || 0;
+      const k = (S.running && dt > 0) ? Math.min(1, dt * 6) : 1;
+      S.cabDoor.rotation.y = -(cur + (tg - cur) * k) * Math.PI / 180;
+    }
     for (const rec of S.foupMeshes.values()) {
       if (!rec.group.visible || !rec.target) continue;
       const k = dt <= 0 ? 0 : Math.min(1, dt * 3);
@@ -775,11 +1045,73 @@ export async function createScene(host, spec, options = {}) {
       waferIds: S.where.size, instances: S.waferIndex.size, instanceSpan: S.wafers.count,
     };
   };
+  // 5G-1: 시험용 읽기 — 새 부품의 실제 장면 물체에서 읽은 값(규칙 계산값과 판정에서 비교)
+  S.readout5G = () => {
+    const ei = (m) => m.emissiveIntensity;
+    return {
+      doorDeg: -S.cabDoor.rotation.y * 180 / Math.PI,
+      lamps: { cyl: ei(S.cabLamps.cyl), av: ei(S.cabLamps.av) },
+      needles: { sih4: needleDeg(S.cabNeedles.sih4), n2: needleDeg(S.cabNeedles.n2), cda: needleDeg(S.cabNeedles.cda), vac: needleDeg(S.vacNeedle) },
+      mfc: { sih4: S.mfcFill.sih4.scale.y, n2: S.mfcFill.n2.scale.y },
+      throttleDeg: S.throttlePivot.rotation.x * 180 / Math.PI,
+      power: S.powerLamps.map(ei),
+      openerDown: S.openerDoors.map((pv) => pv.userData.baseY - pv.position.y),
+      portLeds: S.portLeds.map(ei),
+    };
+  };
   S.apply(S.previewState());
   S.settle();
 
   flushBolts();
   rig.traverse((o) => { if (o.isMesh && !o.userData.partId) { let p = o.parent; while (p && !p.userData.partId) p = p.parent; if (p) o.userData.partId = p.userData.partId; } });
+
+  // 5G-1: 같은 묶음 안에서 재질이 같은 정적 메시를 하나로 합친다(그리는 물체 수를 줄이기 위한 것. 모양·위치·그림자는 그대로).
+  // 합치기 전의 요소별 경계 상자는 userData.elems(부모 좌표, mm)에 남겨 시험(S2 겹침)이 쓴다.
+  const bakeGroup = (g) => {
+    const buckets = new Map();
+    for (const c of [...g.children]) {
+      if (!c.isMesh || c.isInstancedMesh || c.userData.keep || Array.isArray(c.material) || !c.geometry.index || c.userData.elems) continue;
+      const key = [c.material.uuid, c.castShadow, c.receiveShadow, c.renderOrder, c.userData.partId || "", c.userData.family || ""].join("|");
+      if (!buckets.has(key)) buckets.set(key, []);
+      buckets.get(key).push(c);
+    }
+    for (const list of buckets.values()) {
+      if (list.length < 2) continue;
+      const geos = [], elems = [];
+      for (const c of list) {
+        c.updateMatrix();
+        const gg = c.geometry.clone().applyMatrix4(c.matrix);
+        for (const k of Object.keys(gg.attributes)) if (!["position", "normal", "uv"].includes(k)) gg.deleteAttribute(k);
+        if (!gg.attributes.uv) gg.setAttribute("uv", new THREE.BufferAttribute(new Float32Array(gg.attributes.position.count * 2), 2));
+        gg.computeBoundingBox(); const b = gg.boundingBox;
+        elems.push([b.min.x, b.min.y, b.min.z, b.max.x, b.max.y, b.max.z]);
+        geos.push(gg);
+      }
+      const mg = mergeGeometries(geos, false);
+      if (!mg) continue;
+      const m = new THREE.Mesh(mg, list[0].material);
+      m.castShadow = list[0].castShadow; m.receiveShadow = list[0].receiveShadow; m.renderOrder = list[0].renderOrder;
+      m.userData = { ...list[0].userData, elems };
+      for (const c of list) { g.remove(c); c.geometry.dispose(); }
+      g.add(m);
+    }
+  };
+  S.bake = (root) => { const gs = []; root.traverse((o) => { if (o === root || o.isGroup || o.type === "Object3D") gs.push(o); }); gs.forEach(bakeGroup); };
+  S.elementBoxes = () => {   // 시험용: 합치기 전 요소 단위 경계 상자(장면 좌표 mm). 지금 자세 기준.
+    rig.updateMatrixWorld(true);
+    const inv = rig.matrixWorld.clone().invert(), out = [], bb = new THREE.Box3(), mm = new THREE.Matrix4();
+    rig.traverse((o) => {
+      if (!o.isMesh || o.isInstancedMesh) return;
+      for (let p = o; p; p = p.parent) if (!p.visible) return;
+      const part = o.userData.partId; if (!part) return;
+      mm.multiplyMatrices(inv, o.userData.elems ? o.parent.matrixWorld : o.matrixWorld);
+      if (o.userData.elems) for (const e of o.userData.elems) { bb.set(new THREE.Vector3(e[0], e[1], e[2]), new THREE.Vector3(e[3], e[4], e[5])).applyMatrix4(mm); out.push({ part, box: [bb.min.x, bb.min.y, bb.min.z, bb.max.x, bb.max.y, bb.max.z] }); }
+      else { if (!o.geometry.boundingBox) o.geometry.computeBoundingBox(); bb.copy(o.geometry.boundingBox).applyMatrix4(mm); out.push({ part, box: [bb.min.x, bb.min.y, bb.min.z, bb.max.x, bb.max.y, bb.max.z] }); }
+    });
+    return out;
+  };
+  S.mfcFill.sih4.userData.keep = true; S.mfcFill.n2.userData.keep = true; S.consoleScreen.userData.keep = true; S.shutterDisc.userData.keep = true;
+  const _t1 = performance.now(); S.bake(rig); S.stats.buildMs = Math.round(_t1 - _t0); S.stats.bakeMs = Math.round(performance.now() - _t1);
 
   // ---------------------------------------------------------------- 크기·화질 프리셋·그리기
   S.setPreset = (name) => {

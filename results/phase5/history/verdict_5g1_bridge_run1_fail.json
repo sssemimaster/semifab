@@ -1,0 +1,261 @@
+{
+  "banner": "2단계 조건부 완료: 독립 검증 없음. 엔진은 소진 자료에서의 일관성만 확인됨.",
+  "stage": "5G-1",
+  "items": {
+    "S7": {
+      "pass": true,
+      "fail": []
+    },
+    "S1": {
+      "pass": false,
+      "fail": [
+        "heater.power: 치수 heater_zones 가 [가정] 이 아님"
+      ],
+      "elements": {
+        "injector": 3,
+        "tc.sheath": 18,
+        "tc.box": 21,
+        "heater.power": 16,
+        "heater.cooling": 8,
+        "pedestal.motor": 12,
+        "cabinet.door": 12,
+        "cabinet.panel": 43,
+        "trap": 15,
+        "throttle": 8,
+        "vacgauge": 10,
+        "opener.door": 8
+      }
+    },
+    "S3": {
+      "pass": true,
+      "fail": [],
+      "worst_mm": 0.0,
+      "ports": 10
+    },
+    "S6": {
+      "pass": true,
+      "fail": [],
+      "objects": 295,
+      "triangles": 233770,
+      "ready_to_scene_s": 2.75,
+      "baseline": {
+        "objects": 254,
+        "triangles": 211502
+      }
+    },
+    "S2": {
+      "pass": false,
+      "fail": [
+        "문 0°·처음: manifold × vacgauge 겹침 10.1 mm",
+        "문 0°·처음: heater.cap × vacgauge 겹침 11.4 mm",
+        "문 0°·처음: elevator.carriage × sealcap 겹침 11.0 mm",
+        "문 0°·처음: elevator × elevator.carriage 겹침 60 mm",
+        "문 0°·처음: loadport.1 × stocker 겹침 30.5 mm",
+        "문 100°·READY: manifold × vacgauge 겹침 10.1 mm",
+        "문 100°·READY: heater.cap × vacgauge 겹침 11.4 mm",
+        "문 100°·READY: elevator.carriage × sealcap 겹침 11.0 mm",
+        "문 100°·READY: elevator × elevator.carriage 겹침 60 mm",
+        "문 100°·READY: loadport.1 × stocker 겹침 30.5 mm"
+      ],
+      "detail": {
+        "문 0°·처음": {
+          "elements": 433,
+          "violations": {
+            "manifold×vacgauge": 10.1,
+            "heater.cap×vacgauge": 11.4,
+            "elevator.carriage×sealcap": 11.0,
+            "elevator×elevator.carriage": 60,
+            "loadport.1×stocker": 30.5
+          }
+        },
+        "문 100°·READY": {
+          "elements": 433,
+          "violations": {
+            "manifold×vacgauge": 10.1,
+            "heater.cap×vacgauge": 11.4,
+            "elevator.carriage×sealcap": 11.0,
+            "elevator×elevator.carriage": 60,
+            "loadport.1×stocker": 30.5
+          }
+        }
+      }
+    },
+    "S4": {
+      "pass": false,
+      "fail": [
+        "OPEN 상태 캐리어를 만들 수 없어 오프너 문을 시험하지 못함"
+      ],
+      "cases": [
+        {
+          "case": "처음",
+          "ok": true,
+          "door": 0.0,
+          "vac": 135.0
+        },
+        {
+          "case": "FOUP 적재",
+          "ok": true,
+          "door": 0.0,
+          "vac": 135.0
+        },
+        {
+          "case": "가동 중",
+          "ok": true,
+          "door": 0.0,
+          "vac": 135.0
+        },
+        {
+          "case": "가동 중+20틱",
+          "ok": true,
+          "door": 0.0,
+          "vac": 135.0
+        },
+        {
+          "case": "이송기 고장",
+          "ok": true,
+          "door": 0.0,
+          "vac": 135.0
+        },
+        {
+          "case": "EMO 누름",
+          "ok": true,
+          "door": 0.0,
+          "vac": 135.0
+        },
+        {
+          "case": "로드포트 가득",
+          "ok": true,
+          "door": 0.0,
+          "vac": 135.0
+        },
+        {
+          "case": "READY",
+          "ok": true,
+          "door": 0.0,
+          "vac": 135.0
+        },
+        {
+          "case": "조작 cab.open_door",
+          "ok": true,
+          "door": 100.0,
+          "vac": 135.0
+        },
+        {
+          "case": "조작 cab.open_cylinder",
+          "ok": true,
+          "door": 100.0,
+          "vac": 135.0
+        },
+        {
+          "case": "조작 cab.open_av",
+          "ok": true,
+          "door": 100.0,
+          "vac": 135.0
+        },
+        {
+          "case": "조작 cab.close_av",
+          "ok": true,
+          "door": 100.0,
+          "vac": 135.0
+        },
+        {
+          "case": "조작 cab.close_cylinder",
+          "ok": true,
+          "door": 100.0,
+          "vac": 135.0
+        },
+        {
+          "case": "조작 cab.close_door",
+          "ok": true,
+          "door": 0.0,
+          "vac": 135.0
+        },
+        {
+          "case": "조작 emo.press",
+          "ok": true,
+          "door": 0.0,
+          "vac": 135.0
+        },
+        {
+          "case": "조작 emo.release",
+          "ok": true,
+          "door": 0.0,
+          "vac": 135.0
+        },
+        {
+          "case": "OPEN 캐리어(만들지 못함)",
+          "ok": true,
+          "door": 0.0,
+          "vac": 135.0
+        }
+      ]
+    },
+    "S5": {
+      "pass": false,
+      "fail": [
+        "① 반응관 가까이: injector 첫 맞음 격자점 0 (<2) — 화면에 보인 부품 [('cabinet', 49), ('stocker', 48), ('heater.cooling', 41), ('heater.cap', 39), ('shutter', 29), ('heater.z3', 22)]",
+        "① 반응관 가까이: tc.sheath 첫 맞음 격자점 0 (<2) — 화면에 보인 부품 [('cabinet', 49), ('stocker', 48), ('heater.cooling', 41), ('heater.cap', 39), ('shutter', 29), ('heater.z3', 22)]",
+        "② 매니폴드: pedestal.motor 첫 맞음 격자점 0 (<2) — 화면에 보인 부품 [('stocker', 189), ('shutter', 94), ('trap', 68), ('robot', 66), ('heater.z2', 61), ('heater.cap', 55)]"
+      ],
+      "grid_hits": {
+        "① 반응관 가까이": {
+          "injector": 0,
+          "tc.sheath": 0,
+          "heater.cooling": 41
+        },
+        "② 매니폴드": {
+          "manifold": 17,
+          "pedestal.motor": 0
+        },
+        "③ 캐비닛 열림": {
+          "cabinet.panel": 93,
+          "cabinet.door": 44
+        },
+        "④ 배기": {
+          "trap": 40,
+          "throttle": 14,
+          "vacgauge": 4
+        },
+        "⑤ 로드포트": {
+          "loadport.1": 64,
+          "opener.door": 2
+        },
+        "⑥ 이송": {
+          "robot": 6,
+          "handler": 31
+        }
+      }
+    },
+    "S8": {
+      "pass": false,
+      "fail": [
+        "heater.power/heater_zones: 신뢰도 표시 '[자료] 출처 표기'",
+        "허용 목록 밖 라틴 단어: {'z': ['tc.sheath', 'tc.box'], 'deg': ['tc.sheath', 'tc.box'], 'log10': ['vacgauge', 'vacgauge'], 'kPa': ['vacgauge']}"
+      ],
+      "clicked": [
+        "injector",
+        "tc.sheath",
+        "tc.box",
+        "heater.power",
+        "heater.cooling",
+        "pedestal.motor",
+        "cabinet.door",
+        "cabinet.panel",
+        "trap",
+        "throttle",
+        "vacgauge",
+        "opener.door"
+      ]
+    },
+    "NO_ENGINE_EFFECT": {
+      "pass": true,
+      "fail": []
+    },
+    "ERRORS": {
+      "pass": true,
+      "errors": []
+    }
+  },
+  "seconds": 631.0,
+  "pass": false
+}

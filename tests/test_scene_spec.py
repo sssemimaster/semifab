@@ -112,3 +112,48 @@ def test_part_ops_cards_use_only_engine_controls_and_korean():
             for c in g["items"]:
                 assert HANGUL.search(c["label"]), (pid, c["id"])
                 assert "enabled" in c
+
+
+# ---------------------------------------------------------------- 5G-1 (docs/phase5g_preregistration.md)
+NEW_5G1 = ["injector", "tc.sheath", "tc.box", "heater.power", "heater.cooling", "pedestal.motor",
+           "cabinet.door", "cabinet.panel", "trap", "throttle", "vacgauge", "opener.door"]
+
+
+def test_5g1_new_parts_have_dims_rows_and_basis():
+    import yaml
+    from pathlib import Path
+    ids = {p[0] for p in scenespec.PARTS}
+    d = scenespec.dims()
+    src = yaml.safe_load((Path(__file__).resolve().parents[1] / "data" / "sources.yaml").read_text(encoding="utf-8"))["sources"]
+    for pid in NEW_5G1:
+        assert pid in ids, pid
+        assert scenespec.PART_DIMS.get(pid), pid
+        assert all(d[k]["conf"] == "[가정]" for k in scenespec.PART_DIMS[pid]), pid
+        assert scenespec.BASIS.get(pid), pid
+        assert all(k in src for k in scenespec.BASIS[pid]), pid
+
+
+def test_5g1_ports_match_prereg_table():
+    import math
+    p = scenespec.ports()
+    R, man_y = 260.0, 1800.0
+    assert len(p) == 10
+    assert p["inject"] == [-R, man_y + 70, -120.0] and p["exhaust"] == [R, man_y + 62, -60.0]
+    assert abs(p["pressure"][0] - R * math.sin(math.radians(60))) < 1e-9 and p["pressure"][1] == man_y + 100
+    for k in range(1, 6):
+        q = p[f"tc.spike.{k}"]
+        assert abs(q[1] - (1960 + 250 * (k - 1) + 125)) < 1e-9
+        assert abs(math.hypot(q[0], q[2]) - 205) < 1e-9
+
+
+def test_5g1_plant_state_is_read_only_and_reads_engine():
+    from semifab.ui.session import Session
+    s = Session()
+    before = repr(s.internals(False))
+    st = scenespec.state(s)
+    assert repr(s.internals(False)) == before
+    pl = st["plant"]
+    assert pl["throttle_u"] == s.furnace.throttle.u and pl["chamber_Pa"] == s.furnace.chamber.P
+    assert pl["psig"]["sih4"] == s.tool.cabinet.pressure_psig and len(pl["power"]) == 5
+    s.act("cab.open_door")
+    assert scenespec.state(s)["plant"]["cab_door"] is True
