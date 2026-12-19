@@ -535,7 +535,7 @@ function renderOps(st) {
   const layer = $("badge-layer");
   if (!OPS.built) {
     OPS.built = true;
-    for (const b of st.badges) { const el = document.createElement("div"); el.className = "vbadge"; el.dataset.id = b.id; el.hidden = true; layer.appendChild(el); }
+    for (const b of st.badges) { const el = document.createElement("div"); el.className = "vbadge"; el.dataset.id = b.id; el.hidden = true; el.style.visibility = "hidden"; layer.appendChild(el); }
   }
   for (const b of st.badges) {
     const el = layer.querySelector(`.vbadge[data-id="${b.id}"]`);
@@ -545,20 +545,47 @@ function renderOps(st) {
     el.dataset.part = b.part;
     el.hidden = !OPS.badgesOn;
   }
-  placeBadges();
+  placeBadges(true);
 }
-function placeBadges() {
+// 값 표시는 처음 자리(부품 중심)에서 시작해, 다른 값 표시·조작 단추·패널과 겹치면 가까운 빈자리로 옮기고 그래도 없으면 숨긴다(5G-2 보정 5)
+const BADGE_AVOID = ["#guide-bar", ".ops-btns", "#check-panel", "#alarm-box", "#scene3d-hud", "#sc-drawer-toggle", "#scene3d-tools", "#scene3d-note", "#scene3d-panel", "#menu-toggle"];
+let badgeTick = 0;
+function placeBadges(force) {
   if (!OPS.st || !OPS.badgesOn || !scene3d) return;
-  const layer = $("badge-layer"), lr = layer.getBoundingClientRect(), cnt = {}, tot = {};
-  for (const b of OPS.st.badges) tot[b.part] = (tot[b.part] || 0) + 1;
-  for (const b of OPS.st.badges) {
+  if (!force && (badgeTick++ % 6) !== 0) return;
+  const layer = $("badge-layer"), lr = layer.getBoundingClientRect();
+  const avoid = [];
+  for (const q of BADGE_AVOID) {
+    const e = document.querySelector(q);
+    if (!e || e.hidden) continue;
+    const r = e.getBoundingClientRect();
+    if (r.width > 1 && r.height > 1) avoid.push({ x: r.left - 3, y: r.top - 3, w: r.width + 6, h: r.height + 6 });
+  }
+  const hit = (a, b) => a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;
+  const rank = { bad: 0, warn: 1, ok: 2 };
+  const order = [...OPS.st.badges].sort((p, q) => (rank[p.status] ?? 3) - (rank[q.status] ?? 3));
+  const placed = [];
+  for (const b of order) {
     const el = layer.querySelector(`.vbadge[data-id="${b.id}"]`);
     if (!el) continue;
-    const p = scene3d.partScreen(b.part), k = (cnt[b.part] = (cnt[b.part] || 0) + 1) - 1;
-    if (!p || p.behind) { el.style.visibility = "hidden"; continue; }
-    const x = Math.min(Math.max(p.x - lr.left, 40), lr.width - 40), y = p.y - lr.top + (k - (tot[b.part] - 1) / 2) * 22;
-    el.style.visibility = (y < 0 || y > lr.height) ? "hidden" : "visible";
-    el.style.left = x + "px"; el.style.top = y + "px";
+    const p = scene3d.partScreen(b.part), w = el.offsetWidth || 90, h = el.offsetHeight || 22;
+    let ok = false;
+    if (p && !p.behind) {
+      const cands = [];
+      for (let iy = 0; iy <= 4; iy++) for (let ix = -2; ix <= 2; ix++) for (const sy of (iy ? [1, -1] : [1])) cands.push({ dx: ix * (w + 6), dy: sy * iy * (h + 4) });
+      cands.sort((u, v) => Math.hypot(u.dx, u.dy) - Math.hypot(v.dx, v.dy));
+      for (const c of cands) {
+        const box = { x: p.x + c.dx - w / 2, y: p.y + c.dy - h / 2, w, h };
+        if (box.x < lr.left || box.y < lr.top || box.x + w > lr.right || box.y + h > lr.bottom) continue;
+        if (avoid.some((a) => hit(box, a)) || placed.some((a) => hit(box, a))) continue;
+        placed.push(box);
+        el.style.left = (box.x + w / 2 - lr.left) + "px"; el.style.top = (box.y + h / 2 - lr.top) + "px";
+        ok = true;
+        break;
+      }
+    }
+    el.style.visibility = ok ? "visible" : "hidden";
+    el.dataset.shown = ok ? "1" : "0";
   }
 }
 function bindOps() {
