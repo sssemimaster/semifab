@@ -64,6 +64,11 @@ def alarm_sort(codes):
     return sorted(codes, key=lambda c: (SEV.get(T.alarm_info(c)[3], 9), list(T.ALARMS).index(c)))
 
 
+def tap(pg, sel):
+    """실제 마우스 클릭. 느린 컴퓨터에서는 클릭 하나가 30초를 넘기도 해서(보정 8) 기다림 한도만 120초로 늘렸다."""
+    pg.click(sel, timeout=120_000)
+
+
 def eng():
     return api._engine()
 
@@ -567,7 +572,7 @@ def make_situation(name):
 def n6(pg) -> dict:
     f, rows, texts = [], {}, []
     if not pg.evaluate("document.getElementById('badge-toggle').getAttribute('aria-pressed')") == "true":
-        pg.click("#badge-toggle")
+        tap(pg, "#badge-toggle")
     for name in SITU6:
         s = make_situation(name)
         sync(pg)
@@ -722,8 +727,8 @@ def n7(rig, size) -> dict:
     pg.evaluate("document.getElementById('scene3d-panel').hidden || document.getElementById('scene3d-panel-close').click()")
     # A) 점검표 펼침 + 값 표시 켬
     if pg.evaluate("document.getElementById('badge-toggle').getAttribute('aria-pressed')") != "true":
-        pg.click("#badge-toggle")
-    pg.click("#check-btn")
+        tap(pg, "#badge-toggle")
+    tap(pg, "#check-btn")
     pg.wait_for_timeout(300)
     sync(pg)
     a = pg.evaluate(LAYOUT_JS)
@@ -740,7 +745,7 @@ def n7(rig, size) -> dict:
         f.append(f"A 에서 안 보이는 요소 {sorted(need - {b['id'] for b in a['boxes']})}")
     # 점검표 항목을 누르면 그 부품이 선택됨
     part = pg.evaluate("document.querySelector('#check-panel button.row').dataset.part")
-    pg.click("#check-panel button.row")
+    tap(pg, "#check-panel button.row")
     try:
         pg.wait_for_function("!document.getElementById('scene3d-panel').hidden", timeout=15_000)
     except Exception:  # noqa: BLE001
@@ -761,7 +766,7 @@ def n7(rig, size) -> dict:
         pg.wait_for_function("document.getElementById('scene3d-panel').hidden", timeout=15_000)
     except Exception:  # noqa: BLE001
         f.append("부품 선택을 풀었는데 카드가 안 닫힘")
-    pg.click("#alarm-box .al-head")
+    tap(pg, "#alarm-box .al-head")
     pg.wait_for_timeout(300)
     sync(pg)
     b_ = pg.evaluate(LAYOUT_JS)
@@ -771,7 +776,7 @@ def n7(rig, size) -> dict:
     if b_["overflow"] > 0:
         f.append(f"B 가로 넘침 {b_['overflow']}")
     # D) 아무것도 안 펼침 + 값 표시 켬: 겹침 없음, 보이는 값 표시가 충분히 많음(보정 5)
-    pg.click("#alarm-box .al-head")
+    tap(pg, "#alarm-box .al-head")
     pg.wait_for_timeout(300)
     sync(pg)
     d = pg.evaluate(LAYOUT_JS)

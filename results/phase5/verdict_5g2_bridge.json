@@ -452,7 +452,7 @@
       "fail": [],
       "objects": 340,
       "triangles": 297046,
-      "ready_to_scene_s": 2.57,
+      "ready_to_scene_s": 1.99,
       "texts_checked": 137
     },
     "N7": {
@@ -508,6 +508,6 @@
       "errors": []
     }
   },
-  "seconds": 591.7,
+  "seconds": 237.1,
   "pass": true
 }
