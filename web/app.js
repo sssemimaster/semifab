@@ -550,6 +550,14 @@ function renderOps(st) {
 // 값 표시는 처음 자리(부품 중심)에서 시작해, 다른 값 표시·조작 단추·패널과 겹치면 가까운 빈자리로 옮기고 그래도 없으면 숨긴다(5G-2 보정 5)
 const BADGE_AVOID = ["#guide-bar", ".ops-btns", "#check-panel", "#alarm-box", "#scene3d-hud", "#sc-drawer-toggle", "#scene3d-tools", "#scene3d-note", "#scene3d-panel", "#menu-toggle"];
 let badgeTick = 0;
+const BADGE_CEN = { at: 0, map: new Map() };
+// 부품 중심은 0.8초에 한 번(또는 상태가 바뀐 때)만 다시 구한다: 상자 계산이 무거워 매 프레임 하면 느린 컴퓨터가 버거워한다
+function badgeCenter(part, force) {
+  const now = performance.now();
+  if (force || now - BADGE_CEN.at > 800) { BADGE_CEN.map.clear(); BADGE_CEN.at = now; }
+  if (!BADGE_CEN.map.has(part)) BADGE_CEN.map.set(part, scene3d.partCenter(part));
+  return BADGE_CEN.map.get(part);
+}
 function placeBadges(force) {
   if (!OPS.st || !OPS.badgesOn || !scene3d) return;
   if (!force && (badgeTick++ % 6) !== 0) return;
@@ -568,7 +576,7 @@ function placeBadges(force) {
   for (const b of order) {
     const el = layer.querySelector(`.vbadge[data-id="${b.id}"]`);
     if (!el) continue;
-    const p = scene3d.partScreen(b.part), w = el.offsetWidth || 90, h = el.offsetHeight || 22;
+    const c = badgeCenter(b.part, force), p = c ? scene3d.projectPoint(c) : null, w = el.offsetWidth || 90, h = el.offsetHeight || 22;
     let ok = false;
     if (p && !p.behind) {
       const cands = [];

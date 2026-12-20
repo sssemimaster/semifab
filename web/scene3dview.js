@@ -88,6 +88,13 @@ export function addViewFeatures(S, ctx) {
     cen.project(camera);
     return { x: r.left + ((cen.x + 1) / 2) * r.width, y: r.top + ((1 - cen.y) / 2) * r.height, behind: cen.z > 1 };
   };
+  // 값 표시용: 부품 중심(세계 좌표)을 따로 구해 두고, 화면 좌표는 그 점을 투영만 한다(상자 계산은 비싸서 자주 하지 않기 위함)
+  S.partCenter = (id) => { const b = S.partBox(id); return b ? b.getCenter(new THREE.Vector3()) : null; };
+  S.projectPoint = (c) => {
+    camera.updateMatrixWorld();
+    const r = canvas.getBoundingClientRect(), v = c.clone().project(camera);
+    return { x: r.left + ((v.x + 1) / 2) * r.width, y: r.top + ((1 - v.y) / 2) * r.height, behind: v.z > 1 };
+  };
   // 부품 겉면 위의 여러 점을 화면 좌표로(중심이 다른 부품에 가려질 때 시험 도구가 다른 점을 시도)
   S.partSamples = (id, n = 9) => {
     const b = S.partBox(id);
