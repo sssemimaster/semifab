@@ -48,6 +48,19 @@
       <div id="sc-perf" role="status">화면 속도 —</div>
       <div class="hud-hint">끌어서 돌리기 · 휠로 확대 · 부품을 누르면 정보</div>
     </div>
+    <div id="ops-col">
+      <div id="guide-bar" data-kind="wait" role="status">
+        <button type="button" id="guide-part" title="안내가 가리키는 부품 보기"><span class="gk"></span><span id="guide-text">안내를 준비하는 중입니다.</span></button>
+        <button type="button" id="guide-do" disabled>실행</button>
+      </div>
+      <div class="ops-btns">
+        <button type="button" id="check-btn" aria-expanded="false" aria-controls="check-panel">시작 점검 <span id="check-n"></span></button>
+        <button type="button" id="badge-toggle" aria-pressed="false">값 표시</button>
+      </div>
+      <div id="check-panel" hidden></div>
+      <div id="alarm-box" hidden></div>
+    </div>
+    <div id="badge-layer" aria-hidden="true"></div>
     <button type="button" id="sc-drawer-toggle" aria-expanded="true" aria-controls="scene3d-tools" title="도구 열기·닫기"><span class="bars"></span>도구</button>
     <div id="scene3d-note"></div>
     <div id="scene3d-tools" role="toolbar" aria-label="보기 도구">

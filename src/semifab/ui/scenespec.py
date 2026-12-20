@@ -9,6 +9,7 @@ from __future__ import annotations
 
 from semifab import deposition as dp
 from semifab.equipment.config import BOAT_SLOTS, MONITOR_SLOTS, EquipmentConfig, slot_kind
+from semifab.ui import guide
 
 BANNER = "2단계 조건부 완료: 독립 검증 없음. 엔진은 소진 자료에서의 일관성만 확인됨."
 NOTE = "입체 장면의 치수는 실제 장비 도면이 아니라 문헌의 대략값과 정한 값입니다([가정]). 장비 상태와 물리는 파이썬 엔진이 계산하고, 이 화면은 그 결과를 그리기만 합니다."
@@ -249,6 +250,9 @@ def plant(session) -> dict:
         "mfc": {"sih4": [float(f.mfc_sih4.flow), float(f.mfc_sih4.full_scale)], "n2": [float(f.mfc_n2.flow), float(f.mfc_n2.full_scale)]},
         "throttle_u": float(f.throttle.u), "chamber_Pa": float(f.chamber.P),
         "power": [float(x) for x in f.power],
+        # 5G-2: 값 표시용 읽기 전용 값
+        "cooling": float(cab.cooling), "tool_exhaust": float(cab.tool_exhaust), "ppm": float(cab.ppm),
+        "mfc_set": float(f.mfc_sih4.setpoint), "mfc_age": float(f.t - f.mfc_sih4.changed_at), "sih4_valve": bool(f.sih4_valve),
     }
 
 
@@ -266,6 +270,8 @@ def state(session) -> dict:
     for c in sorted(tool.carriers.values(), key=lambda c: (c.order, c.id)):
         carriers.append({"id": c.id, "kind": c.kind, "state": c.state, "order": c.order, "slots": list(c.slots)})
     temps = [t - 273.15 for t in f.thermal.T]
+    pl = plant(session)
+    idx = _ctl_index(session)
     return {
         "t": f.t, "state_code": f.state, "lamp": hdr["lamp"], "emo": bool(session.tool.cabinet.emo),
         "boat_pos": f.boat.pos, "boat_travel": f.cfg.boat_travel,
@@ -273,7 +279,10 @@ def state(session) -> dict:
         "heater_C": temps, "heater_bucket": [heater_bucket(t) for t in temps],
         "robot": {"state": r.state, "move": move}, "fork": list(tool.fork),
         "boat": list(tool.boat), "carriers": carriers,
-        "plant": plant(session),
+        "plant": pl,
+        # 5G-2 (docs/phase5g2_preregistration.md 2절): 안내·점검표·경보·값 표시. 모두 엔진을 읽기만 한다
+        "guide": guide.next_step(session, idx), "checklist": guide.checklist(session, idx),
+        "alarms": guide.alarm_cards(session), "badges": guide.badges(session, pl, temps),
         "limits": {"load_ports": tool.cfg.load_ports, "openers": tool.cfg.openers, "stocker": tool.cfg.stocker,
                    "carrier_slots": tool.cfg.carrier_slots, "forks": tool.cfg.forks, "move_s": tool.cfg.move_s},
     }

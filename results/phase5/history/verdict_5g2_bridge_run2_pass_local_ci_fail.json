@@ -1,0 +1,513 @@
+{
+  "banner": "2단계 조건부 완료: 독립 검증 없음. 엔진은 소진 자료에서의 일관성만 확인됨.",
+  "stage": "5G-2",
+  "items": {
+    "N1": {
+      "pass": true,
+      "fail": [],
+      "actions": 13,
+      "ticks": 26493,
+      "end": "레시피 한 번 끝, 안내가 cmd.select_recipe 로 돌아옴",
+      "states": {
+        "IDLE": 4,
+        "READY": 33,
+        "EXECUTING": 2625
+      },
+      "representative": {
+        "INIT": {
+          "state": "INIT",
+          "guide": [
+            "do",
+            "emo.release",
+            "emo"
+          ],
+          "expect": [
+            "do",
+            "emo.release",
+            "emo"
+          ]
+        },
+        "IDLE": {
+          "state": "IDLE",
+          "guide": [
+            "do",
+            "cmd.select_recipe",
+            "console"
+          ],
+          "expect": [
+            "do",
+            "cmd.select_recipe",
+            "console"
+          ]
+        },
+        "SETUP": {
+          "state": "SETUP",
+          "guide": [
+            "fix",
+            "cab.open_cylinder",
+            "cabinet.panel"
+          ],
+          "expect": [
+            "refusal",
+            null,
+            null
+          ]
+        },
+        "READY": {
+          "state": "READY",
+          "guide": [
+            "fix",
+            "cab.open_cylinder",
+            "cabinet.panel"
+          ],
+          "expect": [
+            "refusal",
+            null,
+            null
+          ]
+        },
+        "READY_LOADED": {
+          "state": "READY",
+          "guide": [
+            "do",
+            "cmd.start",
+            "console"
+          ],
+          "expect": [
+            "do",
+            "cmd.start",
+            "console"
+          ]
+        },
+        "EXECUTING": {
+          "state": "EXECUTING",
+          "guide": [
+            "wait",
+            null,
+            "elevator"
+          ],
+          "expect": [
+            "wait",
+            null,
+            "elevator"
+          ]
+        },
+        "PAUSE": {
+          "state": "PAUSE",
+          "guide": [
+            "do",
+            "cmd.resume",
+            "console"
+          ],
+          "expect": [
+            "do",
+            "cmd.resume",
+            "console"
+          ]
+        },
+        "ALARM_HOLD": {
+          "state": "ALARM_HOLD",
+          "guide": [
+            "alarm",
+            "alarm.ack",
+            "heater.cooling"
+          ],
+          "expect": [
+            "alarm",
+            "alarm.ack",
+            "heater.cooling"
+          ]
+        },
+        "ALARM_HOLD_after_ack": {
+          "guide": [
+            "cause",
+            null,
+            "heater.cooling"
+          ],
+          "expect": [
+            "refusal",
+            null,
+            null
+          ]
+        },
+        "ABORTING": {
+          "state": "ABORTING",
+          "guide": [
+            "wait",
+            null,
+            "console"
+          ],
+          "expect": [
+            "wait",
+            null,
+            "console"
+          ]
+        }
+      },
+      "controls_used": [
+        "cab.open_av",
+        "cab.open_cylinder",
+        "cmd.ack",
+        "cmd.select_recipe",
+        "cmd.start",
+        "foup.place",
+        "foup.take"
+      ]
+    },
+    "N2": {
+      "pass": true,
+      "fail": []
+    },
+    "N3": {
+      "pass": true,
+      "fail": [],
+      "rows": {
+        "용기 밸브": [
+          "용기 밸브 닫힘"
+        ],
+        "공압 밸브": [
+          "공압 밸브 닫힘"
+        ],
+        "캐비닛 문": [
+          "캐비닛 문 열림"
+        ],
+        "EMO": [
+          "EMO"
+        ],
+        "제품 없음": [
+          "모니터 웨이퍼 부족",
+          "제품 웨이퍼 없음"
+        ],
+        "모니터 부족": [
+          "모니터 웨이퍼 부족"
+        ],
+        "더미 부족": [
+          "더미 웨이퍼 부족"
+        ],
+        "보트 웨이퍼": [
+          "보트에 웨이퍼 있음"
+        ],
+        "냉각수 5": [
+          "냉각수 부족"
+        ],
+        "N2 10": [
+          "N2 공급압 부족"
+        ],
+        "압축공기 30": [
+          "압축공기 부족"
+        ],
+        "SiH4 검지 10 ppm": [
+          "SiH4 검지"
+        ],
+        "용기 밸브 조작 뒤": {
+          "전": [
+            "용기 밸브 닫힘"
+          ],
+          "후": []
+        },
+        "공압 밸브 조작 뒤": {
+          "전": [
+            "공압 밸브 닫힘"
+          ],
+          "후": []
+        },
+        "캐비닛 문 조작 뒤": {
+          "전": [
+            "캐비닛 문 열림"
+          ],
+          "후": []
+        },
+        "EMO 조작 뒤": {
+          "전": [
+            "EMO"
+          ],
+          "후": []
+        },
+        "제품 없음 조작 뒤": {
+          "전": [
+            "제품 웨이퍼 없음",
+            "모니터 웨이퍼 부족"
+          ],
+          "후": [
+            "모니터 웨이퍼 부족"
+          ]
+        },
+        "모니터 부족 조작 뒤": {
+          "전": [
+            "모니터 웨이퍼 부족"
+          ],
+          "후": []
+        },
+        "더미 부족 조작 뒤": {
+          "전": [
+            "더미 웨이퍼 부족"
+          ],
+          "후": []
+        },
+        "보트 웨이퍼 조작 뒤": {
+          "전": [
+            "보트에 웨이퍼 있음"
+          ],
+          "후": [
+            "더미 웨이퍼 부족"
+          ]
+        },
+        "보트 웨이퍼 새로 생긴 문구(허용·기록)": [
+          "더미 웨이퍼 부족"
+        ]
+      }
+    },
+    "N4": {
+      "pass": true,
+      "fail": [],
+      "source_phrases": [
+        "EMO",
+        "N2 공급압 부족",
+        "SiH4 검지",
+        "공압 밸브 닫힘",
+        "과류 차단 작동",
+        "냉각수 부족",
+        "더미 웨이퍼 부족",
+        "모니터 웨이퍼 부족",
+        "배기 처리 이상",
+        "보트에 웨이퍼 있음",
+        "실린더 압력 부족",
+        "압축공기 부족",
+        "용기 밸브 닫힘",
+        "웨이퍼 부족",
+        "이송기 이상",
+        "이송기가 원점 대기가 아님",
+        "장비 배기 부족",
+        "제품 웨이퍼 없음",
+        "차단 잠김",
+        "캐비닛 문 열림",
+        "캐비닛 배기 상실",
+        "펌프 정지"
+      ]
+    },
+    "N5": {
+      "pass": true,
+      "fail": [],
+      "faults": {
+        "냉각수 5": [
+          "UTILITY_LOW"
+        ],
+        "N2 10": [
+          "N2_LOW"
+        ],
+        "SiH4 10 ppm": [
+          "GAS_LEAK",
+          "GAS_WARN"
+        ],
+        "EMO": [
+          "EMO",
+          "POWER_FAIL"
+        ],
+        "펌프 정지": [
+          "PUMP_FAIL"
+        ],
+        "정전": [
+          "POWER_FAIL"
+        ]
+      },
+      "ui": {
+        "pass": true,
+        "fail": [],
+        "cards": 1
+      }
+    },
+    "N6": {
+      "pass": true,
+      "fail": [],
+      "rows": {
+        "대기": {
+          "state": "IDLE",
+          "step": null,
+          "texts": {
+            "T3": "610.0 °C",
+            "P1": "1250 psig",
+            "P2": "30 psig",
+            "G1": "0.0 ppm",
+            "U1": "12.0 L/min",
+            "M1": "0.0 sccm",
+            "V1": "101325 Pa"
+          },
+          "status": {
+            "T3": null,
+            "P2": "ok",
+            "G1": "ok",
+            "U1": "ok",
+            "M1": null
+          }
+        },
+        "시작 직후": {
+          "state": "EXECUTING",
+          "step": "S01_BOAT_OUT",
+          "texts": {
+            "T3": "610.0 °C",
+            "P1": "1250 psig",
+            "P2": "30 psig",
+            "G1": "0.0 ppm",
+            "U1": "12.0 L/min",
+            "M1": "0.0 sccm",
+            "V1": "101325 Pa"
+          },
+          "status": {
+            "T3": null,
+            "P2": "ok",
+            "G1": "ok",
+            "U1": "ok",
+            "M1": null
+          }
+        },
+        "온도 안정": {
+          "state": "EXECUTING",
+          "step": "S11_TEMP_STABILIZE",
+          "texts": {
+            "T3": "619.2 °C",
+            "P1": "1250 psig",
+            "P2": "30 psig",
+            "G1": "0.0 ppm",
+            "U1": "12.0 L/min",
+            "M1": "0.0 sccm",
+            "V1": "1.04 Pa"
+          },
+          "status": {
+            "T3": null,
+            "P2": "ok",
+            "G1": "ok",
+            "U1": "ok",
+            "M1": null
+          }
+        },
+        "증착": {
+          "state": "EXECUTING",
+          "step": "S14_DEPOSIT",
+          "texts": {
+            "T3": "610.4 °C",
+            "P1": "1250 psig",
+            "P2": "30 psig",
+            "G1": "0.0 ppm",
+            "U1": "12.0 L/min",
+            "M1": "120.0 sccm",
+            "V1": "32.99 Pa"
+          },
+          "status": {
+            "T3": "ok",
+            "P2": "ok",
+            "G1": "ok",
+            "U1": "ok",
+            "M1": "ok"
+          }
+        },
+        "경보 정지": {
+          "state": "ALARM_HOLD",
+          "step": "S14_DEPOSIT",
+          "texts": {
+            "T3": "610.4 °C",
+            "P1": "1250 psig",
+            "P2": "30 psig",
+            "G1": "0.0 ppm",
+            "U1": "5.0 L/min",
+            "M1": "120.0 sccm",
+            "V1": "33.03 Pa"
+          },
+          "status": {
+            "T3": null,
+            "P2": "ok",
+            "G1": "ok",
+            "U1": "bad",
+            "M1": "ok"
+          }
+        },
+        "고장 주입": {
+          "state": "READY",
+          "step": null,
+          "texts": {
+            "T3": "610.0 °C",
+            "P1": "1250 psig",
+            "P2": "10 psig",
+            "G1": "10.0 ppm",
+            "U1": "12.0 L/min",
+            "M1": "0.0 sccm",
+            "V1": "101325 Pa"
+          },
+          "status": {
+            "T3": null,
+            "P2": "bad",
+            "G1": "bad",
+            "U1": "ok",
+            "M1": null
+          }
+        }
+      },
+      "boundary_cases": 42
+    },
+    "NO_ENGINE_EFFECT": {
+      "pass": true,
+      "fail": []
+    },
+    "N8": {
+      "pass": true,
+      "fail": [],
+      "objects": 340,
+      "triangles": 297046,
+      "ready_to_scene_s": 2.57,
+      "texts_checked": 137
+    },
+    "N7": {
+      "pass": true,
+      "fail": [],
+      "sizes": {
+        "phone": {
+          "pass": true,
+          "fail": [],
+          "info": {
+            "A": {
+              "n": 17,
+              "overflow": 0
+            },
+            "C": {
+              "n": 5,
+              "selected": "heater.cooling"
+            },
+            "B": {
+              "n": 19
+            },
+            "D": {
+              "n": 21,
+              "visible_badges": 11
+            }
+          }
+        },
+        "laptop": {
+          "pass": true,
+          "fail": [],
+          "info": {
+            "A": {
+              "n": 24,
+              "overflow": 0
+            },
+            "C": {
+              "n": 24,
+              "selected": "heater.cooling"
+            },
+            "B": {
+              "n": 23
+            },
+            "D": {
+              "n": 23,
+              "visible_badges": 14
+            }
+          }
+        }
+      }
+    },
+    "ERRORS": {
+      "pass": true,
+      "errors": []
+    }
+  },
+  "seconds": 591.7,
+  "pass": true
+}

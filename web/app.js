@@ -484,10 +484,147 @@ let scene3d = null, scene3dOpen = false, scene3dLoading = null;
 async function sceneSync() {
   if (!scene3d || !scene3dOpen) return;
   try {
-    scene3d.apply(await call("engine", "scene_state"));
+    const st = await call("engine", "scene_state");
+    scene3d.apply(st);
+    renderOps(st);
     scene3d.opsIds = new Set((await call("engine", "ops_parts")).ids);   // 5F: 지금 조작할 수 있는 부품(포인터 표시용)
   } catch (e) { console.error(e); return; }
   if (scene3d.selected) await renderPanel();
+}
+// ------------------------------------------------------------------ 5G-2: 다음에 할 일 · 시작 점검표 · 경보 상자 · 값 표시 (규칙은 파이썬 guide.py, 여기서는 보여 주기만)
+const OPS = { st: null, badgesOn: false, built: false, alarmOpen: false, key: "" };
+const GUIDE_KIND = { do: "다음", fix: "먼저", cause: "원인", wait: "대기", alarm: "경보", done: "끝" };
+function opsSelect(part) {
+  if (!scene3d || !part) return;
+  // 부품 카드가 열리면 아래쪽을 덮으므로 점검표·경보 목록은 접는다
+  $("check-panel").hidden = true; $("check-btn").setAttribute("aria-expanded", "false"); OPS.key = "";
+  OPS.alarmOpen = false; $("alarm-box").dataset.html = "";
+  scene3d.select(part);
+  if (OPS.st) renderOps(OPS.st);
+}
+function renderOps(st) {
+  if (!st || !st.guide) return;
+  OPS.st = st;
+  const g = st.guide, hud = $("scene3d-hud");
+  $("ops-col").style.top = (hud.offsetTop + hud.offsetHeight + 8) + "px";
+  $("guide-bar").dataset.kind = g.kind;
+  $("guide-bar").dataset.part = g.part;
+  $("guide-text").textContent = g.text;
+  const gd = $("guide-do");
+  gd.disabled = !g.control;
+  gd.textContent = g.control ? "실행" : (g.kind === "wait" ? "대기" : "—");
+  gd.dataset.control = g.control || "";
+  // 시작 점검표
+  const open = st.checklist.filter((c) => !c.ok);
+  $("check-n").textContent = open.length ? `(${open.length})` : "";
+  const cp = $("check-panel");
+  if (!cp.hidden) {
+    const html = `<ul>${st.checklist.map((c, i) => `<li class="${c.ok ? "ok" : "no"}" data-reason="${esc(c.reason)}" data-ok="${c.ok}"><button type="button" class="row" data-part="${esc(c.part)}"><span class="mk">${c.ok ? "✓" : "✗"}</span><span>${esc(c.ok ? c.reason : c.text)}</span></button>${!c.ok && c.control ? `<button type="button" class="go" data-i="${i}">하기</button>` : ""}</li>`).join("")}</ul>`;
+    if (html !== OPS.key) { OPS.key = html; cp.innerHTML = html; }
+  }
+  // 경보 상자
+  const ab = $("alarm-box");
+  ab.hidden = !st.alarms.length;
+  if (st.alarms.length) {
+    const top = st.alarms[0];
+    const list = OPS.alarmOpen ? st.alarms.map((a) => `<div class="al" data-code="${esc(a.code)}"><button type="button" data-part="${esc(a.part)}"><b>${esc(a.name)}</b> <span class="sv">${esc(a.severity)}</span><div class="tx">${esc(a.cause)}</div><div class="tx">${esc(a.action)}</div></button></div>`).join("") : "";
+    const html = `<button type="button" class="al-head" aria-expanded="${OPS.alarmOpen}">경보 ${st.alarms.length}건 — ${esc(top.name)}</button>${list}`;
+    if (html !== ab.dataset.html) { ab.dataset.html = html; ab.innerHTML = html; }
+  }
+  // 값 표시
+  const layer = $("badge-layer");
+  if (!OPS.built) {
+    OPS.built = true;
+    for (const b of st.badges) { const el = document.createElement("div"); el.className = "vbadge"; el.dataset.id = b.id; el.hidden = true; el.style.visibility = "hidden"; layer.appendChild(el); }
+  }
+  for (const b of st.badges) {
+    const el = layer.querySelector(`.vbadge[data-id="${b.id}"]`);
+    if (!el) continue;
+    el.textContent = `${b.label} ${b.text}`;
+    el.dataset.status = b.status || "";
+    el.dataset.part = b.part;
+    el.hidden = !OPS.badgesOn;
+  }
+  placeBadges(true);
+}
+// 값 표시는 처음 자리(부품 중심)에서 시작해, 다른 값 표시·조작 단추·패널과 겹치면 가까운 빈자리로 옮기고 그래도 없으면 숨긴다(5G-2 보정 5)
+const BADGE_AVOID = ["#guide-bar", ".ops-btns", "#check-panel", "#alarm-box", "#scene3d-hud", "#sc-drawer-toggle", "#scene3d-tools", "#scene3d-note", "#scene3d-panel", "#menu-toggle"];
+let badgeTick = 0;
+const BADGE_CEN = { at: 0, map: new Map() };
+// 부품 중심은 0.8초에 한 번(또는 상태가 바뀐 때)만 다시 구한다: 상자 계산이 무거워 매 프레임 하면 느린 컴퓨터가 버거워한다
+function badgeCenter(part, force) {
+  const now = performance.now();
+  if (force || now - BADGE_CEN.at > 800) { BADGE_CEN.map.clear(); BADGE_CEN.at = now; }
+  if (!BADGE_CEN.map.has(part)) BADGE_CEN.map.set(part, scene3d.partCenter(part));
+  return BADGE_CEN.map.get(part);
+}
+function placeBadges(force) {
+  if (!OPS.st || !OPS.badgesOn || !scene3d) return;
+  if (!force && (badgeTick++ % 6) !== 0) return;
+  const layer = $("badge-layer"), lr = layer.getBoundingClientRect();
+  const avoid = [];
+  for (const q of BADGE_AVOID) {
+    const e = document.querySelector(q);
+    if (!e || e.hidden) continue;
+    const r = e.getBoundingClientRect();
+    if (r.width > 1 && r.height > 1) avoid.push({ x: r.left - 3, y: r.top - 3, w: r.width + 6, h: r.height + 6 });
+  }
+  const hit = (a, b) => a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;
+  const rank = { bad: 0, warn: 1, ok: 2 };
+  const order = [...OPS.st.badges].sort((p, q) => (rank[p.status] ?? 3) - (rank[q.status] ?? 3));
+  const placed = [];
+  for (const b of order) {
+    const el = layer.querySelector(`.vbadge[data-id="${b.id}"]`);
+    if (!el) continue;
+    const c = badgeCenter(b.part, force), p = c ? scene3d.projectPoint(c) : null, w = el.offsetWidth || 90, h = el.offsetHeight || 22;
+    let ok = false;
+    if (p && !p.behind) {
+      const cands = [];
+      for (let iy = 0; iy <= 4; iy++) for (let ix = -2; ix <= 2; ix++) for (const sy of (iy ? [1, -1] : [1])) cands.push({ dx: ix * (w + 6), dy: sy * iy * (h + 4) });
+      cands.sort((u, v) => Math.hypot(u.dx, u.dy) - Math.hypot(v.dx, v.dy));
+      for (const c of cands) {
+        const box = { x: p.x + c.dx - w / 2, y: p.y + c.dy - h / 2, w, h };
+        if (box.x < lr.left || box.y < lr.top || box.x + w > lr.right || box.y + h > lr.bottom) continue;
+        if (avoid.some((a) => hit(box, a)) || placed.some((a) => hit(box, a))) continue;
+        placed.push(box);
+        el.style.left = (box.x + w / 2 - lr.left) + "px"; el.style.top = (box.y + h / 2 - lr.top) + "px";
+        ok = true;
+        break;
+      }
+    }
+    el.style.visibility = ok ? "visible" : "hidden";
+    el.dataset.shown = ok ? "1" : "0";
+  }
+}
+function bindOps() {
+  $("guide-part").addEventListener("click", () => opsSelect($("guide-bar").dataset.part));
+  $("guide-do").addEventListener("click", async () => {
+    const g = OPS.st && OPS.st.guide;
+    if (!g || !g.control) return;
+    await act(g.control, g.arg);
+  });
+  $("check-btn").addEventListener("click", () => {
+    const cp = $("check-panel"), on = cp.hidden;
+    cp.hidden = !on; $("check-btn").setAttribute("aria-expanded", String(on)); OPS.key = "";
+    if (OPS.st) renderOps(OPS.st);
+  });
+  $("check-panel").addEventListener("click", async (e) => {
+    const go = e.target.closest("button.go");
+    if (go && OPS.st) { const c = OPS.st.checklist[Number(go.dataset.i)]; if (c && c.control) await act(c.control, c.arg); return; }
+    const row = e.target.closest("button.row");
+    if (row) opsSelect(row.dataset.part);
+  });
+  $("alarm-box").addEventListener("click", (e) => {
+    if (e.target.closest(".al-head")) { OPS.alarmOpen = !OPS.alarmOpen; if (OPS.st) { $("alarm-box").dataset.html = ""; renderOps(OPS.st); } return; }
+    const b = e.target.closest(".al button");
+    if (b) opsSelect(b.dataset.part);
+  });
+  $("badge-toggle").addEventListener("click", () => {
+    OPS.badgesOn = !OPS.badgesOn;
+    $("badge-toggle").setAttribute("aria-pressed", String(OPS.badgesOn));
+    if (OPS.st) renderOps(OPS.st);
+  });
+  if (scene3d) scene3d.onAfterRender = placeBadges;
 }
 async function openScene3d() {
   scene3dOpen = true;
@@ -504,6 +641,7 @@ async function openScene3d() {
           const mod = await import("./scene3d.js");
           scene3d = await mod.createScene($("scene3d-view"), spec, {});
           bindSceneTools();
+          bindOps();
           T.sceneAt = performance.now();
           $("scene3d-note").textContent = spec.banner + " " + spec.note;
           $("scene3d-msg").textContent = "";
@@ -549,7 +687,7 @@ function opsHtml(ops) {
 }
 async function renderPanel() {
   const pn = $("scene3d-panel"), id = scene3d && scene3d.selected;
-  if (!id) { pn.hidden = true; panelHtml = ""; return; }
+  if (!id) { pn.hidden = true; panelHtml = ""; $("scene3d").classList.remove("has-card"); return; }
   let info, ops;
   try { info = await call("engine", "part_info", { part: id }); ops = await call("engine", "part_ops", { part: id }); } catch (e) { console.error(e); return; }
   const rows = info.rows.map((r) => `<div class="l">${esc(r.label)}</div><div class="v"><span data-part-row="${esc(r.id)}">${r.missing ? "—" : esc(r.value)}</span>${r.unit ? `<span class="u" data-part-unit="${esc(r.id)}">${esc(r.unit)}</span>` : ""}</div>`).join("");
@@ -561,6 +699,7 @@ async function renderPanel() {
     + `<div class="banner">${esc(info.banner)}</div>`;
   if (html !== panelHtml) { panelHtml = html; pn.innerHTML = html; }
   pn.hidden = false;
+  $("scene3d").classList.add("has-card");
 }
 function bindSceneTools() {
   const s = scene3d;
