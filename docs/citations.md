@@ -4,7 +4,7 @@
 
 어느 출처에서 어떤 값을 가져왔고, 원문 어디에 있으며, 어디에 쓰는지 정리한 표입니다.
 
-- 출처 227개 중 값을 가져온 출처 104개
+- 출처 228개 중 값을 가져온 출처 104개
 - 파라미터 553개, 실측 표 67개 (원문 대조 완료 452개)
 - 2차 인용 74개 (다른 문헌이 인용한 값을 가져온 것. 원 출처를 따로 적음)
 
@@ -1795,6 +1795,7 @@ Wray, Connolly (1959). Thermal Conductivity of Clear Fused Silica at High Temper
 | `duverneuil_couderc_1992` | Duverneuil, Couderc (1992). Two-Dimensional Modeling of Low Pressure Chemical Vapor Deposition Hot Wall Tubular Reactors. Journal of the Electrochemical Society 139(1). `doi:10.1149/1.2069189` | 유료 | 사용자가 2026-12-14 PDF(9쪽 전문)를 보냄. 저장소에 넣지 않는다. DOI 는 웹 서지 검색 결과로 확인(PDF 표지에는 DOI 없음), 쪽수 296-304 는 PDF 와 일치 | 문헌 맞춤값(비교용) |
 | `duverneuil_couderc_jes_1992` | Duverneuil, Couderc (1992). Two-Dimensional Modeling of Low Pressure Chemical Vapor Deposition Hot Wall Tubular Reactors I. Hypotheses, Methods, and First Results. J. Electrochem. Soc. 139(1), 296-305. `doi:10.1149/1.2069189` — 서지 미확인 | 유료 | 2026-12-13 사용자가 PDF 를 줌(9쪽, 맨 앞 쪽은 무관한 참고문헌 목록). 서지(저널·권·호·월)는 PDF 쪽머리글과 일치하나 DOI 는 PDF 에 인쇄되어 있지 않다. PDF 는 저장소에 넣지 않는다 | 참고(수치 없음) |
 | `erkov_devyatova_2007` | Erkov, Devyatova (2007). Polycrystalline-Silicon LPCVD by Silane Pyrolysis: The Effect of Hydrogen Injection. Russian Microelectronics 36(2), 120-126. `doi:10.1134/S1063739707020084` | 유료 | 2026-12-13 사용자가 PDF 를 줌(원문 대조 완료). PDF 는 저장소에 넣지 않는다 | 참고(수치 없음) |
+| `ezenac_catia_course_reference_view` | 저자 미상 (2026). ezenac 온라인 CATIA 강의 소개 페이지의 구동 사진·영상 (사용자가 캡처 이미지 6장과 영상 4개로 전달). ezenac. — 서지 미확인 | 무료 | 사용자가 2026-12-22 에 대화로 전달한 화면. 저장소에 이미지·영상을 넣지 않음(저작물) | 참고(수치 없음) |
 | `gates_kulkarni_apl_1991` | Gates, Kulkarni (1991). Kinetics of surface reactions in very low-pressure chemical vapor deposition of Si from SiH4. Applied Physics Letters 58(25), 2963-2965. `doi:10.1063/1.104709` | 유료 | 2026-12-13 사용자가 PDF 를 줌(원문 대조 완료, DOI 는 PDF 표지에 인쇄). PDF 는 저장소에 넣지 않는다 | 참고(수치 없음) |
 | `gates_kulkarni_apl_1992` | Gates, Kulkarni (1992). Hydrogen coverage during Si growth from SiH4 and Si2H6. Applied Physics Letters 60(1), 53-55. `doi:10.1063/1.107371` | 유료 | 2026-12-13 사용자가 PDF 를 줌(원문 대조 완료). PDF 는 저장소에 넣지 않는다 | 참고(수치 없음) |
 | `green_semsc_2008` | Green (2008). Self-consistent optical parameters of intrinsic silicon at 300K including temperature coefficients. Sol. Energy Mater. Sol. Cells 92, 1305-1310. `doi:10.1016/j.solmat.2008.06.009` | 유료 | 값은 refractiveindex.info 데이터베이스에서 무료 | — |
@@ -1845,7 +1846,7 @@ Wray, Connolly (1959). Thermal Conductivity of Clear Fused Silica at High Temper
 | `snu_1996_sih4_decomposition` | 저자 미상 (1996). Si 및 BST 박막 제조를 위한 화학 증착 공정에서 반응물의 분해 특성에 관한 연구. 서울대학교 대학원 (박사, 지도교수 문상흡). `hdl:10371/59490` — 서지 미확인 | 확인 필요 | RISS 학위논문에서 제목 검색 → '원문보기' | 엔진 입력 |
 | `tel_evaros_linkedin_post` | 저자 미상 (연도 미상). TEL EVAROS batch thermal processing system for 300 mm wafers (소개 게시글). LinkedIn. — 서지 미확인 | 무료 | LinkedIn 게시글 검색 요약. 제조사 보도자료와 대조하지 않음 | 참고(수치 없음) |
 | `tempress_gas_cabinet_manual_arizona` | 저자 미상 (연도 미상). Tempress 가스 캐비닛 참조 매뉴얼(애리조나대 MNFC 게시). — 서지 미확인 | 무료 | 웹 검색·요약에서 읽음. 주소는 확인 전이라 비워 둠 | 참고(수치 없음) |
-| `threejs_0_187_0_npm` | three.js 저자들 (2026). three.js 0.187.0 (npm 패키지 three@0.187.0, 코어와 애드온 19개). npm registry. `npm:three@0.187.0` | 무료 | tools/vendor_three.py 가 npm pack 으로 받아 web/vendor/three/ 에 복사(코어, 애드온, MIT 라이선스 파일, VERSION.txt) | 참고(수치 없음) |
+| `threejs_0_187_0_npm` | three.js 저자들 (2026). three.js 0.187.0 (npm 패키지 three@0.187.0, 코어와 애드온 23개). npm registry. `npm:three@0.187.0` | 무료 | tools/vendor_three.py 가 npm pack 으로 받아 web/vendor/three/ 에 복사(코어, 애드온, MIT 라이선스 파일, VERSION.txt) | 참고(수치 없음) |
 | `tystar_mini_tytan_4600_manual_nist` | 저자 미상 (연도 미상). NIST 나노팹 Tystar mini Tytan 4600 사용 설명서. — 서지 미확인 | 무료 | 웹 검색·요약에서 읽음. 주소는 확인 전이라 비워 둠 | 참고(수치 없음) |
 | `us10340168_load_port_efem` | 저자 미상 (연도 미상). 로드포트와 EFEM 특허. USPTO/Google Patents. `US 10340168` — 서지 미확인 | 무료 | 웹 검색 결과에서 요약을 읽음(원문 전체는 읽지 않음). 식별자로 특허청·구글 특허 검색에서 확인 | 참고(수치 없음) |
 | `us10605530_liner_flange_injector` | 저자 미상 (연도 미상). Assembly of a liner and a flange for a vertical furnace as well as the liner and the vertical furnace (US 10,605,530). USPTO. — 서지 미확인 | 무료 | 검색 결과 주소에서 읽은 특허 번호 10605530. 원문 대조 전 | 장치 사양 |
