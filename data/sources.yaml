@@ -2845,7 +2845,7 @@ sources:
   threejs_0_187_0_npm:
     kind: software
     authors: ["three.js 저자들"]
-    title: "three.js 0.187.0 (npm 패키지 three@0.187.0, 코어와 애드온 19개)"
+    title: "three.js 0.187.0 (npm 패키지 three@0.187.0, 코어와 애드온 23개)"
     publisher: npm registry
     year: 2026
     identifier: "npm:three@0.187.0"
@@ -2855,6 +2855,20 @@ sources:
     citation_checked: true
     planned_use: [reference]
     note: "MIT 라이선스. 3D 장면을 그리는 라이브러리로만 씀(물리 값의 출처 아님). 외부 모델·이미지는 쓰지 않고 형상·재질·환경광·글자 판은 코드로 만듦."
+
+  ezenac_catia_course_reference_view:
+    kind: web_page
+    authors: []
+    title: "ezenac 온라인 CATIA 강의 소개 페이지의 구동 사진·영상 (사용자가 캡처 이미지 6장과 영상 4개로 전달)"
+    publisher: ezenac
+    year: 2026
+    identifier: null
+    url: null
+    access: open
+    how_to_get: "사용자가 2026-12-22 에 대화로 전달한 화면. 저장소에 이미지·영상을 넣지 않음(저작물)"
+    citation_checked: false
+    planned_use: [reference]
+    note: "5H 에서 외관 방향(밝은 CAD 렌더, 반투명 단면, 분해도, 열해석 컬러맵)만 참고. 값·치수·형상은 가져오지 않음. 수치는 전혀 쓰지 않음."
 
   # ---------- 5G 기획 조사 (2026-12-19): 실제 수직 LPCVD 구조·조작 화면 ----------
   us6929699_gas_injectors_vertical_furnace:

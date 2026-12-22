@@ -95,9 +95,9 @@ SET_JS = """([view, o]) => {
   return true;
 }"""
 
-MATS_JS = """() => { const S = __test.scene3d(); S.rig.updateMatrixWorld(true); const out = []; S.rig.traverse((o) => { out.push(o.matrixWorld.elements.join(',')); if (o.isInstancedMesh) { out.push('i' + o.count + ':' + Array.from(o.instanceMatrix.array.slice(0, 16 * Math.min(o.count, 4))).join(',')); } }); return out.join('|'); }"""
+MATS_JS = """() => { const S = __test.scene3d(); S.rig.updateMatrixWorld(true); const out = []; S.rig.traverse((o) => { if (o.name && o.name.startsWith('look-')) return; out.push(o.matrixWorld.elements.join(',')); if (o.isInstancedMesh) { out.push('i' + o.count + ':' + Array.from(o.instanceMatrix.array.slice(0, 16 * Math.min(o.count, 4))).join(',')); } }); return out.join('|'); }"""
 
-NAMED_JS = """() => { const S = __test.scene3d(); S.rig.updateMatrixWorld(true); const out = []; S.rig.traverse((o) => { out.push([o.name || o.type, o.parent && (o.parent.name || o.parent.type), o.matrixWorld.elements.join(',')]); }); return out; }"""
+NAMED_JS = """() => { const S = __test.scene3d(); S.rig.updateMatrixWorld(true); const out = []; S.rig.traverse((o) => { if (o.name && o.name.startsWith('look-')) return; out.push([o.name || o.type, o.parent && (o.parent.name || o.parent.type), o.matrixWorld.elements.join(',')]); }); return out; }"""
 
 
 def panel_snapshot(pg) -> dict:

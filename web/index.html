@@ -65,6 +65,12 @@
     <div id="scene3d-note"></div>
     <div id="scene3d-tools" role="toolbar" aria-label="보기 도구">
       <div class="scroll">
+        <section class="sec" id="look-sec">
+          <h4>보기 방식</h4>
+          <div class="seg look" id="look-modes"><button type="button" data-look="solid" class="cur">기본</button><button type="button" data-look="xray">투명</button><button type="button" data-look="explode">분해도</button><button type="button" data-look="heat">온도</button></div>
+          <button type="button" class="sw" id="sc-line" aria-pressed="false" hidden><span class="t">선화 스타일(검정 바탕)</span><span class="knob"></span></button>
+          <p class="hint" id="look-hint">실제 색에 가까운 밝은 모습입니다.</p>
+        </section>
         <section class="sec">
           <h4>시점</h4>
           <div class="seg" id="sc-views"><button type="button" data-view="all">전체</button><button type="button" data-view="front">정면</button><button type="button" data-view="back">후면</button><button type="button" data-view="top">위</button></div>
@@ -88,7 +94,7 @@
           <h4>효과</h4>
           <button type="button" class="sw" id="sc-bloom" aria-pressed="true"><span class="t">히터 발광</span><span class="knob"></span></button>
           <button type="button" class="sw" id="sc-dof" aria-pressed="false"><span class="t">초점 흐림</span><span class="knob"></span></button>
-          <div class="row"><label for="sc-preset" class="t">화질</label><select id="sc-preset"><option value="high">높음</option><option value="standard" selected>표준</option><option value="low">낮음</option></select></div>
+          <div class="row"><label for="sc-preset" class="t">화질</label><select id="sc-preset"><option value="high">높음</option><option value="standard" selected>보통</option><option value="low">가벼움</option></select></div>
         </section>
         <section class="sec">
           <h4>사진과 속도</h4>

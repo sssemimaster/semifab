@@ -1,0 +1,20 @@
+[진행] K1 실패 23 초
+[진행] K2 합격 41 초
+[진행] K3 합격 150 초
+[진행] K4 합격 181 초
+[진행] K5 합격 203 초
+[진행] K6 합격 295 초
+[진행] K7 실패 798 초
+[진행] NO_ENGINE_EFFECT 합격 855 초
+[K1] 실패 ["시험 도구 예외: Error: Page.evaluate: TypeError: ms is not iterable\n    at look.autoPick (http://127.0.0.1:34345/web/scene3dlook.js:137:19)\n    at eval (eval at evaluate (:311:30), <anonymous>:1:106)\n    at eval (eval at evaluate (:311:30), <anonymous>:1:185)\n    at eval (<anonymous>)\n    at UtilityScript.evaluate (<anonymous>:311:30)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)"]
+[K2] 합격 
+[K3] 합격 
+[K4] 합격 
+[K5] 합격 
+[K6] 합격 
+[K7] 실패 ["그룹 표와 장면 묶음이 다른 부품: ['manifold', 'tc.box', 'heater.power', 'heater.cooling']"]
+[NO_ENGINE_EFFECT] 합격 
+[K9] 실패 ["phone: explode(서랍 닫힘) 겹침 ('#scene3d-hud', '.look-note', 746.5)", "phone: heat(서랍 닫힘) 겹침 ('#guide-bar', '.look-legend', 12348.0)", "phone: heat(서랍 닫힘) 겹침 ('#guide-do', '.look-legend', 627.0)", "phone: heat(서랍 닫힘) 겹침 ('#guide-part', '.look-legend', 8514.0)", "phone: heat(서랍 닫힘) 겹침 ('#check-btn', '.look-legend', 6800.0)", "phone: heat(서랍 닫힘) 겹침 ('#badge-toggle', '.look-legend', 4640.0)", "phone: heat+카드 겹침 ('#scene3d-panel', '.look-legend', 47715.3)", "laptop: heat+카드 겹침 ('#scene3d-panel', '.look-legend', 55180.9)"]
+[ERRORS] 합격 
+실패 있음 → /tmp/reh5h/verdict_5h_bridge.json
+2단계 조건부 완료: 독립 검증 없음. 엔진은 소진 자료에서의 일관성만 확인됨.

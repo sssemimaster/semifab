@@ -8,12 +8,14 @@ import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
 import { addViewFeatures } from "./scene3dview.js";
 import { addEffects } from "./scene3dfx.js";
+import { addLook } from "./scene3dlook.js";   // 5H: 밝은 CAD 렌더·투명 단면·분해도·온도 색칠·품질 3단계
 
 const MM = 0.001;
 const PRESETS = {
-  high: { pixelRatio: 2, shadow: 4096, samples: 4, label: "고화질" },
-  standard: { pixelRatio: 1.25, shadow: 2048, samples: 4, label: "표준" },
-  low: { pixelRatio: 1, shadow: 1024, samples: 0, label: "낮음" },
+  // 5H: 품질 3단계 표(docs/phase5h_preregistration.md)와 같은 값. 낮음은 그림자를 끔(크기는 구분용으로만 남김)
+  high: { pixelRatio: 2, shadow: 2048, samples: 4, label: "높음" },
+  standard: { pixelRatio: 1.5, shadow: 1024, samples: 4, label: "보통" },
+  low: { pixelRatio: 1, shadow: 512, samples: 0, label: "가벼움" },
 };
 
 export async function createScene(host, spec, options = {}) {
@@ -870,7 +872,7 @@ export async function createScene(host, spec, options = {}) {
       const kind = kindOfState(c.state);
       let rec = S.foupMeshes.get(c.id);
       if (!rec) {
-        const g = makeFoup(c.id); g.visible = false; rig.add(g);
+        const g = makeFoup(c.id); g.visible = false; (S.look ? S.look.foupParent : rig).add(g); if (S.look) S.look.register(g);
         rec = { group: g, cell: null, target: null }; S.foupMeshes.set(c.id, rec);
       }
       const prev = S.cellOf.get(c.id);
@@ -985,6 +987,7 @@ export async function createScene(host, spec, options = {}) {
         p = pathPos(a, b, Math.min(1, Math.max(0, mv.progress)));
         (S.forkWorld = S.forkWorld || []).push(p.clone());
       } else p = tmp.set(0, -5000, 0).clone();
+      if (S.look) p.y += S.look.zoneDy(w.zone);   // 5H: 분해도에서 웨이퍼가 담긴 곳(보트·FOUP·이송기)을 따라 같이 뜬다
       m4.compose(p, q0, s1); S.wafers.setMatrixAt(idx, m4);
       S.assign[idx] = { kind: w.zone === "foup" || w.zone === "away" ? "foup" : w.zone, id, slot: w.slot };
     }
@@ -1038,8 +1041,8 @@ export async function createScene(host, spec, options = {}) {
       if (c) { const k = `${c.kind}:${c.index}`; if (foupCells.has(k)) dup.push("자리 " + k); foupCells.add(k); }
     }
     return {
-      boatMM: (S.rig.children.find((o) => o.name === "boatLift").position.y - lo) / (hi - lo) * (st ? st.boat_travel : 1500),
-      liftMM: S.rig.children.find((o) => o.name === "boatLift").position.y,
+      boatMM: (S.parts.get("boatLift").position.y - lo) / (hi - lo) * (st ? st.boat_travel : 1500),
+      liftMM: S.parts.get("boatLift").position.y,
       shutterClosed: Math.abs(S.shutterPivot.rotation.y) < 1e-6,
       robotState: S.robotState, fork, boat, zones, carriers, heater: [...S.heaterBuckets], lamp: S.lampOn, dup, errors: [...S.errors],
       waferIds: S.where.size, instances: S.waferIndex.size, instanceSpan: S.wafers.count,
@@ -1163,7 +1166,7 @@ export async function createScene(host, spec, options = {}) {
     pts = pts || S.forkWorld; yaw = yaw === undefined ? S.robotTurn.rotation.y : yaw;
     if (!pts || !pts.length) return out;
     out.n = pts.length;
-    const by = S.boatBaseY + S.rig.children.find((o) => o.name === "boatLift").position.y;
+    const by = S.boatBaseY + S.parts.get("boatLift").position.y;
     for (const p of pts) {
       out.columnToWafer = Math.min(out.columnToWafer, Math.hypot(p.x - RX, p.z - RZ) - 60 - D.wafer_radius);
       if (p.y >= by && p.y <= by + S.boatHeight + 40) for (const r of S.rods) out.rodToWafer = Math.min(out.rodToWafer, Math.hypot(r.x - p.x, r.z - p.z) - r.r - D.wafer_radius);
@@ -1174,7 +1177,7 @@ export async function createScene(host, spec, options = {}) {
     }
     // 포크(앞 끝 120 폭 × 앞뒤 320, 두께 3)와 보트 받침턱(길이 14, 폭 18, 두께 3)의 3차원 최소 간격. 같은 칸 근처 ±3 칸만 본다.
     const th = yaw, back = [Math.sin(th), Math.cos(th)], perp = [Math.cos(th), -Math.sin(th)];
-    const liftY = S.rig.children.find((o) => o.name === "boatLift").position.y;
+    const liftY = S.parts.get("boatLift").position.y;
     pts.forEach((p) => {
       const slot0 = Math.round((p.y - (liftY + S.boatBaseY + 16)) / D.wafer_pitch);
       for (let sl = slot0 - 3; sl <= slot0 + 3; sl++) {
@@ -1219,5 +1222,6 @@ export async function createScene(host, spec, options = {}) {
   });
   addViewFeatures(S, { THREE, host, renderer, camera, controls, scene, rig, canvas, spec });
   addEffects(S, { THREE, host, renderer, camera, controls, scene, canvas });
+  addLook(S, { THREE, host, renderer, camera, controls, scene, canvas, rig });
   return S;
 }
