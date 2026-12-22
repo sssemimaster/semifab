@@ -1,0 +1,487 @@
+{
+  "banner": "2단계 조건부 완료: 독립 검증 없음. 엔진은 소진 자료에서의 일관성만 확인됨.",
+  "stage": "5H",
+  "items": {
+    "K1": {
+      "pass": true,
+      "fail": [],
+      "rows": [
+        {
+          "ms": [
+            17.9,
+            17.9
+          ],
+          "want": "high",
+          "got": [
+            "high",
+            "high",
+            "auto"
+          ]
+        },
+        {
+          "ms": [
+            18.0,
+            18.0
+          ],
+          "want": "normal",
+          "got": [
+            "normal",
+            "normal",
+            "auto"
+          ]
+        },
+        {
+          "ms": [
+            32.9,
+            32.9
+          ],
+          "want": "normal",
+          "got": [
+            "normal",
+            "normal",
+            "auto"
+          ]
+        },
+        {
+          "ms": [
+            33.0,
+            33.0
+          ],
+          "want": "light",
+          "got": [
+            "light",
+            "light",
+            "auto"
+          ]
+        },
+        {
+          "ms": [
+            10.0,
+            100.0
+          ],
+          "want": "high",
+          "got": [
+            "high",
+            "high",
+            "auto"
+          ]
+        },
+        {
+          "ms": [
+            20.0,
+            5.0
+          ],
+          "want": "normal",
+          "got": [
+            "normal",
+            "normal",
+            "auto"
+          ]
+        },
+        {
+          "ms": [
+            5.0,
+            60.0
+          ],
+          "want": "light",
+          "got": [
+            "light",
+            "light",
+            "auto"
+          ]
+        }
+      ]
+    },
+    "K2": {
+      "pass": true,
+      "fail": [],
+      "seen": {
+        "high": {
+          "tier": "high",
+          "preset": "high",
+          "shadowMap": 2048,
+          "shadowOn": true,
+          "env": true,
+          "outline": true,
+          "ao": true,
+          "pixelRatioCap": 2,
+          "pixelRatio": 2,
+          "linesVisible": 57,
+          "linesTotal": 57
+        },
+        "normal": {
+          "tier": "normal",
+          "preset": "standard",
+          "shadowMap": 1024,
+          "shadowOn": true,
+          "env": true,
+          "outline": true,
+          "ao": false,
+          "pixelRatioCap": 1.5,
+          "pixelRatio": 1.25,
+          "linesVisible": 57,
+          "linesTotal": 57
+        },
+        "light": {
+          "tier": "light",
+          "preset": "low",
+          "shadowMap": 0,
+          "shadowOn": false,
+          "env": true,
+          "outline": false,
+          "ao": false,
+          "pixelRatioCap": 1,
+          "pixelRatio": 1,
+          "linesVisible": 0,
+          "linesTotal": 57
+        }
+      }
+    },
+    "K3": {
+      "pass": true,
+      "fail": [],
+      "rows": [
+        {
+          "tier": "high",
+          "mode": "solid",
+          "line": false,
+          "objects": 353,
+          "lines": 55,
+          "triangles": 233334
+        },
+        {
+          "tier": "high",
+          "mode": "xray",
+          "line": false,
+          "objects": 353,
+          "lines": 55,
+          "triangles": 233334
+        },
+        {
+          "tier": "high",
+          "mode": "explode",
+          "line": false,
+          "objects": 354,
+          "lines": 59,
+          "triangles": 222054
+        },
+        {
+          "tier": "high",
+          "mode": "heat",
+          "line": false,
+          "objects": 353,
+          "lines": 55,
+          "triangles": 233334
+        },
+        {
+          "tier": "normal",
+          "mode": "solid",
+          "line": false,
+          "objects": 353,
+          "lines": 55,
+          "triangles": 233334
+        },
+        {
+          "tier": "normal",
+          "mode": "xray",
+          "line": false,
+          "objects": 353,
+          "lines": 55,
+          "triangles": 233334
+        },
+        {
+          "tier": "normal",
+          "mode": "explode",
+          "line": false,
+          "objects": 354,
+          "lines": 59,
+          "triangles": 222054
+        },
+        {
+          "tier": "normal",
+          "mode": "heat",
+          "line": false,
+          "objects": 353,
+          "lines": 55,
+          "triangles": 233334
+        },
+        {
+          "tier": "light",
+          "mode": "solid",
+          "line": false,
+          "objects": 298,
+          "lines": 0,
+          "triangles": 233334
+        },
+        {
+          "tier": "light",
+          "mode": "xray",
+          "line": false,
+          "objects": 298,
+          "lines": 0,
+          "triangles": 233334
+        },
+        {
+          "tier": "light",
+          "mode": "explode",
+          "line": false,
+          "objects": 299,
+          "lines": 4,
+          "triangles": 222054
+        },
+        {
+          "tier": "light",
+          "mode": "heat",
+          "line": false,
+          "objects": 298,
+          "lines": 0,
+          "triangles": 233334
+        },
+        {
+          "tier": "normal",
+          "mode": "explode",
+          "line": true,
+          "objects": 354,
+          "lines": 59,
+          "triangles": 222054
+        }
+      ]
+    },
+    "K4": {
+      "pass": true,
+      "fail": [],
+      "rows": [
+        {
+          "to": "xray",
+          "before": false,
+          "frames": 1,
+          "settled": true,
+          "mode": "xray"
+        },
+        {
+          "to": "explode",
+          "before": false,
+          "frames": 31,
+          "settled": true,
+          "mode": "explode"
+        },
+        {
+          "to": "heat",
+          "before": false,
+          "frames": 31,
+          "settled": true,
+          "mode": "heat"
+        },
+        {
+          "to": "solid",
+          "before": false,
+          "frames": 1,
+          "settled": true,
+          "mode": "solid"
+        },
+        {
+          "to": "explode",
+          "before": false,
+          "frames": 31,
+          "settled": true,
+          "mode": "explode"
+        },
+        {
+          "to": "xray",
+          "before": false,
+          "frames": 31,
+          "settled": true,
+          "mode": "xray"
+        },
+        {
+          "to": "solid",
+          "before": false,
+          "frames": 1,
+          "settled": true,
+          "mode": "solid"
+        },
+        {
+          "to": "heat",
+          "before": false,
+          "frames": 1,
+          "settled": true,
+          "mode": "heat"
+        },
+        {
+          "to": "explode",
+          "before": false,
+          "frames": 31,
+          "settled": true,
+          "mode": "explode"
+        },
+        {
+          "to": "solid",
+          "before": false,
+          "frames": 31,
+          "settled": true,
+          "mode": "solid"
+        },
+        {
+          "line": [
+            [
+              1,
+              true,
+              true
+            ],
+            [
+              1,
+              true,
+              false
+            ]
+          ]
+        }
+      ]
+    },
+    "K5": {
+      "pass": true,
+      "fail": [],
+      "info": {
+        "mean_dy_by_group_mm": [
+          0.0,
+          250.0,
+          600.0,
+          950.0,
+          1300.0
+        ],
+        "zoneDy": {
+          "boat": 0,
+          "foup": -350,
+          "fork": -600,
+          "away": -350,
+          "none": 0
+        },
+        "texts": {
+          "note": "위치만 띄운 보기 — 실제 조립 간격 아님",
+          "labels": [
+            "하부 캐비닛·이송부",
+            "로드포트·FOUP",
+            "히터·반응관",
+            "매니폴드·배기 배관",
+            "상부 전원·표시"
+          ],
+          "layerHidden": false
+        },
+        "restore_worst": 0.0
+      }
+    },
+    "K6": {
+      "pass": true,
+      "fail": [],
+      "info": {
+        "worst": 0.001629999999963161,
+        "checked": 25,
+        "engine_before": [
+          610.0,
+          610.0,
+          610.0,
+          610.0,
+          610.0
+        ],
+        "engine_after": [
+          670.0,
+          760.0,
+          850.0,
+          940.0,
+          1030.0
+        ]
+      },
+      "base_state": [
+        610.0,
+        610.0,
+        610.0,
+        610.0,
+        610.0
+      ]
+    },
+    "K7": {
+      "pass": true,
+      "fail": [],
+      "info": {
+        "nested": [
+          "tube.outer",
+          "tube.inner",
+          "injector",
+          "manifold",
+          "heater.z1",
+          "heater.z2",
+          "heater.z3",
+          "heater.z4",
+          "heater.z5",
+          "heater.cap",
+          "tc.sheath",
+          "tc.box",
+          "heater.power",
+          "heater.cooling",
+          "sealcap",
+          "boat",
+          "pedestal.motor",
+          "elevator.carriage"
+        ],
+        "parts_in_scene": 42,
+        "sections": [
+          "보기 방식",
+          "시점",
+          "속을 들여다보기",
+          "보기",
+          "효과",
+          "사진과 속도"
+        ],
+        "selected_ok": {
+          "solid": 12,
+          "xray": 12,
+          "explode": 12,
+          "heat": 12
+        }
+      }
+    },
+    "NO_ENGINE_EFFECT": {
+      "pass": true,
+      "fail": []
+    },
+    "K9": {
+      "pass": true,
+      "fail": [],
+      "sizes": {
+        "phone": {
+          "pass": true,
+          "fail": [],
+          "info": {
+            "drawer_open_solid": 14,
+            "drawer_open_xray": 14,
+            "drawer_open_explode": 16,
+            "drawer_open_heat": 15,
+            "closed_explode": 16,
+            "closed_heat": 15,
+            "heat_card": 11
+          },
+          "errors": []
+        },
+        "laptop": {
+          "pass": true,
+          "fail": [],
+          "info": {
+            "drawer_open_solid": 13,
+            "drawer_open_xray": 13,
+            "drawer_open_explode": 15,
+            "drawer_open_heat": 14,
+            "closed_explode": 15,
+            "closed_heat": 14,
+            "heat_card": 15
+          },
+          "errors": []
+        }
+      }
+    },
+    "ERRORS": {
+      "pass": true,
+      "errors": []
+    }
+  },
+  "seconds": 1496.0,
+  "pass": true
+}
