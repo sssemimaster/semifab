@@ -115,11 +115,11 @@ def k1(pg) -> dict:
         if got[0] != want or got[1] != want:
             f.append(f"중앙값 입력 {ms[0]}…{ms[-1]} → {got[1]!r}(기대 {want})")
     # 처음 한 번만: 한 번 고른 뒤 다시 불러도 바뀌지 않음(올리지 않음)
-    r = pg.evaluate("(()=>{const L=__test.scene3d().look; L.resetAuto(); L.setTier('normal','auto'); L.resetAuto(); const a=L.autoPick([40]*60); const b=L.autoPick([5]*60); return [a, b, L.state().tier];})()")
+    r = pg.evaluate("(()=>{const L=__test.scene3d().look; L.resetAuto(); L.setTier('normal','auto'); L.resetAuto(); const a=L.autoPick(Array(60).fill(40)); const b=L.autoPick(Array(60).fill(5)); return [a, b, L.state().tier];})()")
     if r != ["light", None, "light"]:
         f.append(f"자동 선택이 한 번만이 아님: {r}")
     # 사용자가 고른 뒤에는 덮어쓰지 않음
-    r = pg.evaluate("(()=>{const L=__test.scene3d().look; L.resetAuto(); L.setTier('high'); const a=L.autoPick([40]*60); return [a, L.state().tier, L.state().by];})()")
+    r = pg.evaluate("(()=>{const L=__test.scene3d().look; L.resetAuto(); L.setTier('high'); const a=L.autoPick(Array(60).fill(40)); return [a, L.state().tier, L.state().by];})()")
     if r != [None, "high", "user"]:
         f.append(f"사용자가 고른 단계를 자동이 덮어씀: {r}")
     # 빈 입력
@@ -395,15 +395,17 @@ def k7(pg) -> dict:
     if sorted(ids) != sorted(PARTS_5G2):
         f.append(f"PARTS id 가 5G-2 와 다름: 늘어남 {sorted(set(ids) - set(PARTS_5G2))}, 빠짐 {sorted(set(PARTS_5G2) - set(ids))}")
     # 모든 부품이 정확히 한 그룹(묶음)에 속함
-    rows = pg.evaluate("""() => { const S = __test.scene3d(); const out = [];
-      for (const [id, g] of S.parts) { let n = 0, name = null; for (let p = g.parent; p; p = p.parent) { if (/^look\\.G\\d$/.test(p.name)) { n++; name = p.name; } } out.push([id, n, name, S.look.partGroup[id]]); }
+    rows = pg.evaluate("""() => { const S = __test.scene3d(); const out = []; const byObj = new Map([...S.parts].map(([id, g]) => [g, id]));
+      for (const [id, g] of S.parts) { let n = 0, name = null, nested = false; for (let p = g.parent; p; p = p.parent) { if (/^look\\.G\\d$/.test(p.name)) { n++; name = p.name; } if (byObj.has(p)) nested = true; } out.push([id, n, name, S.look.partGroup[id], nested]); }
       return out; }""")
     miss = [r[0] for r in rows if r[1] != 1]
     if miss:
         f.append(f"묶음에 정확히 하나씩 속하지 않는 부품: {miss}")
-    bad = [r[0] for r in rows if r[2] is None or r[3] is None or r[2] != f"look.G{r[3]}"]
+    # 다른 부품 안에 들어 있는 부품(중첩)은 바깥 부품의 묶음 안에서 상대 오프셋으로 뜨므로(K5 가 실제 이동량을 본다) 묶음 이름 일치는 비중첩 부품만 본다
+    bad = [r[0] for r in rows if r[2] is None or r[3] is None or (not r[4] and r[2] != f"look.G{r[3]}")]
     if bad:
         f.append(f"그룹 표와 장면 묶음이 다른 부품: {bad}")
+    info["nested"] = [r[0] for r in rows if r[4]]
     if not set(PARTS_5G2) <= {r[0] for r in rows}:
         f.append("5G-2 부품이 장면에 없음")
     info["parts_in_scene"] = len(rows)
@@ -482,7 +484,8 @@ LAYOUT_JS = """() => {
   return { boxes: out, overflow: de.scrollWidth - de.clientWidth, innerW: innerWidth, innerH: innerHeight };
 }"""
 # 부모와 자식 관계는 겹침으로 세지 않는다(5G-2 N7 과 같은 계산)
-NESTED = {("#guide-bar", "#guide-do"), ("#guide-bar", "#guide-part"), ("#scene3d-note", "#scene3d-panel"),
+NESTED = {("#guide-bar", "#guide-do"), ("#guide-bar", "#guide-part"), ("#scene3d-note", "#scene3d-panel"), ("#scene3d-note", "#scene3d-tools"),   # 아래 줄 안내는 화면 폭 전체 띠(글은 왼쪽 짧게) — 5G 이전부터 있던 설계, 5G-2 도 서랍과 비교하지 않음
+         
           ("#scene3d-tools", "#look-modes button[solid]"), ("#scene3d-tools", "#look-modes button[xray]"), ("#scene3d-tools", "#look-modes button[explode]"),
           ("#scene3d-tools", "#look-modes button[heat]"), ("#scene3d-tools", "#sc-line")}
 
