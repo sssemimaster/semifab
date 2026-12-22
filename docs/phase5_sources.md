@@ -122,3 +122,18 @@
 | 장비 교육 시뮬레이터 | `equipsim_umd_rubloff_1999`, `asee_12418_tool_simulator`, `trainingmag_applied_materials_simulators`, `oxford_instruments_plasma_training_2023` | 물리 기반 동적 모듈, 결함 메뉴·숨은 변수, 경보·인터록, 진단, 평가 |
 | 가상 팹 | `semulator3d_virtual_fab_reviews` | 가상 계측 단계, 가상 실험 설계, 공정 창, 제한된 실측 교정 |
 | 공정 제어 | `us9240360_r2r_virtual_metrology`, `us11022968_post_pm_recovery` | run-to-run(EWMA), 가상 계측, 정비 뒤 복구 |
+
+## 5J-1 구현 (2026-12-23): 웨이퍼 온도층
+
+이번 작업에서 **새로 가져온 자료는 없다**(웹 검색 추가 0회, 누계 그대로: 웹 검색 13회, 출처 242, 자료 묶음 67, 매개변수 553). 쓴 것과 쓰지 않은 것:
+
+| 쓴 것 | 출처 키 | 어디에 |
+|---|---|---|
+| 평행한 동축 원판 형태계수 식 | 기존 `radiation.py` 에 이미 기록된 Howell 형태계수 카탈로그 | 틈 복사망(`wafer_temperature.py`) |
+| 보트 안 웨이퍼 온도 측정 9곳 | 기존 Badgwell 외 1993 (`docs/phase2_wafer_temperature_measured_vs_fitted_20261214.md`) | 판정 J5 의 설명 비교만. 이미 소진된 자료라 검증이 아님 |
+| 방출률 0.7(웨이퍼·관) | 기존 `Config` 의 가정 | 가설 |
+| 끝판 온도 계수 f_end = 0.5 | 출처 없음, 값을 보기 전에 정한 가설 | 가설. 측정과 6~8배 차이(`docs/phase5j1_results.md`) |
+| 규소 열전도도 55 W/(m·K) 상수 | **출처 없음**(자료를 찾지 못했고 이번에 찾지도 않았음) | 가설. 반경 온도 폭에만 영향. 변형 범위에 ×0.5, ×2 를 넣음 |
+
+판정 J6 의 기준으로 쓰는 `tools/reference/deposition_before_5j.py` 는 병합 8021756 의 증착 엔진 원문 사본이다(외부 자료 아님).
+

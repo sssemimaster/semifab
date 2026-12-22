@@ -192,7 +192,7 @@ class DepositSession:
             return []
         vm = wt.virtual_metrology(prof, r_mm, thick)
         band = self.SCALE_BAND
-        tag = f"{conf}; {band}"
+        tag = f"{conf} {band}"
         s9, s49, w2w = vm["sites"]["9"], vm["sites"]["49"], vm["wafer_to_wafer"]
         k = self.slot
         out = [kv("가상 계측 (제품 슬롯 11~110, 더미 20장과 가장자리 3 mm 제외)", [
@@ -214,7 +214,7 @@ class DepositSession:
         r9 = wt.site_radii_m("9") * 1000.0
         v9 = wt.read_sites(np.asarray(r_mm) / 1000.0, prof[k - 1], "9")
         rows = [[f"{i + 1}", f"{r9[i]:.1f}", {"id": f"vm.pt9.{i + 1}", "text": f"{v9[i]:.4f}", "value": float(v9[i])}, tag] for i in range(9)]
-        out.append(table("vm.table9", f"{k}번 슬롯 9점 두께 (자연 3차 스플라인으로 읽음)", ["점", "반지름(mm)", "두께(nm)", "확신도·범위"], rows))
+        out.append(table("vm.table9", f"{k}번 슬롯 9점 두께 (자연 3차 스플라인으로 읽음)", ["점", "반지름(mm)", "두께(nm)", "확신도"], rows))
         return out
 
     def _ranges_for(self, c):

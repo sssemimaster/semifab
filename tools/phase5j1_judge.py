@@ -13,7 +13,6 @@ from __future__ import annotations
 import argparse
 import json
 import math
-import subprocess
 import sys
 import time
 import types
@@ -175,10 +174,11 @@ def j5() -> dict:
 
 # ====================================================================== J6
 def load_old_dp():
-    src = subprocess.run(["git", "show", "origin/main:src/semifab/deposition.py"], cwd=ROOT, capture_output=True, text=True, check=True).stdout
+    """5J 이전(병합 8021756) 증착 엔진 원문 사본. CI 에서는 git 기록이 없을 수 있어 파일로 둔다(내용은 그 커밋의 원문 그대로)."""
+    src = (ROOT / "tools" / "reference" / "deposition_before_5j.py").read_text(encoding="utf-8")
     mod = types.ModuleType("dp_old_main")
     sys.modules["dp_old_main"] = mod
-    exec(compile(src, "deposition_origin_main.py", "exec"), mod.__dict__)  # noqa: S102
+    exec(compile(src, "deposition_before_5j.py", "exec"), mod.__dict__)  # noqa: S102
     return mod
 
 
@@ -199,7 +199,7 @@ def j6() -> dict:
                     and np.array_equal(new.growth_cells_m_s, ref.growth_cells_m_s))
         rows[name] = {"bit_identical": same}
         if not same:
-            f.append(f"{name}: 끔 상태가 기존 엔진(origin/main)과 비트 단위로 같지 않음")
+            f.append(f"{name}: 끔 상태가 5J 이전 엔진과 비트 단위로 같지 않음")
     # 켜짐 + 등온 + f_end=0 → 기존과 상대 차이 ≤ 1e-6
     c = dp.bucket(dp.Condition((883.15,) * 5, 33.33, 120.0, 0.0))
     ref = old.solve(old.bucket(old.Condition((883.15,) * 5, 33.33, 120.0, 0.0)))

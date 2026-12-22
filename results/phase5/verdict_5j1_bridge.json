@@ -169,8 +169,8 @@
       "pass": true,
       "fail": [],
       "calls": 1,
-      "report_seconds_one_field": 0.0032,
-      "report_seconds_variant_range": 0.0277
+      "report_seconds_one_field": 0.0042,
+      "report_seconds_variant_range": 0.0379
     },
     "J7": {
       "pass": true,
@@ -217,8 +217,8 @@
         ],
         "nz48_vs_nz96_product_slot_rel_diff_max": 0.0008385623220605409,
         "nz48_vs_nz96_rel_diff_median": 2.78768619702906e-05,
-        "seconds_nz48": 6.4,
-        "seconds_nz96": 12.1
+        "seconds_nz48": 6.8,
+        "seconds_nz96": 13.3
       }
     },
     "J8": {
@@ -294,6 +294,6 @@
       "errors": []
     }
   },
-  "seconds": 163.5,
+  "seconds": 176.5,
   "pass": true
 }

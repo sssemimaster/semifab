@@ -130,6 +130,8 @@ jobs:
         run: python tools/phase5g2_judge.py --engine bridge --out results/phase5_ci
       - name: 5H 판정 (보기 방식·품질 단계 K1–K9; 기준은 사전 등록 그대로)
         run: python tools/phase5h_judge.py --engine bridge --out results/phase5_ci
+      - name: 5J-1 판정 (웨이퍼 온도층·가상 계측 J1–J13; 기준은 사전 등록 그대로)
+        run: python tools/phase5j1_judge.py --engine bridge --out results/phase5_ci
       - if: always()
         uses: actions/upload-artifact@v4
         with:
