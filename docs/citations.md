@@ -4,7 +4,7 @@
 
 어느 출처에서 어떤 값을 가져왔고, 원문 어디에 있으며, 어디에 쓰는지 정리한 표입니다.
 
-- 출처 228개 중 값을 가져온 출처 104개
+- 출처 234개 중 값을 가져온 출처 104개
 - 파라미터 553개, 실측 표 67개 (원문 대조 완료 452개)
 - 2차 인용 74개 (다른 문헌이 인용한 값을 가져온 것. 원 출처를 따로 적음)
 
@@ -1810,6 +1810,7 @@ Wray, Connolly (1959). Thermal Conductivity of Clear Fused Silica at High Temper
 | `hottier_cadoret_jcg_1981` | Hottier, Cadoret (1981). Surface processes in low pressure chemical vapour deposition. Journal of Crystal Growth 52, 199-206. `doi:10.1016/0022-0248(81)90194-9` | 유료 | 2026-12-13 사용자가 PDF 를 줌(원문 대조 완료). PDF 는 저장소에 넣지 않는다 | 참고(수치 없음) |
 | `houf_grcar_breiland_1993` | Houf, Grcar, Breiland (1993). A Model for Low Pressure Chemical Vapor Deposition in a Hot-Wall Tubular Reactor. Materials Science and Engineering B 17, 163-171. `doi:10.1016/0921-5107(93)90100-2` | 유료 | 사용자가 2026-12-14 PDF(9쪽 전문)를 보냄. 저장소에 넣지 않는다 | 문헌 맞춤값(비교용) |
 | `howell_view_factor_catalog` | Howell (연도 미상). A Catalog of Radiation Heat Transfer Configuration Factors (web edition). University of Texas at Austin. | 무료 | 무료: thermalradiation.net | 엔진 입력 |
+| `iastate_lpcvd_polysilicon_characterization` | 저자 미상 (None). Characterization of polycrystalline silicon films grown by LPCVD of silane. Iowa State University Digital Repository. `hdl:20.500.12876/73400` — 서지 미확인 | 무료 | 2026-12-22 5J 기획 탐색에서 웹 검색으로 찾은 서지 정보(전문은 읽지 않음) | 참고(수치 없음) |
 | `jang_reif_apl_1992` | Jang, Reif (1992). Effects of hydrogen and deposition pressure on Si1-xGex growth rate. Applied Physics Letters 60(6), 707-709. `doi:10.1063/1.106544` | 유료 | 2026-12-13 사용자가 PDF 를 줌(원문 대조 완료). PDF 는 저장소에 넣지 않는다 | 참고(수치 없음) |
 | `jcg_1981_low_pressure_poly` | 저자 미상 (1981). Low pressure deposition of polycrystalline silicon from silane. Journal of Crystal Growth 54(2), 310-322. `doi:10.1016/0022-0248(81)90475-9` — 서지 미확인 | 유료 | 저자 미확인(scilit 기록에 없음). Elsevier 유료, 건국대 전자저널 또는 RISS 원문복사 | 참고(수치 없음) |
 | `jensen_graves_1983` | Jensen, Graves (1983). Modeling and Analysis of Low Pressure CVD Reactors. Journal of the Electrochemical Society 130(9), 1950-1957. | 유료 | IOPscience(ECS) 유료. 건국대 도서관 → 전자저널에서 'Journal of the Electrochemical Society' 제공 연도에 출판 연도가 들어가는지 확인. 없으면 RISS 해외학술논문 → 원문복사 신청 또는 도서관 상호대차 | 엔진 입력 |
@@ -1823,11 +1824,13 @@ Wray, Connolly (1959). Thermal Conductivity of Clear Fused Silica at High Temper
 | `kuhne_crt_1991_v` | Kühne (1991). On Chemical Kinetics of Silicon Deposition from Silane (V). The Effect of Hydrogen Formation. Crystal Research and Technology 26(6), 691-700. `doi:10.1002/crat.2170260606` | 유료 | 2026-12-13 사용자가 PDF 를 줌(원문 대조 완료). PDF 는 저장소에 넣지 않는다 | 검증 |
 | `kuhne_sst_1993` | Kühne (1993). How hydrogen influences axial growth rate distribution during silicon deposition from silane. Semiconductor Science and Technology 8(11), 2018-2022. `doi:10.1088/0268-1242/8/11/014` | 유료 | 2026-12-13 사용자가 PDF 를 줌(원문 대조 완료). PDF 는 저장소에 넣지 않는다 | 참고(수치 없음) |
 | `learn_foster_jap_1987` | Learn, Foster (1987). Deposition and electrical properties of in situ phosphorus-doped silicon films formed by low-pressure chemical vapor deposition. J. Appl. Phys. 61(5), 1898-1904. `doi:10.1063/1.338036` | 유료 | 2026-12-13 사용자가 PDF 를 줌(8쪽, 표지에 DOI·권·쪽 인쇄, 원문 대조 완료). PDF 는 저장소에 넣지 않는다 | 참고(수치 없음) |
+| `lemiti_1994_rtlpcvd_vs_lpcvd` | 저자 미상 (1994). Lemiti 외 1994: 실란 열분해 다결정 실리콘 박막, 열벽 로(LPCVD)와 냉벽 RT-LPCVD 비교. IPR2025-00593 Exhibit 1048 (docketalarm). — 서지 미확인 | 무료 | 2026-12-22 5J 기획 탐색에서 웹 검색으로 찾은 서지 정보(전문은 읽지 않음) | 참고(수치 없음) |
 | `li_jpcrd_1980` | Li (1980). Refractive index of silicon and germanium and its wavelength and temperature derivatives. J. Phys. Chem. Ref. Data 9, 561-658. `doi:10.1063/1.555624` — 서지 미확인 | 확인 필요 | 값은 refractiveindex.info 데이터베이스에서 무료. 원문은 NIST srd.nist.gov/jpcrdreprint 에 있을 수 있음 | — |
 | `lin_spanos_ieee_tsm_1990` | Lin, Spanos (1990). Statistical Equipment Modeling for VLSI Manufacturing: An Application for LPCVD. IEEE Transactions on Semiconductor Manufacturing 3(4), 216-229. `IEEE Log Number 9038322` | 유료 | IEEE Xplore (건국대 도서관 경유로 받음, 이 채팅에 올린 PDF 14쪽). 저장소에는 PDF 를 넣지 않는다 | 검증 |
 | `malitson_josa_1965` | Malitson (1965). Interspecimen comparison of the refractive index of fused silica. J. Opt. Soc. Am. 55, 1205-1208. `doi:10.1364/JOSA.55.001205` | 유료 | 계수는 refractiveindex.info 데이터베이스에서 무료 | — |
 | `molflow_cern` | Kersevan, Ady (2019). MolFlow+ test-particle Monte Carlo vacuum simulator. CERN (GPL v3). `doi:10.18429/JACoW-IPAC2019-TUPMP037` | 무료 | 무료: CERN 배포 (GPL) | 참고(수치 없음) |
 | `morin_maita_physrev_1954` | Morin, Maita (1954). (제목 확인 필요). Physical Review 96, 28. — 서지 미확인 | 유료 | APS(Physical Review 96, 28). Timans 1993·Sato 1967 참고문헌으로만 확인. 제목은 원문 확인 필요 | 엔진 입력 |
+| `mrs_lpcvd_polysilicon_metrology_matrix` | 저자 미상 (None). Characterization and Metrology of Low Pressure Chemical Vapor Deposited (LPCVD) Polysilicon. MRS Online Proceedings Library (Cambridge). — 서지 미확인 | 무료 | 2026-12-22 5J 기획 탐색에서 웹 검색으로 찾은 서지 정보(전문은 읽지 않음) | 참고(수치 없음) |
 | `park_snu_phd_1997` | Park (1997). 실리콘계 박막제조 공정에서 열 및 물질전달과 입자역학에 관한 연구. 서울대학교 대학원 (박사, 지도교수 최만수). `hdl:10371/51868` | 확인 필요 | RISS 학위논문에서 제목 검색 → '원문보기'. S-Space 에는 파일이 없을 수 있음 | 문헌 맞춤값(비교용) |
 | `pierce_spicer_prb_1972` | Pierce, Spicer (1972). Electronic structure of amorphous Si from photoemission and optical studies. Phys. Rev. B 5, 3017-3029. `doi:10.1103/PhysRevB.5.3017` | 유료 | 값은 refractiveindex.info 데이터베이스에서 무료 | — |
 | `poling_properties_gases_liquids` | Poling, Prausnitz, O'Connell (2001). The Properties of Gases and Liquids, 5th ed. (Lennard-Jones parameters table). McGraw-Hill. — 서지 미확인 | 유료 | 책은 유료. 표 값은 chemicals 패키지 Viscosity/PolingLJ.tsv 에 무료 | — |
@@ -1856,8 +1859,10 @@ Wray, Connolly (1959). Thermal Conductivity of Clear Fused Silica at High Temper
 | `us12009241_cassette_detector` | 저자 미상 (연도 미상). 카세트 감지기가 있는 수직 배치로 특허. USPTO/Google Patents. `US 12009241` — 서지 미확인 | 무료 | 웹 검색 결과에서 요약을 읽음(원문 전체는 읽지 않음). 식별자로 특허청·구글 특허 검색에서 확인 | 참고(수치 없음) |
 | `us12087606_efem_bottom_purge` | 저자 미상 (연도 미상). EFEM 과 비활성 가스 공급량 제어 특허. USPTO/Google Patents. `US 12087606` — 서지 미확인 | 무료 | 웹 검색 결과에서 요약을 읽음(원문 전체는 읽지 않음). 식별자로 특허청·구글 특허 검색에서 확인 | 참고(수치 없음) |
 | `us12467141_injector_reaction_chamber` | 저자 미상 (연도 미상). 반응실 안 주입관 특허. USPTO/Google Patents. `US 12467141` — 서지 미확인 | 무료 | 웹 검색 결과에서 요약을 읽음(원문 전체는 읽지 않음). 식별자로 특허청·구글 특허 검색에서 확인 | 참고(수치 없음) |
+| `us3900597_poly_silane_vacuum` | 저자 미상 (1975). System and process for deposition of polycrystalline silicon with silane in vacuum (US 3900597). USPTO / Google Patents. `US3900597` — 서지 미확인 | 무료 | 2026-12-22 5J 기획 탐색에서 웹 검색으로 찾은 서지 정보(전문은 읽지 않음) | 참고(수치 없음) |
 | `us5171972_heat_treating_furnace` | 저자 미상 (연도 미상). 열처리 로 특허. USPTO/Google Patents. `US 5171972` — 서지 미확인 | 무료 | 웹 검색 결과에서 요약을 읽음(원문 전체는 읽지 않음). 식별자로 특허청·구글 특허 검색에서 확인 | 참고(수치 없음) |
 | `us5249960_forced_cooling_apparatus` | 저자 미상 (연도 미상). 열처리 장치 강제 냉각 장치 특허. USPTO/Google Patents. `US 5249960` — 서지 미확인 | 무료 | 웹 검색 결과에서 요약을 읽음(원문 전체는 읽지 않음). 식별자로 특허청·구글 특허 검색에서 확인 | 참고(수치 없음) |
+| `us5256566_insitu_doped_silicon` | 저자 미상 (None). Method for in-situ doping of deposited silicon (US 5256566). USPTO. `US5256566` — 서지 미확인 | 무료 | 2026-12-22 5J 기획 탐색에서 웹 검색으로 찾은 서지 정보(전문은 읽지 않음) | 참고(수치 없음) |
 | `us5310339_heat_treatment_wafer_boat` | 저자 미상 (연도 미상). Heat treatment apparatus having a wafer boat (US 5,310,339). USPTO. — 서지 미확인 | 무료 | 검색 결과 주소에서 읽은 특허 번호 5310339. 원문 대조 전 | 장치 사양 |
 | `us5387265_kokusai_cassette_stocker` | 저자 미상 (연도 미상). 웨이퍼 이송 수단이 있는 반응로 특허(국제전기). USPTO/Google Patents. `US 5387265` — 서지 미확인 | 무료 | 웹 검색 결과에서 요약을 읽음(원문 전체는 읽지 않음). 식별자로 특허청·구글 특허 검색에서 확인 | 참고(수치 없음) |
 | `us5447294_vertical_heat_treatment_boat_section` | 저자 미상 (연도 미상). 수직형 열처리 시스템 특허. USPTO/Google Patents. `US 5447294` — 서지 미확인 | 무료 | 웹 검색 결과에서 요약을 읽음(원문 전체는 읽지 않음). 식별자로 특허청·구글 특허 검색에서 확인 | 참고(수치 없음) |
@@ -1866,6 +1871,7 @@ Wray, Connolly (1959). Thermal Conductivity of Clear Fused Silica at High Temper
 | `us6027569_lpcvd_gas_injection` | 저자 미상 (연도 미상). LPCVD 로 가스 주입 시스템 특허. USPTO/Google Patents. `US 6027569` — 서지 미확인 | 무료 | 웹 검색 결과에서 요약을 읽음(원문 전체는 읽지 않음). 식별자로 특허청·구글 특허 검색에서 확인 | 참고(수치 없음) |
 | `us6187102_thermal_treatment_double_tube` | 저자 미상 (연도 미상). 열처리 장치 특허(이중관). USPTO/Google Patents. `US 6187102` — 서지 미확인 | 무료 | 웹 검색 결과에서 요약을 읽음(원문 전체는 읽지 않음). 식별자로 특허청·구글 특허 검색에서 확인 | 참고(수치 없음) |
 | `us6197373_lpcvd_gas_injection_methods` | 저자 미상 (연도 미상). LPCVD 로 가스 주입 방법 특허. USPTO/Google Patents. `US 6197373` — 서지 미확인 | 무료 | 웹 검색 결과에서 요약을 읽음(원문 전체는 읽지 않음). 식별자로 특허청·구글 특허 검색에서 확인 | 참고(수치 없음) |
+| `us6222164_temperature_control_thermal_reactor` | 저자 미상 (None). Temperature control system for a thermal reactor (US 6222164). USPTO. `US6222164` — 서지 미확인 | 무료 | 2026-12-22 5J 기획 탐색에서 웹 검색으로 찾은 서지 정보(전문은 읽지 않음) | 참고(수치 없음) |
 | `us6407368_flat_zone_profile` | 저자 미상 (연도 미상). 저압 수직 로의 평탄 온도 분포 유지 특허. USPTO/Google Patents. `US 6407368` — 서지 미확인 | 무료 | 웹 검색 결과에서 요약을 읽음(원문 전체는 읽지 않음). 식별자로 특허청·구글 특허 검색에서 확인 | 참고(수치 없음) |
 | `us6692249_hot_liner_fixture` | 저자 미상 (연도 미상). 뜨거운 라이너 삽입·제거 지그 특허. USPTO/Google Patents. `US 6692249` — 서지 미확인 | 무료 | 웹 검색 결과에서 요약을 읽음(원문 전체는 읽지 않음). 식별자로 특허청·구글 특허 검색에서 확인 | 참고(수치 없음) |
 | `us6909993_lpcvd_gas_supply_mfc` | 저자 미상 (연도 미상). 제조 장치 고장 진단 특허(LPCVD). USPTO/Google Patents. `US 6909993` — 서지 미확인 | 무료 | 웹 검색 결과에서 요약을 읽음(원문 전체는 읽지 않음). 식별자로 특허청·구글 특허 검색에서 확인 | 참고(수치 없음) |
