@@ -129,6 +129,7 @@
   "src/semifab/uq_reactor.py",
   "src/semifab/uq_sematech28.py",
   "src/semifab/uq_ut1992.py",
-  "src/semifab/ut1992.py"
+  "src/semifab/ut1992.py",
+  "src/semifab/wafer_temperature.py"
  ]
 }

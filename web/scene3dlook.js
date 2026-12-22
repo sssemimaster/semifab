@@ -254,11 +254,13 @@ export function addLook(S, ctx) {
   };
 
   // ------------------------------------------------------------ 해석 컬러맵 재질
-  const U = { uHT: { value: [20, 20, 20, 20, 20] }, uHY: { value: [0, 1, 2, 3, 4] }, uAmb: { value: 20 }, uAx: { value: new THREE.Vector2() }, uR: { value: 1 }, uSp: { value: 1 } };
+  const U = { uHT: { value: [20, 20, 20, 20, 20] }, uHY: { value: [0, 1, 2, 3, 4] }, uAmb: { value: 20 }, uAx: { value: new THREE.Vector2() }, uR: { value: 1 }, uSp: { value: 1 },
+    uWT: { value: new Array(120).fill(20) }, uWY: { value: new THREE.Vector2(0, 1) }, uUseW: { value: 0 } };   // 5J-1: 웨이퍼 슬롯별 온도(엔진 계산값)
   const glslStops = `const float CT[7] = float[7](${STOPS.map(([t]) => t.toFixed(1)).join(",")});\nconst vec3 CC[7] = vec3[7](${STOPS.map(([, c]) => `vec3(${c.map((v) => (v / 255).toFixed(6)).join(",")})`).join(",")});`;
+  const mkHeat = (isWafer) => {
   const heatGrad = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.55, metalness: 0.05, side: THREE.DoubleSide });
-  heatGrad.name = "look-heat";
-  heatGrad.customProgramCacheKey = () => "look-heat-v1";
+  heatGrad.name = isWafer ? "look-heat-wafer" : "look-heat";
+  heatGrad.customProgramCacheKey = () => (isWafer ? "look-heat-w-v1" : "look-heat-v1");
   heatGrad.onBeforeCompile = (sh) => {
     Object.assign(sh.uniforms, U);
     sh.vertexShader = sh.vertexShader
@@ -266,7 +268,7 @@ export function addLook(S, ctx) {
       .replace("#include <begin_vertex>", "#include <begin_vertex>\nvec4 hp = vec4(transformed, 1.0);\n#ifdef USE_INSTANCING\nhp = instanceMatrix * hp;\n#endif\nvHeatP = (modelMatrix * hp).xyz;");
     sh.fragmentShader = sh.fragmentShader
       .replace("#include <common>", `#include <common>
-varying vec3 vHeatP; uniform float uHT[5]; uniform float uHY[5]; uniform float uAmb; uniform vec2 uAx; uniform float uR; uniform float uSp;
+varying vec3 vHeatP; uniform float uHT[5]; uniform float uHY[5]; uniform float uAmb; uniform vec2 uAx; uniform float uR; uniform float uSp; uniform float uWT[120]; uniform vec2 uWY; uniform float uUseW;
 ${glslStops}
 vec3 heatMap(float T){ T = clamp(T, CT[0], CT[6]); for (int i = 0; i < 6; i++) { if (T <= CT[i+1]) return mix(CC[i], CC[i+1], (T - CT[i]) / (CT[i+1] - CT[i])); } return CC[6]; }
 float tempAt(float y){
@@ -275,14 +277,23 @@ float tempAt(float y){
   for (int i = 0; i < 4; i++) { if (y <= uHY[i+1]) return mix(uHT[i], uHT[i+1], (y - uHY[i]) / (uHY[i+1] - uHY[i])); }
   return uHT[4];
 }
+float waferAt(float y){
+  float s = clamp((y - uWY.x) / max(uWY.y - uWY.x, 1e-6), 0.0, 1.0) * 119.0;
+  int i0 = int(floor(s)); int i1 = min(i0 + 1, 119);
+  return mix(uWT[i0], uWT[i1], s - float(i0));
+}
 vec3 s2l(vec3 c){ return mix(c / 12.92, pow((c + 0.055) / 1.055, vec3(2.4)), step(0.04045, c)); }`)
       .replace("#include <color_fragment>", `#include <color_fragment>
-float hT = tempAt(vHeatP.y); float hm = 1.0 - smoothstep(uR, uR * 1.25, length(vHeatP.xz - uAx));
+float hT = ${isWafer ? "(uUseW > 0.5 ? waferAt(vHeatP.y) : tempAt(vHeatP.y))" : "tempAt(vHeatP.y)"}; float hm = 1.0 - smoothstep(uR, uR * 1.25, length(vHeatP.xz - uAx));
 diffuseColor.rgb = s2l(heatMap(mix(uAmb, hT, hm)));`);
   };
+  return heatGrad;
+  };
+  const heatGrad = mkHeat(false);
+  const heatWaf = mkHeat(true);
   const heatFlat = [0, 1, 2, 3, 4].map((z) => new THREE.MeshStandardMaterial({ color: 0x2b3a8f, roughness: 0.5, metalness: 0.05 }));
   const heatGrey = new THREE.MeshStandardMaterial({ color: 0x9aa5b1, roughness: 0.6, metalness: 0, transparent: true, opacity: 0.16, depthWrite: false, side: THREE.DoubleSide });
-  const heatMats = () => [heatGrad, ...heatFlat];
+  const heatMats = () => [heatGrad, heatWaf, ...heatFlat];
   let zoneInfo = null;
   const measureZones = () => {
     if (zoneInfo) return zoneInfo;
@@ -310,11 +321,26 @@ diffuseColor.rgb = s2l(heatMap(mix(uAmb, hT, hm)));`);
     for (let i = 0; i < 4; i++) if (y <= z.ys[i + 1]) return T[i] + (T[i + 1] - T[i]) * (y - z.ys[i]) / (z.ys[i + 1] - z.ys[i]);
     return T[4];
   };
+  const waferData = () => { const w = S.lastState && S.lastState.wafer_T; return w && Array.isArray(w.T_C) && w.T_C.length === 120 ? w : null; };
+  look.waferTemps = () => { const w = waferData(); return w ? w.T_C.slice() : null; };
+  look.waferTempAt = (slot) => { const w = waferData(); return w && slot >= 1 && slot <= 120 ? w.T_C[slot - 1] : null; };
+  look.waferColorAt = (slot) => { const T = look.waferTempAt(slot); return T === null ? null : rgbHex(heatRGB(T)); };
+  look.slotWorldY = (slot) => { const lift = S.parts.get("boatLift"), v = S.boatSlotLocal(slot).clone(); lift.updateWorldMatrix(true, false); lift.localToWorld(v); return v.y; };
+  look.waferSource = () => { const w = S.lastState && S.lastState.wafer_T; if (!w) return "보간"; return w.error ? "오류: " + w.error : "엔진"; };
   const updateHeat = () => {
-    const T = temps(), sig = T.join(",");
+    const T = temps(), w = waferData();
+    if (w && S.boatSlotLocal && S.parts.get("boatLift")) {   // 보트가 움직이면 슬롯 높이도 움직인다: 슬롯 1·120 의 세계 높이를 매번 갱신
+      const lift = S.parts.get("boatLift"), v1 = S.boatSlotLocal(1).clone(), v2 = S.boatSlotLocal(120).clone();
+      lift.updateWorldMatrix(true, false); lift.localToWorld(v1); lift.localToWorld(v2);
+      U.uWY.value.set(v1.y, v2.y);
+    }
+    const sig = T.join(",") + "|" + (w ? w.T_C.reduce((a, b) => a + b, 0).toFixed(3) : "-") + "|" + look.waferSource();
     if (sig === lastHeat) return;
     lastHeat = sig;
     const z = measureZones();
+    if (w) {
+      U.uWT.value = w.T_C.slice(); U.uUseW.value = 1;
+    } else U.uUseW.value = 0;
     U.uHT.value = T.slice(); U.uHY.value = z.ys.slice(); U.uSp.value = z.sp; U.uAx.value.set(z.ax[0], z.ax[1]); U.uR.value = z.r;
     heatFlat.forEach((m, i) => { const c = heatRGB(T[i]); m.color.setRGB(c[0] / 255, c[1] / 255, c[2] / 255, THREE.SRGBColorSpace); });
     paintLegend();
@@ -331,7 +357,8 @@ diffuseColor.rgb = s2l(heatMap(mix(uAmb, hT, hm)));`);
   const note1 = mk("p", "note", legend); note1.textContent = HEAT_NOTE;
   const note2 = mk("p", "note", legend); note2.textContent = HEAT_NOTE2;
   const zl = mk("p", "zones", legend);
-  const paintLegend = () => { zl.textContent = "히터 " + temps().map((t, i) => `${i + 1}구간 ${Math.round(t)}`).join(" · ") + " °C"; };
+  const wl = mk("p", "note", legend);
+  const paintLegend = () => { wl.textContent = look.waferSource() === "엔진" ? "웨이퍼 색: 엔진 복사 계산값(확신도 [미규명 가설], 독립 검증 없음)" : look.waferSource() === "보간" ? "웨이퍼 색: 보간 표시(웨이퍼 온도 반영 꺼짐)" : "웨이퍼 색: " + look.waferSource(); zl.textContent = "히터 " + temps().map((t, i) => `${i + 1}구간 ${Math.round(t)}`).join(" · ") + " °C"; };
   paintLegend();
   const exNote = mk("div", "look-note", host); exNote.hidden = true; exNote.textContent = EXPLODE_NOTE;
   const labelLayer = mk("div", "look-labels", host); labelLayer.hidden = true;
@@ -383,6 +410,7 @@ diffuseColor.rgb = s2l(heatMap(mix(uAmb, hT, hm)));`);
     }
     if (m === "heat") {
       if (part && /^heater\.z[1-5]$/.test(part)) return heatFlat[Number(part.slice(-1)) - 1];
+      if (part === "wafers") return heatWaf;
       if (part && HEAT_CORE.has(part)) return heatGrad;
       return heatGrey;
     }

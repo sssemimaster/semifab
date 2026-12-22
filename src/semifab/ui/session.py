@@ -68,6 +68,7 @@ class Session:
         self.speed = 1
         self.paused = False
         self.analysis_on = False
+        self.wafer_layer = False  # 5J-1: 웨이퍼 온도 반영 스위치(기본 꺼짐). 엔진 물리에는 영향 없음, 두께 계산만 바뀐다
         self.trace = hashlib.sha256()  # 4D 동등성 시험: 틱마다 (상태, 단계, 경보, 시각)
         self.auto_ack = False  # 시뮬레이터 조작: 확인 단계에서 운영 시스템이 자동으로 확인 명령을 보냄(양산 방식)
         self.draft = {"sih4_sccm": 120.0, "temperature_C": 610.0, "pressure_mTorr": 250.0, "dep_time_s": 1800.0,
@@ -330,6 +331,13 @@ class Session:
             self.level = int(arg)
             if self.level < 3:
                 self.analysis_on = False
+            return True
+        return False
+
+    def _act_layer(self, name, arg):
+        if name == "toggle":
+            self.wafer_layer = not self.wafer_layer
+            self.version += 1  # 두께 워커가 새 기록을 받아 다시 계산하게 한다
             return True
         return False
 
@@ -758,7 +766,7 @@ class Session:
     # ================================================================== 두께 워커로 보낼 기록
     def deposit_payload(self) -> dict:
         rec = self.recorder
-        return {"version": self.version, "out_of_scope": rec.out_of_scope,
+        return {"version": self.version, "out_of_scope": rec.out_of_scope, "layer": self.wafer_layer,
                 "seconds": [[step, list(c.zone_T_K), c.pressure_Pa, c.sih4_sccm, c.n2_sccm, sec] for (step, c), sec in rec.seconds.items()]}
 
     def internals(self, lite: bool = False) -> dict:
