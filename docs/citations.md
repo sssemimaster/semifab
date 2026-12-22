@@ -4,7 +4,7 @@
 
 어느 출처에서 어떤 값을 가져왔고, 원문 어디에 있으며, 어디에 쓰는지 정리한 표입니다.
 
-- 출처 234개 중 값을 가져온 출처 104개
+- 출처 242개 중 값을 가져온 출처 104개
 - 파라미터 553개, 실측 표 67개 (원문 대조 완료 452개)
 - 2차 인용 74개 (다른 문헌이 인용한 값을 가져온 것. 원 출처를 따로 적음)
 
@@ -1770,6 +1770,8 @@ Wray, Connolly (1959). Thermal Conductivity of Clear Fused Silica at High Temper
 
 | 출처 | 서지 | 접근 | 받는 방법 | 쓸 예정 |
 |---|---|---|---|---|
+| `ansys_chemkin_lpcvd_furnace_manual` | 저자 미상 (2025). Ansys Chemkin CVD 매뉴얼: LPCVD Furnace Model 과 Thermal Analyzer (소개·결과 장). Ansys. — 서지 미확인 | 무료 | 2026-12-22 5J 최종 제안을 위한 시뮬레이터 구성 조사에서 웹 검색으로 찾은 페이지(제품·교육 자료의 기능 설명만 확인) | 참고(수치 없음) |
+| `asee_12418_tool_simulator` | 저자 미상 (None). 반도체 공정 장비 운용 시뮬레이터 (ASEE 12418). ASEE Peer. — 서지 미확인 | 무료 | 2026-12-22 5J 최종 제안을 위한 시뮬레이터 구성 조사에서 웹 검색으로 찾은 페이지(제품·교육 자료의 기능 설명만 확인) | 참고(수치 없음) |
 | `azzaro_duverneuil_couderc_jes_1992` | Azzaro, Duverneuil, Couderc (1992). Two-Dimensional Modeling of Low Pressure Chemical Vapor Deposition Hot Wall Tubular Reactors II. Systematic Analysis of Pure and Phosphorus In Situ Doped Polycrystalline Silicon Depositions. J. Electrochem. Soc. 139(1), 305-. `doi:10.1149/1.2069190` — 서지 미확인 | 유료 | 2026-12-13 사용자가 PDF 를 줌(8쪽). 서지는 PDF 쪽머리글과 일치하나 DOI·끝 쪽은 PDF 에서 확인하지 못했다. PDF 는 저장소에 넣지 않는다 | 참고(수치 없음) |
 | `azzaro_duverneuil_couderc_mmp_1992` | Azzaro, Duverneuil, Couderc (1992). Polycrystalline Silicon Deposition in LPCVD Reactors. Materials and Manufacturing Processes 7(1), 71-100. `doi:10.1080/10426919208947399` | 유료 | 2026-12-13 사용자가 PDF 를 줌(31쪽). 표지에 서지와 DOI 가 인쇄되어 있다. PDF 는 저장소에 넣지 않는다 | 참고(수치 없음) |
 | `badgwell_acc_1991` | Badgwell, Edgar, Trachtenberg, Elliott (1991). Development of an Improved Fundamental Model for the Multiwafer LPCVD Reactor. Proceedings of the 1991 American Control Conference, 2858-2865. | 유료 | IEEE Xplore (American Control Conference 학회지는 IEEE Xplore 수록). 건국대 IEL 로 받을 가능성 높음 | 검증 |
@@ -1794,6 +1796,7 @@ Wray, Connolly (1959). Thermal Conductivity of Clear Fused Silica at High Temper
 | `duchemin_jes_1978` | Duchemin, Bonnet, Koelsch (1978). Kinetics of silicon growth under low hydrogen pressure. Journal of the Electrochemical Society 125(4), 637-644. `doi:10.1149/1.2131515` — 서지 미확인 | 유료 | 서지는 sciencegate 검색 결과로만 봄. 원문 미확인. Weerts 박사논문(참고문헌)이 실란 분압 26 Pa 이하·1263 K 이하에서 수소 분압 제곱근 의존을 지지한다고 인용 | 참고(수치 없음) |
 | `duverneuil_couderc_1992` | Duverneuil, Couderc (1992). Two-Dimensional Modeling of Low Pressure Chemical Vapor Deposition Hot Wall Tubular Reactors. Journal of the Electrochemical Society 139(1). `doi:10.1149/1.2069189` | 유료 | 사용자가 2026-12-14 PDF(9쪽 전문)를 보냄. 저장소에 넣지 않는다. DOI 는 웹 서지 검색 결과로 확인(PDF 표지에는 DOI 없음), 쪽수 296-304 는 PDF 와 일치 | 문헌 맞춤값(비교용) |
 | `duverneuil_couderc_jes_1992` | Duverneuil, Couderc (1992). Two-Dimensional Modeling of Low Pressure Chemical Vapor Deposition Hot Wall Tubular Reactors I. Hypotheses, Methods, and First Results. J. Electrochem. Soc. 139(1), 296-305. `doi:10.1149/1.2069189` — 서지 미확인 | 유료 | 2026-12-13 사용자가 PDF 를 줌(9쪽, 맨 앞 쪽은 무관한 참고문헌 목록). 서지(저널·권·호·월)는 PDF 쪽머리글과 일치하나 DOI 는 PDF 에 인쇄되어 있지 않다. PDF 는 저장소에 넣지 않는다 | 참고(수치 없음) |
+| `equipsim_umd_rubloff_1999` | 저자 미상 (1999). EquiPSim: Hands-On Training in Semiconductor Equipment and Process Behavior (University of Maryland). University of Maryland (HCIL, DRUM). — 서지 미확인 | 무료 | 2026-12-22 5J 최종 제안을 위한 시뮬레이터 구성 조사에서 웹 검색으로 찾은 페이지(제품·교육 자료의 기능 설명만 확인) | 참고(수치 없음) |
 | `erkov_devyatova_2007` | Erkov, Devyatova (2007). Polycrystalline-Silicon LPCVD by Silane Pyrolysis: The Effect of Hydrogen Injection. Russian Microelectronics 36(2), 120-126. `doi:10.1134/S1063739707020084` | 유료 | 2026-12-13 사용자가 PDF 를 줌(원문 대조 완료). PDF 는 저장소에 넣지 않는다 | 참고(수치 없음) |
 | `ezenac_catia_course_reference_view` | 저자 미상 (2026). ezenac 온라인 CATIA 강의 소개 페이지의 구동 사진·영상 (사용자가 캡처 이미지 6장과 영상 4개로 전달). ezenac. — 서지 미확인 | 무료 | 사용자가 2026-12-22 에 대화로 전달한 화면. 저장소에 이미지·영상을 넣지 않음(저작물) | 참고(수치 없음) |
 | `gates_kulkarni_apl_1991` | Gates, Kulkarni (1991). Kinetics of surface reactions in very low-pressure chemical vapor deposition of Si from SiH4. Applied Physics Letters 58(25), 2963-2965. `doi:10.1063/1.104709` | 유료 | 2026-12-13 사용자가 PDF 를 줌(원문 대조 완료, DOI 는 PDF 표지에 인쇄). PDF 는 저장소에 넣지 않는다 | 참고(수치 없음) |
@@ -1831,6 +1834,7 @@ Wray, Connolly (1959). Thermal Conductivity of Clear Fused Silica at High Temper
 | `molflow_cern` | Kersevan, Ady (2019). MolFlow+ test-particle Monte Carlo vacuum simulator. CERN (GPL v3). `doi:10.18429/JACoW-IPAC2019-TUPMP037` | 무료 | 무료: CERN 배포 (GPL) | 참고(수치 없음) |
 | `morin_maita_physrev_1954` | Morin, Maita (1954). (제목 확인 필요). Physical Review 96, 28. — 서지 미확인 | 유료 | APS(Physical Review 96, 28). Timans 1993·Sato 1967 참고문헌으로만 확인. 제목은 원문 확인 필요 | 엔진 입력 |
 | `mrs_lpcvd_polysilicon_metrology_matrix` | 저자 미상 (None). Characterization and Metrology of Low Pressure Chemical Vapor Deposited (LPCVD) Polysilicon. MRS Online Proceedings Library (Cambridge). — 서지 미확인 | 무료 | 2026-12-22 5J 기획 탐색에서 웹 검색으로 찾은 서지 정보(전문은 읽지 않음) | 참고(수치 없음) |
+| `oxford_instruments_plasma_training_2023` | 저자 미상 (2023). Oxford Instruments Plasma 장비 교육 과정 2023. Oxford Instruments. — 서지 미확인 | 무료 | 2026-12-22 5J 최종 제안을 위한 시뮬레이터 구성 조사에서 웹 검색으로 찾은 페이지(제품·교육 자료의 기능 설명만 확인) | 참고(수치 없음) |
 | `park_snu_phd_1997` | Park (1997). 실리콘계 박막제조 공정에서 열 및 물질전달과 입자역학에 관한 연구. 서울대학교 대학원 (박사, 지도교수 최만수). `hdl:10371/51868` | 확인 필요 | RISS 학위논문에서 제목 검색 → '원문보기'. S-Space 에는 파일이 없을 수 있음 | 문헌 맞춤값(비교용) |
 | `pierce_spicer_prb_1972` | Pierce, Spicer (1972). Electronic structure of amorphous Si from photoemission and optical studies. Phys. Rev. B 5, 3017-3029. `doi:10.1103/PhysRevB.5.3017` | 유료 | 값은 refractiveindex.info 데이터베이스에서 무료 | — |
 | `poling_properties_gases_liquids` | Poling, Prausnitz, O'Connell (2001). The Properties of Gases and Liquids, 5th ed. (Lennard-Jones parameters table). McGraw-Hill. — 서지 미확인 | 유료 | 책은 유료. 표 값은 chemicals 패키지 Viscosity/PolingLJ.tsv 에 무료 | — |
@@ -1844,16 +1848,19 @@ Wray, Connolly (1959). Thermal Conductivity of Clear Fused Silica at High Temper
 | `sandia_sand94_0033` | Creighton, Coltrin (1994). Heterogeneous Reaction Mechanisms and Kinetics Relevant to the CVD of Semiconductor Materials. Sandia National Laboratories. `SAND94-0033; OSTI 10146724` | 무료 | 무료: OSTI (받아서 원문 대조 완료) | 참고(수치 없음) |
 | `semi_e12` | 저자 미상 (연도 미상). SEMI E12 - Guide for Standardized Pressure, Temperature, Density, and Flow Units Used in Mass Flow Meters and Mass Flow Controllers. SEMI. `SEMI E12-0421` — 서지 미확인 | 유료 | 유료 표준 (SEMI 스토어). 원문 커밋 금지 | 장치 사양 |
 | `semi_e95_gui_article_semiconductor_digest` | 저자 미상 (연도 미상). 반도체 업계 표준 GUI SEMI E95-0200 소개 기사(Semiconductor Digest, 2000). — 서지 미확인 | 무료 | 웹 검색·요약에서 읽음. 주소는 확인 전이라 비워 둠 | 참고(수치 없음) |
+| `semulator3d_virtual_fab_reviews` | 저자 미상 (2023). Review of virtual wafer process modeling and metrology for advanced technology development (SPIE JM3 22(3) 031209). SPIE. `doi:10.1117/1.JMM.22.3.031209` — 서지 미확인 | 무료 | 2026-12-22 5J 최종 제안을 위한 시뮬레이터 구성 조사에서 웹 검색으로 찾은 페이지(제품·교육 자료의 기능 설명만 확인) | 참고(수치 없음) |
 | `shimizu_mrs_2002` | Shimizu, Ogino, Sugiyama, Koshi, Shimogaki (2002). Phenomenological and Elementary Reaction Analysis of Poly-crystalline Silicon CVD Process. MRS Proceedings. | 유료 | Cambridge Core MRS Online Proceedings 유료 → 원문복사가 현실적 | 검증 |
 | `sik_jap_1998` | Šik, Hora, Humlíček (1998). Optical functions of silicon at high temperatures. J. Appl. Phys. 84, 6291-6298. `doi:10.1063/1.368951` | 유료 | 값은 refractiveindex.info 데이터베이스에서 무료 | — |
 | `snu_1996_sih4_decomposition` | 저자 미상 (1996). Si 및 BST 박막 제조를 위한 화학 증착 공정에서 반응물의 분해 특성에 관한 연구. 서울대학교 대학원 (박사, 지도교수 문상흡). `hdl:10371/59490` — 서지 미확인 | 확인 필요 | RISS 학위논문에서 제목 검색 → '원문보기' | 엔진 입력 |
 | `tel_evaros_linkedin_post` | 저자 미상 (연도 미상). TEL EVAROS batch thermal processing system for 300 mm wafers (소개 게시글). LinkedIn. — 서지 미확인 | 무료 | LinkedIn 게시글 검색 요약. 제조사 보도자료와 대조하지 않음 | 참고(수치 없음) |
 | `tempress_gas_cabinet_manual_arizona` | 저자 미상 (연도 미상). Tempress 가스 캐비닛 참조 매뉴얼(애리조나대 MNFC 게시). — 서지 미확인 | 무료 | 웹 검색·요약에서 읽음. 주소는 확인 전이라 비워 둠 | 참고(수치 없음) |
 | `threejs_0_187_0_npm` | three.js 저자들 (2026). three.js 0.187.0 (npm 패키지 three@0.187.0, 코어와 애드온 23개). npm registry. `npm:three@0.187.0` | 무료 | tools/vendor_three.py 가 npm pack 으로 받아 web/vendor/three/ 에 복사(코어, 애드온, MIT 라이선스 파일, VERSION.txt) | 참고(수치 없음) |
+| `trainingmag_applied_materials_simulators` | 저자 미상 (None). Eye on Innovation (Training Magazine): Applied Materials 장비 훈련 시뮬레이터. Training Magazine. — 서지 미확인 | 무료 | 2026-12-22 5J 최종 제안을 위한 시뮬레이터 구성 조사에서 웹 검색으로 찾은 페이지(제품·교육 자료의 기능 설명만 확인) | 참고(수치 없음) |
 | `tystar_mini_tytan_4600_manual_nist` | 저자 미상 (연도 미상). NIST 나노팹 Tystar mini Tytan 4600 사용 설명서. — 서지 미확인 | 무료 | 웹 검색·요약에서 읽음. 주소는 확인 전이라 비워 둠 | 참고(수치 없음) |
 | `us10340168_load_port_efem` | 저자 미상 (연도 미상). 로드포트와 EFEM 특허. USPTO/Google Patents. `US 10340168` — 서지 미확인 | 무료 | 웹 검색 결과에서 요약을 읽음(원문 전체는 읽지 않음). 식별자로 특허청·구글 특허 검색에서 확인 | 참고(수치 없음) |
 | `us10605530_liner_flange_injector` | 저자 미상 (연도 미상). Assembly of a liner and a flange for a vertical furnace as well as the liner and the vertical furnace (US 10,605,530). USPTO. — 서지 미확인 | 무료 | 검색 결과 주소에서 읽은 특허 번호 10605530. 원문 대조 전 | 장치 사양 |
 | `us10883175_vertical_furnace_liner` | 저자 미상 (연도 미상). 수직 로와 라이너 특허. USPTO/Google Patents. `US 10883175` — 서지 미확인 | 무료 | 웹 검색 결과에서 요약을 읽음(원문 전체는 읽지 않음). 식별자로 특허청·구글 특허 검색에서 확인 | 참고(수치 없음) |
+| `us11022968_post_pm_recovery` | 저자 미상 (None). Methods and systems for applying run-to-run control and virtual metrology to reduce equipment recovery time (US 11022968). USPTO. `US11022968` — 서지 미확인 | 무료 | 2026-12-22 5J 최종 제안을 위한 시뮬레이터 구성 조사에서 웹 검색으로 찾은 페이지(제품·교육 자료의 기능 설명만 확인) | 참고(수치 없음) |
 | `us11227782_vertical_batch_furnace_assembly` | 저자 미상 (연도 미상). 수직 배치로 조립체 특허. USPTO/Google Patents. `US 11227782` — 서지 미확인 | 무료 | 웹 검색 결과에서 요약을 읽음(원문 전체는 읽지 않음). 식별자로 특허청·구글 특허 검색에서 확인 | 참고(수치 없음) |
 | `us11348814_transfer_abnormality_mapping` | 저자 미상 (연도 미상). 이송 이상 감지 특허. USPTO/Google Patents. `US 11348814` — 서지 미확인 | 무료 | 웹 검색 결과에서 요약을 읽음(원문 전체는 읽지 않음). 식별자로 특허청·구글 특허 검색에서 확인 | 참고(수치 없음) |
 | `us12009241_cassette_detector` | 저자 미상 (연도 미상). 카세트 감지기가 있는 수직 배치로 특허. USPTO/Google Patents. `US 12009241` — 서지 미확인 | 무료 | 웹 검색 결과에서 요약을 읽음(원문 전체는 읽지 않음). 식별자로 특허청·구글 특허 검색에서 확인 | 참고(수치 없음) |
@@ -1887,6 +1894,7 @@ Wray, Connolly (1959). Thermal Conductivity of Clear Fused Silica at High Temper
 | `us8821098_load_port_purge_stage` | 저자 미상 (연도 미상). 로드포트 특허. USPTO/Google Patents. `US 8821098` — 서지 미확인 | 무료 | 웹 검색 결과에서 요약을 읽음(원문 전체는 읽지 않음). 식별자로 특허청·구글 특허 검색에서 확인 | 참고(수치 없음) |
 | `us8847343_vertical_hot_wall_furnace` | 저자 미상 (연도 미상). 배치형 수직 핫월 로 특허. USPTO/Google Patents. `US 8847343` — 서지 미확인 | 무료 | 웹 검색 결과에서 요약을 읽음(원문 전체는 읽지 않음). 식별자로 특허청·구글 특허 검색에서 확인 | 참고(수치 없음) |
 | `us9099507_vertical_heat_treatment_cooling` | 저자 미상 (연도 미상). 수직 열처리 장치와 냉각 방법 특허. USPTO/Google Patents. `US 9099507` — 서지 미확인 | 무료 | 웹 검색 결과에서 요약을 읽음(원문 전체는 읽지 않음). 식별자로 특허청·구글 특허 검색에서 확인 | 참고(수치 없음) |
+| `us9240360_r2r_virtual_metrology` | 저자 미상 (None). Run-to-run control utilizing virtual metrology in semiconductor manufacturing (US 9240360). USPTO. `US9240360` — 서지 미확인 | 무료 | 2026-12-22 5J 최종 제안을 위한 시뮬레이터 구성 조사에서 웹 검색으로 찾은 페이지(제품·교육 자료의 기능 설명만 확인) | 참고(수치 없음) |
 | `vandenabeele_maex_jap_1992` | Vandenabeele, Maex (1992). (제목 확인 필요). Journal of Applied Physics 72, 5867. — 서지 미확인 | 유료 | AIP Publishing (J. Appl. Phys. 72, 5867). Timans 1993 참고문헌 12 로만 확인. 제목은 원문 확인 필요 | — |
 | `vdi_heat_atlas_2010` | 저자 미상 (2010). VDI Heat Atlas, 2nd ed. (PPDS gas property polynomials). Springer. — 서지 미확인 | 유료 | 책은 유료. 다항식 계수는 chemicals 패키지에 무료로 실려 있음 | — |
 | `view3d_walton` | Walton (2002). View3D view factor program (adaptive integration, NISTIR 6925). NIST (public domain); maintained ports at NREL GitHub and SourceForge. `NISTIR 6925` | 무료 | 무료: GitHub NREL/View3D-3.2 | 참고(수치 없음) |

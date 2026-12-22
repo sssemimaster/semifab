@@ -2940,6 +2940,118 @@ sources:
     planned_use: [reference]
     note: "히터 구역별 스파이크 열전대와 프로파일 열전대, 계측 웨이퍼로 모델링하는 제어 구조 설명. 값 없음. 5J 의 웨이퍼 온도 층 설계 참고"
 
+  ansys_chemkin_lpcvd_furnace_manual:
+    kind: software_documentation
+    authors: []
+    title: "Ansys Chemkin CVD 매뉴얼: LPCVD Furnace Model 과 Thermal Analyzer (소개·결과 장)"
+    publisher: Ansys
+    year: 2025
+    identifier: null
+    url: https://ansyshelp.ansys.com/public/Views/Secured/corp/v252/en/chemkin_cvd/i13005cvd_intro.html
+    access: open
+    how_to_get: "2026-12-22 5J 최종 제안을 위한 시뮬레이터 구성 조사에서 웹 검색으로 찾은 페이지(제품·교육 자료의 기능 설명만 확인)"
+    citation_checked: false
+    planned_use: [reference]
+    note: "열 해석(적재 온도 지도, 웨이퍼 끝 처짐)과 노 모델(가스·표면 온도, 실란·실릴렌 몰분율, 축·반경 증착 속도, 더미 웨이퍼 제외 균일도)의 출력 구성만 참고. 값·식은 가져오지 않음"
+
+  equipsim_umd_rubloff_1999:
+    kind: conference_paper
+    authors: []
+    title: "EquiPSim: Hands-On Training in Semiconductor Equipment and Process Behavior (University of Maryland)"
+    publisher: University of Maryland (HCIL, DRUM)
+    year: 1999
+    identifier: null
+    url: https://hcil.umd.edu/media/simple/equipsim-avs99.pdf
+    access: open
+    how_to_get: "2026-12-22 5J 최종 제안을 위한 시뮬레이터 구성 조사에서 웹 검색으로 찾은 페이지(제품·교육 자료의 기능 설명만 확인)"
+    citation_checked: false
+    planned_use: [reference]
+    note: "물리 기반 동적 장비 시뮬레이터 교육 구성(진공 등 모듈, 안내 실습과 자유 실험)만 참고. 값 없음"
+
+  asee_12418_tool_simulator:
+    kind: conference_paper
+    authors: []
+    title: "반도체 공정 장비 운용 시뮬레이터 (ASEE 12418)"
+    publisher: ASEE Peer
+    year: None
+    identifier: null
+    url: https://peer.asee.org/12418.pdf
+    access: open
+    how_to_get: "2026-12-22 5J 최종 제안을 위한 시뮬레이터 구성 조사에서 웹 검색으로 찾은 페이지(제품·교육 자료의 기능 설명만 확인)"
+    citation_checked: false
+    planned_use: [reference]
+    note: "결함 메뉴, 숨은 변수, 설정·교정·이력, 결과 시트 같은 교육 시뮬레이터 구성만 참고. 값 없음"
+
+  trainingmag_applied_materials_simulators:
+    kind: web_page
+    authors: []
+    title: "Eye on Innovation (Training Magazine): Applied Materials 장비 훈련 시뮬레이터"
+    publisher: Training Magazine
+    year: None
+    identifier: null
+    url: https://trainingmag.com/eye-on-innovation/
+    access: open
+    how_to_get: "2026-12-22 5J 최종 제안을 위한 시뮬레이터 구성 조사에서 웹 검색으로 찾은 페이지(제품·교육 자료의 기능 설명만 확인)"
+    citation_checked: false
+    planned_use: [reference]
+    note: "실제 장비 화면과 소프트웨어 경고·고장을 모두 보여 주는 훈련 시뮬레이터라는 설명만 참고. 값 없음"
+
+  oxford_instruments_plasma_training_2023:
+    kind: web_page
+    authors: []
+    title: "Oxford Instruments Plasma 장비 교육 과정 2023"
+    publisher: Oxford Instruments
+    year: 2023
+    identifier: null
+    url: https://plasma.oxinst.com/assets/uploads/Plasma%20-%20Brochures/Training%20Courses%202023_Plasma%20Platform%20Equipment.pdf
+    access: open
+    how_to_get: "2026-12-22 5J 최종 제안을 위한 시뮬레이터 구성 조사에서 웹 검색으로 찾은 페이지(제품·교육 자료의 기능 설명만 확인)"
+    citation_checked: false
+    planned_use: [reference]
+    note: "인터록 구조, 경보 해석, 고장 식별·진단, 수료 평가를 교육 항목으로 둔다는 설명만 참고. 값 없음"
+
+  semulator3d_virtual_fab_reviews:
+    kind: journal_article
+    authors: []
+    title: "Review of virtual wafer process modeling and metrology for advanced technology development (SPIE JM3 22(3) 031209)"
+    publisher: SPIE
+    year: 2023
+    identifier: "doi:10.1117/1.JMM.22.3.031209"
+    url: https://spiedigitallibrary.org/journals/journal-of-micro-nanopatterning-materials-and-metrology/volume-22/issue-3/031209/Review-of-virtual-wafer-process-modeling-and-metrology-for-advanced/10.1117/1.JMM.22.3.031209.pdf
+    access: open
+    how_to_get: "2026-12-22 5J 최종 제안을 위한 시뮬레이터 구성 조사에서 웹 검색으로 찾은 페이지(제품·교육 자료의 기능 설명만 확인)"
+    citation_checked: false
+    planned_use: [reference]
+    note: "가상 계측 단계, 가상 실험 설계, 공정 창 최적화(수율 비율), 제한된 실측으로 교정하는 구성만 참고(초록·특허 요약 확인). 값 없음"
+
+  us9240360_r2r_virtual_metrology:
+    kind: patent
+    authors: []
+    title: "Run-to-run control utilizing virtual metrology in semiconductor manufacturing (US 9240360)"
+    publisher: USPTO
+    year: None
+    identifier: "US9240360"
+    url: https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/9240360
+    access: open
+    how_to_get: "2026-12-22 5J 최종 제안을 위한 시뮬레이터 구성 조사에서 웹 검색으로 찾은 페이지(제품·교육 자료의 기능 설명만 확인)"
+    citation_checked: false
+    planned_use: [reference]
+    note: "실측과 가상 계측을 섞은 run-to-run 피드백, EWMA 제어기가 널리 쓰인다는 설명만 참고. 값 없음"
+
+  us11022968_post_pm_recovery:
+    kind: patent
+    authors: []
+    title: "Methods and systems for applying run-to-run control and virtual metrology to reduce equipment recovery time (US 11022968)"
+    publisher: USPTO
+    year: None
+    identifier: "US11022968"
+    url: https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/11022968
+    access: open
+    how_to_get: "2026-12-22 5J 최종 제안을 위한 시뮬레이터 구성 조사에서 웹 검색으로 찾은 페이지(제품·교육 자료의 기능 설명만 확인)"
+    citation_checked: false
+    planned_use: [reference]
+    note: "정비 뒤 재검증(requalification) 반복 횟수를 줄여 복구 시간(MTTR)을 줄이는 구성만 참고. 값 없음"
+
   ezenac_catia_course_reference_view:
     kind: web_page
     authors: []
