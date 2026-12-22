@@ -1,0 +1,453 @@
+{
+  "banner": "2단계 조건부 완료: 독립 검증 없음. 엔진은 소진 자료에서의 일관성만 확인됨.",
+  "stage": "5D-1",
+  "items": {
+    "F5": {
+      "pass": true,
+      "clicked": 39,
+      "tried": 39,
+      "rows_checked": 92,
+      "fail": [],
+      "detail": [
+        {
+          "id": "frame",
+          "view": "all",
+          "state": {},
+          "at": [
+            891,
+            439
+          ]
+        },
+        {
+          "id": "tube.outer",
+          "view": "all",
+          "state": {},
+          "at": [
+            909,
+            301
+          ]
+        },
+        {
+          "id": "tube.inner",
+          "view": "all",
+          "state": {
+            "explode": 1
+          },
+          "at": [
+            909,
+            277
+          ]
+        },
+        {
+          "id": "heater.z1",
+          "view": "all",
+          "state": {},
+          "at": [
+            936,
+            396
+          ]
+        },
+        {
+          "id": "heater.z2",
+          "view": "all",
+          "state": {},
+          "at": [
+            937,
+            359
+          ]
+        },
+        {
+          "id": "heater.z3",
+          "view": "all",
+          "state": {},
+          "at": [
+            936,
+            322
+          ]
+        },
+        {
+          "id": "heater.z4",
+          "view": "all",
+          "state": {},
+          "at": [
+            937,
+            284
+          ]
+        },
+        {
+          "id": "heater.z5",
+          "view": "all",
+          "state": {},
+          "at": [
+            937,
+            246
+          ]
+        },
+        {
+          "id": "manifold",
+          "view": "all",
+          "state": {},
+          "at": [
+            937,
+            435
+          ]
+        },
+        {
+          "id": "sealcap",
+          "view": "all",
+          "state": {},
+          "at": [
+            938,
+            447
+          ]
+        },
+        {
+          "id": "shutter",
+          "view": "all",
+          "state": {},
+          "at": [
+            929,
+            467
+          ]
+        },
+        {
+          "id": "boat",
+          "view": "all",
+          "state": {},
+          "at": [
+            920,
+            353
+          ]
+        },
+        {
+          "id": "wafers",
+          "view": "all",
+          "state": {},
+          "at": [
+            921,
+            543
+          ]
+        },
+        {
+          "id": "elevator",
+          "view": "all",
+          "state": {},
+          "at": [
+            985,
+            547
+          ]
+        },
+        {
+          "id": "robot",
+          "view": "all",
+          "state": {},
+          "at": [
+            877,
+            581
+          ]
+        },
+        {
+          "id": "handler",
+          "view": "all",
+          "state": {},
+          "at": [
+            801,
+            564
+          ]
+        },
+        {
+          "id": "loadport.1",
+          "view": "all",
+          "state": {},
+          "at": [
+            722,
+            646
+          ]
+        },
+        {
+          "id": "loadport.2",
+          "view": "all",
+          "state": {},
+          "at": [
+            820,
+            679
+          ]
+        },
+        {
+          "id": "opener",
+          "view": "all",
+          "state": {},
+          "at": [
+            959,
+            646
+          ]
+        },
+        {
+          "id": "stocker",
+          "view": "all",
+          "state": {},
+          "at": [
+            771,
+            562
+          ]
+        },
+        {
+          "id": "cabinet",
+          "view": "all",
+          "state": {},
+          "at": [
+            1219,
+            585
+          ]
+        },
+        {
+          "id": "tower",
+          "view": "all",
+          "state": {},
+          "at": [
+            888,
+            147
+          ]
+        },
+        {
+          "id": "emo",
+          "view": "all",
+          "state": {},
+          "at": [
+            854,
+            630
+          ]
+        },
+        {
+          "id": "console",
+          "view": "all",
+          "state": {},
+          "at": [
+            845,
+            570
+          ]
+        },
+        {
+          "id": "pump",
+          "view": "all",
+          "state": {},
+          "at": [
+            781,
+            533
+          ]
+        },
+        {
+          "id": "injector",
+          "view": "all",
+          "state": {},
+          "at": [
+            927,
+            343
+          ]
+        },
+        {
+          "id": "tc.sheath",
+          "view": "all",
+          "state": {},
+          "at": [
+            914,
+            332
+          ]
+        },
+        {
+          "id": "tc.box",
+          "view": "front",
+          "state": {},
+          "at": [
+            896,
+            343
+          ]
+        },
+        {
+          "id": "heater.power",
+          "view": "front",
+          "state": {},
+          "at": [
+            858,
+            358
+          ]
+        },
+        {
+          "id": "heater.cooling",
+          "view": "all",
+          "state": {},
+          "at": [
+            899,
+            207
+          ]
+        },
+        {
+          "id": "pedestal.motor",
+          "view": "all",
+          "state": {},
+          "at": [
+            974,
+            457
+          ]
+        },
+        {
+          "id": "cabinet.door",
+          "view": "all",
+          "state": {},
+          "at": [
+            1101,
+            593
+          ]
+        },
+        {
+          "id": "cabinet.panel",
+          "view": "all",
+          "state": {},
+          "at": [
+            1157,
+            606
+          ]
+        },
+        {
+          "id": "trap",
+          "view": "all",
+          "state": {},
+          "at": [
+            1065,
+            538
+          ]
+        },
+        {
+          "id": "throttle",
+          "view": "all",
+          "state": {},
+          "at": [
+            1070,
+            602
+          ]
+        },
+        {
+          "id": "vacgauge",
+          "view": "all",
+          "state": {},
+          "at": [
+            1026,
+            441
+          ]
+        },
+        {
+          "id": "opener.door",
+          "view": "all",
+          "state": {},
+          "at": [
+            935,
+            586
+          ]
+        },
+        {
+          "id": "foup.더미1",
+          "view": "all",
+          "state": {},
+          "at": [
+            798,
+            613
+          ]
+        },
+        {
+          "id": "foup.제품1",
+          "view": "all",
+          "state": {},
+          "at": [
+            699,
+            584
+          ]
+        }
+      ]
+    },
+    "F7": {
+      "pass": true,
+      "fail": [],
+      "words_checked": 18
+    },
+    "G10": {
+      "pass": true,
+      "fail": [],
+      "first_hit_0": "opener.door",
+      "first_hit_100": "opener.door",
+      "top_first_hit_0": "frame",
+      "top_first_hit_100": "manifold",
+      "cut_parts": [
+        "frame",
+        "tube.outer",
+        "heater.z1",
+        "heater.z2",
+        "heater.z3",
+        "heater.z4",
+        "heater.z5",
+        "heater.cap"
+      ],
+      "materials": 44
+    },
+    "G6": {
+      "pass": false,
+      "fail": [
+        "0 으로 되돌렸는데 부품 위치가 처음과 비트까지 같지 않음 (변환 행렬만 다름: [('Mesh', 'handler'), ('Mesh', 'handler'), ('Mesh', 'handler'), ('Mesh', 'handler'), ('Mesh', 'handler'), ('Mesh', 'handler')])"
+      ],
+      "parts": 12
+    },
+    "G12": {
+      "pass": true,
+      "fail": [],
+      "detail": {
+        "all": {
+          "frames": 18,
+          "max_step_frac": null,
+          "frame_extent": 0.8398330445252965
+        },
+        "front": {
+          "frames": 18,
+          "max_step_frac": 0.08299039780521276,
+          "frame_extent": 0.7558385247361168
+        },
+        "back": {
+          "frames": 18,
+          "max_step_frac": 0.08299039780521268,
+          "frame_extent": 0.6951424126255593
+        },
+        "top": {
+          "frames": 18,
+          "max_step_frac": 0.08299039780521271,
+          "frame_extent": 0.6332701816737311
+        }
+      }
+    },
+    "G14": {
+      "pass": true,
+      "fail": []
+    },
+    "G8_G11": {
+      "pass": true,
+      "fail": [],
+      "labels_shown": 37
+    },
+    "NO_ENGINE_EFFECT": {
+      "pass": true,
+      "t0": 20,
+      "t1": 20
+    },
+    "ERRORS": {
+      "pass": true,
+      "errors": []
+    }
+  },
+  "setup": {
+    "parts": 37,
+    "foups": [
+      "더미1",
+      "제품1"
+    ],
+    "t": 20
+  },
+  "seconds": 48.6,
+  "pass": false
+}
