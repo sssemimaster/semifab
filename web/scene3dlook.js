@@ -326,6 +326,7 @@ diffuseColor.rgb = s2l(heatMap(mix(uAmb, hT, hm)));`);
   look.waferTempAt = (slot) => { const w = waferData(); return w && slot >= 1 && slot <= 120 ? w.T_C[slot - 1] : null; };
   look.waferColorAt = (slot) => { const T = look.waferTempAt(slot); return T === null ? null : rgbHex(heatRGB(T)); };
   look.slotWorldY = (slot) => { const lift = S.parts.get("boatLift"), v = S.boatSlotLocal(slot).clone(); lift.updateWorldMatrix(true, false); lift.localToWorld(v); return v.y; };
+  look.waferUniform = () => ({ use: U.uUseW.value, t: U.uWT.value.slice(), y: [U.uWY.value.x, U.uWY.value.y] });
   look.waferSource = () => { const w = S.lastState && S.lastState.wafer_T; if (!w) return "보간"; return w.error ? "오류: " + w.error : "엔진"; };
   const updateHeat = () => {
     const T = temps(), w = waferData();
