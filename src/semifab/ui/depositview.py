@@ -136,6 +136,9 @@ class DepositSession:
         partial = kind == "busy"
         if partial:
             blocks.append({"type": "banner", "state": "warn", "id": "result.partial", "text": f"계산 중입니다({text}). 아래 값은 지금까지 계산된 조건만 더한 일부 값입니다."})
+        if r_mm is None:  # 5J-1: 아직 계산된 조건이 하나도 없음(스위치를 바꾼 직후 등). 예전에는 여기서 예외가 났다
+            blocks.append({"type": "text", "id": "result.wait", "lines": [f"계산된 조건이 아직 없습니다({text}). 끝나면 값이 나타납니다."]})
+            return {"id": "result", "title": "결과", "blocks": blocks}
         ok = thick > 0
         hi, lo = prof.max(axis=1), prof.min(axis=1)
         nonu = np.divide(hi - lo, hi + lo, out=np.zeros(BOAT_SLOTS), where=(hi + lo) > 0)
@@ -287,6 +290,9 @@ class DepositSession:
             return {"id": "monitor", "title": title, "blocks": blocks}
         if kind == "busy":
             blocks.append({"type": "banner", "state": "warn", "id": "monitor.partial", "text": f"계산 중입니다({text}). 아래 값은 지금까지 계산된 조건만 더한 일부 값입니다."})
+            if r_mm is None:
+                blocks.append({"type": "text", "id": "monitor.wait", "lines": [f"계산된 조건이 아직 없습니다({text}). 끝나면 값이 나타납니다."]})
+                return {"id": "monitor", "title": title, "blocks": blocks}
         items = [ctl("monitor.slot", f"{n}번", True, n, on=n == self.mslot) for n in MONITOR_SLOTS]
         blocks.append(controls("monitor.slots", "측정할 모니터 웨이퍼 (모니터 슬롯)", items))
         k = self.mslot - 1

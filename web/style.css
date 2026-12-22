@@ -207,3 +207,6 @@ body.scene-open #scene3d { display:block; }
 .look-labels .lb { position:absolute; left:0; top:0; padding:3px 8px; border-radius:6px; background:rgba(14,19,25,.82); color:#fff; font-size:11.5px; font-weight:600; white-space:nowrap; transition:opacity .2s; opacity:0; border:1px solid rgba(255,255,255,.18); }
 @media (min-width:761px) { .look-legend { left:auto; right:330px; } }
 @media (max-width:760px) { .look-legend { left:8px; bottom:100px; top:auto; width:min(300px, calc(100% - 16px)); } .look-note { top:auto; bottom:100px; font-size:11.5px; } }
+
+/* 5J-1: 웨이퍼 온도 반영 스위치는 손가락으로 누르기 쉽게 높이 44 px 이상 */
+.ctls button[data-control="layer.toggle"] { min-height: 44px; padding-left: 14px; padding-right: 14px; }
