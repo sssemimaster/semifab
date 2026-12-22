@@ -730,7 +730,7 @@ function bindSceneTools() {
   $("sc-explode").addEventListener("input", () => { const v = Number($("sc-explode").value); s.setExplode(v / 100); $("sc-explode-v").textContent = v + " %"; });
   $("scene3d-panel").addEventListener("click", (e) => { if (e.target.id === "scene3d-panel-close") s.select(null); });
   // 5D-2: 발광·초점·사진·화질·속도 기록
-  const LBL = { high: "높음", standard: "표준", low: "낮음" };
+  const LBL = { high: "높음", standard: "보통", low: "가벼움" };
   s.onFx = (fx) => { $("sc-bloom").setAttribute("aria-pressed", String(fx.bloom)); $("sc-dof").setAttribute("aria-pressed", String(fx.dof)); $("sc-preset").value = s.preset; };
   s.onDof = (on) => $("sc-dof").setAttribute("aria-pressed", String(on));
   s.onPerf = (fps, preset) => { $("sc-perf").textContent = `화면 속도 ${fps.toFixed(0)} 프레임/초 · 화질 ${LBL[preset]}`; $("sc-preset").value = preset; };
@@ -739,6 +739,19 @@ function bindSceneTools() {
   $("sc-bloom").addEventListener("click", () => { s.setBloom(!s.fx.bloom); s.onFx(s.fx); });
   $("sc-dof").addEventListener("click", () => { s.setDof(!s.fx.dof); });
   $("sc-preset").addEventListener("change", () => { s.setPreset($("sc-preset").value); });
+  // 5H: 보기 방식(기본·투명·분해도·온도)과 선화 스타일
+  const LOOK_HINT = { solid: "실제 색에 가까운 밝은 모습입니다.", xray: "겉을 투명하게 해서 안쪽 부품이 보입니다. 위의 단면 슬라이더와 같이 쓸 수 있습니다.", explode: "부품 묶음을 위로 띄워 구조를 보여 줍니다. 간격은 보기 좋게 띄운 것입니다.", heat: "히터 5구간 온도를 색으로 칠합니다. 값은 엔진이 알려 준 온도입니다." };
+  const lookBtns = [...document.querySelectorAll("#look-modes [data-look]")];
+  const paintLook = () => {
+    const st = s.look.state();
+    for (const b of lookBtns) { b.classList.toggle("cur", b.dataset.look === st.mode); b.setAttribute("aria-pressed", String(b.dataset.look === st.mode)); }
+    $("sc-line").hidden = st.mode !== "explode"; $("sc-line").setAttribute("aria-pressed", String(st.line));
+    $("look-hint").textContent = LOOK_HINT[st.mode];
+  };
+  s.onLook = paintLook;
+  for (const b of lookBtns) b.addEventListener("click", () => s.look.setMode(b.dataset.look));
+  $("sc-line").addEventListener("click", () => s.look.setLine(!s.look.line));
+  paintLook();
   $("sc-photo").addEventListener("click", async () => {
     const r = await s.photo(2);
     if (!r.blob) return;

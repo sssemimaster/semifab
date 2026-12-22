@@ -187,3 +187,22 @@ body.scene-open #scene3d { display:block; }
 .vbadge[data-status="ok"] { border-color:#3fb98a; } .vbadge[data-status="warn"] { border-color:var(--wr); color:#ffe29a; } .vbadge[data-status="bad"] { border-color:#d9534f; background:rgba(120,24,20,.88); }
 .vbadge[hidden] { display:none; }
 @media (max-width: 760px) { #scene3d.has-card #ops-col, #scene3d.has-card #badge-layer { display:none; } }   /* 폰에서는 부품 카드가 열리면 안내 줄·값 표시를 잠시 가린다 */
+
+/* 5H: 보기 방식 단추, 온도 범례, 분해도 글 */
+#scene3d-tools .seg.look button { min-height:42px; padding:10px 0; }
+#scene3d-tools #sc-line { min-height:42px; }
+#scene3d-tools #sc-line[hidden] { display:none; }
+.look-legend { position:absolute; left:14px; bottom:62px; z-index:6; width:min(340px, calc(100% - 28px)); padding:10px 12px 9px; border-radius:12px; background:rgba(14,19,25,.78); color:#e9eef3; border:1px solid rgba(255,255,255,.14); pointer-events:none; font-size:12px; line-height:1.45; backdrop-filter:blur(6px); }
+.look-legend[hidden] { display:none; }
+.look-legend .bar { height:12px; border-radius:6px; }
+.look-legend .ticks { position:relative; height:16px; margin:3px 8px 0 0; }
+.look-legend .tk { position:absolute; transform:translateX(-50%); font-size:11px; color:#c5ced6; }
+.look-legend .unit { font-size:11px; color:#c5ced6; margin-top:0; }
+.look-legend .note { margin:3px 0 0; font-size:11.5px; color:#d9e1e8; }
+.look-legend .zones { margin:5px 0 0; font-size:11.5px; color:#fff; font-weight:600; }
+.look-note { position:absolute; left:50%; top:54px; transform:translateX(-50%); z-index:6; padding:6px 12px; border-radius:999px; background:rgba(14,19,25,.78); color:#e9eef3; font-size:12px; pointer-events:none; white-space:nowrap; border:1px solid rgba(255,255,255,.14); max-width:calc(100% - 28px); overflow:hidden; text-overflow:ellipsis; }
+.look-note[hidden] { display:none; }
+.look-labels { position:absolute; inset:0; z-index:5; pointer-events:none; overflow:hidden; }
+.look-labels[hidden] { display:none; }
+.look-labels .lb { position:absolute; left:0; top:0; padding:3px 8px; border-radius:6px; background:rgba(14,19,25,.82); color:#fff; font-size:11.5px; font-weight:600; white-space:nowrap; transition:opacity .2s; opacity:0; border:1px solid rgba(255,255,255,.18); }
+@media (max-width:760px) { .look-legend { left:8px; bottom:auto; top:96px; width:min(300px, calc(100% - 16px)); } .look-note { top:50px; font-size:11.5px; } }

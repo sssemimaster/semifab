@@ -11,13 +11,14 @@ export function addEffects(S, ctx) {
   const PRESET_ORDER = ["high", "standard", "low"];
 
   // ------------------------------------------------------------ 후처리 구성
-  let composer = null, bloom = null, bokeh = null;
+  let composer = null, bloom = null, bokeh = null, ao = null;
   const ensureComposer = () => {
     if (composer) return;
     const size = renderer.getSize(new THREE.Vector2());
     const rt = new THREE.WebGLRenderTarget(size.x, size.y, { type: THREE.HalfFloatType, samples: 4 });
     composer = new EffectComposer(renderer, rt);
     composer.addPass(new RenderPass(scene, camera));
+    if (S.look && S.look.makeAoPass) { ao = S.look.makeAoPass(size.x, size.y); composer.addPass(ao); }   // 5H: 접촉 그림자(높음 단계)
     bloom = new UnrealBloomPass(new THREE.Vector2(size.x, size.y), 0.1, 0.6, 1.0);
     composer.addPass(bloom);
     bokeh = new BokehPass(scene, camera, { focus: S.focus, aperture: 0.00015, maxblur: 0.008 });
@@ -26,6 +27,7 @@ export function addEffects(S, ctx) {
     composer.setPixelRatio(renderer.getPixelRatio());
     composer.setSize(size.x, size.y);
   };
+  S._composer = () => composer;   // 시험·점검용
   S.fx = { bloom: true, dof: false };
   S.focus = 8.0;
   // 발광 세기 = 가장 뜨거운 히터 구역의 색 단계 b(0–9) 로: 0 이면 0, 아니면 0.08 + 0.05·b
@@ -38,8 +40,10 @@ export function addEffects(S, ctx) {
   const baseRender = S.render;
   S.render = () => {
     const a = S.fxActive();
-    if (!a.bloom && !a.dof) { baseRender(); return; }
+    const aoOn = !!(S.look && S.look.aoOn);
+    if (!a.bloom && !a.dof && !aoOn) { baseRender(); return; }
     ensureComposer();
+    if (ao) ao.enabled = aoOn;
     controls.update(); camera.updateMatrixWorld();
     bloom.enabled = a.bloom; if (a.bloom) bloom.strength = S.bloomStrength();
     bokeh.enabled = a.dof; if (a.dof) bokeh.uniforms.focus.value = S.focus;

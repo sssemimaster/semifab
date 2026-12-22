@@ -31,6 +31,7 @@ ADDONS = [
     "postprocessing/UnrealBloomPass.js",
     "postprocessing/BokehPass.js",
     "postprocessing/SMAAPass.js",
+    "postprocessing/GTAOPass.js",   # 5H: 접촉 그림자(AO)
     "renderers/CSS2DRenderer.js",
 ]
 IMPORT = re.compile(r"""from\s+['"](\.[^'"]+)['"]""")
