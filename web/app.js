@@ -174,6 +174,7 @@ function cellHtml(c) {
 }
 
 function blockHtml(b) {
+  if (HMI.on) return HMI.block(b);   // 5L: 새 조작 화면
   switch (b.type) {
     case "banner":
       return `<div class="banner ${esc(b.state)}" data-id="${esc(b.id)}">${esc(b.text)}</div>`;
@@ -223,6 +224,7 @@ function screenBlocks() {
 }
 
 function renderScreen(force) {
+  if (HMI.on) { if (!scene3dOpen) HMI.renderScreen(); return; }
   const el = $("screen");
   if (!force && el.contains(document.activeElement) && document.activeElement.tagName === "INPUT") return;
   const title = LAB.includes(screen) ? (ui.dep && ui.dep.title) || "" : screen === "result" ? "결과" : screen === "monitor" ? "모니터 측정" : ui.view ? ui.view.title : "";
@@ -254,6 +256,7 @@ function renderChrome() {
   hf.textContent = h.hold_flow_text;
   $("commlost").hidden = !commLost;
   $("st-online").textContent = commLost ? "끊김" : h.online;
+  if (HMI.on) { HMI.chrome(); HMI.sim(); return; }
   const cb = $("cmdbar");
   const cmds = ui.commands.map(ctlHtml).join("");
   if (cb.dataset.h !== cmds) { cb.innerHTML = cmds; cb.dataset.h = cmds; }
@@ -275,6 +278,7 @@ function realSpeed() {
 }
 
 function renderSim() {
+  if (HMI.on) { HMI.sim(); return; }
   const h = ui.header, el = $("sim");
   el.hidden = !simOpen;
   if (!simOpen || !h) return;
@@ -294,6 +298,7 @@ function renderAll(force) {
 }
 
 function showDialog(d) {
+  if (HMI.on) { HMI.dialog(d); return; }
   $("dlg-title").textContent = d.title;
   $("dlg-body").innerHTML = d.lines.map((l) => `<div class="li">${esc(l)}</div>`).join("");
   $("dialog").hidden = false;
@@ -321,7 +326,7 @@ async function restoreLibrary() {
 
 function applyResult(r) {
   if (r.view) {
-    ui.header = r.view.header; ui.commands = r.view.commands; ui.nav = r.view.nav; ui.view = r.view.screen;
+    ui.header = r.view.header; ui.commands = r.view.commands; ui.nav = r.view.nav; ui.view = r.view.screen; ui.view.live = r.view.live;
     speed = ui.header.speed; paused = ui.header.paused;
   }
   if (r.version !== undefined) engineVersion = r.version;
@@ -445,6 +450,7 @@ async function act(control, arg) {
   if (PLANT === "field") await keepLibrary();
   renderAll(true);
   if (r.dialog) showDialog(r.dialog);
+  if (HMI.on) HMI.done(control, r);
   if (control === "recipe.offsets" && r.ok) showDialog({ title: "레시피에 넣음", lines: ["편집 중인 레시피의 구역 보정을 바꿨습니다. '레시피 선택' 명령을 눌러야 장비에 적용됩니다."] });
   if (control.startsWith("analysis.") || control.startsWith("auth.")) await refreshDeposit();
   if (scene3d && scene3dOpen) {
@@ -479,8 +485,9 @@ document.addEventListener("click", (e) => {
   if (b.id === "sim-toggle") { simOpen = !simOpen; b.setAttribute("aria-pressed", String(simOpen)); renderSim(); setMenu(false); return; }
   if (b.dataset.screen) { closeScene3d(); setMenu(false); go(b.dataset.screen); return; }
   if (b.dataset.control) {
-    const arg = JSON.parse(b.dataset.arg || "null");
-    queued(() => act(b.dataset.control, arg));
+    const arg = JSON.parse(b.dataset.arg || "null"), control = b.dataset.control;
+    if (HMI.on && HMI.confirm(control, () => queued(() => act(control, arg)))) return;   // 5L: 되돌리기 어려운 조작은 한 번 더 묻는다
+    queued(() => act(control, arg));
     if (b.closest("#menu")) setMenu(false);
   }
 });
@@ -857,7 +864,7 @@ window.__test = {
 
 (async function main() {
   try {
-    $("screen").innerHTML = `<h1>준비 중</h1><div class="block wide txt"><div>파이썬 엔진을 준비하는 중입니다. 처음에는 1분 안팎 걸릴 수 있습니다.</div></div>`;
+    if (!HMI.on) $("screen").innerHTML = `<h1>준비 중</h1><div class="block wide txt"><div>파이썬 엔진을 준비하는 중입니다. 처음에는 1분 안팎 걸릴 수 있습니다.</div></div>`;
     await startWorkers();
     if (PLANT === "field") await call("engine", "configure", { plant: "field" });
     await refresh();

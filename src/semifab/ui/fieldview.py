@@ -147,3 +147,58 @@ def scene(session) -> dict:
         "flow": round(float(f.flow_sih4 + f.flow_n2), 2), "z0_mm": round(p.thermal.z0 * 1000.0, 3), "L_mm": round(p.thermal.L * 1000.0, 3),
         "tag": CONF,
     }
+
+
+# ---------------------------------------------------------------------- 5L: 새 조작 화면이 늘 받는 요약(읽기 전용)
+PHASES = (("적재", 0, 3), ("배기·누설 점검", 3, 10), ("승온", 10, 11), ("가스·압력", 11, 13), ("증착", 13, 14), ("배기·퍼지", 14, 18), ("반출", 18, 22))
+SPARK = 60  # 최근 점 수(10 s 간격)
+
+
+CMD_LABEL = {"cmd.start": "런 시작", "cmd.select_recipe": "레시피 선택", "cmd.resume": "재개", "cmd.ack": "확인", "cmd.initialize": "초기화", "cmd.reset": "리셋",
+             "cab.open_cylinder": "용기 밸브 열기", "cab.open_av": "공압 밸브 열기", "cab.close_door": "문 닫기", "cab.reset": "차단 복귀", "emo.release": "EMO 풀기",
+             "wafers.recover": "웨이퍼 회수", "robot.recover": "이송기 복구", "alarm.ack": "경보 확인"}
+
+
+def live(session) -> dict:
+    """어느 화면에서나 쓰는 값: 레시피 띠, 단면도, 최근 추이. 글자로 보일 값은 이미 있는 화면 행을 쓰고 여기서는 그림에 쓸 숫자만 낸다."""
+    from semifab.furnace.machine import RECIPE_STEPS
+    from semifab.ui import texts as T
+
+    from semifab.ui import guide, scenespec
+
+    f, tool = session.furnace, session.tool
+    c = tool.cfg
+    g = guide.next_step(session, scenespec._ctl_index(session))
+    g["label"] = CMD_LABEL.get(g.get("control"))
+    running = f.state in ("EXECUTING", "PAUSE", "ALARM_HOLD")
+    limit = session._step_limit()
+    step = f.current_step()
+    timed = step.kind in ("time", "deposit", "leak") and limit
+    left = max(0.0, limit - f.step_time) if running and timed else None
+    sp = session._setpoints()
+    h = session.history[-SPARK:]
+    locked = session.training.locked
+    show = not locked and f.field.thermal.present[8:].any()
+    th = f.field.thermal
+    m = th.wafer_mean() - K
+    on = th.present[8:]
+    return {
+        "index": f.step_index if running else None, "aborting": f.state == "ABORTING", "elapsed": round(f.step_time, 1), "limit": limit, "left": left,
+        "steps": [{"code": f"S{i + 1:02d}", "name": T.STEP_KO[s.name], "sec": f.recipe.dep_time_s if s.kind == "deposit" else s.seconds} for i, s in enumerate(RECIPE_STEPS)],
+        "phases": [{"name": n, "from": a, "to": b} for n, a, b in PHASES],
+        "zones": [{"name": T.ZONE_KO[i], "act": f.read_tc("profile", i), "heater": f.read_tc("spike", i), "set": sp["zones"][i], "power": round(f.power[i], 1),
+                   "contactor": bool(f.contactor_open[i])} for i in range(5)],
+        "pmax": f.cfg.power_max, "boat": f.boat.inserted, "door": bool(f.boat.door_closed), "wafers": tool.boat_count,
+        "wafer_T": [round(float(m[i]), 1) if on[i] else None for i in range(120)] if show else None, "locked": locked,
+        "sih4": f.flow_sih4, "n2": f.flow_n2, "sih4_set": sp["sih4"], "n2_set": sp["n2"], "p": f.chamber.gauge / MTORR, "p_set": sp["pressure"],
+        "throttle": f.throttle.u, "vac": bool(f.vac_open), "pump": "pump_stop" not in f.faults, "scrubber": "exhaust_fail" not in f.faults,
+        "cyl": bool(tool.cabinet.cylinder_open), "av": bool(tool.cabinet.av_open), "efs": bool(tool.cabinet.efs_tripped), "sv": bool(f.sih4_valve),
+        "cab_door": bool(tool.cabinet.door_open), "psig": tool.cabinet.pressure_psig, "mass": tool.cabinet.mass_kg, "ppm": tool.cabinet.ppm,
+        "guide": g, "util": {"cooling": tool.cabinet.cooling, "exhaust": tool.cabinet.tool_exhaust, "n2": tool.cabinet.n2_psig, "cda": tool.cabinet.cda_psig},
+        "lims": {"mass": 10.0, "psig": 1500.0, "psig_low": c.cylinder_change_psig, "ppm_warn": c.gas_warn_ppm, "ppm_trip": c.gas_trip_ppm,
+                 "cooling": [c.cooling_low, c.cooling_normal], "exhaust": [c.tool_exhaust_low, c.tool_exhaust_normal], "n2": [c.n2_low_psig, c.n2_normal_psig],
+                 "cda": [c.cda_low_psig, c.cda_normal_psig]},
+        "applied": {"sih4_sccm": f.recipe.sih4_sccm, "temperature_C": f.recipe.temperature_C, "pressure_mTorr": f.recipe.pressure_mTorr, "dep_time_s": f.recipe.dep_time_s,
+                    "zone_offset_C": list(f.recipe.zone_offset_C)},
+        "spark": {"t": [x[0] for x in h], "p": [x[1] for x in h], "zones": [[x[2 + i] for x in h] for i in range(5)], "sih4": [x[7] for x in h], "n2": [x[8] for x in h]},
+    }

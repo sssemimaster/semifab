@@ -502,7 +502,8 @@ class Session:
         builder = getattr(self, f"_v_{screen}", None)
         if builder is None:
             raise KeyError(screen)
-        return {"header": self.header(), "commands": self.commands(), "nav": self.nav(), "screen": builder()}
+        extra = {"live": fieldview.live(self)} if self.furnace.field is not None else {}  # 5L
+        return {"header": self.header(), "commands": self.commands(), "nav": self.nav(), "screen": builder(), **extra}
 
     # ----- 공통 계산 -------------------------------------------------------
     def _setpoints(self) -> dict:
