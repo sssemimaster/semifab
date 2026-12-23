@@ -189,6 +189,8 @@ body.scene-open #scene3d { display:block; }
 @media (max-width: 760px) { #scene3d.has-card #ops-col, #scene3d.has-card #badge-layer { display:none; } }   /* 폰에서는 부품 카드가 열리면 안내 줄·값 표시를 잠시 가린다 */
 
 /* 5H: 보기 방식 단추, 온도 범례, 분해도 글 */
+#scene3d-tools .seg.five { grid-template-columns:repeat(5,1fr); }
+#scene3d-tools .seg.look:has([data-look="gas"]) { grid-template-columns:repeat(3,1fr); }
 #scene3d-tools .seg.look button { min-height:42px; padding:10px 0; }
 #scene3d-tools #sc-line { min-height:42px; }
 #scene3d-tools #sc-line[hidden] { display:none; }
@@ -205,5 +207,14 @@ body.scene-open #scene3d { display:block; }
 .look-labels { position:absolute; inset:0; z-index:5; pointer-events:none; overflow:hidden; }
 .look-labels[hidden] { display:none; }
 .look-labels .lb { position:absolute; left:0; top:0; padding:3px 8px; border-radius:6px; background:rgba(14,19,25,.82); color:#fff; font-size:11.5px; font-weight:600; white-space:nowrap; transition:opacity .2s; opacity:0; border:1px solid rgba(255,255,255,.18); }
-@media (min-width:761px) { .look-legend { left:auto; right:330px; } }
+@media (min-width:761px) { .look-legend { left:auto; right:330px; } .look-legend.near { left:14px; right:auto; width:min(290px, calc(100% - 28px)); } }
 @media (max-width:760px) { .look-legend { left:8px; bottom:100px; top:auto; width:min(300px, calc(100% - 16px)); } .look-note { top:auto; bottom:100px; font-size:11.5px; } }
+
+/* 5J-1: 웨이퍼 온도 반영 스위치는 손가락으로 누르기 쉽게 높이 44 px 이상 */
+.ctls button[data-control="layer.toggle"] { min-height: 44px; padding-left: 14px; padding-right: 14px; }
+
+/* 5K: 새 화면의 단추(손가락 크기) */
+.ctls button[data-control^="lab."], .ctls button[data-control^="spc."], .ctls button[data-control^="train."], .ctls button[data-control^="library."],
+.ctls button[data-control^="phys."], .ctls button[data-control^="pm."], .ctls button[data-control="recipe.offsets"], td button[data-control^="library."] { min-height:44px; padding:8px 12px; white-space:normal; }
+section[data-id^="library."] { overflow-x:auto; }
+section[data-id^="library."] th, section[data-id^="library."] td, section[data-id^="library."] td button { white-space:nowrap; }

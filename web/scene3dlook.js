@@ -70,9 +70,12 @@ const LOOKS = {
   explode:  { bg: 0xe6eaee, fog: [14, 36], key: [0xffffff, 1.5], fill: [0xffffff, 0xaab3bb, 0.35], rim: [0xdfe8f5, 0.3], env: 0.45, exposure: 0.92, line: [0x2c3640, 0.5] },
   drawing:  { bg: 0x0b0f14, fog: null, key: [0xffffff, 1.0], fill: [0xffffff, 0x8a96a3, 0.6], rim: [0xffffff, 0.2], env: 0.3, exposure: 1.0, line: [0xf2f5f8, 0.95] },
   xray:     { bg: 0x141c24, fog: [14, 36], key: [0xcfe8ff, 1.6], fill: [0x9fc6e8, 0x1b2630, 0.6], rim: [0x4fd0ff, 1.2], env: 0.6, exposure: 1.05, line: [0x35e0f0, 0.8] },
+  gas:      { bg: 0x10171e, fog: [14, 36], key: [0xcfe8ff, 1.3], fill: [0x9fc6e8, 0x1b2630, 0.6], rim: [0x4fd0ff, 0.9], env: 0.5, exposure: 1.0, line: [0x35e0f0, 0.45] },
+  film:     { bg: 0x10171e, fog: [14, 36], key: [0xffffff, 1.8], fill: [0xffffff, 0x3a4450, 0.7], rim: [0xdfe8f5, 0.5], env: 0.8, exposure: 1.0, line: [0x35e0f0, 0.45] },
   heat:     { bg: 0x1a2027, fog: [14, 36], key: [0xffffff, 2.0], fill: [0xffffff, 0x3a4450, 0.7], rim: [0xdfe8f5, 0.5], env: 0.9, exposure: 1.0, line: [0x0d1218, 0.35] },
 };
 
+const HIDE_NEAR = new Set(["frame", "stocker", "loadport.1", "loadport.2", "opener", "opener.door", "handler", "robot", "cabinet", "cabinet.panel", "cabinet.door", "console", "tower", "floor", "pump", "trap", "elevator", "heater.power", "heater.cooling", "foup", "emo", "tc.box"]);
 export function addLook(S, ctx) {
   const { THREE, host, renderer, camera, scene, rig, controls } = ctx;
   const look = (S.look = {});
@@ -117,7 +120,7 @@ export function addLook(S, ctx) {
     key.castShadow = T.shadow;
     scene.environmentIntensity = LOOKS[currentLookKey()].env;
     outlinesVisible = T.outline;
-    for (const l of lines) l.visible = outlinesVisible;
+    for (const l of lines) l.visible = outlinesVisible && !(look.near && lineHidden(l));
     look.aoOn = T.ao && (look.mode === "solid" || (look.mode === "explode" && !look.line));
   };
   const baseSetPreset = S.setPreset;
@@ -177,6 +180,7 @@ export function addLook(S, ctx) {
 
   // ------------------------------------------------------------ 외곽선(둘레선)
   const lines = [];
+  const lineHidden = (l) => { const id = partOfObj(l); return id === null || HIDE_NEAR.has(id); };   // 가까이 보기에서 숨길 외곽선
   let outlinesVisible = true;
   look.outlineReady = false;
   const lineMat = new THREE.LineBasicMaterial({ color: LOOKS.solid.line[0], transparent: true, opacity: LOOKS.solid.line[1], polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -4 });   // 면과 같은 깊이에 놓인 선이 면에 묻히지 않게 살짝 앞으로
@@ -211,8 +215,8 @@ export function addLook(S, ctx) {
     ls.userData.lookTag = true; ls.name = "look-outline";
     ls.raycast = () => {};                       // 선택·가리킴 광선은 선에 걸리지 않음
     ls.matrixAutoUpdate = true; ls.frustumCulled = true;
-    ls.visible = outlinesVisible;
-    it.parent.add(ls); lines.push(ls);
+    ls.visible = outlinesVisible && !(look.near && lineHidden(ls));
+    it.parent.add(ls); lines.push(ls); if (look.near) ls.visible = outlinesVisible && !lineHidden(ls);
   };
   look.ensureOutlines = () => {   // 한 번에 전부(시험·처음 켤 때)
     if (!buildQueue) prepOutlines();
@@ -254,11 +258,13 @@ export function addLook(S, ctx) {
   };
 
   // ------------------------------------------------------------ 해석 컬러맵 재질
-  const U = { uHT: { value: [20, 20, 20, 20, 20] }, uHY: { value: [0, 1, 2, 3, 4] }, uAmb: { value: 20 }, uAx: { value: new THREE.Vector2() }, uR: { value: 1 }, uSp: { value: 1 } };
+  const U = { uHT: { value: [20, 20, 20, 20, 20] }, uHY: { value: [0, 1, 2, 3, 4] }, uAmb: { value: 20 }, uAx: { value: new THREE.Vector2() }, uR: { value: 1 }, uSp: { value: 1 },
+    uWT: { value: new Array(120).fill(20) }, uWY: { value: new THREE.Vector2(0, 1) }, uUseW: { value: 0 } };   // 5J-1: 웨이퍼 슬롯별 온도(엔진 계산값)
   const glslStops = `const float CT[7] = float[7](${STOPS.map(([t]) => t.toFixed(1)).join(",")});\nconst vec3 CC[7] = vec3[7](${STOPS.map(([, c]) => `vec3(${c.map((v) => (v / 255).toFixed(6)).join(",")})`).join(",")});`;
+  const mkHeat = (isWafer) => {
   const heatGrad = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.55, metalness: 0.05, side: THREE.DoubleSide });
-  heatGrad.name = "look-heat";
-  heatGrad.customProgramCacheKey = () => "look-heat-v1";
+  heatGrad.name = isWafer ? "look-heat-wafer" : "look-heat";
+  heatGrad.customProgramCacheKey = () => (isWafer ? "look-heat-w-v1" : "look-heat-v1");
   heatGrad.onBeforeCompile = (sh) => {
     Object.assign(sh.uniforms, U);
     sh.vertexShader = sh.vertexShader
@@ -266,7 +272,7 @@ export function addLook(S, ctx) {
       .replace("#include <begin_vertex>", "#include <begin_vertex>\nvec4 hp = vec4(transformed, 1.0);\n#ifdef USE_INSTANCING\nhp = instanceMatrix * hp;\n#endif\nvHeatP = (modelMatrix * hp).xyz;");
     sh.fragmentShader = sh.fragmentShader
       .replace("#include <common>", `#include <common>
-varying vec3 vHeatP; uniform float uHT[5]; uniform float uHY[5]; uniform float uAmb; uniform vec2 uAx; uniform float uR; uniform float uSp;
+varying vec3 vHeatP; uniform float uHT[5]; uniform float uHY[5]; uniform float uAmb; uniform vec2 uAx; uniform float uR; uniform float uSp; uniform float uWT[120]; uniform vec2 uWY; uniform float uUseW;
 ${glslStops}
 vec3 heatMap(float T){ T = clamp(T, CT[0], CT[6]); for (int i = 0; i < 6; i++) { if (T <= CT[i+1]) return mix(CC[i], CC[i+1], (T - CT[i]) / (CT[i+1] - CT[i])); } return CC[6]; }
 float tempAt(float y){
@@ -275,14 +281,48 @@ float tempAt(float y){
   for (int i = 0; i < 4; i++) { if (y <= uHY[i+1]) return mix(uHT[i], uHT[i+1], (y - uHY[i]) / (uHY[i+1] - uHY[i])); }
   return uHT[4];
 }
+float waferAt(float y){
+  float s = clamp((y - uWY.x) / max(uWY.y - uWY.x, 1e-6), 0.0, 1.0) * 119.0;
+  int i0 = int(floor(s)); int i1 = min(i0 + 1, 119);
+  return mix(uWT[i0], uWT[i1], s - float(i0));
+}
 vec3 s2l(vec3 c){ return mix(c / 12.92, pow((c + 0.055) / 1.055, vec3(2.4)), step(0.04045, c)); }`)
       .replace("#include <color_fragment>", `#include <color_fragment>
-float hT = tempAt(vHeatP.y); float hm = 1.0 - smoothstep(uR, uR * 1.25, length(vHeatP.xz - uAx));
+float hT = ${isWafer ? "(uUseW > 0.5 ? waferAt(vHeatP.y) : tempAt(vHeatP.y))" : "tempAt(vHeatP.y)"}; float hm = 1.0 - smoothstep(uR, uR * 1.25, length(vHeatP.xz - uAx));
 diffuseColor.rgb = s2l(heatMap(mix(uAmb, hT, hm)));`);
   };
+  return heatGrad;
+  };
+  const heatGrad = mkHeat(false);
+  const heatWaf = mkHeat(true);
   const heatFlat = [0, 1, 2, 3, 4].map((z) => new THREE.MeshStandardMaterial({ color: 0x2b3a8f, roughness: 0.5, metalness: 0.05 }));
+  // 5K: 정밀 엔진의 온도 보기에서는 관·히터를 비치게 해 안쪽 웨이퍼 120장이 보이게 한다(색은 그대로)
+  const clear = (m, op) => { m.transparent = true; m.opacity = op; m.depthWrite = false; m.side = THREE.BackSide; m.name += "-clear"; return m; };   // 뒷면만 그려 안쪽을 가리지 않는다
+  const heatGradClear = clear(mkHeat(false), 0.16);
+  const heatFlatClear = heatFlat.map((m) => clear(m.clone(), 0.3));
+  const shellGhost = new THREE.MeshBasicMaterial({ color: 0x4f8fa8, transparent: true, opacity: 0.1, depthWrite: false, side: THREE.BackSide });
+  const isShell = (part) => SHELL.has(part) || /^heater\.z[1-5]$/.test(part || "");
   const heatGrey = new THREE.MeshStandardMaterial({ color: 0x9aa5b1, roughness: 0.6, metalness: 0, transparent: true, opacity: 0.16, depthWrite: false, side: THREE.DoubleSide });
-  const heatMats = () => [heatGrad, ...heatFlat];
+  const heatMats = () => [heatGrad, heatWaf, ...heatFlat, heatGradClear, ...heatFlatClear];
+  const SHELL = new Set(["tube.outer", "tube.inner", "heater.cap", "manifold"]);
+  look.near = false;   // 반응관 가까이 보기: 앞을 가리는 외장·이송부를 숨긴 상태
+  const nearView = () => {
+    const z = measureZones(), c = S.partBox("tube.outer").getCenter(new THREE.Vector3());
+    const h = z.ys[4] - z.ys[0] + 2 * z.sp;
+    const wide = host.clientWidth / Math.max(1, host.clientHeight);
+    const d = h * (wide > 1 ? 1.7 : 2.0);
+    S.views.tube = { label: "반응관", pos: new THREE.Vector3(c.x + d * 0.72, c.y + h * 0.28, c.z + d * 0.72), tgt: new THREE.Vector3(c.x + (wide > 1 ? h * 0.12 : 0), c.y - h * (wide > 1 ? 0.03 : 0.12), c.z) };
+  };
+  let bloomWas = null;
+  look.setNear = (on) => {
+    look.near = !!on; legend.classList.toggle("near", look.near);
+    if (S.setBloom && S.fx) {   // 값 색이 번지지 않게 발광을 잠시 끈다
+      if (look.near && bloomWas === null) { bloomWas = S.fx.bloom; if (bloomWas) S.setBloom(false); }
+      else if (!look.near && bloomWas !== null) { if (bloomWas) S.setBloom(true); bloomWas = null; }
+    }
+    if (look.near) { nearView(); S.goView("tube"); }
+    applyLook(); return look.near;
+  };
   let zoneInfo = null;
   const measureZones = () => {
     if (zoneInfo) return zoneInfo;
@@ -310,14 +350,94 @@ diffuseColor.rgb = s2l(heatMap(mix(uAmb, hT, hm)));`);
     for (let i = 0; i < 4; i++) if (y <= z.ys[i + 1]) return T[i] + (T[i + 1] - T[i]) * (y - z.ys[i]) / (z.ys[i + 1] - z.ys[i]);
     return T[4];
   };
+  // 5K: 정밀 엔진의 지금 값(온도·막·분압). 없으면(기본 모형, 고장 진단 연습 중) null
+  const field = () => (S.lastState && S.lastState.field) || null;
+  look.field = field;
+  // 0…최댓값을 온도 색띠(20…750)에 편다. 막·가스 보기도 같은 색띠를 쓴다
+  const span = (v, max) => 20 + 730 * (max > 0 ? Math.min(1, Math.max(0, v / max)) : 0);
+  const niceMax = (v) => { if (!(v > 0)) return 1; const e = 10 ** Math.floor(Math.log10(v)); const m = v / e; return (m <= 1 ? 1 : m <= 2 ? 2 : m <= 5 ? 5 : 10) * e; };
+  look.filmMax = () => { const f = field(); return f ? niceMax(Math.max(0, ...f.film_nm.map((x) => x || 0))) : 1; };
+  look.gasMax = () => { const f = field(); return f ? niceMax(Math.max(0, ...f.sih4_Pa)) : 1; };
+  const waferData = () => {
+    const f = field();
+    if (f && look.mode === "film") { const m = look.filmMax(); return { T_C: f.film_nm.map((x) => span(x || 0, m)) }; }
+    if (f) return { T_C: f.T_C.map((x) => (x === null ? 20 : x)) };
+    const w = S.lastState && S.lastState.wafer_T; return w && Array.isArray(w.T_C) && w.T_C.length === 120 ? w : null;
+  };
+  look.waferTemps = () => { const w = waferData(); return w ? w.T_C.slice() : null; };
+  look.waferTempAt = (slot) => { const w = waferData(); return w && slot >= 1 && slot <= 120 ? w.T_C[slot - 1] : null; };
+  look.waferColorAt = (slot) => { const T = look.waferTempAt(slot); return T === null ? null : rgbHex(heatRGB(T)); };
+  look.slotWorldY = (slot) => { const lift = S.parts.get("boatLift"), v = S.boatSlotLocal(slot).clone(); lift.updateWorldMatrix(true, false); lift.localToWorld(v); return v.y; };
+  look.waferUniform = () => ({ use: U.uUseW.value, t: U.uWT.value.slice(), y: [U.uWY.value.x, U.uWY.value.y] });
+  look.waferSource = () => { if (field()) return "정밀"; const w = S.lastState && S.lastState.wafer_T; if (!w) return "보간"; return w.error ? "오류: " + w.error : "엔진"; };
   const updateHeat = () => {
-    const T = temps(), sig = T.join(",");
+    const T = temps(), w = waferData();
+    if (w && S.boatSlotLocal && S.parts.get("boatLift")) {   // 보트가 움직이면 슬롯 높이도 움직인다: 슬롯 1·120 의 세계 높이를 매번 갱신
+      const lift = S.parts.get("boatLift"), v1 = S.boatSlotLocal(1).clone(), v2 = S.boatSlotLocal(120).clone();
+      lift.updateWorldMatrix(true, false); lift.localToWorld(v1); lift.localToWorld(v2);
+      U.uWY.value.set(v1.y, v2.y);
+    }
+    const sig = T.join(",") + "|" + (w ? w.T_C.reduce((a, b) => a + b, 0).toFixed(3) : "-") + "|" + look.waferSource() + "|" + look.mode + (field() ? look.filmMax() : "");
     if (sig === lastHeat) return;
     lastHeat = sig;
     const z = measureZones();
+    if (w) {
+      U.uWT.value = w.T_C.slice(); U.uUseW.value = 1;
+    } else U.uUseW.value = 0;
     U.uHT.value = T.slice(); U.uHY.value = z.ys.slice(); U.uSp.value = z.sp; U.uAx.value.set(z.ax[0], z.ax[1]); U.uR.value = z.r;
-    heatFlat.forEach((m, i) => { const c = heatRGB(T[i]); m.color.setRGB(c[0] / 255, c[1] / 255, c[2] / 255, THREE.SRGBColorSpace); });
+    [heatFlat, heatFlatClear].forEach((set) => set.forEach((m, i) => { const c = heatRGB(T[i]); m.color.setRGB(c[0] / 255, c[1] / 255, c[2] / 255, THREE.SRGBColorSpace); }));
     paintLegend();
+  };
+
+  // ------------------------------------------------------------ 5K 가스 보기: 관 안 40칸의 SiH4 분압(원통 띠)과 흐르는 점
+  const NG = 40, NP = 260;
+  let gasObj = null;
+  const gasBuild = () => {
+    if (gasObj) return gasObj;
+    const g = new THREE.Group(); g.name = "look-gas"; g.visible = false; g.userData.lookTag = true;
+    const f = field(), h = f.L_mm / NG;
+    const shell = new THREE.InstancedMesh(new THREE.CylinderGeometry(168, 168, h * 0.96, 48, 1, true),
+      new THREE.MeshBasicMaterial({ transparent: true, opacity: 0.34, depthWrite: false, side: THREE.DoubleSide, toneMapped: false }), NG);
+    const dots = new THREE.InstancedMesh(new THREE.SphereGeometry(3.2, 6, 5), new THREE.MeshBasicMaterial({ toneMapped: false }), NP);
+    for (const m of [shell, dots]) { m.raycast = () => {}; m.frustumCulled = false; m.userData.lookTag = true; g.add(m); }
+    const m4 = new THREE.Matrix4(), c = new THREE.Color();
+    for (let i = 0; i < NG; i++) { m4.makeTranslation(0, (i + 0.5) * h, 0); shell.setMatrixAt(i, m4); shell.setColorAt(i, c.set(0x2b3a8f)); }
+    const seed = [];
+    let r = 12345; const rnd = () => { r = (r * 1103515245 + 12345) % 2147483648; return r / 2147483648; };
+    for (let i = 0; i < NP; i++) { seed.push({ a: rnd() * Math.PI * 2, r: 156 + 24 * rnd(), y: rnd(), v: 0.7 + 0.6 * rnd() }); dots.setColorAt(i, c); }
+    S.parts.get("boatLift").parent.add(g);
+    gasObj = { g, shell, dots, seed, h, L: f.L_mm, z0: f.z0_mm };
+    return gasObj;
+  };
+  look.gasColors = () => { if (!gasObj) return null; const c = new THREE.Color(), o = []; for (let i = 0; i < NG; i++) { gasObj.shell.getColorAt(i, c); o.push("#" + c.getHexString(THREE.SRGBColorSpace)); } return o; };
+  look.gasColorOf = (v) => rgbHex(heatRGB(span(v, look.gasMax())));
+  look.gasDots = () => (gasObj && gasObj.g.visible ? gasObj.dots.count : 0);
+  let gasKey = "";
+  const updateGas = (dt) => {
+    const on = look.mode === "gas" && !!field();
+    if (!on) { if (gasObj) gasObj.g.visible = false; return; }
+    const G = gasBuild(), f = field(), lift = S.parts.get("boatLift"), st = S.lastState;
+    G.g.visible = true;
+    G.g.position.set(lift.position.x, lift.position.y + (st.boat_travel - st.boat_pos) + S.boatSlotLocal(1).y - G.z0, lift.position.z);   // 보트가 다 들어갔을 때의 1번 슬롯에 맞춤
+    const max = look.gasMax(), key = f.sih4_Pa.join(",") + max;
+    const col = new THREE.Color(), set = (rgb) => col.setRGB(rgb[0] / 255, rgb[1] / 255, rgb[2] / 255, THREE.SRGBColorSpace);
+    if (key !== gasKey) {
+      gasKey = key;
+      f.sih4_Pa.forEach((v, i) => { G.shell.setColorAt(i, set(heatRGB(span(v, max)))); });
+      G.shell.instanceColor.needsUpdate = true;
+      paintLegend();
+    }
+    // 점: 유량이 있을 때만 아래에서 위로. 빠르기는 표시용(실제 속도를 줄인 것)
+    const n = f.flow > 0 ? Math.min(NP, 60 + Math.round(f.flow * 1.5)) : 0;
+    G.dots.count = n; G.dots.visible = n > 0;
+    const m4 = new THREE.Matrix4();
+    for (let i = 0; i < n; i++) {
+      const p = G.seed[i];
+      p.y = (p.y + dt * 0.12 * p.v) % 1;
+      m4.makeTranslation(p.r * Math.cos(p.a), p.y * G.L, p.r * Math.sin(p.a)); G.dots.setMatrixAt(i, m4);
+      G.dots.setColorAt(i, set(heatRGB(span(f.sih4_Pa[Math.min(NG - 1, Math.floor(p.y * NG))], max))));
+    }
+    if (n) { G.dots.instanceMatrix.needsUpdate = true; G.dots.instanceColor.needsUpdate = true; }
   };
 
   // ------------------------------------------------------------ 화면 글(범례·분해 안내·그룹 이름표)
@@ -331,7 +451,22 @@ diffuseColor.rgb = s2l(heatMap(mix(uAmb, hT, hm)));`);
   const note1 = mk("p", "note", legend); note1.textContent = HEAT_NOTE;
   const note2 = mk("p", "note", legend); note2.textContent = HEAT_NOTE2;
   const zl = mk("p", "zones", legend);
-  const paintLegend = () => { zl.textContent = "히터 " + temps().map((t, i) => `${i + 1}구간 ${Math.round(t)}`).join(" · ") + " °C"; };
+  const wl = mk("p", "note", legend);
+  let scaleKey = "";
+  const paintScale = () => {   // 5K: 막·가스 보기에서는 같은 색띠에 nm·Pa 눈금을 단다
+    const m = look.mode, f = field();
+    const k = m === "film" ? `film${look.filmMax()}` : m === "gas" ? `gas${look.gasMax()}` : "heat";
+    if (k === scaleKey) return;
+    scaleKey = k;
+    const heat = k === "heat", max = m === "film" ? look.filmMax() : look.gasMax();
+    const marks = heat ? HEAT_STOPS.map(([t]) => [(t - 20) / 730, String(t)]) : [0, 0.25, 0.5, 0.75, 1].map((q) => [q, Number((q * max).toPrecision(3)).toString()]);
+    ticks.replaceChildren(...marks.map(([q, t]) => { const e = document.createElement("span"); e.className = "tk"; e.textContent = t; e.style.left = `${(q * 100).toFixed(1)}%`; return e; }));
+    unit.textContent = heat ? "섭씨(°C)" : m === "film" ? "웨이퍼 막 두께(nm), 정밀 엔진 실시간 값" : "SiH4 분압(Pa), 정밀 엔진 실시간 값";
+    legend.setAttribute("aria-label", heat ? "온도 색 범례" : m === "film" ? "막 두께 색 범례" : "가스 분압 색 범례");
+    note1.hidden = note2.hidden = !heat;
+    void f;
+  };
+  const paintLegend = () => { paintScale(); wl.textContent = !field() && (look.mode === "gas" || look.mode === "film") ? "고장 진단 연습 중에는 실제 값을 볼 수 없습니다" : look.mode === "gas" ? "점의 빠르기는 표시용입니다. 확신도 [미규명 가설], 독립 검증 없음" : look.waferSource() === "정밀" ? (look.mode === "film" ? "확신도 [미규명 가설], 독립 검증 없음" : "웨이퍼 색: 정밀 엔진의 지금 온도(확신도 [미규명 가설], 독립 검증 없음)") : look.waferSource() === "엔진" ? "웨이퍼 색: 엔진 복사 계산값(확신도 [미규명 가설], 독립 검증 없음)" : look.waferSource() === "보간" ? "웨이퍼 색: 보간 표시(웨이퍼 온도 반영 꺼짐)" : "웨이퍼 색: " + look.waferSource(); zl.textContent = "히터 " + temps().map((t, i) => `${i + 1}구간 ${Math.round(t)}`).join(" · ") + " °C"; };
   paintLegend();
   const exNote = mk("div", "look-note", host); exNote.hidden = true; exNote.textContent = EXPLODE_NOTE;
   const labelLayer = mk("div", "look-labels", host); labelLayer.hidden = true;
@@ -377,12 +512,21 @@ diffuseColor.rgb = s2l(heatMap(mix(uAmb, hT, hm)));`);
   const matFor = (r) => {
     const m = look.mode, part = r.part;
     if (m === "explode" && look.line) return part === "frame" ? hollowMat : drawingMat;   // 외장 판은 속이 비치도록 면을 그리지 않고 선만
-    if (m === "xray") {
-      if (part && XRAY_CORE.has(part)) return r.orig;
+    if (look.near && ["film", "gas", "xray", "solid"].includes(m) && (part === null || HIDE_NEAR.has(part))) return hollowMat;
+    if (m === "film" && part === "wafers") return heatWaf;
+    if ((m === "gas" || m === "film") && isShell(part)) return shellGhost;
+    if (m === "xray" || m === "gas" || m === "film") {
+      if (part && (m === "xray" ? XRAY_CORE.has(part) : part === "wafers")) return r.orig;
       return ghostOf(r.orig);
+    }
+    if (look.near && (part === null || HIDE_NEAR.has(part))) return hollowMat;
+    if (m === "heat" && field()) {
+      if (part && /^heater\.z[1-5]$/.test(part)) return heatFlatClear[Number(part.slice(-1)) - 1];
+      if (part && SHELL.has(part)) return heatGradClear;
     }
     if (m === "heat") {
       if (part && /^heater\.z[1-5]$/.test(part)) return heatFlat[Number(part.slice(-1)) - 1];
+      if (part === "wafers") return heatWaf;
       if (part && HEAT_CORE.has(part)) return heatGrad;
       return heatGrey;
     }
@@ -401,14 +545,15 @@ diffuseColor.rgb = s2l(heatMap(mix(uAmb, hT, hm)));`);
     rim.color.setHex(L.rim[0]); rim.intensity = L.rim[1];
     scene.environmentIntensity = L.env; renderer.toneMappingExposure = L.exposure;
     lineMat.color.setHex(L.line[0]); lineMat.opacity = L.line[1]; lineMatCut.color.copy(lineMat.color); lineMatCut.opacity = lineMat.opacity;
-    legend.hidden = look.mode !== "heat";
+    legend.hidden = !["heat", "gas", "film"].includes(look.mode);
     exNote.hidden = look.mode !== "explode";
     labelLayer.hidden = look.mode !== "explode";
-    if (look.mode === "heat") { lastHeat = ""; updateHeat(); }
+    if (look.mode === "heat" || look.mode === "film") { lastHeat = ""; updateHeat(); }
+    gasKey = ""; updateGas(0); paintLegend();
     applyTier();
   };
   look.setMode = (m) => {
-    if (!["solid", "xray", "explode", "heat"].includes(m)) return null;
+    if (!["solid", "xray", "explode", "heat"].includes(m) && !((m === "gas" || m === "film") && field())) return null;
     const was = look.mode;
     look.mode = m;
     if (m !== "explode") look.line = false;
@@ -418,9 +563,11 @@ diffuseColor.rgb = s2l(heatMap(mix(uAmb, hT, hm)));`);
       for (const c of look.loose || []) { if (!looseVis.has(c)) looseVis.set(c, c.visible); c.visible = false; }
       if (!camSaved) { camSaved = true; S.views.explode = { label: "분해", pos: new THREE.Vector3(6.6, 4.4, 8.2), tgt: new THREE.Vector3(0, 2.4, 0.2) }; S.goView("explode"); }
     } else if (was === "explode" && camSaved) { camSaved = false; S.goView("all"); }
-    if (m === "heat") measureZones();
+    if (m === "heat" || m === "film") measureZones();
     applyLook();
     look.settled = false; pending = true;
+    if (field() && ["heat", "gas", "film"].includes(m)) { if (!look.near) look.setNear(true); }   // 5K: 정밀 엔진 값은 반응관 가까이에서 본다
+    else if (look.near) { look.setNear(false); if (m !== "explode") S.goView("all"); }
     if (S.onLook) S.onLook(look.state());
     return look.mode;
   };
@@ -471,7 +618,8 @@ diffuseColor.rgb = s2l(heatMap(mix(uAmb, hT, hm)));`);
       setOffsets(eff);
     }
     if (target === 0 && prog === 0 && looseVis.size) { for (const [c, v] of looseVis) c.visible = v; looseVis.clear(); }
-    if (look.mode === "heat") updateHeat();
+    if (look.mode === "heat" || look.mode === "film") updateHeat();
+    updateGas(dt);
     syncClip();
     if (pending && prog === target) { look.settled = true; pending = false; if (S.onLook) S.onLook(look.state()); }
     placeLabels();

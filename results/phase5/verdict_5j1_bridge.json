@@ -1,0 +1,299 @@
+{
+  "banner": "2단계 조건부 완료: 독립 검증 없음. 엔진은 소진 자료에서의 일관성만 확인됨.",
+  "stage": "5J-1",
+  "items": {
+    "J1": {
+      "pass": true,
+      "fail": [],
+      "rows": [
+        {
+          "zones": "a_isothermal_610",
+          "f_end": 0.0,
+          "rel": 2.1675135118663336e-11,
+          "net_W": 2.1675135118663336e-11,
+          "band_abs_W": 1.0
+        },
+        {
+          "zones": "a_isothermal_610",
+          "f_end": 0.5,
+          "rel": 4.5428040192758896e-14,
+          "net_W": 2.6716406864579767e-11,
+          "band_abs_W": 588.103883663427
+        },
+        {
+          "zones": "b_offsets",
+          "f_end": 0.0,
+          "rel": 2.1082749750442993e-11,
+          "net_W": 2.494880951137146e-11,
+          "band_abs_W": 1.1833754992442214
+        },
+        {
+          "zones": "b_offsets",
+          "f_end": 0.5,
+          "rel": 4.097203632800218e-14,
+          "net_W": 2.4101609596982598e-11,
+          "band_abs_W": 588.2453438251603
+        },
+        {
+          "zones": "c_U_plus20",
+          "f_end": 0.0,
+          "rel": 2.6772506078651625e-12,
+          "net_W": 2.576219793049006e-11,
+          "band_abs_W": 9.62263220888119
+        },
+        {
+          "zones": "c_U_plus20",
+          "f_end": 0.5,
+          "rel": 4.116597330919012e-14,
+          "net_W": 2.580691216280684e-11,
+          "band_abs_W": 626.8991132306244
+        }
+      ]
+    },
+    "J2": {
+      "pass": true,
+      "fail": [],
+      "max_T_diff_K": 3.410605131648481e-13,
+      "max_theta_K": 9.395757724276744e-14,
+      "report_f_end_0.5": {
+        "slot1_minus_slot60_K": -166.49219949815404,
+        "slot120_minus_slot60_K": -166.49219949815415
+      }
+    },
+    "J3": {
+      "pass": true,
+      "fail": [],
+      "info": {
+        "C_plus10": {
+          "min": 2.648821919137845e-06,
+          "max": 8.784209474610748
+        },
+        "L_plus10": {
+          "slot12": 9.450994643954573,
+          "slot108": 1.1141310096718371e-11
+        }
+      }
+    },
+    "J4": {
+      "pass": true,
+      "fail": [],
+      "worst_rel_err": 0.0001368733799354095,
+      "slots_checked": 218
+    },
+    "J5": {
+      "pass": true,
+      "fail": [],
+      "rows": [
+        {
+          "badgwell_slot": 1,
+          "model_slot": 1,
+          "measured_C": 591.4,
+          "model_C": 447.231,
+          "measured_minus_center": -21.3,
+          "model_minus_center": -167.769
+        },
+        {
+          "badgwell_slot": 6,
+          "model_slot": 5,
+          "measured_C": 606.6,
+          "model_C": 581.502,
+          "measured_minus_center": -6.1,
+          "model_minus_center": -33.498
+        },
+        {
+          "badgwell_slot": 13,
+          "model_slot": 11,
+          "measured_C": 610.5,
+          "model_C": 610.985,
+          "measured_minus_center": -2.2,
+          "model_minus_center": -4.015
+        },
+        {
+          "badgwell_slot": 26,
+          "model_slot": 21,
+          "measured_C": 611.8,
+          "model_C": 614.874,
+          "measured_minus_center": -0.9,
+          "model_minus_center": -0.126
+        },
+        {
+          "badgwell_slot": 76,
+          "model_slot": 61,
+          "measured_C": 612.7,
+          "model_C": 615.0,
+          "measured_minus_center": 0.0,
+          "model_minus_center": 0.0
+        },
+        {
+          "badgwell_slot": 126,
+          "model_slot": 101,
+          "measured_C": 611.6,
+          "model_C": 614.822,
+          "measured_minus_center": -1.1,
+          "model_minus_center": -0.178
+        },
+        {
+          "badgwell_slot": 138,
+          "model_slot": 110,
+          "measured_C": 608.9,
+          "model_C": 610.985,
+          "measured_minus_center": -3.8,
+          "model_minus_center": -4.015
+        },
+        {
+          "badgwell_slot": 148,
+          "model_slot": 118,
+          "measured_C": 597.7,
+          "model_C": 543.739,
+          "measured_minus_center": -15.0,
+          "model_minus_center": -71.261
+        },
+        {
+          "badgwell_slot": 150,
+          "model_slot": 120,
+          "measured_C": 585.3,
+          "model_C": 447.231,
+          "measured_minus_center": -27.4,
+          "model_minus_center": -167.769
+        }
+      ],
+      "droop_model_slot1_K": -167.7688663478292,
+      "droop_model_slot120_K": -167.76886634782932,
+      "droop_measured_slot1_K": -21.3,
+      "droop_measured_slot150_K": -27.4,
+      "ratio_model_over_measured_slot1": 7.8764725984896335,
+      "ratio_model_over_measured_slot150": 6.122951326563114,
+      "note": "설명 비교, 검증 아님. 수평로·150장·615 °C 측정과 수직로·120장 모델은 조건이 다르다. 합불은 부호만."
+    },
+    "J11": {
+      "pass": true,
+      "fail": [],
+      "calls": 1,
+      "report_seconds_one_field": 0.0042,
+      "report_seconds_variant_range": 0.0379
+    },
+    "J7": {
+      "pass": true,
+      "fail": [],
+      "info": {
+        "worst_rel_diff": 2.6648141285495608e-14,
+        "report_9_vs_49_mean_range_pct": [
+          0.6640060460701652,
+          0.5063179241865954
+        ],
+        "site_counts": [
+          9,
+          49
+        ]
+      }
+    },
+    "J6": {
+      "pass": true,
+      "fail": [],
+      "rows": {
+        "c1_uniform_33Pa": {
+          "bit_identical": true
+        },
+        "c2_U_plus10": {
+          "bit_identical": true
+        },
+        "c3_66Pa": {
+          "bit_identical": true
+        },
+        "layer_on_isothermal_f_end0_max_rel_diff": 9.882258692493927e-13
+      }
+    },
+    "J13": {
+      "pass": true,
+      "fail": [],
+      "report": {
+        "min_all_slots_nm": -6.636675769988864,
+        "min_product_nm": 59.6124852807108,
+        "dummy_negative_slots": [
+          1,
+          2,
+          119,
+          120
+        ],
+        "nz48_vs_nz96_product_slot_rel_diff_max": 0.0008385623220605409,
+        "nz48_vs_nz96_rel_diff_median": 2.78768619702906e-05,
+        "seconds_nz48": 6.8,
+        "seconds_nz96": 13.3
+      }
+    },
+    "J8": {
+      "pass": true,
+      "fail": [],
+      "counts": {
+        "rows": 26,
+        "tables": 2,
+        "charts": 4
+      }
+    },
+    "J9": {
+      "pass": true,
+      "fail": [],
+      "info": {
+        "off": {
+          "src": "보간",
+          "t": null,
+          "u": 0,
+          "heater": "#f1a632"
+        },
+        "on": {
+          "src": "엔진",
+          "use": 1
+        },
+        "worst_channel_diff_255": 0.48869999999999436
+      },
+      "errors": []
+    },
+    "J10": {
+      "pass": true,
+      "fail": [],
+      "sizes": {
+        "phone": {
+          "pass": true,
+          "fail": [],
+          "info": {
+            "off_boxes": 5,
+            "on_boxes": 9
+          },
+          "errors": []
+        },
+        "laptop": {
+          "pass": true,
+          "fail": [],
+          "info": {
+            "off_boxes": 5,
+            "on_boxes": 9
+          },
+          "errors": []
+        },
+        "desktop": {
+          "pass": true,
+          "fail": [],
+          "info": {
+            "off_boxes": 5,
+            "on_boxes": 9
+          },
+          "errors": []
+        }
+      }
+    },
+    "J12": {
+      "pass": true,
+      "fail": []
+    },
+    "NO_ENGINE_EFFECT": {
+      "pass": true,
+      "fail": []
+    },
+    "ERRORS": {
+      "pass": true,
+      "errors": []
+    }
+  },
+  "seconds": 176.5,
+  "pass": true
+}

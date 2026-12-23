@@ -1,0 +1,186 @@
+{
+ "note": "2단계 조건부 완료: 독립 검증 없음. 엔진은 소진 자료에서의 일관성만 확인됨.",
+ "phase": "5L",
+ "engine": "bridge",
+ "seconds": 984,
+ "passed": 12,
+ "total": 12,
+ "tests": {
+  "U1": {
+   "pass": true,
+   "fail": [],
+   "n_fail": 0,
+   "checked": 4172,
+   "missing": 0
+  },
+  "U2": {
+   "pass": true,
+   "fail": [],
+   "n_fail": 0,
+   "checked": 766
+  },
+  "U3": {
+   "pass": true,
+   "fail": [],
+   "n_fail": 0,
+   "pages": 490,
+   "texts": 67424,
+   "min": {
+    "단추_폰": 44,
+    "단추_그밖": 32,
+    "글자": 11.5,
+    "대비": 5.47
+   }
+  },
+  "U4": {
+   "pass": true,
+   "fail": [],
+   "n_fail": 0,
+   "pages": 490,
+   "texts": 67424,
+   "min": {
+    "단추_폰": 44,
+    "단추_그밖": 32,
+    "글자": 11.5,
+    "대비": 5.47
+   }
+  },
+  "U5": {
+   "pass": true,
+   "fail": [],
+   "n_fail": 0,
+   "asked": [
+    "deposit/cab.close_av",
+    "deposit/cab.close_cylinder",
+    "deposit/cab.open_door",
+    "deposit/cmd.abort",
+    "deposit/emo.press",
+    "empty/cmd.abort",
+    "empty/emo.press",
+    "empty/pm.clean",
+    "idle/cmd.abort",
+    "idle/emo.press"
+   ]
+  },
+  "U6": {
+   "pass": true,
+   "fail": [],
+   "n_fail": 0,
+   "clicks": 60,
+   "advanced_s": 4005,
+   "renders": 126,
+   "reference_old_screen": {
+    "clicks": 30,
+    "lost": 30,
+    "renders": 58
+   }
+  },
+  "U7": {
+   "pass": true,
+   "fail": [],
+   "n_fail": 0,
+   "charts": 30,
+   "probes": 150
+  },
+  "U8": {
+   "pass": true,
+   "fail": [],
+   "n_fail": 0,
+   "reachable": 644
+  },
+  "U9": {
+   "pass": true,
+   "fail": [],
+   "n_fail": 0,
+   "conf_values": 466,
+   "pages": 490
+  },
+  "U10": {
+   "pass": true,
+   "fail": [],
+   "n_fail": 0,
+   "median_ms": {
+    "1366/main": 4.3,
+    "1366/temp": 2.25,
+    "1366/gas": 1.85,
+    "1366/physics": 10.1,
+    "1366/trend": 2.05,
+    "390/main": 4.1,
+    "390/temp": 1.9,
+    "390/gas": 1.7,
+    "390/physics": 9.05,
+    "390/trend": 2.1
+   }
+  },
+  "U11": {
+   "pass": true,
+   "fail": [],
+   "n_fail": 0,
+   "running": {
+    "1366/no-preference": 10,
+    "1366/reduce": 0,
+    "390/no-preference": 10,
+    "390/reduce": 0
+   }
+  },
+  "U12": {
+   "pass": true,
+   "fail": [],
+   "n_fail": 0,
+   "said": {
+    "cmd.initialize": {
+     "toast": [
+      "초기화했습니다."
+     ],
+     "dialog": null
+    },
+    "cmd.select_recipe": {
+     "toast": [
+      "레시피를 장비에 적용했습니다."
+     ],
+     "dialog": null
+    },
+    "cmd.start(거부)": {
+     "toast": [],
+     "dialog": "시작 거부용기 밸브 닫힘공압 밸브 닫힘차단 잠김 EMO제품 웨이퍼 없음모니터 웨이퍼 부족더미 웨이퍼 부족확인"
+    },
+    "cmd.start": {
+     "toast": [
+      "런을 시작했습니다."
+     ],
+     "dialog": null
+    },
+    "cmd.hold": {
+     "toast": [
+      "일시 정지했습니다. 밸브와 온도는 그대로 유지됩니다."
+     ],
+     "dialog": null
+    },
+    "cmd.resume": {
+     "toast": [
+      "다시 진행합니다."
+     ],
+     "dialog": null
+    },
+    "cmd.ack": {
+     "toast": [
+      "확인했습니다. 다음 단계로 넘어갑니다."
+     ],
+     "dialog": null
+    },
+    "cmd.abort": {
+     "toast": [
+      "중단했습니다. 배기와 퍼지를 시작합니다."
+     ],
+     "dialog": null
+    },
+    "cmd.reset": {
+     "toast": [
+      "경보를 리셋했습니다."
+     ],
+     "dialog": null
+    }
+   }
+  }
+ }
+}

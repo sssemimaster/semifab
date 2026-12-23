@@ -4,6 +4,8 @@
 
 const params = new URLSearchParams(location.search);
 const MODE = params.get("engine") === "bridge" ? "bridge" : "pyodide";
+// 5K: 기본은 정밀 엔진(웨이퍼마다 온도·막, 가스 흐름). ?plant=lumped 이면 앞 단계의 기본 장비 모형(앞 단계 판정이 씀)
+const PLANT = params.get("plant") === "lumped" ? "lumped" : "field";
 const $ = (id) => document.getElementById(id);
 // 5F: 기본은 입체 장면으로 시작. ?scene=0 이면 표 화면으로 시작(4C·4D 판정이 씀), ?scenefail=1 은 장면 시작 실패를 시험하는 인자.
 const START_SCENE = params.get("scene") !== "0";
@@ -70,7 +72,8 @@ let lastTickAt = performance.now();
 let sentVersion = -1, engineVersion = 0, depBusy = false, depProgress = { done: 0, total: 0, version: -1 };
 let depSlot = null;
 let monSlot = null;
-const isDep = (n) => n === "result" || n === "monitor";
+const LAB = ["lab", "spc"];   // 5K: 두께 워커가 계산하는 새 화면
+const isDep = (n) => n === "result" || n === "monitor" || LAB.includes(n);
 let lastScreenHtml = "";
 let simOpen = false;
 let lastDownload = null;
@@ -111,7 +114,8 @@ function fmtAxis(v) {
 }
 
 function chartSvg(b) {
-  const W = 1000, H = 290, L = 70, R = 16, Tp = 30, B = 40;
+  const small = PLANT === "field" && window.innerWidth <= 760;   // 5K: 폰에서는 그림을 줄이지 않고 좁게 그려 글자가 읽히게
+  const W = small ? 420 : 1000, H = small ? 250 : 290, L = small ? 52 : 70, R = 16, Tp = 30, B = 40, GAP = small ? 74 : 110, LEG = small ? 40 : 140;
   const colors = ["#4aa3ff", "#f2b632", "#38c172", "#ef7bd6", "#b58cff", "#ff8a5c"];
   const pts = b.series.flatMap((s) => s.points);
   if (!pts.length) return `<div class="v">데이터 없음</div>`;
@@ -133,7 +137,7 @@ function chartSvg(b) {
   b.series.forEach((s, i) => {
     const d = s.points.map((p) => `${X(p[0]).toFixed(1)},${Y(log ? Math.log10(Math.max(p[1], 1e-9)) : p[1]).toFixed(1)}`).join(" ");
     g += `<polyline fill="none" stroke="${colors[i % 6]}" stroke-width="1.6" points="${d}"/>`;
-    g += `<text x="${L + 140 + i * 110}" y="12" font-size="11" style="fill:${colors[i % 6]}">${esc(s.name)}</text>`;
+    g += `<text x="${L + LEG + i * GAP}" y="12" font-size="11" style="fill:${colors[i % 6]}">${esc(s.name)}</text>`;
   });
   return `<svg viewBox="0 0 ${W} ${H}" width="100%" style="max-height:320px" role="img" aria-label="${esc(b.title)}">${g}</svg>`;
 }
@@ -170,6 +174,7 @@ function cellHtml(c) {
 }
 
 function blockHtml(b) {
+  if (HMI.on) return HMI.block(b);   // 5L: 새 조작 화면
   switch (b.type) {
     case "banner":
       return `<div class="banner ${esc(b.state)}" data-id="${esc(b.id)}">${esc(b.text)}</div>`;
@@ -219,9 +224,10 @@ function screenBlocks() {
 }
 
 function renderScreen(force) {
+  if (HMI.on) { if (!scene3dOpen) HMI.renderScreen(); return; }
   const el = $("screen");
   if (!force && el.contains(document.activeElement) && document.activeElement.tagName === "INPUT") return;
-  const title = screen === "result" ? "결과" : screen === "monitor" ? "모니터 측정" : ui.view ? ui.view.title : "";
+  const title = LAB.includes(screen) ? (ui.dep && ui.dep.title) || "" : screen === "result" ? "결과" : screen === "monitor" ? "모니터 측정" : ui.view ? ui.view.title : "";
   const html = `<h1>${esc(title)}</h1>` + screenBlocks().map(blockHtml).join("");
   if (html === lastScreenHtml) return;
   const st = el.scrollTop;
@@ -250,6 +256,7 @@ function renderChrome() {
   hf.textContent = h.hold_flow_text;
   $("commlost").hidden = !commLost;
   $("st-online").textContent = commLost ? "끊김" : h.online;
+  if (HMI.on) { HMI.chrome(); HMI.sim(); return; }
   const cb = $("cmdbar");
   const cmds = ui.commands.map(ctlHtml).join("");
   if (cb.dataset.h !== cmds) { cb.innerHTML = cmds; cb.dataset.h = cmds; }
@@ -259,7 +266,19 @@ function renderChrome() {
   renderSim();
 }
 
+// 5K: 고른 배속을 컴퓨터가 못 따라가면 실제 배속을 알려 준다(최근 5초)
+const paceLog = [];
+function realSpeed() {
+  if (PLANT !== "field" || !ui.header) return "";
+  const now = performance.now();
+  paceLog.push([now, ui.header.sim_t]);
+  while (paceLog.length > 2 && now - paceLog[0][0] > 5000) paceLog.shift();
+  const [t0, s0] = paceLog[0], w = (now - t0) / 1000;
+  return w > 1 ? ` · 실제 ${Math.max(0, Math.round((ui.header.sim_t - s0) / w))}배` : "";
+}
+
 function renderSim() {
+  if (HMI.on) { HMI.sim(); return; }
   const h = ui.header, el = $("sim");
   el.hidden = !simOpen;
   if (!simOpen || !h) return;
@@ -269,7 +288,7 @@ function renderSim() {
     ? `<button type="button" class="on" data-control="sim.clear" data-arg="${esc(JSON.stringify(f.name))}">${esc(f.label)} 해제</button>`
     : `<button type="button" data-control="sim.inject" data-arg="${esc(JSON.stringify(f.name))}">${esc(f.label)}</button>`).join("");
   const aa = `<button type="button" data-control="sim.autoack" data-arg="null"${h.sim.auto_ack ? ' class="on"' : ""}>확인 자동 누름 ${h.sim.auto_ack ? "끄기" : "켜기"}</button>`;
-  const html = `<div class="grp"><span class="t">배속(틱은 항상 0.5 s)</span>${sp}${pz}</div><div class="grp"><span class="t">양산 운영</span>${aa}</div><div class="grp"><span class="t">고장 넣기·해제</span>${fl}</div>`;
+  const html = `<div class="grp"><span class="t">배속(틱은 항상 0.5 s)${realSpeed()}</span>${sp}${pz}</div><div class="grp"><span class="t">양산 운영</span>${aa}</div><div class="grp"><span class="t">고장 넣기·해제</span>${fl}</div>`;
   if (el.dataset.h !== html) { el.innerHTML = html; el.dataset.h = html; }
 }
 
@@ -279,6 +298,7 @@ function renderAll(force) {
 }
 
 function showDialog(d) {
+  if (HMI.on) { HMI.dialog(d); return; }
   $("dlg-title").textContent = d.title;
   $("dlg-body").innerHTML = d.lines.map((l) => `<div class="li">${esc(l)}</div>`).join("");
   $("dialog").hidden = false;
@@ -286,9 +306,27 @@ function showDialog(d) {
 }
 $("dlg-ok").addEventListener("click", () => { $("dialog").hidden = true; });
 
+// 5K: 레시피 버전·감사 기록·런 이력은 이 브라우저에 저장한다(기록 줄 수가 늘 때마다)
+const LIB_KEY = "semifab.library.v1";
+let libLines = 0;
+async function keepLibrary() {
+  const n = ui.header && ui.header.library_lines;
+  if (!n || n === libLines) return;
+  libLines = n;
+  try { localStorage.setItem(LIB_KEY, JSON.stringify(await call("engine", "library_export"))); } catch (e) { /* 저장 못 하는 환경이면 이 탭에서만 남음 */ }
+}
+async function restoreLibrary() {
+  let d = null;
+  try { d = JSON.parse(localStorage.getItem(LIB_KEY) || "null"); } catch (e) { /* 없음 */ }
+  if (!d || ui.header.library_lines) return;
+  const r = await call("engine", "library_restore", { data: d });
+  if (!r.ok) showDialog({ title: "레시피 기록을 불러오지 못함", lines: ["저장된 감사 기록의 해시가 맞지 않습니다. 기록이 바뀌었을 수 있어 쓰지 않습니다."] });
+  else { await refresh(); libLines = ui.header.library_lines; }
+}
+
 function applyResult(r) {
   if (r.view) {
-    ui.header = r.view.header; ui.commands = r.view.commands; ui.nav = r.view.nav; ui.view = r.view.screen;
+    ui.header = r.view.header; ui.commands = r.view.commands; ui.nav = r.view.nav; ui.view = r.view.screen; ui.view.live = r.view.live;
     speed = ui.header.speed; paused = ui.header.paused;
   }
   if (r.version !== undefined) engineVersion = r.version;
@@ -308,10 +346,12 @@ async function advance(n, stopAt, stop) {
   const dt = performance.now() - t0;
   stats.lastLatency = dt; stats.maxLatency = Math.max(stats.maxLatency, dt);
   stats.ticks += r.adv.ticks; stats.tickWall += dt / 1000;
+  if (r.adv.ticks >= 4) stats.perTick = stats.perTick ? 0.7 * stats.perTick + 0.3 * dt / r.adv.ticks : dt / r.adv.ticks;
   applyResult(r);
   renderAll();
   noteAlarms(t0);
   await sceneSync();
+  if (PLANT === "field") await keepLibrary();
   return r.adv;
 }
 
@@ -338,7 +378,8 @@ async function loop() {
       acc += 2 * speed * dt;
       let n = Math.floor(acc);
       acc -= n;
-      const cap = Math.max(4, Math.ceil(2 * speed * 0.5));
+      let cap = Math.max(4, Math.ceil(2 * speed * 0.5));
+      if (PLANT === "field" && stats.perTick > 0) cap = Math.min(cap, Math.max(4, Math.floor(350 / stats.perTick)));   // 한 번에 0.35초를 넘지 않게(느린 컴퓨터에서는 실제 배속이 낮아짐)
       if (n > cap) { n = cap; acc = 0; }
       if (n > 0) await advance(n); else await refresh();
     }
@@ -361,7 +402,7 @@ async function pushDeposit() {
 async function depLoop() {
   for (;;) {
     try {
-      if (depProgress.done < depProgress.total) {
+      if (depProgress.done < depProgress.total || depProgress.lab > 0) {
         const t0 = performance.now();
         depProgress = await call("deposit", "work", {});
         stats.depSeconds += (performance.now() - t0) / 1000;
@@ -377,7 +418,7 @@ async function refreshDeposit() {
   const dep = { blocks: [], analysis: null };
   if (isDep(screen)) {
     const r = await call("deposit", "view", { screen, slot: screen === "monitor" ? monSlot : depSlot });
-    dep.blocks = r.blocks;
+    dep.blocks = r.blocks; dep.title = r.title;
   }
   if (ui.header && ui.header.analysis_on && ui.header.analysis_allowed) {
     dep.analysis = await call("deposit", "view", { screen: "analysis" });
@@ -398,11 +439,19 @@ async function act(control, arg) {
     await refreshDeposit();
     return { ok: true };
   }
+  if (control.startsWith("lab.") || control.startsWith("spc.")) {   // 5K: 공정 실험실·공정 관리는 두께 워커에서
+    depProgress = await call("deposit", "act", { control, arg, draft: await call("engine", "draft") });
+    await refreshDeposit();
+    return { ok: true };
+  }
   const r = await call("engine", "act", { control, arg, screen: isDep(screen) ? "main" : screen });
   applyResult(r);
   if (r.download) doDownload(r.download);
+  if (PLANT === "field") await keepLibrary();
   renderAll(true);
   if (r.dialog) showDialog(r.dialog);
+  if (HMI.on) HMI.done(control, r);
+  if (control === "recipe.offsets" && r.ok) showDialog({ title: "레시피에 넣음", lines: ["편집 중인 레시피의 구역 보정을 바꿨습니다. '레시피 선택' 명령을 눌러야 장비에 적용됩니다."] });
   if (control.startsWith("analysis.") || control.startsWith("auth.")) await refreshDeposit();
   if (scene3d && scene3dOpen) {
     await sceneSync();
@@ -414,7 +463,7 @@ async function act(control, arg) {
 
 function doDownload(d) {
   lastDownload = d;
-  const url = URL.createObjectURL(new Blob(["\ufeff" + d.text], { type: "text/csv;charset=utf-8" }));
+  const url = URL.createObjectURL(new Blob([(d.type ? "" : "\ufeff") + d.text], { type: d.type || "text/csv;charset=utf-8" }));
   const a = document.createElement("a");
   a.href = url; a.download = d.name;
   document.body.appendChild(a); a.click(); a.remove();
@@ -436,8 +485,9 @@ document.addEventListener("click", (e) => {
   if (b.id === "sim-toggle") { simOpen = !simOpen; b.setAttribute("aria-pressed", String(simOpen)); renderSim(); setMenu(false); return; }
   if (b.dataset.screen) { closeScene3d(); setMenu(false); go(b.dataset.screen); return; }
   if (b.dataset.control) {
-    const arg = JSON.parse(b.dataset.arg || "null");
-    queued(() => act(b.dataset.control, arg));
+    const arg = JSON.parse(b.dataset.arg || "null"), control = b.dataset.control;
+    if (HMI.on && HMI.confirm(control, () => queued(() => act(control, arg)))) return;   // 5L: 되돌리기 어려운 조작은 한 번 더 묻는다
+    queued(() => act(control, arg));
     if (b.closest("#menu")) setMenu(false);
   }
 });
@@ -705,9 +755,16 @@ function bindSceneTools() {
   const s = scene3d;
   s.onSelect = () => { panelHtml = ""; renderPanel(); };
   s.onLabels = (on) => $("sc-labels").setAttribute("aria-pressed", String(on));
+  if (PLANT === "field") {   // 5K: 반응관 가까이 보기(앞을 가리는 외장은 숨김)
+    const b = document.createElement("button"); b.type = "button"; b.dataset.view = "tube"; b.textContent = "반응관"; $("sc-views").appendChild(b);
+    $("sc-views").classList.add("five");
+  }
   const segs = [...document.querySelectorAll("#scene3d-tools [data-view]")];
   const markView = (name) => { for (const b of segs) b.classList.toggle("cur", b.dataset.view === name && name !== "home"); };
-  for (const b of segs) b.addEventListener("click", () => { s.goView(b.dataset.view); markView(b.dataset.view); });
+  for (const b of segs) b.addEventListener("click", () => {
+    if (b.dataset.view === "tube") s.look.setNear(true); else { if (s.look.near) s.look.setNear(false); s.goView(b.dataset.view); }
+    markView(b.dataset.view);
+  });
   s.controls.addEventListener("start", () => markView(null));   // 손으로 돌리면 현재 시점 표시를 지움
   // 서랍: 좁은 화면에서는 처음에 닫아 장면을 가리지 않음. 슬라이더 위에서 휠을 굴리면 값이 바뀜(서랍 스크롤은 그 밖의 곳에서)
   const drawer = $("scene3d-tools"), tg = $("sc-drawer-toggle");
@@ -740,7 +797,11 @@ function bindSceneTools() {
   $("sc-dof").addEventListener("click", () => { s.setDof(!s.fx.dof); });
   $("sc-preset").addEventListener("change", () => { s.setPreset($("sc-preset").value); });
   // 5H: 보기 방식(기본·투명·분해도·온도)과 선화 스타일
-  const LOOK_HINT = { solid: "실제 색에 가까운 밝은 모습입니다.", xray: "겉을 투명하게 해서 안쪽 부품이 보입니다. 위의 단면 슬라이더와 같이 쓸 수 있습니다.", explode: "부품 묶음을 위로 띄워 구조를 보여 줍니다. 간격은 보기 좋게 띄운 것입니다.", heat: "히터 5구간 온도를 색으로 칠합니다. 값은 엔진이 알려 준 온도입니다." };
+  if (PLANT === "field") for (const [k, t] of [["gas", "가스"], ["film", "막"]]) {   // 5K: 정밀 엔진에서만
+    const b = document.createElement("button"); b.type = "button"; b.dataset.look = k; b.textContent = t; $("look-modes").appendChild(b);
+  }
+  const LOOK_HINT = {
+    gas: "관 안 SiH4 분압입니다. 아래에서 들어와 위로 가며 소모되어 줄어듭니다.", film: "웨이퍼에 지금까지 쌓인 막 두께입니다. 아래쪽이 먼저 두꺼워집니다.", solid: "실제 색에 가까운 밝은 모습입니다.", xray: "겉을 투명하게 해서 안쪽 부품이 보입니다. 위의 단면 슬라이더와 같이 쓸 수 있습니다.", explode: "부품 묶음을 위로 띄워 구조를 보여 줍니다. 간격은 보기 좋게 띄운 것입니다.", heat: "히터 5구간 온도를 색으로 칠합니다. 값은 엔진이 알려 준 온도입니다." };
   const lookBtns = [...document.querySelectorAll("#look-modes [data-look]")];
   const paintLook = () => {
     const st = s.look.state();
@@ -805,7 +866,9 @@ window.__test = {
   try {
     $("screen").innerHTML = `<h1>준비 중</h1><div class="block wide txt"><div>파이썬 엔진을 준비하는 중입니다. 처음에는 1분 안팎 걸릴 수 있습니다.</div></div>`;
     await startWorkers();
+    if (PLANT === "field") await call("engine", "configure", { plant: "field" });
     await refresh();
+    if (PLANT === "field") await restoreLibrary();
     window.__test.ready = true; T.readyAt = performance.now();
     lastOk = performance.now();
     setInterval(loop, 100);

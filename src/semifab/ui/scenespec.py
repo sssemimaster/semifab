@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from semifab import deposition as dp
 from semifab.equipment.config import BOAT_SLOTS, MONITOR_SLOTS, EquipmentConfig, slot_kind
-from semifab.ui import guide
+from semifab.ui import fieldview, guide
 
 BANNER = "2단계 조건부 완료: 독립 검증 없음. 엔진은 소진 자료에서의 일관성만 확인됨."
 NOTE = "입체 장면의 치수는 실제 장비 도면이 아니라 문헌의 대략값과 정한 값입니다([가정]). 장비 상태와 물리는 파이썬 엔진이 계산하고, 이 화면은 그 결과를 그리기만 합니다."
@@ -256,6 +256,34 @@ def plant(session) -> dict:
     }
 
 
+_WAFER_CACHE: dict = {}
+
+
+def wafer_temperature_state(session) -> dict | None:
+    """5J-1: 스위치 켜짐이면 슬롯별 웨이퍼 온도(엔진 계산값)와 가설 변형 범위. 꺼짐이면 None(열 보기는 기존 보간).
+    장면 표시용이라 구역 온도를 1 K 단위로 묶어 한 번만 계산한다. 엔진 상태는 읽기만 한다."""
+    if not getattr(session, "wafer_layer", False):
+        return None
+    from semifab import deposition as dp
+    from semifab import wafer_temperature as wt
+
+    key = tuple(round(w) for w in session.furnace.thermal.W)
+    hit = _WAFER_CACHE.get(key)
+    if hit is None:
+        try:
+            rg = wt.variant_range([float(w) for w in key], wt.LayerParams(pitch_m=dp.geometry().wafer_pitch_m))
+            f = rg["base"]
+            hit = {"T_C": [round(float(t) - 273.15, 3) for t in f.wafer_T_K],
+                   "T_min_C": [round(float(t) - 273.15, 3) for t in rg["T_min_K"]],
+                   "T_max_C": [round(float(t) - 273.15, 3) for t in rg["T_max_K"]],
+                   "tag": f.tag.label, "bath_C": [k - 273.15 for k in key]}
+        except Exception as exc:  # 조용히 넘기지 않고 이유를 화면에 보인다
+            hit = {"error": f"{type(exc).__name__}: {exc}"}
+        _WAFER_CACHE.clear()
+        _WAFER_CACHE[key] = hit
+    return hit
+
+
 def state(session) -> dict:
     """장면이 그릴 상태. 엔진을 바꾸지 않는다(읽기 전용). 규칙은 docs/phase5c_preregistration.md 1절."""
     f, tool = session.furnace, session.tool
@@ -280,6 +308,9 @@ def state(session) -> dict:
         "robot": {"state": r.state, "move": move}, "fork": list(tool.fork),
         "boat": list(tool.boat), "carriers": carriers,
         "plant": pl,
+        "wafer_T": wafer_temperature_state(session),
+        # 5K: 정밀 엔진의 지금 값(고장 진단 연습 중에는 잠금)
+        **({"field": None if session.training.locked else fieldview.scene(session)} if f.field is not None else {}),
         # 5G-2 (docs/phase5g2_preregistration.md 2절): 안내·점검표·경보·값 표시. 모두 엔진을 읽기만 한다
         "guide": guide.next_step(session, idx), "checklist": guide.checklist(session, idx),
         "alarms": guide.alarm_cards(session), "badges": guide.badges(session, pl, temps),

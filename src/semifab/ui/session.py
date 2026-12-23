@@ -8,6 +8,7 @@ from __future__ import annotations
 import hashlib
 import json
 import math
+import time
 from dataclasses import replace
 
 from semifab.deposition import Recorder
@@ -15,8 +16,12 @@ from semifab.equipment import Carrier, Tool
 from semifab.equipment.tool import CHARGE_STEP, DISCHARGE_STEP
 from semifab.equipment.config import BOAT_SLOTS, MONITOR_SLOTS, slot_kind
 from semifab.furnace.config import MTORR, NOTICE, Recipe
-from semifab.furnace.machine import RECIPE_STEPS, TABLE
+from semifab.furnace.machine import RECIPE_STEPS, TABLE, Furnace
+from semifab.ui import fieldview
 from semifab.ui import texts as T
+from semifab.ui.library import Library
+from semifab.ui.train import Training
+from semifab.ui.blocks import controls, ctl, kv, row, table  # noqa: F401  (depositview 등이 여기서 가져다 쓴다)
 
 RUNNING = ("EXECUTING", "PAUSE", "ALARM_HOLD")
 HISTORY_EVERY = 20  # 틱 (10 s)
@@ -40,34 +45,16 @@ def pressure_text(pa: float) -> tuple[str, str]:
     return f"{pa / MTORR:.1f}", "mTorr"
 
 
-def row(id_, label, value, unit="", state=None, conf=None):
-    return {"id": id_, "label": label, "value": value, "unit": unit, "state": state, "conf": conf}
-
-
-def kv(title, rows):
-    return {"type": "kv", "title": title, "rows": rows}
-
-
-def table(id_, title, columns, rows):
-    return {"type": "table", "id": id_, "title": title, "columns": columns, "rows": rows}
-
-
-def controls(id_, title, items):
-    return {"type": "controls", "id": id_, "title": title, "items": items}
-
-
-def ctl(id_, label, enabled, arg=None, on=False):
-    return {"id": id_, "label": label, "enabled": bool(enabled), "arg": arg, "on": on}
-
-
 class Session:
-    def __init__(self) -> None:
-        self.tool = Tool()
+    def __init__(self, plant: str = "lumped") -> None:
+        self.plant = plant  # 5K: "field" 이면 정밀 엔진
+        self.tool = Tool(Furnace(plant=plant))
         self.recorder = Recorder().attach(self.tool)
         self.level = 1  # 1 작업자, 2 편집자, 3 엔지니어
         self.speed = 1
         self.paused = False
         self.analysis_on = False
+        self.wafer_layer = False  # 5J-1: 웨이퍼 온도 반영 스위치(기본 꺼짐). 엔진 물리에는 영향 없음, 두께 계산만 바뀐다
         self.trace = hashlib.sha256()  # 4D 동등성 시험: 틱마다 (상태, 단계, 경보, 시각)
         self.auto_ack = False  # 시뮬레이터 조작: 확인 단계에서 운영 시스템이 자동으로 확인 명령을 보냄(양산 방식)
         self.draft = {"sih4_sccm": 120.0, "temperature_C": 610.0, "pressure_mTorr": 250.0, "dep_time_s": 1800.0,
@@ -84,6 +71,16 @@ class Session:
         self.trend_frozen: int | None = None
         self.sim_faults: dict[str, object] = {}
         self.version = 0  # 두께 기록이 바뀐 횟수
+        # ---- 5K (정밀 엔진에서만 씀)
+        self.tick_rate = 0.0  # 초당 틱(계산 속도)
+        self.film_mol = 0.0  # 막이 된 규소 몰수(수지 계기)
+        self.phys_slot = 61
+        self.training = Training()
+        self.library = Library()
+        self._run: dict | None = None
+        if plant == "field":
+            th = self.furnace.thermal
+            self.field_base = {"stored": th.stored(), "energy_in": th.energy_in, "energy_loss": th.energy_loss}
 
     # ================================================================== 진행
     @property
@@ -103,6 +100,8 @@ class Session:
         done = 0
         f = self.furnace
         stopped = False
+        field = f.field
+        t0 = time.perf_counter()
         for _ in range(int(n)):
             before = sum(self.recorder.seconds.values())
             if self.auto_ack and self.ack_pending():
@@ -111,6 +110,8 @@ class Session:
             if sum(self.recorder.seconds.values()) != before or self.recorder.out_of_scope:
                 self.version += 1
             self._after_tick()
+            if field is not None:
+                self._field_tick(field)
             done += 1
             if stop_at is not None and f.t + 1e-9 >= stop_at:
                 stopped = True
@@ -118,7 +119,37 @@ class Session:
             if stop == "ack" and self.ack_pending():
                 stopped = True
                 break
+        if field is not None and done >= 4:
+            v = done / max(time.perf_counter() - t0, 1e-9)
+            self.tick_rate = v if not self.tick_rate else 0.8 * self.tick_rate + 0.2 * v
         return {"ticks": done, "t": f.t, "stopped": stopped}
+
+    # ------------------------------------------------------------------ 5K
+    def _field_tick(self, field) -> None:
+        g = field.gas
+        if g.film_dt > 0.0 and g.growing:
+            self.film_mol += g.film_moles * g.film_dt
+        if self.training.state in ("armed", "live"):
+            self.training.tick(self)
+        f = self.furnace
+        r = self._run
+        if r is None:
+            return
+        r["alarms"] |= set(self.active_codes())
+        if f.state == "ABORTING":
+            r["aborted"] = True
+        if f.current_step().name == "S15_EVACUATE3" and r["film_nm"] is None:
+            import numpy as np
+
+            film = (field.wafer_film() @ field.thermal.w_ring)[10:110] * 1e9
+            r["film_nm"], r["span_pct"] = float(film.mean()), float(np.ptp(film) / (film.max() + film.min()) * 100.0)
+        if f.state in ("IDLE", "INIT"):
+            self._run = None
+            field.runs_since_clean += 1
+            ver = self.library.match(r["recipe"])
+            end = "정전" if f.state == "INIT" else "중단" if r["aborted"] else "완료"
+            self.library.add_run({"t0": r["t0"], "t1": f.t, "recipe": r["recipe"], "version": ver, "end": end, "film_nm": r["film_nm"],
+                                  "span_pct": r["span_pct"], "alarms": sorted(r["alarms"]), "wall_um": field.wall_film_max() * 1e6})
 
     def _after_tick(self) -> None:
         f, k = self.furnace, self.tool.cabinet
@@ -224,6 +255,11 @@ class Session:
                 self.recorder.seconds.clear()
                 self.recorder.out_of_scope = False
                 self.version += 1
+                if f.field is not None:
+                    r = f.recipe
+                    self._run = {"t0": f.t, "alarms": set(), "aborted": False, "film_nm": None, "span_pct": None,
+                                 "recipe": {"sih4_sccm": r.sih4_sccm, "temperature_C": r.temperature_C, "pressure_mTorr": r.pressure_mTorr,
+                                            "dep_time_s": r.dep_time_s, "zone_offset_C": list(r.zone_offset_C)}}
             return {"ok": True}
         if name == "start":
             reasons = tool.start_refusals()
@@ -283,7 +319,60 @@ class Session:
             return True
         return False
 
+    def _act_phys(self, name, arg):
+        if name == "slot" and self.furnace.field is not None and 1 <= int(arg) <= BOAT_SLOTS:
+            self.phys_slot = int(arg)
+            return True
+        return False
+
+    def _act_pm(self, name, arg):
+        f = self.furnace
+        if name != "clean" or f.field is None:
+            return False
+        if f.state != "IDLE" or self.tool.boat_count:
+            return {"ok": False, "dialog": self._dialog("관 세정 불가", ["대기 상태에서 보트가 비어 있을 때만 할 수 있습니다."])}
+        f.field.clean_tube()
+        return True
+
+    def _act_train(self, name, arg):
+        t = self.training
+        if self.furnace.field is None:
+            return False
+        if name == "start":
+            if t.state not in ("off", "done"):
+                return False
+            t.start(int(arg) if arg is not None else (t.seed * 1103515245 + 12345) % 100000)
+            return True
+        if name == "stop":
+            t.stop(self)
+            return True
+        if name == "answer":
+            return t.guess(self, arg)
+        return False
+
+    def _act_library(self, name, arg):
+        lib = self.library
+        if self.furnace.field is None:
+            return False
+        if name == "export":
+            return {"ok": True, "download": {"name": "레시피 기록.json", "text": json.dumps(lib.export(), ensure_ascii=False, indent=1), "type": "application/json"}}
+        recipe = None
+        if name == "save":
+            r, errors = self._recipe()
+            if errors:
+                return {"ok": False, "dialog": self._dialog("저장할 수 없음", errors)}
+            recipe = json.loads(json.dumps(self.draft))
+        ok, text = lib.do(name, self.level, self.furnace.t, arg, recipe)
+        if ok and name == "load":
+            self.draft = next(v["recipe"] for v in lib.versions() if v["no"] == int(arg))
+        return {"ok": ok} if ok else {"ok": False, "dialog": self._dialog("할 수 없음", [text])}
+
     def _act_recipe(self, name, arg):
+        if name == "offsets" and self.furnace.field is not None:
+            if self.level < 2:
+                return {"ok": False, "dialog": self._dialog("권한 없음", ["이 조작에는 더 높은 권한이 필요합니다."])}
+            self.draft["zone_offset_C"] = [round(float(x), 3) for x in arg]
+            return True
         if name != "edit":
             return False
         field, value = arg["field"], float(arg["value"])
@@ -333,6 +422,13 @@ class Session:
             return True
         return False
 
+    def _act_layer(self, name, arg):
+        if name == "toggle":
+            self.wafer_layer = not self.wafer_layer
+            self.version += 1  # 두께 워커가 새 기록을 받아 다시 계산하게 한다
+            return True
+        return False
+
     def _act_analysis(self, name, arg):
         if name == "toggle":
             self.analysis_on = not self.analysis_on
@@ -379,8 +475,9 @@ class Session:
         else:
             lamp = "blue"
         hold_flow = f.state == "PAUSE" and f.flow_sih4 > 0.0
+        extra = {"library_lines": len(self.library.audit)} if f.field is not None else {}
         return {
-            "notice": NOTICE, "lamp": lamp, "state": T.STATE_KO[f.state], "state_code": f.state,
+            **extra, "notice": NOTICE, "lamp": lamp, "state": T.STATE_KO[f.state], "state_code": f.state,
             "recipe": "폴리실리콘 증착", "step": T.step_label(f.current_step().name), "online": "온라인",
             "user": T.LEVELS[self.level - 1], "level": self.level, "clock": hms(f.t), "sim_t": f.t,
             "speed": self.speed, "paused": self.paused, "alarm_count": len(severe), "warning_count": len(codes) - len(severe),
@@ -395,13 +492,18 @@ class Session:
         return [ctl(f"cmd.{c}", T.CMD_KO[c], (f.state, c) in TABLE) for c in T.CMDS]
 
     def nav(self) -> list[dict]:
-        return [{"screen": s, "label": label} for s, label in (*T.NAV, ("analysis", "분석 창"))]
+        items = [*T.NAV, ("analysis", "분석 창")]
+        if self.furnace.field is not None:
+            items[1:1] = [("physics", "물리엔진")]
+            items += [("lab", "공정 실험실"), ("spc", "공정 관리"), ("train", "고장 진단"), ("library", "레시피 버전")]
+        return [{"screen": s, "label": label} for s, label in items]
 
     def view(self, screen: str) -> dict:
         builder = getattr(self, f"_v_{screen}", None)
         if builder is None:
             raise KeyError(screen)
-        return {"header": self.header(), "commands": self.commands(), "nav": self.nav(), "screen": builder()}
+        extra = {"live": fieldview.live(self)} if self.furnace.field is not None else {}  # 5L
+        return {"header": self.header(), "commands": self.commands(), "nav": self.nav(), "screen": builder(), **extra}
 
     # ----- 공통 계산 -------------------------------------------------------
     def _setpoints(self) -> dict:
@@ -734,6 +836,20 @@ class Session:
             table("auth.table", "권한별 허용", ["조작", *T.LEVELS], rows),
         ]}
 
+    # ----- 5K 화면 ----------------------------------------------------------
+    def _v_physics(self) -> dict:
+        if self.furnace.field is None:
+            return {"id": "physics", "title": "물리엔진", "blocks": [{"type": "text", "id": "physics.off", "lines": ["기본 장비 모형으로 열려 있습니다. 주소에서 plant=lumped 를 빼면 정밀 엔진으로 시작합니다."]}]}
+        if self.training.locked:
+            return {"id": "physics", "title": "물리엔진", "blocks": [{"type": "banner", "state": "warn", "id": "physics.locked", "text": "고장 진단 연습 중에는 볼 수 없습니다. 실제 장비에 없는 정보입니다."}]}
+        return fieldview.physics(self, self.phys_slot)
+
+    def _v_train(self) -> dict:
+        return self.training.view(self)
+
+    def _v_library(self) -> dict:
+        return self.library.view(self.level)
+
     # ----- 분석 창 (실제 장비에는 없음) --------------------------------------
     def _v_analysis(self) -> dict:
         toggle = lambda on: controls("analysis.controls", "분석 창", [ctl("analysis.toggle", "분석 창 끄기" if on else "분석 창 켜기", self.level >= 3)])
@@ -744,6 +860,9 @@ class Session:
         if not self.analysis_on:
             return {"id": "analysis", "title": "분석 창 (실제 장비에는 없음)", "blocks": [
                 {"type": "banner", "state": "warn", "id": "analysis.banner", "text": "실제 장비에는 없는 정보입니다. 지금은 꺼져 있습니다."}, toggle(False)]}
+        if self.training.locked:
+            return {"id": "analysis", "title": "분석 창 (실제 장비에는 없음)", "blocks": [
+                {"type": "banner", "state": "warn", "id": "analysis.banner", "text": "고장 진단 연습 중에는 볼 수 없습니다."}, toggle(True)]}
         th = self.furnace.thermal
         K = 273.15
         rows = [[T.ZONE_KO[i], {"id": f"analysis.{z}.element", "text": f"{th.E[i] - K:.1f}"}, {"id": f"analysis.{z}.tube", "text": f"{th.T[i] - K:.1f}"},
@@ -758,7 +877,7 @@ class Session:
     # ================================================================== 두께 워커로 보낼 기록
     def deposit_payload(self) -> dict:
         rec = self.recorder
-        return {"version": self.version, "out_of_scope": rec.out_of_scope,
+        return {"version": self.version, "out_of_scope": rec.out_of_scope, "layer": self.wafer_layer,
                 "seconds": [[step, list(c.zone_T_K), c.pressure_Pa, c.sih4_sccm, c.n2_sccm, sec] for (step, c), sec in rec.seconds.items()]}
 
     def internals(self, lite: bool = False) -> dict:

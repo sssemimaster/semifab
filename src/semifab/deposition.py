@@ -81,9 +81,10 @@ class Row:
     notes: tuple
     sources: tuple
     y_sih4: np.ndarray | None = None  # (nz,) 환형 구역 SiH4 몰분율 (분석 창용)
+    layer: object | None = None  # 5J-1: 웨이퍼 온도층(WaferField). 스위치 꺼짐이면 None
 
 
-def solve(c: Condition, nz: int = NZ, nr: int = NR) -> Row:
+def solve(c: Condition, nz: int = NZ, nr: int = NR, radial_dT_K=None, layer=None) -> Row:
     g = geometry()
     slot_z = [(s - 1.0) * g.wafer_pitch_m for s in ZONE_CENTER_SLOT]
     zs, ts = slot_z[::-1], list(c.zone_T_K)[::-1]  # np.interp 는 오름차순
@@ -95,14 +96,28 @@ def solve(c: Condition, nz: int = NZ, nr: int = NR) -> Row:
     if c.n2_sccm > 0.0:
         feed["N2"] = c.n2_sccm
     r = simulate_multi(temperature_K=temperature, pressure_Pa=c.pressure_Pa, feed_sccm=feed, geometry=g,
-                       flow_reference=ZERO_C_1ATM, params=gk.weerts_full(), nz=nz, nr=nr, lambda_n2=LAMBDA_N2)
+                       flow_reference=ZERO_C_1ATM, params=gk.weerts_full(), nz=nz, nr=nr, lambda_n2=LAMBDA_N2,
+                       radial_dT_K=radial_dT_K)
     profile = CubicSpline(r.z_cells_m, r.growth_profile_cells_m_s, axis=0, bc_type="natural", extrapolate=True)(r.wafer_z_m)
     tag = r.tag
     if c.n2_sccm > 0.0:
         tag = Confidence.weakest(tag, Confidence.UNRESOLVED_HYPOTHESIS)
+    notes = r.notes
+    if layer is not None:
+        tag = Confidence.weakest(tag, layer.tag)
+        notes = tuple(notes) + tuple(layer.notes)
     return Row(np.asarray(r.wafer_growth_m_s), profile, r.r_profile_m, r.growth_cells_m_s, r.z_cells_m,
-               r.si_balance_rel_error, r.h_balance_rel_error, tag, r.notes, r.sources,
-               np.asarray(r.y_annulus[:, gk.I["SiH4"]]))
+               r.si_balance_rel_error, r.h_balance_rel_error, tag, notes, r.sources,
+               np.asarray(r.y_annulus[:, gk.I["SiH4"]]), layer)
+
+
+def solve_layer(c: Condition, nz: int = NZ, nr: int = NR, params=None) -> Row:
+    """5J-1: 웨이퍼 온도층을 켠 계산. 구역 온도 → 슬롯·반경별 웨이퍼 온도 → 엔진의 radial_dT_K.
+    zone_T_K 는 지금까지 엔진이 쓰던 구역 온도(퍼니스 적재 노드 W)를 복사 욕조 온도로 쓴다."""
+    from semifab import wafer_temperature as wt  # 선택 기능이라 필요할 때만 불러온다
+
+    field = wt.solve_field(c.zone_T_K, params or wt.LayerParams(pitch_m=geometry().wafer_pitch_m))
+    return solve(c, nz, nr, radial_dT_K=field.dT_fn(), layer=field)
 
 
 class Calculator:
@@ -143,7 +158,7 @@ class Recorder:
         if f.flow_sih4 <= 0.0:
             return
         count = SLOTS if self.boat_count is None else self.boat_count()
-        cond = Condition(tuple(f.thermal.W), f.chamber.P, f.flow_sih4, f.flow_n2)
+        cond = Condition(tuple(f.thermal.W), f.chamber.P, f.flow_sih4 * f.mfc_gain, f.flow_n2)
         self.add(f.current_step().name, cond, f.dt, count)
 
     def add(self, step: str, cond: Condition, seconds: float, boat_count: int = SLOTS) -> None:

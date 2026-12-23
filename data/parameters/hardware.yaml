@@ -361,3 +361,17 @@ parameters:
     extraction: web_page
     checked: false
     use: spec
+
+  # ---------------------------------------------------------------- 관 세정(정비) 기준 (5K)
+  - id: poly_tube_clean_film_thickness
+    quantity: accumulated_film_before_clean
+    value: [5, 25]
+    unit: um
+    source: us4657616_insitu_cvd_cleaner
+    locator: "배경 설명(세정 주기 문장)"
+    extraction: web_page
+    checked: false
+    use: model_input
+    note: >-
+      폴리실리콘 LPCVD 석영관을 세정하는 누적 막 두께 범위(또는 10~50런). 정밀 엔진의 정비 경고 주의(5)·한계(25)에 쓴다.
+      US 6706205 는 석영 부품을 5~10 µm 에서 세정한다고 적는다. 검색 결과 발췌로 읽어 미확인.
