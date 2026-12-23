@@ -1,0 +1,37 @@
+{
+ "정상": {
+  "state_sha256": "dfbb2109e3ac09775b11fe1221cc67564e72d8d55539cf4f1ff35fe3120502d8",
+  "trace_sha256": "dcb4e91f6a70c724993f6808b7996e54100aca683d56c1b2fb5d9d162a9f8021",
+  "t": 13181.5,
+  "state": "IDLE",
+  "buckets": 156
+ },
+ "펌프 정지": {
+  "state_sha256": "5ddf88acd483fc6489d05034f4f3a23049bf033be7131874406f46c4027ee299",
+  "trace_sha256": "61385a02ad48b7d3381c5172afef64d13a9046a1bec4902498ad3bc3d22abcbf",
+  "t": 13181.5,
+  "state": "ABORTING",
+  "buckets": 0
+ },
+ "누설": {
+  "state_sha256": "45bf58a17f7c06f7a7e4fc67cd59645015c7783823f83236ebb1d8080e7d5b9c",
+  "trace_sha256": "8da049c1da73aceb7d9eab2688fa933c2de8ac1a938df1c76fdc5eedb350560c",
+  "t": 13181.5,
+  "state": "IDLE",
+  "buckets": 151
+ },
+ "SiH4 MFC 고착": {
+  "state_sha256": "1a371d685eb5a4f521a64d8d9b0be6ccb87bc921b0e229c891fd0f304e7ded1e",
+  "trace_sha256": "df1fcccd3afc70cfc5037f7d51d6df07057821379b7a2a26a552f8eae0419b69",
+  "t": 13181.5,
+  "state": "ALARM_HOLD",
+  "buckets": 26
+ },
+ "열전대 단선": {
+  "state_sha256": "ae98c59f44dd124e5450d8481ceecd95bec5ac71ecd833f131f26ce1f022b803",
+  "trace_sha256": "aa63a1bf5b08920059dbf4e7f4164365d07a69486147e83c6dde35d583aedce4",
+  "t": 13181.5,
+  "state": "ALARM_HOLD",
+  "buckets": 0
+ }
+}
