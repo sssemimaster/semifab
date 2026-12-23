@@ -51,7 +51,7 @@ const HMI = { on: new URLSearchParams(location.search).get("plant") !== "lumped"
   }
   const paint = (node, html) => { if (!node || node._h === html) return false; node._h = html; const t = document.createElement("template"); t.innerHTML = html; sync(node, t.content); return true; };
   HMI.paint = paint;
-  HMI.renderMs = [];
+  HMI.renderMs = []; let chromeMs = 0;
 
   // ------------------------------------------------------------ 값·확신도
   const CONF = { "[미규명 가설]": ["가설", "h"], "[문헌 외삽]": ["외삽", ""], "[검증된 물리식]": ["물리식", ""] };
@@ -266,7 +266,7 @@ const HMI = { on: new URLSearchParams(location.search).get("plant") !== "lumped"
   const S = {
     main(bl, l) {
       const banner = bl.filter((b) => b.type === "banner").map(block).join("");
-      const col = !narrow() && window.innerWidth > 1180 ? wide * 5 / 12 : wide > 700 ? wide / 2 : wide;
+      const col = !narrow() && window.innerWidth > 1180 ? wide * 5 / 12 : window.innerWidth > 1000 ? wide / 2 : wide;
       const mm = mimic(l, col - 34);
       const zones = l.zones.map((z, i) => dev(z.name, `main.zone.${Z[i]}.temp`, z.act, z.set, SET(`main.zone.${Z[i]}.set`), 1, 10)).join("");
       const gas = dev("압력", "main.pressure", l.p, l.p_set, SET("main.pressure.set"), (l.p_set || 0) * 0.05, (l.p_set || 1) * 0.2) + dev("SiH4", "main.sih4.flow", l.sih4, l.sih4_set || null, SET("main.sih4.set"), (l.sih4_set || 0) * 0.1, (l.sih4_set || 1) * 0.3) + dev("N2", "main.n2.flow", l.n2, l.n2_set || null, SET("main.n2.set"), (l.n2_set || 0) * 0.1, (l.n2_set || 1) * 0.3);
@@ -277,7 +277,7 @@ const HMI = { on: new URLSearchParams(location.search).get("plant") !== "lumped"
     temp(bl, l) {
       const t = B["temp.table"];
       const card = t.rows.map((r, i) => { const z = l.zones[i], id = Z[i], c = (n) => `<span data-id="${E(r[n].id)}">${E(r[n].text)}</span>`, off = z.act !== null && Math.abs(z.act - z.set) > 1, x = z.act === null ? 50 : clamp(50 + (z.act - z.set) * 5, 1, 99);
-        return `<section class="block wide" data-k="tz.${id}"><div class="dv" style="border:0;padding:0;grid-template-columns:${narrow() ? "minmax(0,1fr) auto" : "64px 130px minmax(120px,1fr) 104px 110px"}"><div class="nm"><b style="color:var(--ink);font-weight:600">${E(r[0])}</b></div><div class="val">${c(2)}<span class="u">°C</span></div><div class="bar"><span class="rail"></span><span class="ok" style="left:45%;width:10%"></span><span class="sp"></span><span class="pt ${off ? "off" : ""}" style="left:${x.toFixed(1)}%"></span></div><div class="set">설정 ${c(3)} °C</div><div class="spk" title="최근 10분">${spark(l.spark.zones[i], 110)}</div></div>`
+        return `<section class="block wide" data-k="tz.${id}"><div class="dv tz"><div class="nm"><b style="color:var(--ink);font-weight:600">${E(r[0])}</b></div><div class="val">${c(2)}<span class="u">°C</span></div><div class="bar"><span class="rail"></span><span class="ok" style="left:45%;width:10%"></span><span class="sp"></span><span class="pt ${off ? "off" : ""}" style="left:${x.toFixed(1)}%"></span></div><div class="set">설정 ${c(3)} °C</div><div class="spk" title="최근 10분">${spark(l.spark.zones[i], 110)}</div></div>`
           + `<div class="mt ${z.contactor ? "alarm" : ""}" style="padding-bottom:0"><div class="nm">히터 출력, 히터 쪽 ${c(1)} °C, 접촉기 ${E(r[5])}</div><div class="val" style="font-size:15px">${c(4)}<span class="u">W</span></div><div class="b"><i style="width:${clamp(z.power / l.pmax * 100, 0, 100).toFixed(1)}%"></i></div></div></section>`; }).join("");
       const tr = { type: "chart", id: "hmi.temp.trend", title: "최근 10분, 웨이퍼 쪽 열전대 (°C)", xlabel: "시각(s)", ylabel: "°C", ylog: false, series: l.zones.map((z, i) => ({ name: z.name, points: l.spark.t.map((x, k) => [x, l.spark.zones[i][k]]).filter((p) => p[1] !== null) })) };
       return `<p class="block wide txt" data-k="tk">막대 가운데가 설정, 옅은 띠가 ±1 K, 끝이 ±10 K 입니다.</p>` + block(tr) + card + rest(bl, ["temp.table"]);
@@ -321,7 +321,7 @@ const HMI = { on: new URLSearchParams(location.search).get("plant") !== "lumped"
     const lg = [...confSeen].filter((x) => CONF[x]).map((x) => ({ "[미규명 가설]": "가설 = 확인되지 않은 가정에 기댄 값", "[문헌 외삽]": "외삽 = 문헌 값을 넓혀 쓴 값", "[검증된 물리식]": "물리식 = 검증된 식" }[x]));
     paint(node, `<div class="hd" data-k="hd"><h1>${E(title)}</h1>${lg.length ? `<p class="lgconf">확신도: ${lg.join(", ")}</p>` : ""}</div>${body}`);
     T.renders++;
-    HMI.renderMs.push(performance.now() - t0); if (HMI.renderMs.length > 600) HMI.renderMs.shift();
+    HMI.renderMs.push(performance.now() - t0 + chromeMs); if (HMI.renderMs.length > 600) HMI.renderMs.shift();
   };
 
   // ------------------------------------------------------------ 늘 보이는 것: 제목 줄·띠·이동·명령
@@ -329,12 +329,13 @@ const HMI = { on: new URLSearchParams(location.search).get("plant") !== "lumped"
   let seenDep = "";
   HMI.chrome = () => {
     const h = ui.header, l = live(); if (!h) return;
+    const t0 = performance.now();
     const sp = h.sim.speeds;
     const left = l && l.left !== null && l.left !== undefined ? `<span class="left">${mmss(l.left)} 남음</span>` : "";
     paint(el("hb"), `<div class="st" role="status"><span class="lampx ${h.lamp}"></span><b>${E(h.state)}</b><span class="step">${E(h.step)}</span>${left}</div>`
       + `<div class="speed"><button type="button" class="ghost" data-k="pz" data-control="${h.paused ? "sim.resume" : "sim.pause"}" data-arg="null" aria-label="${h.paused ? "시뮬레이터 진행" : "시뮬레이터 멈춤"}">${ic(h.paused ? "play" : "pause")}${narrow() ? "" : h.paused ? "진행" : "멈춤"}</button><span class="sg" role="group" aria-label="배속">${sp.map((s) => `<button type="button" data-control="sim.speed" data-arg="${s}" class="${s === h.speed ? "on" : ""}" aria-pressed="${s === h.speed}">${s}배</button>`).join("")}</span><span class="real" ${narrow() ? "hidden" : ""}>${h.paused ? "멈춤" : (realSpeed().replace(" · ", "") || "")}</span></div>`
       + `<button type="button" data-k="alm" data-screen="alarm" class="alm ghost ${h.alarm_count ? "has" : h.warning_count ? "warn" : ""}" aria-label="경보 ${h.alarm_count}건, 주의 ${h.warning_count}건">${ic("alarm")}${h.alarm_count || !h.warning_count ? `경보 ${h.alarm_count}` : `주의 ${h.warning_count}`}</button>`
-      + `<span class="clock" title="장비 시각">${E(h.clock)}${narrow() && !h.paused ? `<small>${realSpeed().replace(" · ", "")}</small>` : ""}</span><button type="button" data-k="who" class="ghost who" data-screen="auth">${ic("auth")}${E(h.user)}</button>`);
+      + `<span class="clock" title="장비 시각">${E(h.clock)}${narrow() ? (h.paused ? "" : `<small>${realSpeed().replace(" · ", "")}</small>`) : `<small>통신 ${E(h.online)}</small>`}</span><button type="button" data-k="who" class="ghost who" data-screen="auth">${ic("auth")}${E(h.user)}</button>`);
     // 레시피 띠
     if (l) {
       const n = l.phases.length;
@@ -356,6 +357,7 @@ const HMI = { on: new URLSearchParams(location.search).get("plant") !== "lumped"
     const tb = [["main", "메인"], ["scene", "입체 장면"], ["physics", "물리엔진"], ["alarm", "경보"], ["menu", "메뉴"]];
     paint(el("tabs"), tb.map(([k, t]) => { const on = k === "scene" ? scene3dOpen : k === screen && !scene3dOpen; return `<button type="button" data-tab="${k}" class="${on ? "cur" : ""}"${on ? ' aria-current="page"' : ""}>${ic(k)}${t}${k === "alarm" && h.alarm_count ? `<span class="n">${h.alarm_count}</span>` : ""}</button>`; }).join(""));
     if (seenDep !== screen) { seenDep = screen; hideTip(); const c = el("nav").querySelector(".cur"); if (c && !narrow()) { const m = c.closest(".mn-scroll"), a = c.getBoundingClientRect(), z = m.getBoundingClientRect(); if (a.bottom > z.bottom || a.top < z.top) m.scrollTop += a.top - z.top - z.height / 2; } }
+    chromeMs = performance.now() - t0;
   };
 
   // ------------------------------------------------------------ 시뮬레이터 설정(실제 장비에는 없는 조작)

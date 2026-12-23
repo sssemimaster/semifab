@@ -864,7 +864,7 @@ window.__test = {
 
 (async function main() {
   try {
-    if (!HMI.on) $("screen").innerHTML = `<h1>준비 중</h1><div class="block wide txt"><div>파이썬 엔진을 준비하는 중입니다. 처음에는 1분 안팎 걸릴 수 있습니다.</div></div>`;
+    $("screen").innerHTML = `<h1>준비 중</h1><div class="block wide txt"><div>파이썬 엔진을 준비하는 중입니다. 처음에는 1분 안팎 걸릴 수 있습니다.</div></div>`;
     await startWorkers();
     if (PLANT === "field") await call("engine", "configure", { plant: "field" });
     await refresh();
