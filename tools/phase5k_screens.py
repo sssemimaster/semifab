@@ -73,7 +73,7 @@ def Q5():
     worst = 0.0
     for lam in (0.1, 0.3, 0.6):
         r0, r1 = 1.0, 0.9  # 속도가 한 번에 10 % 떨어진 뒤 그대로: 추정 오차 = (r0 − r1)(1−λ)^n
-        d = spc.ewma_time_control([r1] * 20, 100.0, r0, lam)
+        d = spc.ewma_time_control([r1] * 8, 100.0, r0, lam)  # 8로트: 그 뒤는 남은 오차가 반올림보다 작아 상대 비교가 성립하지 않음
         for n, est in enumerate(d["rate_est"], 1):
             want = (r0 - r1) * (1 - lam) ** n
             worst = max(worst, abs((est - r1) / want - 1))
@@ -194,6 +194,12 @@ def Q4():
         f.append(f"200개 씨앗에서 안 나온 원인 {set(ORDER) - set(seen)}")
     labels = [v[0] for v in CAUSES.values()]
     keys = list(ORDER) + [v[1][0] for v in CAUSES.values()]
+    # 늘 같은 이름(부품 id, 조작 패널의 고장 목록 등)은 정답을 알려 주지 않는다: 연습 전에도 있던 낱말은 뺀다
+    before = json.dumps(all_views(s0), ensure_ascii=False)
+    keys = [k for k in keys if f'"{k}"' not in before]
+    if any(w in before for w in labels):
+        f.append("연습 전 화면에 정답 이름이 있음")
+    armed = set()
     answers = set()
     n_grade = 0
     for cause, seed in seen.items():
@@ -213,19 +219,26 @@ def Q4():
             v = all_views(s)
             if v["scene_state"].get("field") is not None:
                 f.append(f"{cause}/{phase}: 장면에 실제 값이 남음")
+            for name, vv in v.items():
+                h = vv.get("header") if isinstance(vv, dict) else None
+                if h and any(x["active"] for x in h["sim"]["faults"]):
+                    f.append(f"{cause}/{phase}/{name}: 고장 목록에 켜짐 표시")
             train = v.pop("train")
             ans = [b for b in train["screen"]["blocks"] if b.get("id") == "train.answers"]
             if ans:
                 answers.add(json.dumps(ans, ensure_ascii=False))
                 train["screen"]["blocks"].remove(ans[0])
             text = json.dumps([v, train], ensure_ascii=False)
+            if phase == "armed":  # 들어가기 전에는 문제 번호 말고 모두 같아야 한다
+                next(r for b in train["screen"]["blocks"] for r in b.get("rows", []) if isinstance(r, dict) and r["id"] == "train.seed")["value"] = "#"
+                armed.add(json.dumps([v, train], ensure_ascii=False))
             for w in labels + keys:
                 if f'"{w}"' in text or (w in labels and w in text):
                     f.append(f"{cause}/{phase}: 화면 자료에 '{w}'")
         if s.training.state != "live":
             continue
-        b, now, pk = s.training.base, Training.read(s), s.training.peak
-        sig.append({"cause": cause, "throttle": now["u"] - b["u"], "P_peak": pk["P"], "P_now": now["P"] - b["P"], "T_peak": pk["T"], "power_C": now["power"][2] - b["power"][2],
+        b, now = s.training.base, s.training.read(s)
+        sig.append({"cause": cause, "throttle": now["u"] - b["u"], "P_now": now["P"] - b["P"], "cyl": now["cyl"] - b["cyl"], "T_now": now["T"][2] - b["T"][2], "power_C": now["power"][2] - b["power"][2],
                     "power_CU": now["power"][1] - b["power"][1], "H2": now["rga"][1] - b["rga"][1], "N2": now["rga"][2] - b["rga"][2], "alarms": s.active_codes()})
         for guess in ORDER:
             q = copy.deepcopy(s)
@@ -237,14 +250,18 @@ def Q4():
                 f.append(f"채점 오류: 원인 {cause}, 답 {guess}")
             if any(k in q.furnace.faults for k in ("mfc_drift", "tc_drift", "gauge_drift", "throttle_stuck", "leak")):
                 f.append(f"{cause}: 답한 뒤 원인이 남음")
+    if len(armed) != 1:
+        f.append(f"들어가기 전 화면이 원인에 따라 다름({len(armed)}가지)")
     if len(answers) != 1:
         f.append("보기 목록이 원인에 따라 다름")
     # 설명 글이 엔진과 맞는지(틀린 것을 가르치지 않기 위해): 방향만
     x = {r["cause"]: r for r in sig}
+    flat = lambda r: abs(r["cyl"]) < 3 and abs(r["N2"]) < 0.5  # noqa: E731
     rules = {
-        "mfc_low": lambda r: r["throttle"] < 0 and r["H2"] > 0, "mfc_high": lambda r: r["throttle"] > 0 and r["P_peak"] < 25 and abs(r["N2"]) < 0.5,
-        "tc_high": lambda r: r["power_C"] < 0 and r["power_CU"] > 0 and r["T_peak"] > 5, "gauge_high": lambda r: r["P_peak"] > 25 and r["throttle"] > 0 and abs(r["P_now"]) < 5,
-        "gauge_low": lambda r: r["P_peak"] > 25 and r["throttle"] < 0 and abs(r["P_now"]) < 5, "throttle": lambda r: abs(r["P_now"]) > 5, "leak": lambda r: r["N2"] > 0.5 and r["throttle"] > 0,
+        "mfc_low": lambda r: r["cyl"] < -20 and r["throttle"] < 0, "mfc_high": lambda r: r["cyl"] > 20 and r["throttle"] > 0,
+        "tc_high": lambda r: r["power_C"] < 0 and r["power_CU"] > 0 and abs(r["T_now"]) < 5,
+        "gauge_high": lambda r: flat(r) and r["throttle"] > 0 and abs(r["P_now"]) < 5, "gauge_low": lambda r: flat(r) and r["throttle"] < 0 and abs(r["P_now"]) < 5,
+        "throttle": lambda r: abs(r["P_now"]) > 3, "leak": lambda r: r["N2"] > 0.5 and r["throttle"] > 0,
     }
     for c, ok in rules.items():
         if c in x and not ok(x[c]):

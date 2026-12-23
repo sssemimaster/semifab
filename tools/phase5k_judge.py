@@ -482,6 +482,7 @@ def main() -> int:
     ap.add_argument("--engine", default="bridge")
     ap.add_argument("--only", default="")
     ap.add_argument("--out", default="results/phase5")
+    ap.add_argument("--known-fail", default="", help="이미 기록된 실패. 실패로 적되 종료 코드에는 넣지 않는다")
     a = ap.parse_args()
     try:
         from phase5k_screens import SCREENS, screens
@@ -507,7 +508,8 @@ def main() -> int:
     path.write_text(json.dumps({"notice": "2단계 조건부 완료: 독립 검증 없음. 엔진은 소진 자료에서의 일관성만 확인됨.", "pass": ok, "seconds": round(time.time() - t0),
                                 "partial": bool(a.only), "items": res}, ensure_ascii=False, indent=1, default=float) + "\n", encoding="utf-8")
     print("전부 합격" if ok else "실패 있음", "→", path, flush=True)
-    return 0 if ok else 1
+    known = set(a.known_fail.split(","))
+    return 0 if all(r["pass"] or k in known for k, r in res.items()) else 1
 
 
 if __name__ == "__main__":

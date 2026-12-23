@@ -302,7 +302,7 @@ class Tool:
             self._robot_tick(f.dt)
             self._auto_ack()
         f.tick()
-        self.cabinet.consume(f.flow_sih4, f.dt)
+        self.cabinet.consume(f.flow_sih4 * f.mfc_gain, f.dt)  # 실린더는 실제로 나간 만큼 줄어든다(표시 오차가 없으면 같은 값)
 
     def _warnings(self) -> None:
         k, c = self.cabinet, self.cfg

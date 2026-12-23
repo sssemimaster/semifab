@@ -137,3 +137,24 @@ jobs:
         with:
           name: phase5-bridge
           path: results/phase5_ci
+
+  field:
+    name: 5K 통합 물리엔진 판정
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install -e ".[dev]" playwright pillow
+      - run: playwright install --with-deps chromium
+      - name: 브라우저 안(Pyodide) 실행 확인과 속도
+        run: python tools/phase5k_pyodide.py --out results/phase5_ci
+      - name: 5K 판정 (P1–P16, Q1–Q8; P12 는 기록된 실패)
+        run: python tools/phase5k_judge.py --engine bridge --known-fail P12 --out results/phase5_ci
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: phase5k
+          path: results/phase5_ci

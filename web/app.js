@@ -114,7 +114,8 @@ function fmtAxis(v) {
 }
 
 function chartSvg(b) {
-  const W = 1000, H = 290, L = 70, R = 16, Tp = 30, B = 40;
+  const small = PLANT === "field" && window.innerWidth <= 760;   // 5K: 폰에서는 그림을 줄이지 않고 좁게 그려 글자가 읽히게
+  const W = small ? 420 : 1000, H = small ? 250 : 290, L = small ? 52 : 70, R = 16, Tp = 30, B = 40, GAP = small ? 74 : 110, LEG = small ? 40 : 140;
   const colors = ["#4aa3ff", "#f2b632", "#38c172", "#ef7bd6", "#b58cff", "#ff8a5c"];
   const pts = b.series.flatMap((s) => s.points);
   if (!pts.length) return `<div class="v">데이터 없음</div>`;
@@ -136,7 +137,7 @@ function chartSvg(b) {
   b.series.forEach((s, i) => {
     const d = s.points.map((p) => `${X(p[0]).toFixed(1)},${Y(log ? Math.log10(Math.max(p[1], 1e-9)) : p[1]).toFixed(1)}`).join(" ");
     g += `<polyline fill="none" stroke="${colors[i % 6]}" stroke-width="1.6" points="${d}"/>`;
-    g += `<text x="${L + 140 + i * 110}" y="12" font-size="11" style="fill:${colors[i % 6]}">${esc(s.name)}</text>`;
+    g += `<text x="${L + LEG + i * GAP}" y="12" font-size="11" style="fill:${colors[i % 6]}">${esc(s.name)}</text>`;
   });
   return `<svg viewBox="0 0 ${W} ${H}" width="100%" style="max-height:320px" role="img" aria-label="${esc(b.title)}">${g}</svg>`;
 }

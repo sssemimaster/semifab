@@ -3496,3 +3496,68 @@ sources:
     citation_checked: false
     planned_use: [reference]
     note: "2차 자료. 일반 원칙이며 값으로 쓰지 않음 (웹 요약에서 읽음, 값으로 쓰지 않고 구조 참고만. 15 단어 미만 인용 없음.)"
+  us4657616_insitu_cvd_cleaner:
+    kind: patent
+    authors: []
+    title: "In-situ CVD chamber cleaner (US 4657616)"
+    publisher: USPTO
+    year: null
+    identifier: "US4657616"
+    url: https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/4657616
+    access: open
+    how_to_get: "2026-12-23 5K 통합 물리엔진 준비 웹 검색에서 찾은 페이지(검색 결과 발췌로 읽음)"
+    citation_checked: false
+    planned_use: [model_input]
+    note: "폴리실리콘 LPCVD 관은 10~50런 또는 5~25 µm 마다 세정한다는 배경 설명. 정비 경고의 주의·한계 값(5, 25 µm)의 근거"
+  us6706205_processing_article:
+    kind: patent
+    authors: []
+    title: "Semiconductor processing article (US 6706205)"
+    publisher: USPTO
+    year: null
+    identifier: "US6706205"
+    url: https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/6706205
+    access: open
+    how_to_get: "2026-12-23 5K 통합 물리엔진 준비 웹 검색에서 찾은 페이지(검색 결과 발췌로 읽음)"
+    citation_checked: false
+    planned_use: [reference]
+    note: "석영 부품은 막이 5~10 µm 쌓이면 세정한다는 설명. 정비 경고 주의 값의 보조 근거"
+  us6161054_cell_control:
+    kind: patent
+    authors: []
+    title: "Cell control method and apparatus (US 6161054)"
+    publisher: USPTO
+    year: null
+    identifier: "US6161054"
+    url: https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/6161054
+    access: open
+    how_to_get: "2026-12-23 5K 통합 물리엔진 준비 웹 검색에서 찾은 페이지(검색 결과 발췌로 읽음)"
+    citation_checked: false
+    planned_use: [reference]
+    note: "잰 두께로 속도를 EWMA 추정하고 다음 시간 = 목표/추정 속도로 정하는 run-to-run 방식. 공정 관리 화면의 보정식 구조"
+  nist_handbook_ewma_pmc324:
+    kind: web_page
+    authors: []
+    title: "NIST/SEMATECH e-Handbook 6.3.2.4 EWMA Control Charts"
+    publisher: NIST
+    year: null
+    identifier: null
+    url: https://itl.nist.gov/div898/handbook/pmc/section3/pmc324.htm
+    access: open
+    how_to_get: "2026-12-23 5K 통합 물리엔진 준비 웹 검색에서 찾은 페이지(검색 결과 발췌로 읽음)"
+    citation_checked: false
+    planned_use: [reference]
+    note: "EWMA 통계량의 정의식과 가중치 λ 의 뜻. 식만 참고"
+  ansys_chemkin_lpcvd_thermal_analyzer:
+    kind: web_page
+    authors: []
+    title: "Chemkin CVD 매뉴얼 7장: LPCVD Thermal Analyzer Equations"
+    publisher: ANSYS
+    year: null
+    identifier: null
+    url: https://ansyshelp.ansys.com/public/Views/Secured/corp/v252/en/chemkin_cvd/i23627.html
+    access: open
+    how_to_get: "2026-12-23 5K 통합 물리엔진 준비 웹 검색에서 찾은 페이지(검색 결과 발췌로 읽음)"
+    citation_checked: false
+    planned_use: [reference]
+    note: "다중 웨이퍼 LPCVD 의 복사·전도 2차원 온도(정상·비정상) 해석기가 있다는 소개. 5K 열 모형의 범위를 정할 때 참고(식·값은 가져오지 않음)"

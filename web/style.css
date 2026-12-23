@@ -216,3 +216,5 @@ body.scene-open #scene3d { display:block; }
 /* 5K: 새 화면의 단추(손가락 크기) */
 .ctls button[data-control^="lab."], .ctls button[data-control^="spc."], .ctls button[data-control^="train."], .ctls button[data-control^="library."],
 .ctls button[data-control^="phys."], .ctls button[data-control^="pm."], .ctls button[data-control="recipe.offsets"], td button[data-control^="library."] { min-height:44px; padding:8px 12px; white-space:normal; }
+section[data-id^="library."] { overflow-x:auto; }
+section[data-id^="library."] th, section[data-id^="library."] td, section[data-id^="library."] td button { white-space:nowrap; }

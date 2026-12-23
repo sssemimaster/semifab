@@ -267,7 +267,7 @@ class Lab:
 
     def view_spc(self) -> dict:
         blocks = [{"type": "text", "id": "spc.note", "lines": [
-            f"로트 {LOTS}개를 이어서 돌린 것처럼 정산 엔진으로 속도를 계산합니다. 유량계는 로트마다 {DRIFT['mfc_per_lot'] * 100:+.1f} %, 온도는 {-DRIFT['tc_per_lot_K']:+.2f} K 씩 어긋나고 {PM_LOT}번째 로트 앞에서 정비해 0 으로 돌아갑니다.",
+            f"로트 {LOTS}개를 이어서 돌린 것처럼 정산 엔진으로 속도를 계산합니다. 유량계는 로트마다 {DRIFT['mfc_per_lot'] * 100:+.1f} %, 온도는 {-DRIFT['tc_per_lot_K']:+.2f} K 씩 어긋나고, {PM_LOT}번째 로트 뒤에 정비해 0 으로 돌아갑니다.",
             f"어긋남 크기와 측정 잡음({DRIFT['noise'] * 100:.1f} %)은 정한 값입니다([가정]). 실제 장비의 값이 아닙니다."]}]
         blocks.append(controls("spc.controls", "계산", [ctl("spc.run", "연속 로트 계산", True, self.seed), ctl("spc.run", "잡음 씨앗 바꿔 다시", True, self.seed + 1)]))
         blocks.append(controls("spc.lams", "EWMA 가중치 λ", [ctl("spc.lam", f"{x:g}", True, x, on=x == self.lam) for x in LAMBDAS]))

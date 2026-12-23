@@ -4,8 +4,8 @@
 
 어느 출처에서 어떤 값을 가져왔고, 원문 어디에 있으며, 어디에 쓰는지 정리한 표입니다.
 
-- 출처 242개 중 값을 가져온 출처 104개
-- 파라미터 553개, 실측 표 67개 (원문 대조 완료 452개)
+- 출처 247개 중 값을 가져온 출처 105개
+- 파라미터 554개, 실측 표 67개 (원문 대조 완료 452개)
 - 2차 인용 74개 (다른 문헌이 인용한 값을 가져온 것. 원 출처를 따로 적음)
 
 쓰임새: `model_input` 엔진 입력, `validation` 검증, `scale_check` 규모 확인, `spec` 장치 사양, `literature_fit` 문헌 맞춤값(비교용), `reference` 참고(수치 없음)
@@ -1423,6 +1423,18 @@ Schoof, Kleijn, Van den Akker, Oosterlaken, Terhorst, Huussen (2002). Simulation
 |---|---|---|---|---|---|---|
 | `us11450542_wafer_pitch_vertical` | wafer_spacing | 6–10 | mm | 규모 확인 | US11450542 본문 ('typical vertical spacing ... about 6 mm to about 10 mm') | 아니오 |
 
+### `us4657616_insitu_cvd_cleaner`
+
+저자 미상 (연도 미상). In-situ CVD chamber cleaner (US 4657616). USPTO. `US4657616` — 서지 미확인
+
+- 접근: 무료
+- 받는 방법: 2026-12-23 5K 통합 물리엔진 준비 웹 검색에서 찾은 페이지(검색 결과 발췌로 읽음)
+- 주소: https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/4657616
+
+| id | 종류 | 값 | 단위 | 쓰임새 | 원문 위치 | 원문 대조 |
+|---|---|---|---|---|---|---|
+| `poly_tube_clean_film_thickness` | accumulated_film_before_clean | 5–25 | um | 엔진 입력 | 배경 설명(세정 주기 문장) | 아니오 |
+
 ### `us4897360_patent`
 
 저자 미상 (연도 미상). Polysilicon thin film process (US 4,897,360). USPTO. `US4897360`
@@ -1771,6 +1783,7 @@ Wray, Connolly (1959). Thermal Conductivity of Clear Fused Silica at High Temper
 | 출처 | 서지 | 접근 | 받는 방법 | 쓸 예정 |
 |---|---|---|---|---|
 | `ansys_chemkin_lpcvd_furnace_manual` | 저자 미상 (2025). Ansys Chemkin CVD 매뉴얼: LPCVD Furnace Model 과 Thermal Analyzer (소개·결과 장). Ansys. — 서지 미확인 | 무료 | 2026-12-22 5J 최종 제안을 위한 시뮬레이터 구성 조사에서 웹 검색으로 찾은 페이지(제품·교육 자료의 기능 설명만 확인) | 참고(수치 없음) |
+| `ansys_chemkin_lpcvd_thermal_analyzer` | 저자 미상 (연도 미상). Chemkin CVD 매뉴얼 7장: LPCVD Thermal Analyzer Equations. ANSYS. — 서지 미확인 | 무료 | 2026-12-23 5K 통합 물리엔진 준비 웹 검색에서 찾은 페이지(검색 결과 발췌로 읽음) | 참고(수치 없음) |
 | `asee_12418_tool_simulator` | 저자 미상 (None). 반도체 공정 장비 운용 시뮬레이터 (ASEE 12418). ASEE Peer. — 서지 미확인 | 무료 | 2026-12-22 5J 최종 제안을 위한 시뮬레이터 구성 조사에서 웹 검색으로 찾은 페이지(제품·교육 자료의 기능 설명만 확인) | 참고(수치 없음) |
 | `azzaro_duverneuil_couderc_jes_1992` | Azzaro, Duverneuil, Couderc (1992). Two-Dimensional Modeling of Low Pressure Chemical Vapor Deposition Hot Wall Tubular Reactors II. Systematic Analysis of Pure and Phosphorus In Situ Doped Polycrystalline Silicon Depositions. J. Electrochem. Soc. 139(1), 305-. `doi:10.1149/1.2069190` — 서지 미확인 | 유료 | 2026-12-13 사용자가 PDF 를 줌(8쪽). 서지는 PDF 쪽머리글과 일치하나 DOI·끝 쪽은 PDF 에서 확인하지 못했다. PDF 는 저장소에 넣지 않는다 | 참고(수치 없음) |
 | `azzaro_duverneuil_couderc_mmp_1992` | Azzaro, Duverneuil, Couderc (1992). Polycrystalline Silicon Deposition in LPCVD Reactors. Materials and Manufacturing Processes 7(1), 71-100. `doi:10.1080/10426919208947399` | 유료 | 2026-12-13 사용자가 PDF 를 줌(31쪽). 표지에 서지와 DOI 가 인쇄되어 있다. PDF 는 저장소에 넣지 않는다 | 참고(수치 없음) |
@@ -1834,6 +1847,7 @@ Wray, Connolly (1959). Thermal Conductivity of Clear Fused Silica at High Temper
 | `molflow_cern` | Kersevan, Ady (2019). MolFlow+ test-particle Monte Carlo vacuum simulator. CERN (GPL v3). `doi:10.18429/JACoW-IPAC2019-TUPMP037` | 무료 | 무료: CERN 배포 (GPL) | 참고(수치 없음) |
 | `morin_maita_physrev_1954` | Morin, Maita (1954). (제목 확인 필요). Physical Review 96, 28. — 서지 미확인 | 유료 | APS(Physical Review 96, 28). Timans 1993·Sato 1967 참고문헌으로만 확인. 제목은 원문 확인 필요 | 엔진 입력 |
 | `mrs_lpcvd_polysilicon_metrology_matrix` | 저자 미상 (None). Characterization and Metrology of Low Pressure Chemical Vapor Deposited (LPCVD) Polysilicon. MRS Online Proceedings Library (Cambridge). — 서지 미확인 | 무료 | 2026-12-22 5J 기획 탐색에서 웹 검색으로 찾은 서지 정보(전문은 읽지 않음) | 참고(수치 없음) |
+| `nist_handbook_ewma_pmc324` | 저자 미상 (연도 미상). NIST/SEMATECH e-Handbook 6.3.2.4 EWMA Control Charts. NIST. — 서지 미확인 | 무료 | 2026-12-23 5K 통합 물리엔진 준비 웹 검색에서 찾은 페이지(검색 결과 발췌로 읽음) | 참고(수치 없음) |
 | `oxford_instruments_plasma_training_2023` | 저자 미상 (2023). Oxford Instruments Plasma 장비 교육 과정 2023. Oxford Instruments. — 서지 미확인 | 무료 | 2026-12-22 5J 최종 제안을 위한 시뮬레이터 구성 조사에서 웹 검색으로 찾은 페이지(제품·교육 자료의 기능 설명만 확인) | 참고(수치 없음) |
 | `park_snu_phd_1997` | Park (1997). 실리콘계 박막제조 공정에서 열 및 물질전달과 입자역학에 관한 연구. 서울대학교 대학원 (박사, 지도교수 최만수). `hdl:10371/51868` | 확인 필요 | RISS 학위논문에서 제목 검색 → '원문보기'. S-Space 에는 파일이 없을 수 있음 | 문헌 맞춤값(비교용) |
 | `pierce_spicer_prb_1972` | Pierce, Spicer (1972). Electronic structure of amorphous Si from photoemission and optical studies. Phys. Rev. B 5, 3017-3029. `doi:10.1103/PhysRevB.5.3017` | 유료 | 값은 refractiveindex.info 데이터베이스에서 무료 | — |
@@ -1876,11 +1890,13 @@ Wray, Connolly (1959). Thermal Conductivity of Clear Fused Silica at High Temper
 | `us5618349_multi_hole_inner_tube` | 저자 미상 (연도 미상). 웨이퍼 안·웨이퍼 사이·배치 사이 균일도 향상 특허. USPTO/Google Patents. `US 5618349` — 서지 미확인 | 무료 | 웹 검색 결과에서 요약을 읽음(원문 전체는 읽지 않음). 식별자로 특허청·구글 특허 검색에서 확인 | 참고(수치 없음) |
 | `us5676869_vertical_heat_treatment_apparatus` | 저자 미상 (연도 미상). 수직 열처리 장치 특허. USPTO/Google Patents. `US 5676869` — 서지 미확인 | 무료 | 웹 검색 결과에서 요약을 읽음(원문 전체는 읽지 않음). 식별자로 특허청·구글 특허 검색에서 확인 | 참고(수치 없음) |
 | `us6027569_lpcvd_gas_injection` | 저자 미상 (연도 미상). LPCVD 로 가스 주입 시스템 특허. USPTO/Google Patents. `US 6027569` — 서지 미확인 | 무료 | 웹 검색 결과에서 요약을 읽음(원문 전체는 읽지 않음). 식별자로 특허청·구글 특허 검색에서 확인 | 참고(수치 없음) |
+| `us6161054_cell_control` | 저자 미상 (연도 미상). Cell control method and apparatus (US 6161054). USPTO. `US6161054` — 서지 미확인 | 무료 | 2026-12-23 5K 통합 물리엔진 준비 웹 검색에서 찾은 페이지(검색 결과 발췌로 읽음) | 참고(수치 없음) |
 | `us6187102_thermal_treatment_double_tube` | 저자 미상 (연도 미상). 열처리 장치 특허(이중관). USPTO/Google Patents. `US 6187102` — 서지 미확인 | 무료 | 웹 검색 결과에서 요약을 읽음(원문 전체는 읽지 않음). 식별자로 특허청·구글 특허 검색에서 확인 | 참고(수치 없음) |
 | `us6197373_lpcvd_gas_injection_methods` | 저자 미상 (연도 미상). LPCVD 로 가스 주입 방법 특허. USPTO/Google Patents. `US 6197373` — 서지 미확인 | 무료 | 웹 검색 결과에서 요약을 읽음(원문 전체는 읽지 않음). 식별자로 특허청·구글 특허 검색에서 확인 | 참고(수치 없음) |
 | `us6222164_temperature_control_thermal_reactor` | 저자 미상 (None). Temperature control system for a thermal reactor (US 6222164). USPTO. `US6222164` — 서지 미확인 | 무료 | 2026-12-22 5J 기획 탐색에서 웹 검색으로 찾은 서지 정보(전문은 읽지 않음) | 참고(수치 없음) |
 | `us6407368_flat_zone_profile` | 저자 미상 (연도 미상). 저압 수직 로의 평탄 온도 분포 유지 특허. USPTO/Google Patents. `US 6407368` — 서지 미확인 | 무료 | 웹 검색 결과에서 요약을 읽음(원문 전체는 읽지 않음). 식별자로 특허청·구글 특허 검색에서 확인 | 참고(수치 없음) |
 | `us6692249_hot_liner_fixture` | 저자 미상 (연도 미상). 뜨거운 라이너 삽입·제거 지그 특허. USPTO/Google Patents. `US 6692249` — 서지 미확인 | 무료 | 웹 검색 결과에서 요약을 읽음(원문 전체는 읽지 않음). 식별자로 특허청·구글 특허 검색에서 확인 | 참고(수치 없음) |
+| `us6706205_processing_article` | 저자 미상 (연도 미상). Semiconductor processing article (US 6706205). USPTO. `US6706205` — 서지 미확인 | 무료 | 2026-12-23 5K 통합 물리엔진 준비 웹 검색에서 찾은 페이지(검색 결과 발췌로 읽음) | 참고(수치 없음) |
 | `us6909993_lpcvd_gas_supply_mfc` | 저자 미상 (연도 미상). 제조 장치 고장 진단 특허(LPCVD). USPTO/Google Patents. `US 6909993` — 서지 미확인 | 무료 | 웹 검색 결과에서 요약을 읽음(원문 전체는 읽지 않음). 식별자로 특허청·구글 특허 검색에서 확인 | 참고(수치 없음) |
 | `us6929699_gas_injectors_vertical_furnace` | 저자 미상 (연도 미상). 수직 로 가스 주입관(injector) 특허. USPTO/Google Patents. `US 6929699` — 서지 미확인 | 무료 | 웹 검색 결과에서 요약을 읽음(원문 전체는 읽지 않음). 식별자로 특허청·구글 특허 검색에서 확인 | 참고(수치 없음) |
 | `us6937963_lpcvd_water_cooled_trap` | 저자 미상 (연도 미상). 생산 설비 불규칙 정지 회피 특허(LPCVD). USPTO/Google Patents. `US 6937963` — 서지 미확인 | 무료 | 웹 검색 결과에서 요약을 읽음(원문 전체는 읽지 않음). 식별자로 특허청·구글 특허 검색에서 확인 | 참고(수치 없음) |
