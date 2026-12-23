@@ -1,0 +1,860 @@
+{
+ "notice": "2단계 조건부 완료: 독립 검증 없음. 엔진은 소진 자료에서의 일관성만 확인됨.",
+ "pass": false,
+ "seconds": 859,
+ "partial": false,
+ "items": {
+  "P5": {
+   "pass": true,
+   "fail": [],
+   "rows": [
+    {
+     "h": 0.006085,
+     "sum": 2.220446049250313e-16,
+     "reciprocity": 0.0,
+     "mc": 0.0007349673382327504
+    },
+    {
+     "h": 0.03,
+     "sum": 2.220446049250313e-16,
+     "reciprocity": 0.0,
+     "mc": 0.0009017042019897614
+    },
+    {
+     "h": 0.2,
+     "sum": 0.0,
+     "reciprocity": 0.0,
+     "mc": 0.0008443146169868632
+    }
+   ]
+  },
+  "P2": {
+   "pass": true,
+   "fail": [],
+   "max_dev_K": 1.375610736431554e-11
+  },
+  "P3": {
+   "pass": true,
+   "fail": [],
+   "got": 0.01113080870141453,
+   "want": 0.011301518144231429,
+   "rel": 0.015105000995289553
+  },
+  "P7": {
+   "pass": true,
+   "fail": [],
+   "rows": [
+    {
+     "T": 610,
+     "P": 250,
+     "q": 120,
+     "ref_nm_min": 2.6381696433001007,
+     "live_nm_min": 2.62765130408979,
+     "mean_rel": -0.003986983641110053,
+     "shape": 0.0030618428204665094
+    },
+    {
+     "T": 580,
+     "P": 250,
+     "q": 120,
+     "ref_nm_min": 1.546339954430466,
+     "live_nm_min": 1.5415945837927283,
+     "mean_rel": -0.003068775804532131,
+     "shape": 0.006573686667252332
+    },
+    {
+     "T": 640,
+     "P": 250,
+     "q": 120,
+     "ref_nm_min": 3.3683752556353546,
+     "live_nm_min": 3.3528358750941902,
+     "mean_rel": -0.004613316320729588,
+     "shape": 0.0018093402207863818
+    },
+    {
+     "T": 610,
+     "P": 500,
+     "q": 120,
+     "ref_nm_min": 2.733108595794842,
+     "live_nm_min": 2.7196218935164698,
+     "mean_rel": -0.0049345650952629105,
+     "shape": 0.011587284813653786
+    },
+    {
+     "T": 610,
+     "P": 100,
+     "q": 60,
+     "ref_nm_min": 1.476628285106166,
+     "live_nm_min": 1.4736879323582865,
+     "mean_rel": -0.001991261292728197,
+     "shape": 0.0003712019103562225
+    }
+   ]
+  },
+  "P8": {
+   "pass": true,
+   "fail": [],
+   "rows": [
+    {
+     "leak": 10.0,
+     "slope": 10.00000000005136,
+     "r2": 1.0
+    },
+    {
+     "leak": 30.0,
+     "slope": 29.99999999987005,
+     "r2": 1.0
+    },
+    {
+     "leak": 100.0,
+     "slope": 99.99999999990659,
+     "r2": 1.0
+    }
+   ]
+  },
+  "P14": {
+   "pass": true,
+   "fail": [],
+   "rows": [
+    {
+     "wafers": 120,
+     "mean_nm_min": 2.3672541725617178,
+     "sih4_conversion": 0.8631638544904422
+    },
+    {
+     "wafers": 90,
+     "mean_nm_min": 2.7887532003856217,
+     "sih4_conversion": 0.8260662031733168
+    },
+    {
+     "wafers": 60,
+     "mean_nm_min": 3.407397220997704,
+     "sih4_conversion": 0.774176411537443
+    }
+   ]
+  },
+  "P16": {
+   "pass": true,
+   "fail": [],
+   "ticks_per_s": 809.1926518665709,
+   "realtime_factor": 404.59632593328547
+  },
+  "P1": {
+   "pass": true,
+   "fail": [],
+   "rel": 5.155291154227208e-06,
+   "input_J": 27849663.58910514,
+   "loss_J": 30691895.865836304,
+   "stored_change_J": -2842088.703606814
+  },
+  "P6": {
+   "pass": true,
+   "fail": [],
+   "rel": {
+    "Si": 1.0055869095989692e-14,
+    "H": 1.4271490243804953e-14,
+    "N": 4.107483641539997e-16
+   },
+   "film_mol": 0.13294026900210856,
+   "sih4_in_mol": 0.17664876326887213
+  },
+  "P9": {
+   "pass": true,
+   "fail": [],
+   "dilution_got": 0.08900671516444061,
+   "dilution_want": 0.08847755103438984,
+   "rel": 0.005980772793373168,
+   "dep_Pa": 5.563867224674251,
+   "end_ratio": 2.6609768223635765e-50,
+   "max_rise_Pa": 0.0
+  },
+  "P10": {
+   "pass": true,
+   "fail": [],
+   "t_end": 11469.5,
+   "pressure_dev": 2.8576322258277997e-05,
+   "states": [
+    "EXECUTING",
+    "IDLE"
+   ]
+  },
+  "P15": {
+   "pass": true,
+   "fail": [],
+   "wall_after_one_run_um": 0.16513395430917505
+  },
+  "P12": {
+   "pass": false,
+   "fail": [
+    "끝 처짐 부호: slot1 − 가운데 = +0.03 K (차가워야 함)"
+   ],
+   "P_mTorr": 324.99999999999864,
+   "droop_K": {
+    "slot1": 0.033669275499050855,
+    "slot120": -1.2754800353910696
+   },
+   "badgwell_K": [
+    -21.3,
+    -27.4
+   ],
+   "edge_center_peak_K": 103.15607042036004,
+   "seo2026_K": [
+    12.8,
+    15.55
+   ],
+   "note": "비율은 설명용. 수평로 150장 대 수직로 120장, seo2026 은 대기 뒤 증착 조건이 다름"
+  },
+  "P4": {
+   "pass": true,
+   "fail": [],
+   "base_peak_K": 72.07120304373097,
+   "rows": [
+    {
+     "case": "고리 두 배(24)",
+     "dT_K": 0.13217147047578237,
+     "peak_K": 73.6360581162279,
+     "peak_rel": 0.021712625936706198
+    },
+    {
+     "case": "벽 120",
+     "dT_K": 0.12159413534936903,
+     "peak_K": 72.30075623197547,
+     "peak_rel": 0.0031850888919560116
+    },
+    {
+     "case": "시간 간격 절반",
+     "dT_K": 1.939351875535067e-05,
+     "peak_K": 72.13066673628305,
+     "peak_rel": 0.0008250686826469789
+    }
+   ],
+   "note": "고정 전력에서 비교"
+  },
+  "P13": {
+   "pass": true,
+   "fail": [],
+   "scenarios": [
+    "정상",
+    "펌프 정지",
+    "누설",
+    "SiH4 MFC 고착",
+    "열전대 단선"
+   ]
+  },
+  "P11": {
+   "pass": true,
+   "fail": [],
+   "rows": [
+    {
+     "fault": "pump_stop",
+     "lumped": [
+      [
+       "PRESS_DEV",
+       "PUMP_FAIL"
+      ],
+      "ABORTING"
+     ],
+     "field": [
+      [
+       "PRESS_DEV",
+       "PUMP_FAIL"
+      ],
+      "ABORTING"
+     ],
+     "same": true
+    },
+    {
+     "fault": "exhaust_fail",
+     "lumped": [
+      [
+       "EXHAUST_FAIL",
+       "PRESS_DEV"
+      ],
+      "ABORTING"
+     ],
+     "field": [
+      [
+       "EXHAUST_FAIL",
+       "PRESS_DEV"
+      ],
+      "ABORTING"
+     ],
+     "same": true
+    },
+    {
+     "fault": "power_fail",
+     "lumped": [
+      [
+       "POWER_FAIL"
+      ],
+      "INIT"
+     ],
+     "field": [
+      [
+       "POWER_FAIL"
+      ],
+      "INIT"
+     ],
+     "same": true
+    },
+    {
+     "fault": "tc_break",
+     "lumped": [
+      [
+       "TC_BREAK"
+      ],
+      "ALARM_HOLD"
+     ],
+     "field": [
+      [
+       "TC_BREAK"
+      ],
+      "ALARM_HOLD"
+     ],
+     "same": true
+    },
+    {
+     "fault": "heater_open",
+     "lumped": [
+      [
+       "HEATER_BREAK"
+      ],
+      "ALARM_HOLD"
+     ],
+     "field": [
+      [
+       "HEATER_BREAK"
+      ],
+      "ALARM_HOLD"
+     ],
+     "same": true
+    },
+    {
+     "fault": "heater_stuck_on",
+     "lumped": [
+      [
+       "HEATER_SHORT"
+      ],
+      "ABORTING"
+     ],
+     "field": [
+      [
+       "HEATER_SHORT"
+      ],
+      "ABORTING"
+     ],
+     "same": true
+    },
+    {
+     "fault": "mfc_stuck",
+     "lumped": [
+      [
+       "MFC_DEV"
+      ],
+      "ALARM_HOLD"
+     ],
+     "field": [
+      [
+       "MFC_DEV"
+      ],
+      "ALARM_HOLD"
+     ],
+     "same": true
+    },
+    {
+     "fault": "throttle_stuck",
+     "lumped": [
+      [
+       "PRESS_DEV"
+      ],
+      "ALARM_HOLD"
+     ],
+     "field": [
+      [
+       "PRESS_DEV"
+      ],
+      "ALARM_HOLD"
+     ],
+     "same": true
+    },
+    {
+     "fault": "leak",
+     "lumped": [
+      [],
+      "EXECUTING"
+     ],
+     "field": [
+      [],
+      "EXECUTING"
+     ],
+     "same": true
+    },
+    {
+     "fault": "cab_exhaust",
+     "lumped": [
+      [
+       "CAB_EXHAUST",
+       "SUPPLY_LOST"
+      ],
+      "ABORTING"
+     ],
+     "field": [
+      [
+       "CAB_EXHAUST",
+       "SUPPLY_LOST"
+      ],
+      "ABORTING"
+     ],
+     "same": true
+    },
+    {
+     "fault": "gas_ppm",
+     "lumped": [
+      [
+       "GAS_LEAK",
+       "GAS_WARN",
+       "SUPPLY_LOST"
+      ],
+      "ABORTING"
+     ],
+     "field": [
+      [
+       "GAS_LEAK",
+       "GAS_WARN",
+       "SUPPLY_LOST"
+      ],
+      "ABORTING"
+     ],
+     "same": true
+    },
+    {
+     "fault": "line_break",
+     "lumped": [
+      [
+       "EXCESS_FLOW",
+       "SUPPLY_LOST"
+      ],
+      "ALARM_HOLD"
+     ],
+     "field": [
+      [
+       "EXCESS_FLOW",
+       "SUPPLY_LOST"
+      ],
+      "ALARM_HOLD"
+     ],
+     "same": true
+    },
+    {
+     "fault": "cooling",
+     "lumped": [
+      [
+       "UTILITY_LOW"
+      ],
+      "ALARM_HOLD"
+     ],
+     "field": [
+      [
+       "UTILITY_LOW"
+      ],
+      "ALARM_HOLD"
+     ],
+     "same": true
+    },
+    {
+     "fault": "tool_exhaust",
+     "lumped": [
+      [
+       "UTILITY_LOW"
+      ],
+      "ALARM_HOLD"
+     ],
+     "field": [
+      [
+       "UTILITY_LOW"
+      ],
+      "ALARM_HOLD"
+     ],
+     "same": true
+    },
+    {
+     "fault": "n2_psig",
+     "lumped": [
+      [
+       "N2_LOW",
+       "SUPPLY_LOST"
+      ],
+      "ALARM_HOLD"
+     ],
+     "field": [
+      [
+       "N2_LOW",
+       "SUPPLY_LOST"
+      ],
+      "ALARM_HOLD"
+     ],
+     "same": true
+    },
+    {
+     "fault": "cda_psig",
+     "lumped": [
+      [
+       "CDA_LOW",
+       "SUPPLY_LOST"
+      ],
+      "ALARM_HOLD"
+     ],
+     "field": [
+      [
+       "CDA_LOW",
+       "SUPPLY_LOST"
+      ],
+      "ALARM_HOLD"
+     ],
+     "same": true
+    },
+    {
+     "fault": "emo",
+     "lumped": [
+      [
+       "EMO",
+       "POWER_FAIL"
+      ],
+      "INIT"
+     ],
+     "field": [
+      [
+       "EMO",
+       "POWER_FAIL"
+      ],
+      "INIT"
+     ],
+     "same": true
+    },
+    {
+     "fault": "robot_fault",
+     "lumped": [
+      [
+       "TRANSFER_ERR"
+      ],
+      "ALARM_HOLD"
+     ],
+     "field": [
+      [
+       "TRANSFER_ERR"
+      ],
+      "ALARM_HOLD"
+     ],
+     "same": true
+    }
+   ]
+  },
+  "Q5": {
+   "pass": true,
+   "fail": [],
+   "cases": 8,
+   "ewma_rel": 4.982680934517703e-13
+  },
+  "Q6": {
+   "pass": true,
+   "fail": [],
+   "role_cases": 24,
+   "tampers": 29
+  },
+  "Q4": {
+   "pass": true,
+   "fail": [],
+   "graded": 49,
+   "signatures": [
+    {
+     "cause": "leak",
+     "throttle": 13.903026615247228,
+     "P_now": 0.15404934467284193,
+     "cyl": 0.0,
+     "T_now": -0.17461065632051032,
+     "power_C": 2.330478250812604,
+     "power_CU": -0.6047682626054325,
+     "H2": -9.616590720080353,
+     "N2": 11.942612918661954,
+     "alarms": []
+    },
+    {
+     "cause": "mfc_high",
+     "throttle": 21.420176604018636,
+     "P_now": 0.03521925078362642,
+     "cyl": 30.00000002778924,
+     "T_now": -0.16542986560943973,
+     "power_C": 2.111255037567105,
+     "power_CU": -0.6587959268813961,
+     "H2": -2.6594145097001842,
+     "N2": -0.008269718690979484,
+     "alarms": []
+    },
+    {
+     "cause": "gauge_low",
+     "throttle": -16.82565305228441,
+     "P_now": -0.0006143902815551883,
+     "cyl": 0.0,
+     "T_now": -0.1802138730056413,
+     "power_C": 2.449164717287914,
+     "power_CU": -0.5131979430659612,
+     "H2": 0.5264959567688834,
+     "N2": -0.00019841456813677466,
+     "alarms": []
+    },
+    {
+     "cause": "tc_high",
+     "throttle": -0.05174851887622367,
+     "P_now": -0.018446537272978958,
+     "cyl": 0.0,
+     "T_now": 2.9579017890810064,
+     "power_C": -184.87143813144507,
+     "power_CU": 19.38803187003046,
+     "H2": -0.0698214758653819,
+     "N2": 4.098501425446599e-05,
+     "alarms": []
+    },
+    {
+     "cause": "gauge_high",
+     "throttle": 19.551740167160446,
+     "P_now": 0.024233264297436108,
+     "cyl": 0.0,
+     "T_now": -0.16256078831042942,
+     "power_C": 2.047713933722008,
+     "power_CU": -0.6875848194317484,
+     "H2": -0.39664411029660585,
+     "N2": 0.00016494202420333504,
+     "alarms": []
+    },
+    {
+     "cause": "mfc_low",
+     "throttle": -19.06744803265822,
+     "P_now": -0.0031295838072935567,
+     "cyl": -30.00000002778927,
+     "T_now": -0.16193282680274024,
+     "power_C": 2.0470266895102895,
+     "power_CU": -0.654581944825054,
+     "H2": 2.898059238680773,
+     "N2": 0.013671477621484733,
+     "alarms": []
+    },
+    {
+     "cause": "throttle",
+     "throttle": 1.983389332215026,
+     "P_now": -5.320750596028432,
+     "cyl": 0.0,
+     "T_now": -0.18019429020671396,
+     "power_C": 2.4432927568479386,
+     "power_CU": -0.5439023939030108,
+     "H2": -0.04751650883140712,
+     "N2": 2.837187801418839e-05,
+     "alarms": []
+    }
+   ]
+  },
+  "Q3": {
+   "pass": true,
+   "fail": [],
+   "counts": {
+    "규격 3 %": 0,
+    "규격 5 %": 0,
+    "규격 10 %": 0
+   }
+  },
+  "Q8": {
+   "pass": true,
+   "fail": [],
+   "status": "done",
+   "offsets": [
+    4.16,
+    2.653,
+    0.0,
+    -3.384,
+    -7.093
+   ],
+   "before_pct": 23.67043694884588,
+   "after_pct": 1.1671507803599412,
+   "iterations": 4
+  },
+  "Q2": {
+   "pass": true,
+   "fail": [],
+   "worst": {
+    "S04_EVAC1/heat": 0.4987077574365486,
+    "S04_EVAC1/film": 0,
+    "S04_EVAC1/gas": 0,
+    "S14_DEPOSIT/heat": 0.49574296185008393,
+    "S14_DEPOSIT/film": 0.499327839965531,
+    "S14_DEPOSIT/gas": 0.49762547893230646
+   }
+  },
+  "Q1": {
+   "pass": true,
+   "fail": [],
+   "rows": [
+    {
+     "size": "폰",
+     "screen": "physics",
+     "over": 0,
+     "scrOver": 0,
+     "buttons": 8,
+     "title": "물리엔진"
+    },
+    {
+     "size": "폰",
+     "screen": "lab",
+     "over": 0,
+     "scrOver": 0,
+     "buttons": 7,
+     "title": "공정 실험실"
+    },
+    {
+     "size": "폰",
+     "screen": "spc",
+     "over": 0,
+     "scrOver": 0,
+     "buttons": 5,
+     "title": "공정 관리"
+    },
+    {
+     "size": "폰",
+     "screen": "train",
+     "over": 0,
+     "scrOver": 0,
+     "buttons": 2,
+     "title": "고장 진단"
+    },
+    {
+     "size": "폰",
+     "screen": "library",
+     "over": 0,
+     "scrOver": 0,
+     "buttons": 6,
+     "title": "레시피 버전"
+    },
+    {
+     "size": "폰",
+     "screen": "train+",
+     "over": 0,
+     "scrOver": 0,
+     "buttons": 9,
+     "title": "고장 진단"
+    },
+    {
+     "size": "노트북",
+     "screen": "physics",
+     "over": 0,
+     "scrOver": 0,
+     "buttons": 8,
+     "title": "물리엔진"
+    },
+    {
+     "size": "노트북",
+     "screen": "lab",
+     "over": 0,
+     "scrOver": 0,
+     "buttons": 7,
+     "title": "공정 실험실"
+    },
+    {
+     "size": "노트북",
+     "screen": "spc",
+     "over": 0,
+     "scrOver": 0,
+     "buttons": 5,
+     "title": "공정 관리"
+    },
+    {
+     "size": "노트북",
+     "screen": "train",
+     "over": 0,
+     "scrOver": 0,
+     "buttons": 2,
+     "title": "고장 진단"
+    },
+    {
+     "size": "노트북",
+     "screen": "library",
+     "over": 0,
+     "scrOver": 0,
+     "buttons": 6,
+     "title": "레시피 버전"
+    },
+    {
+     "size": "노트북",
+     "screen": "train+",
+     "over": 0,
+     "scrOver": 0,
+     "buttons": 9,
+     "title": "고장 진단"
+    },
+    {
+     "size": "데스크톱",
+     "screen": "physics",
+     "over": 0,
+     "scrOver": 0,
+     "buttons": 8,
+     "title": "물리엔진"
+    },
+    {
+     "size": "데스크톱",
+     "screen": "lab",
+     "over": 0,
+     "scrOver": 0,
+     "buttons": 7,
+     "title": "공정 실험실"
+    },
+    {
+     "size": "데스크톱",
+     "screen": "spc",
+     "over": 0,
+     "scrOver": 0,
+     "buttons": 5,
+     "title": "공정 관리"
+    },
+    {
+     "size": "데스크톱",
+     "screen": "train",
+     "over": 0,
+     "scrOver": 0,
+     "buttons": 2,
+     "title": "고장 진단"
+    },
+    {
+     "size": "데스크톱",
+     "screen": "library",
+     "over": 0,
+     "scrOver": 0,
+     "buttons": 6,
+     "title": "레시피 버전"
+    },
+    {
+     "size": "데스크톱",
+     "screen": "train+",
+     "over": 0,
+     "scrOver": 0,
+     "buttons": 9,
+     "title": "고장 진단"
+    }
+   ]
+  },
+  "Q7": {
+   "pass": true,
+   "fail": []
+  },
+  "Q3_보강": {
+   "pass": true,
+   "fail": [],
+   "counts": {
+    "보정 없음, 3 %": 0,
+    "보정 없음, 5 %": 0,
+    "보정 없음, 10 %": 0,
+    "구역 보정, 3 %": 9,
+    "구역 보정, 5 %": 9,
+    "구역 보정, 10 %": 10
+   },
+   "note": "1회차 Q3 는 규격 안 조건이 0개라 약한 시험이었다. 구역 보정 레시피를 더해 따로 한 번 돌린 결과"
+  }
+ },
+ "note": "정식 1회차 24항목 + Q3 보강 1회"
+}

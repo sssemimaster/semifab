@@ -283,36 +283,36 @@ def drain(d):
 
 
 def Q3():
-    f = []
+    f, counts = [], {}
     d, draft = lab_session()
-    api.call("deposit", "act", {"control": "lab.grid", "draft": draft})
+    # 표준 레시피는 규격 안 조건이 하나도 없어 비율 비교가 0 = 0 이 된다. 자동 구역 보정을 넣은 레시피로도 센다(1회차 뒤에 더함)
+    api.call("deposit", "act", {"control": "lab.tune", "draft": draft})
     drain(d)
-    rows = d.lab.grid_rows()
-    if len(rows) != 27:
-        f.append(f"격자 {len(rows)}개")
-    counts = {}
-    for spec in (3.0, 5.0, 10.0):
-        api.call("deposit", "act", {"control": "lab.spec", "arg": spec, "draft": draft})
-        mine = 0
-        for r in d.lab.grid_rows():
-            c = dp.Condition(tuple([r["T"] + 273.15] * 5), r["P"] * MTORR, r["Q"], 0.0)
-            if "direct" not in counts:
-                counts["direct"] = {}
-            if c not in counts["direct"]:
-                counts["direct"][c] = dp.solve(c).wafer_growth_m_s
-            g = counts["direct"][c]
-            a = d.calcs[False].cache[d.lab.grid_condition(r)].wafer_growth_m_s
-            if not np.array_equal(a, g):
-                f.append(f"{r['T']}/{r['P']}/{r['Q']}: 개별 실행과 다름")
+    tuned = {**draft, "zone_offset_C": list(d.lab.tune["hist"][-1]["off"])}
+    for name, dr in (("보정 없음", draft), ("구역 보정", tuned)):
+        api.call("deposit", "act", {"control": "lab.grid", "draft": dr})
+        drain(d)
+        rows = d.lab.grid_rows()
+        if len(rows) != 27:
+            f.append(f"{name}: 격자 {len(rows)}개")
+        mine = {}
+        for r in rows:
+            c = dp.Condition(tuple(r["T"] + o + 273.15 for o in dr["zone_offset_C"]), r["P"] * MTORR, r["Q"], 0.0)
+            g = dp.solve(c).wafer_growth_m_s
+            if not np.array_equal(d.calcs[False].cache[d.lab.grid_condition(r)].wafer_growth_m_s, g):
+                f.append(f"{name} {r['T']}/{r['P']}/{r['Q']}: 개별 실행과 다름")
             p = [float(v) for v in g[10:110]]
-            u = (max(p) - min(p)) / (max(p) + min(p)) * 100
-            t = 100.0 / (sum(p) / 100 * 6e10)
-            mine += u <= spec and 10.0 <= t <= 90.0
-        shown = next(x["value"] for b in d.view("lab")["blocks"] for x in b.get("rows", []) if isinstance(x, dict) and x.get("id") == "lab.window")
-        if not shown.startswith(f"{mine}/27"):
-            f.append(f"규격 {spec}: 화면 {shown}, 직접 세기 {mine}/27")
-        counts[f"규격 {spec:g} %"] = mine
-    counts.pop("direct")
+            u, t = (max(p) - min(p)) / (max(p) + min(p)) * 100, 100.0 / (sum(p) / 100 * 6e10)
+            for spec in (3.0, 5.0, 10.0):
+                mine[spec] = mine.get(spec, 0) + (u <= spec and 10.0 <= t <= 90.0)
+        for spec, n in mine.items():
+            api.call("deposit", "act", {"control": "lab.spec", "arg": spec, "draft": dr})
+            shown = next(x["value"] for b in d.view("lab")["blocks"] for x in b.get("rows", []) if isinstance(x, dict) and x.get("id") == "lab.window")
+            if not shown.startswith(f"{n}/27"):
+                f.append(f"{name}, 규격 {spec}: 화면 {shown}, 직접 세기 {n}/27")
+            counts[f"{name}, {spec:g} %"] = n
+    if not 0 < max(counts.values()) or len(set(counts.values())) < 2:
+        f.append(f"규격 안 조건이 없어 비율 시험이 성립하지 않음 {counts}")
     return res(f, counts=counts)
 
 

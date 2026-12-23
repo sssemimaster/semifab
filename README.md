@@ -21,6 +21,7 @@
 | 경로 | 내용 |
 |---|---|
 | `src/semifab/` | 물리 엔진과 장비 제어기 (Python) |
+| `src/semifab/field/` | 정밀 엔진: 웨이퍼 120장·관 벽·가스·막을 시간에 따라 함께 푸는 모형 ([결과와 한계](docs/phase5k_results.md)) |
 | `data/` | 출처가 붙은 파라미터·검증 데이터 ([규칙](data/README.md)) |
 | `docs/` | 단계별 기록과 조사 결과 |
 | `tools/pyodide_check/` | 브라우저(Pyodide)에서 라이브러리가 도는지 점검 |
