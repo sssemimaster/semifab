@@ -164,7 +164,7 @@ def U1(rig):
 
 
 # ---------------------------------------------------------------- U2 / U5
-ASK = {"idle": {"emo.press", "pm.clean"}, "deposit": {"cmd.abort", "emo.press", "pm.clean", "cab.close_cylinder", "cab.close_av", "cab.open_door"}}
+ASK = {"empty": {"cmd.abort", "emo.press", "pm.clean"}, "idle": {"cmd.abort", "emo.press"}, "deposit": {"cmd.abort", "emo.press", "cab.close_cylinder", "cab.close_av", "cab.open_door"}}
 
 
 def controls_of(pg):
@@ -208,8 +208,8 @@ def u2u5(rig):
         return _U2U5
     f2, f5, n2, asked = [], [], 0, set()
     for size in ((1366, 768), (390, 844)):
-        for st in ("idle", "deposit"):
-            pg, s = open_page(rig, size, state="ready" if st == "idle" else st)
+        for st in ("empty", "idle", "deposit"):   # empty: 막 켠 상태(보트가 비어야 관 세정이 켜진다)
+            pg, s = open_page(rig, size, state={"idle": "ready", "empty": "idle"}.get(st, st))
             if st == "idle":   # 대기 상태(런을 돌지 않음)
                 pg.evaluate("__test.refresh()")
             stub(pg)

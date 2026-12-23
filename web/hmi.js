@@ -353,7 +353,7 @@ const HMI = { on: new URLSearchParams(location.search).get("plant") !== "lumped"
     const KIND = { do: "다음", fix: "먼저", cause: "원인", wait: "진행", alarm: "경보", done: "끝" };
     paint(el("dock").querySelector(".guide"), g ? `<span class="kd">${KIND[g.kind] || ""}</span><span class="tx">${E(g.text.replace(/^경보: /, ""))}</span>${g.control ? `<button type="button" data-k="gd" class="pri" data-control="${E(g.control)}" data-arg="${E(JSON.stringify(g.arg ?? null))}">${ic(CTL_ICON[g.control])}${E(g.label || "실행")}</button>` : ""}` : "");
     el("dock").querySelector(".guide").className = `guide ${g ? g.kind : ""}`;
-    paint(el("cmdbar"), cmds.map((c) => `<button type="button" data-k="${E(c.id)}" ${attrs(c)} class="${cls(c.id, false)}">${ic(CTL_ICON[c.id])}${E(c.id === "cmd.abort" && HMI.needsAsk(c.id) && running() ? "런 중단" : c.label)}</button>`).join(""));
+    paint(el("cmdbar"), cmds.map((c) => `<button type="button" data-k="${E(c.id)}" ${attrs(c)} class="${cls(c.id, false)}">${ic(CTL_ICON[c.id])}${E(c.id === "cmd.abort" && running() ? "런 중단" : c.label)}</button>`).join(""));
     const tb = [["main", "메인"], ["scene", "입체 장면"], ["physics", "물리엔진"], ["alarm", "경보"], ["menu", "메뉴"]];
     paint(el("tabs"), tb.map(([k, t]) => { const on = k === "scene" ? scene3dOpen : k === screen && !scene3dOpen; return `<button type="button" data-tab="${k}" class="${on ? "cur" : ""}"${on ? ' aria-current="page"' : ""}>${ic(k)}${t}${k === "alarm" && h.alarm_count ? `<span class="n">${h.alarm_count}</span>` : ""}</button>`; }).join(""));
     if (seenDep !== screen) { seenDep = screen; hideTip(); const c = el("nav").querySelector(".cur"); if (c && !narrow()) { const m = c.closest(".mn-scroll"), a = c.getBoundingClientRect(), z = m.getBoundingClientRect(); if (a.bottom > z.bottom || a.top < z.top) m.scrollTop += a.top - z.top - z.height / 2; } }
@@ -369,7 +369,12 @@ const HMI = { on: new URLSearchParams(location.search).get("plant") !== "lumped"
   // ------------------------------------------------------------ 한 번 더 묻기
   const running = () => ui.header && ["EXECUTING", "PAUSE", "ALARM_HOLD"].includes(ui.header.state_code);
   HMI.needsAsk = (id) => {
-    if (id === "cmd.abort" && ui.header && ui.header.state_code !== "SETUP" && ui.header.state_code !== "READY") return { t: "런을 중단할까요?", p: ["SiH4 를 끊고 배기·퍼지한 뒤 대기로 돌아갑니다. 증착 중이면 장비 시간으로 약 1시간 40분 걸립니다.", "막은 지금 두께에서 멈추고 이 런은 다시 이어 갈 수 없습니다."], y: "런 중단", n: "계속 운전" };
+    if (id === "cmd.abort") {
+      const c = ui.header && ui.header.state_code;
+      if (c === "SETUP" || c === "READY") return { t: "시작 준비를 취소할까요?", p: ["고른 레시피를 내려놓고 대기로 돌아갑니다. 웨이퍼와 가스는 그대로입니다."], y: "준비 취소", n: "그대로 두기" };
+      if (!running()) return { t: "중단 정리를 돌릴까요?", p: ["지금은 도는 런이 없습니다. 그래도 배기·퍼지 정리가 장비 시간으로 약 45분 돕니다."], y: "정리 시작", n: "그만두기" };
+      return { t: "런을 중단할까요?", p: ["SiH4 를 끊고 배기·퍼지한 뒤 대기로 돌아갑니다. 증착 중이면 장비 시간으로 약 50분 걸립니다.", "막은 지금 두께에서 멈추고 이 런은 다시 이어 갈 수 없습니다."], y: "런 중단", n: "계속 운전" };
+    }
     if (id === "emo.press") return { t: "비상 정지를 누를까요?", p: ["히터·가스·이송이 즉시 멈추고 장비가 초기화 전 상태가 됩니다.", "풀고 나서 초기화와 차단 복귀를 다시 해야 합니다."], y: "비상 정지", n: "누르지 않음" };
     if (id === "pm.clean") return { t: "반응관을 세정할까요?", p: ["관 벽과 받침에 쌓인 막이 0 이 됩니다. 되돌릴 수 없습니다."], y: "관 세정", n: "그만두기" };
     if (running() && (id === "cab.close_cylinder" || id === "cab.close_av")) return { t: "운전 중에 SiH4 를 잠글까요?", p: ["증착 단계라면 공급이 끊겨 경보 정지로 넘어갑니다."], y: "잠그기", n: "그대로 두기" };
@@ -384,9 +389,9 @@ const HMI = { on: new URLSearchParams(location.search).get("plant") !== "lumped"
   };
   HMI.confirm = (id, go) => { const q = HMI.needsAsk(id); if (!q) return false; openDlg(`<form method="dialog"><h2>${E(q.t)}</h2>${q.p.map((x) => `<p>${E(x)}</p>`).join("")}<div class="bs"><button class="btn" value="no" autofocus>${E(q.n)}</button><button class="btn danfill" value="yes">${E(q.y)}</button></div></form>`, go); return true; };
   HMI.dialog = (d) => openDlg(`<form method="dialog"><h2>${E(d.title)}</h2>${d.lines.map((x) => `<p>${E(x)}</p>`).join("")}<div class="bs"><button class="btn pri" value="ok" autofocus>확인</button></div></form>`);
-  const SAY = { "cmd.initialize": "초기화했습니다.", "cmd.select_recipe": "레시피를 장비에 적용했습니다.", "cmd.start": "런을 시작했습니다.", "cmd.hold": "일시 정지했습니다. 밸브와 온도는 그대로 유지됩니다.", "cmd.resume": "다시 진행합니다.", "cmd.abort": "런을 중단합니다. 배기와 퍼지를 시작합니다.", "cmd.ack": "확인했습니다. 다음 단계로 넘어갑니다.", "cmd.reset": "경보를 리셋했습니다.", "alarm.ack": "경보를 확인했습니다.", "pm.clean": "관을 세정했습니다.", "library.save": "새 버전으로 저장했습니다.", "library.submit": "검토를 요청했습니다.", "library.approve": "승인했습니다.", "library.retire": "폐기했습니다.", "library.load": "편집 중인 레시피로 불러왔습니다.", "emo.press": "비상 정지했습니다.", "emo.release": "비상 정지를 풀었습니다. 초기화가 필요합니다.", "train.start": "문제를 준비했습니다." };
+  const SAY = { "cmd.initialize": "초기화했습니다.", "cmd.select_recipe": "레시피를 장비에 적용했습니다.", "cmd.start": "런을 시작했습니다.", "cmd.hold": "일시 정지했습니다. 밸브와 온도는 그대로 유지됩니다.", "cmd.resume": "다시 진행합니다.", "cmd.abort": "대기로 돌아왔습니다.", "cmd.ack": "확인했습니다. 다음 단계로 넘어갑니다.", "cmd.reset": "경보를 리셋했습니다.", "alarm.ack": "경보를 확인했습니다.", "pm.clean": "관을 세정했습니다.", "library.save": "새 버전으로 저장했습니다.", "library.submit": "검토를 요청했습니다.", "library.approve": "승인했습니다.", "library.retire": "폐기했습니다.", "library.load": "편집 중인 레시피로 불러왔습니다.", "emo.press": "비상 정지했습니다.", "emo.release": "비상 정지를 풀었습니다. 초기화가 필요합니다.", "train.start": "문제를 준비했습니다." };
   HMI.said = [];
-  HMI.done = (id, r) => { if (!r || !r.ok || !SAY[id]) return; HMI.say(SAY[id]); };
+  HMI.done = (id, r) => { if (!r || !r.ok || !SAY[id]) return; HMI.say(id === "cmd.abort" && ui.header.state_code === "ABORTING" ? "중단했습니다. 배기와 퍼지를 시작합니다." : SAY[id]); };
   HMI.say = (t) => { HMI.said.push(t); const d = document.createElement("div"); d.textContent = t; el("toasts").appendChild(d); while (el("toasts").children.length > 3) el("toasts").firstChild.remove(); setTimeout(() => d.remove(), 3600); };
 
   // ------------------------------------------------------------ 준비
