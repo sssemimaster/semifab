@@ -158,7 +158,7 @@ class Recorder:
         if f.flow_sih4 <= 0.0:
             return
         count = SLOTS if self.boat_count is None else self.boat_count()
-        cond = Condition(tuple(f.thermal.W), f.chamber.P, f.flow_sih4, f.flow_n2)
+        cond = Condition(tuple(f.thermal.W), f.chamber.P, f.flow_sih4 * f.mfc_gain, f.flow_n2)
         self.add(f.current_step().name, cond, f.dt, count)
 
     def add(self, step: str, cond: Condition, seconds: float, boat_count: int = SLOTS) -> None:

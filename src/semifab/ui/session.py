@@ -15,7 +15,7 @@ from semifab.equipment import Carrier, Tool
 from semifab.equipment.tool import CHARGE_STEP, DISCHARGE_STEP
 from semifab.equipment.config import BOAT_SLOTS, MONITOR_SLOTS, slot_kind
 from semifab.furnace.config import MTORR, NOTICE, Recipe
-from semifab.furnace.machine import RECIPE_STEPS, TABLE
+from semifab.furnace.machine import RECIPE_STEPS, TABLE, Furnace
 from semifab.ui import texts as T
 
 RUNNING = ("EXECUTING", "PAUSE", "ALARM_HOLD")
@@ -61,8 +61,9 @@ def ctl(id_, label, enabled, arg=None, on=False):
 
 
 class Session:
-    def __init__(self) -> None:
-        self.tool = Tool()
+    def __init__(self, plant: str = "lumped") -> None:
+        self.plant = plant  # 5K: "field" 이면 정밀 엔진
+        self.tool = Tool(Furnace(plant=plant))
         self.recorder = Recorder().attach(self.tool)
         self.level = 1  # 1 작업자, 2 편집자, 3 엔지니어
         self.speed = 1

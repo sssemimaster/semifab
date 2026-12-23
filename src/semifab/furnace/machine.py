@@ -91,8 +91,11 @@ _WARM: dict = {}
 
 class Furnace:
     def __init__(self, dt: float = 0.5, standby_C: float = 610.0, cfg: Config | None = None, warmup_s: float = 4 * 3600.0,
-                 revision: int = 2):
-        """revision=1: 3단계 첫 판(수정 전), revision=2: 히터 감시 + 목표 궤적·앞먹임."""
+                 revision: int = 2, plant: str = "lumped"):
+        """revision=1: 3단계 첫 판(수정 전), revision=2: 히터 감시 + 목표 궤적·앞먹임.
+        plant="lumped": 3단계의 뭉친 모형(기본), "field": 5K 정밀 엔진(semifab.field). 제어기·인터록은 같다."""
+        if plant not in ("lumped", "field"):
+            raise ValueError(f"모르는 장비 모형: {plant}")
         self._default_cfg = cfg is None
         self.cfg = cfg or Config()
         self.dt = dt
@@ -100,17 +103,25 @@ class Furnace:
         self.revision = revision
         c = self.cfg
         self.t = 0.0
+        self.plant = plant
+        self.field = None
+        self.mfc_gain = 1.0  # 5K: SiH4 실제 유량 = 표시 × 이 값
         self.chamber = Chamber(c)
         self.throttle = Throttle(c)
         self.boat = Boat(c)
         self.thermal = Thermal(c, standby_C + 273.15)
+        if plant == "field":
+            from semifab.field import FieldPlant  # 기존 모형만 쓸 때는 부르지 않는다
+
+            self.field = FieldPlant(c, standby_C + 273.15)
+            self.chamber, self.thermal = self.field, self.field.thermal
         self.mfc_sih4 = MFC(c.sih4_full_scale, c.mfc_delay, c.mfc_tau)
         self.mfc_n2 = MFC(c.n2_full_scale, c.mfc_delay, c.mfc_tau)
 
         g = control.temperature_gains(c)
         self.inner = [control.PI(*g["inner"], 0.0, c.power_max) for _ in range(c.zones)]
         self.outer = [control.PI(*g["outer"], -c.spike_trim, c.spike_trim) for _ in range(c.zones)]
-        self.press = control.PI(*control.pressure_gains(c), 0.0, 1.0)
+        self.press = control.PI(*control.pressure_gains(c if self.field is None else self._hot_cfg()), 0.0, 1.0)
         self.zone_ref = [standby_C] * c.zones  # 구역별 목표 궤적
         self.zone_model = [standby_C] * c.zones  # profile 지연을 통과시킨 목표 (rev 1 은 궤적 그대로)
         self.zone_ff = [0.0] * c.zones  # spike 설정값 앞먹임 [K]
@@ -151,8 +162,44 @@ class Furnace:
         self.flow_n2 = 0.0
         self.decision: dict = {}
         self.events: list[dict] = []
-        if warmup_s:
+        if self.field is not None:
+            self._warm_field(warmup_s)
+        elif warmup_s:
             self._warmup(warmup_s)
+
+    # ------------------------------------------------------------------ 5K 정밀 엔진
+    def _hot_cfg(self) -> Config:
+        """압력 제어 이득 공식에 넣을 상수: 부피만 뜨거운 관의 유효 부피(몰수/압력)로 바꾼다. 공식은 그대로."""
+        g = self.field.gas
+        v = g.V_gap.sum() + g.V_cell.sum()
+        hot = copy.copy(self.cfg)
+        hot.volume = float(g.V_cold + v * 293.15 / (self.standby_C + 273.15))
+        return hot
+
+    def empty_boat(self) -> None:
+        """장비(Tool)에 붙일 때: 웨이퍼 없는 보트가 관 안에 있는 대기 상태로 시작한다."""
+        self.field.set_load([False] * 120)
+        self._warm_field(4 * 3600.0, "-empty")
+
+    def _warm_field(self, seconds: float, suffix: str = "") -> None:
+        """대기 온도 정상 상태. 저장된 상태(warm_state.json)가 있으면 읽고, 없으면 직접 돌린다."""
+        from semifab.field.plant import warm_state
+
+        s = warm_state(f"{self.standby_C:g}{suffix}") if self._default_cfg else None
+        if s is not None:
+            self.field.load_thermal_state(s["thermal"])
+            for pi, v in zip(self.inner + self.outer, s["pi"]):
+                pi.I, pi.out = v
+            self.power_cmd, self.power = list(s["power_cmd"]), list(s["power"])
+            return
+        for _ in range(int(round(seconds / self.dt))):
+            self.tick()
+        self.t = self._next_temp = self._next_press = 0.0
+        self.thermal.energy_in = self.thermal.energy_loss = 0.0
+
+    def warm_snapshot(self) -> dict:
+        return {"thermal": self.field.thermal_state(), "pi": [[p.I, p.out] for p in self.inner + self.outer],
+                "power_cmd": list(self.power_cmd), "power": list(self.power)}
 
     # ------------------------------------------------------------------ 초기 정상 상태
     def _warmup(self, seconds: float) -> None:
@@ -191,7 +238,11 @@ class Furnace:
     def read_tc(self, which: str, i: int) -> float | None:
         if self.faults.get("tc_break") == (i, which):
             return None
-        return getattr(self.thermal, which)[i] - 273.15
+        v = getattr(self.thermal, which)[i] - 273.15
+        drift = self.faults.get("tc_drift")
+        if drift is not None and which == "profile" and drift[0] == i:
+            v += drift[1]  # 5K: 열전대가 어긋나 읽음
+        return v
 
     def current_step(self) -> Step:
         if self.state == "ABORTING":
@@ -288,6 +339,10 @@ class Furnace:
     # ------------------------------------------------------------------ 고장
     def inject(self, name: str, value=None) -> None:
         self.faults[name] = value
+        if name == "mfc_drift":
+            self.mfc_gain = 1.0 + float(value)
+        if name == "gauge_drift":
+            self.chamber.gauge_gain = 1.0 + float(value)
 
     def clear(self, name: str) -> None:
         self.faults.pop(name, None)
@@ -295,6 +350,10 @@ class Furnace:
             self.mfc_sih4.stuck = self.mfc_n2.stuck = None
         if name == "throttle_stuck":
             self.throttle.stuck = None
+        if name == "mfc_drift":
+            self.mfc_gain = 1.0
+        if name == "gauge_drift":
+            self.chamber.gauge_gain = 1.0
 
     # ------------------------------------------------------------------ 한 틱
     def tick(self) -> None:
@@ -477,12 +536,18 @@ class Furnace:
             q_n2 = self.mfc_n2.advance(self.t, dt)
         self.flow_sih4, self.flow_n2 = q_sih4, q_n2
         leak = self.faults.get("leak", cfg.leak_normal_mTorr_min)
-        Q = (q_sih4 + q_n2) * SCCM + leak * MTORR / 60.0 * cfg.volume
+        q_true = q_sih4 if self.mfc_gain == 1.0 else q_sih4 * self.mfc_gain  # 표시는 flow_sih4, 실제로 들어간 양은 q_true
         S = 0.0
         if path:
             S = self.throttle.speed(cfg.soft_conductance) if soft else self.throttle.speed()
-        self.chamber.advance(dt, Q, S, not door_closed)
-        self.thermal.advance(dt, self.power, self.boat.inserted)
+        if self.field is not None:
+            if self.hooks is not None and not door_closed:
+                self.field.set_load([w is not None for w in self.hooks.boat])
+            self.field.advance(dt, self.power, self.boat.inserted, q_true, q_n2, S, leak, not door_closed)
+        else:
+            Q = (q_true + q_n2) * SCCM + leak * MTORR / 60.0 * cfg.volume
+            self.chamber.advance(dt, Q, S, not door_closed)
+            self.thermal.advance(dt, self.power, self.boat.inserted)
         self.t += dt
 
         if self.probe is not None:

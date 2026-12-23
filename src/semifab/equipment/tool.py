@@ -34,6 +34,8 @@ class Tool:
         self.robot_fault_active = False
         self.warned: set[str] = set()
         self.furnace.hooks = self
+        if self.furnace.field is not None:  # 5K: 빈 보트로 시작
+            self.furnace.empty_boat()
 
     def _log(self, what: str, **kw) -> None:
         self.furnace._log("equip", what=what, **kw)

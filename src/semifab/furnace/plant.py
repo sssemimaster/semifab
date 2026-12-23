@@ -55,6 +55,7 @@ class Chamber:
         self.cfg = cfg
         self.P = P_ATM
         self.gauge = P_ATM
+        self.gauge_gain = 1.0  # 5K: 압력계 어긋남(실제 × 이 값을 읽음)
 
     def advance(self, dt: float, Q: float, S: float, door_open: bool) -> None:
         cfg = self.cfg
@@ -66,7 +67,8 @@ class Chamber:
         else:
             self.P += Q * dt / cfg.volume
         self.P = min(self.P, P_ATM)  # 대기압을 넘는 기체는 배출
-        self.gauge = self.P + (self.gauge - self.P) * math.exp(-dt / cfg.gauge_tau)
+        read = self.P if self.gauge_gain == 1.0 else self.P * self.gauge_gain
+        self.gauge = read + (self.gauge - read) * math.exp(-dt / cfg.gauge_tau)
 
 
 class Throttle:
