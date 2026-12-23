@@ -94,7 +94,7 @@ def standard_run():
         rec["t"].append(f.t)
         rec["step"].append(f.current_step().name)
         rec["P"].append(g.P)
-        rec["pSiH4"].append(0.0 if g.fresh else g.P * g.mean_y()["SiH4"])
+        rec["pSiH4"].append(g.partial(0))
         D = f.thermal.D[N_PED:][f.thermal.present[N_PED:]]
         rec["edge"].append(float((D[:, -1] - D[:, 0]).max()) if len(D) else 0.0)
         last = f.t
@@ -299,20 +299,21 @@ def P9():
     f = []
     G = FieldGas(Config())
     G.icd = G.icd * 1e-9
+    G.V_cold = 1e-9  # 배관 칸을 없애 한 칸으로
     Tg, Ta = np.full(G.V_gap.shape, 400.0), np.full(G.nz, 400.0)
     P = 50.0
     G.P_fixed = P
-    G.fill(P, Tg, Ta, y=(1e-9, 0.0, 1.0 - 1e-9, 0.0))
+    G.fill(P, Tg, Ta, y=(0.0, 1e-9, 1.0 - 1e-9, 0.0))  # 반응하지 않는 표지 기체로 H2(SiH4 는 400 K 에서도 표면에 붙는다)
     from semifab.field.gas import MOL_PER_SCCM
 
     q = 100.0
     dt = 0.05  # 시간 간격 오차를 해석해 비교에서 뺀다
     M = G.inventory().sum()
-    y0, n = G.mean_y()["SiH4"], int(60 / dt)
+    y0, n = G.mean_y()["H2"], int(60 / dt)
     for _ in range(n):
         G.step(dt, (0, 0, q, 0), 0.01, Tg, Ta, Tg[0])
     G._species(Tg, Ta, Tg[0]) if G.acc["n"] else None
-    got, want = G.mean_y()["SiH4"] / y0, math.exp(-q * MOL_PER_SCCM * n * dt / M)
+    got, want = G.mean_y()["H2"] / y0, math.exp(-q * MOL_PER_SCCM * n * dt / M)
     rel = abs(got / want - 1)
     if rel > 0.01:
         f.append(f"희석: {got:.5f}, 해석해 {want:.5f}, 상대 {rel:.2%}")
@@ -346,6 +347,14 @@ def P10():
     return out(f, t_end=r["t_end"], pressure_dev=dev, states=sorted(r["states"]))
 
 
+class NoTrace:
+    def update(self, b):
+        pass
+
+    def hexdigest(self):
+        return ""
+
+
 @guard
 def P11():
     import copy
@@ -364,6 +373,7 @@ def P11():
         while s.furnace.current_step().name != "S14_DEPOSIT":
             s.advance(20)
         s.advance(600)
+        s.trace = NoTrace()  # 해시 객체는 복사할 수 없어 빈 것으로 바꾼다(이 시험은 해시를 쓰지 않음)
         ready[plant] = s
     for name in T.FAULTS_KO:
         got = {}

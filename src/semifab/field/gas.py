@@ -94,11 +94,10 @@ class FieldGas:
     # ------------------------------------------------------------------ 형상
     def set_stack(self, present, thermal) -> None:
         """있는 원판으로 틈을 만든다. 새 웨이퍼의 막은 0 (plant 가 보관)."""
-        from semifab.field.thermal import N_PED, N_WAFERS, PED_T, WAFER_T
+        from semifab.field.thermal import N_PED, N_WAFERS, disc_layout
 
-        z0 = 0.5 * (self.L - (N_WAFERS - 1) * self.g.wafer_pitch_m)
-        z = np.concatenate((np.arange(N_PED) * z0 / N_PED + 0.5 * PED_T, z0 + np.arange(N_WAFERS) * self.g.wafer_pitch_m))
-        t = np.concatenate((np.full(N_PED, PED_T), np.full(N_WAFERS, WAFER_T)))
+        z, t = disc_layout(self.cfg)
+        z0 = z[N_PED]
         idx = np.flatnonzero(present)
         self.idx, self.N_PED = idx, N_PED
         z, t = z[idx], t[idx]
@@ -173,6 +172,10 @@ class FieldGas:
     def y_gap(self) -> np.ndarray:
         s = self.n_gap.sum(axis=0)
         return self.n_gap / np.where(s > 0, s, 1.0)
+
+    def partial(self, s: int) -> float:
+        """관·배관 평균 분압 [Pa] = 몰수/ΣV/(RT)."""
+        return 0.0 if self.fresh or self.acc is None else float(self.n_gap[s].sum() + self.n_ax[s].sum() + self.n_tank[s]) / self.Vsum
 
     def mean_y(self) -> dict:
         n = self.inventory()

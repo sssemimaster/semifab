@@ -25,6 +25,14 @@ RODS = 4  # 보트 기둥 수(장면과 같은 수) [가정]
 ROD_R = 6.0e-3
 
 
+def disc_layout(cfg: Config) -> tuple[np.ndarray, np.ndarray]:
+    """원판 128장(받침 8 + 웨이퍼 120)의 가운데 높이와 두께 [m]. 웨이퍼 구간은 관 높이의 한가운데, 받침은 아래 여백에 고르게."""
+    pitch = dp.geometry().wafer_pitch_m
+    z0 = 0.5 * (cfg.height * cfg.zones - (N_WAFERS - 1) * pitch)
+    z = np.concatenate(((np.arange(N_PED) + 0.5) * z0 / N_PED, z0 + np.arange(N_WAFERS) * pitch))
+    return z, np.concatenate((np.full(N_PED, PED_T), np.full(N_WAFERS, WAFER_T)))
+
+
 class FieldThermal:
     def __init__(self, cfg: Config, T0_K: float, nr: int = 10, nz: int = 60, constant_props: dict | None = None) -> None:
         self.cfg, self.nr, self.nz = cfg, nr, nz
@@ -46,9 +54,7 @@ class FieldThermal:
         self.A_ring = math.pi * (e[1:] ** 2 - e[:-1] ** 2)
         self.w_ring = self.A_ring / self.A_ring.sum()
         self.face = 2.0 * math.pi * e[1:-1] / (self.R / nr)  # ×t×k → W/K
-        ped_step = self.z0 / N_PED
-        self.z_disc = np.concatenate((np.arange(N_PED) * ped_step + 0.5 * PED_T, self.z0 + np.arange(N_WAFERS) * self.pitch))
-        self.t_disc = np.concatenate((np.full(N_PED, PED_T), np.full(N_WAFERS, WAFER_T)))
+        self.z_disc, self.t_disc = disc_layout(cfg)
         self.quartz = np.arange(N_PED + N_WAFERS) < N_PED
         self.dz = self.L / nz
         self.z_wall = (np.arange(nz) + 0.5) * self.dz
