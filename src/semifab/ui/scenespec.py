@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from semifab import deposition as dp
 from semifab.equipment.config import BOAT_SLOTS, MONITOR_SLOTS, EquipmentConfig, slot_kind
-from semifab.ui import guide
+from semifab.ui import fieldview, guide
 
 BANNER = "2단계 조건부 완료: 독립 검증 없음. 엔진은 소진 자료에서의 일관성만 확인됨."
 NOTE = "입체 장면의 치수는 실제 장비 도면이 아니라 문헌의 대략값과 정한 값입니다([가정]). 장비 상태와 물리는 파이썬 엔진이 계산하고, 이 화면은 그 결과를 그리기만 합니다."
@@ -309,6 +309,8 @@ def state(session) -> dict:
         "boat": list(tool.boat), "carriers": carriers,
         "plant": pl,
         "wafer_T": wafer_temperature_state(session),
+        # 5K: 정밀 엔진의 지금 값(고장 진단 연습 중에는 잠금)
+        **({"field": None if session.training.locked else fieldview.scene(session)} if f.field is not None else {}),
         # 5G-2 (docs/phase5g2_preregistration.md 2절): 안내·점검표·경보·값 표시. 모두 엔진을 읽기만 한다
         "guide": guide.next_step(session, idx), "checklist": guide.checklist(session, idx),
         "alarms": guide.alarm_cards(session), "badges": guide.badges(session, pl, temps),

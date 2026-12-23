@@ -475,8 +475,9 @@ class Session:
         else:
             lamp = "blue"
         hold_flow = f.state == "PAUSE" and f.flow_sih4 > 0.0
+        extra = {"library_lines": len(self.library.audit)} if f.field is not None else {}
         return {
-            "notice": NOTICE, "lamp": lamp, "state": T.STATE_KO[f.state], "state_code": f.state,
+            **extra, "notice": NOTICE, "lamp": lamp, "state": T.STATE_KO[f.state], "state_code": f.state,
             "recipe": "폴리실리콘 증착", "step": T.step_label(f.current_step().name), "online": "온라인",
             "user": T.LEVELS[self.level - 1], "level": self.level, "clock": hms(f.t), "sim_t": f.t,
             "speed": self.speed, "paused": self.paused, "alarm_count": len(severe), "warning_count": len(codes) - len(severe),

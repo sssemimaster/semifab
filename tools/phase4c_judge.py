@@ -71,7 +71,9 @@ class Rig:
         pg.console_log = []
         pg.on("console", lambda m: pg.console_log.append(f"{m.type}: {m.text}"[:900]))
         pg.on("requestfailed", lambda r: pg.console_log.append(f"요청 실패: {r.url} {r.failure}"[:300]))
-        qs = [q for q in (("engine=bridge" if self.engine == "bridge" else ""), query) if q]
+        # 5K 부터 앱의 기본이 정밀 엔진이라, 기본 장비 모형을 판정한 앞 단계 시험들은 plant=lumped 로 연다(여는 방법만의 변경, 기준 불변)
+        plant = "" if "plant=" in query else "plant=lumped"
+        qs = [q for q in (("engine=bridge" if self.engine == "bridge" else ""), query, plant) if q]
         pg.goto(f"{self.base}/web/index.html" + ("?" + "&".join(qs) if qs else ""))
         # 시작하지 못했다는 화면이 뜨면 10분을 기다리지 않고 바로 원인을 적는다
         try:
