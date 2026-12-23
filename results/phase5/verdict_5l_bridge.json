@@ -2,8 +2,8 @@
  "note": "2단계 조건부 완료: 독립 검증 없음. 엔진은 소진 자료에서의 일관성만 확인됨.",
  "phase": "5L",
  "engine": "bridge",
- "seconds": 997,
- "passed": 11,
+ "seconds": 984,
+ "passed": 12,
  "total": 12,
  "tests": {
   "U1": {
@@ -17,14 +17,14 @@
    "pass": true,
    "fail": [],
    "n_fail": 0,
-   "checked": 522
+   "checked": 766
   },
   "U3": {
    "pass": true,
    "fail": [],
    "n_fail": 0,
    "pages": 490,
-   "texts": 67433,
+   "texts": 67424,
    "min": {
     "단추_폰": 44,
     "단추_그밖": 32,
@@ -37,7 +37,7 @@
    "fail": [],
    "n_fail": 0,
    "pages": 490,
-   "texts": 67433,
+   "texts": 67424,
    "min": {
     "단추_폰": 44,
     "단추_그밖": 32,
@@ -46,18 +46,19 @@
    }
   },
   "U5": {
-   "pass": false,
-   "fail": [
-    "묻는지 시험하지 못함 ('deposit', 'pm.clean')",
-    "묻는지 시험하지 못함 ('idle', 'pm.clean')"
-   ],
-   "n_fail": 2,
+   "pass": true,
+   "fail": [],
+   "n_fail": 0,
    "asked": [
     "deposit/cab.close_av",
     "deposit/cab.close_cylinder",
     "deposit/cab.open_door",
     "deposit/cmd.abort",
     "deposit/emo.press",
+    "empty/cmd.abort",
+    "empty/emo.press",
+    "empty/pm.clean",
+    "idle/cmd.abort",
     "idle/emo.press"
    ]
   },
@@ -66,12 +67,12 @@
    "fail": [],
    "n_fail": 0,
    "clicks": 60,
-   "advanced_s": 3746.5,
-   "renders": 123,
+   "advanced_s": 4005,
+   "renders": 126,
    "reference_old_screen": {
     "clicks": 30,
     "lost": 30,
-    "renders": 60
+    "renders": 58
    }
   },
   "U7": {
@@ -99,16 +100,16 @@
    "fail": [],
    "n_fail": 0,
    "median_ms": {
-    "1366/main": 4.75,
-    "1366/temp": 2.35,
-    "1366/gas": 1.95,
-    "1366/physics": 8.85,
-    "1366/trend": 2.35,
-    "390/main": 5.7,
-    "390/temp": 2.1,
-    "390/gas": 2.0,
-    "390/physics": 8.75,
-    "390/trend": 2.15
+    "1366/main": 4.3,
+    "1366/temp": 2.25,
+    "1366/gas": 1.85,
+    "1366/physics": 10.1,
+    "1366/trend": 2.05,
+    "390/main": 4.1,
+    "390/temp": 1.9,
+    "390/gas": 1.7,
+    "390/physics": 9.05,
+    "390/trend": 2.1
    }
   },
   "U11": {
@@ -169,7 +170,7 @@
     },
     "cmd.abort": {
      "toast": [
-      "런을 중단합니다. 배기와 퍼지를 시작합니다."
+      "중단했습니다. 배기와 퍼지를 시작합니다."
      ],
      "dialog": null
     },

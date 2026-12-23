@@ -413,7 +413,7 @@ CHECK = """() => {
   for (const s of scr.querySelectorAll('section[data-id]')) {
     const t = s.querySelector('table');
     if (t && ![...t.querySelectorAll('thead th')].some((h) => h.textContent === '확신도')) out.tables.push(s.dataset.id);
-    if (s.querySelector('svg') && !s.querySelector('h3 [data-conf]')) out.charts.push(s.dataset.id);
+    if (s.querySelector('svg:not(.ic)') && !s.querySelector('h3 [data-conf]')) out.charts.push(s.dataset.id);
   }
   for (const b of scr.querySelectorAll('button')) { out.buttons++; const r = b.getBoundingClientRect(); if (r.height < 40) out.small.push(b.textContent + ' ' + r.height.toFixed(0)); }
   out.notice = document.querySelector('#notice').textContent; out.title = scr.querySelector('h1').textContent;

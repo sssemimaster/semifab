@@ -3561,3 +3561,55 @@ sources:
     citation_checked: false
     planned_use: [reference]
     note: "다중 웨이퍼 LPCVD 의 복사·전도 2차원 온도(정상·비정상) 해석기가 있다는 소개. 5K 열 모형의 범위를 정할 때 참고(식·값은 가져오지 않음)"
+  isa_high_performance_hmi:
+    kind: web_page
+    authors: []
+    title: "The High Performance HMI (ISA)"
+    publisher: ISA
+    year: null
+    identifier: null
+    url: https://www.isa.org/web/acom/article/the-high-performance-hmi
+    access: open
+    how_to_get: "2026-12-24 5L 조작 화면 준비 웹 검색에서 찾은 페이지(검색 결과 발췌로 읽음)"
+    citation_checked: false
+    planned_use: [reference]
+    note: "조작 화면 원칙: 바탕은 무채색, 강한 색은 이상할 때만, 값은 정상 범위와 함께. 색값·그림은 가져오지 않음"
+  automation_high_performance_hmi:
+    kind: web_page
+    authors: []
+    title: "The High Performance HMI (Automation.com)"
+    publisher: Automation.com
+    year: null
+    identifier: null
+    url: https://www.automation.com/article/the-high-performance-hmi
+    access: open
+    how_to_get: "2026-12-24 5L 조작 화면 준비 웹 검색에서 찾은 페이지(검색 결과 발췌로 읽음)"
+    citation_checked: false
+    planned_use: [reference]
+    note: "위와 같은 원칙의 다른 게시본. 보조 근거"
+  controlcom_going_gray:
+    kind: web_page
+    authors: []
+    title: "Going Gray (HMI 배색 해설)"
+    publisher: Control.com
+    year: null
+    identifier: null
+    url: https://control.com/technical-articles/going-gray/
+    access: open
+    how_to_get: "2026-12-24 5L 조작 화면 준비 웹 검색에서 찾은 페이지(검색 결과 발췌로 읽음)"
+    citation_checked: false
+    planned_use: [reference]
+    note: "회색 바탕을 쓰는 까닭. 원칙만 참고"
+  ibm_plex_sans_kr:
+    kind: software
+    authors: []
+    title: "IBM Plex Sans KR (글꼴)"
+    publisher: IBM
+    year: null
+    identifier: null
+    url: https://github.com/IBM/plex
+    access: open
+    how_to_get: "2026-12-24 npm 꾸러미에서 받아 쓰는 글자만 남겨 web/vendor/plex/ 에 넣음. 라이선스 OFL-1.1(같은 폴더 LICENSE)"
+    citation_checked: true
+    planned_use: [reference]
+    note: "조작 화면 글꼴. 숫자 폭이 모두 같아 값이 바뀌어도 흔들리지 않음"

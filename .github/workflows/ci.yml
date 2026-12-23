@@ -158,3 +158,22 @@ jobs:
         with:
           name: phase5k
           path: results/phase5_ci
+
+  hmi:
+    name: 5L 조작 화면 판정
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install -e ".[dev]" playwright pillow
+      - run: playwright install --with-deps chromium
+      - name: 5L 판정 (U1–U12; 기준은 사전 등록 그대로)
+        run: python tools/phase5l_judge.py --engine bridge --out results/phase5_ci
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: phase5l
+          path: results/phase5_ci

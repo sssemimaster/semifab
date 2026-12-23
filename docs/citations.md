@@ -4,7 +4,7 @@
 
 어느 출처에서 어떤 값을 가져왔고, 원문 어디에 있으며, 어디에 쓰는지 정리한 표입니다.
 
-- 출처 247개 중 값을 가져온 출처 105개
+- 출처 251개 중 값을 가져온 출처 105개
 - 파라미터 554개, 실측 표 67개 (원문 대조 완료 452개)
 - 2차 인용 74개 (다른 문헌이 인용한 값을 가져온 것. 원 출처를 따로 적음)
 
@@ -1785,6 +1785,7 @@ Wray, Connolly (1959). Thermal Conductivity of Clear Fused Silica at High Temper
 | `ansys_chemkin_lpcvd_furnace_manual` | 저자 미상 (2025). Ansys Chemkin CVD 매뉴얼: LPCVD Furnace Model 과 Thermal Analyzer (소개·결과 장). Ansys. — 서지 미확인 | 무료 | 2026-12-22 5J 최종 제안을 위한 시뮬레이터 구성 조사에서 웹 검색으로 찾은 페이지(제품·교육 자료의 기능 설명만 확인) | 참고(수치 없음) |
 | `ansys_chemkin_lpcvd_thermal_analyzer` | 저자 미상 (연도 미상). Chemkin CVD 매뉴얼 7장: LPCVD Thermal Analyzer Equations. ANSYS. — 서지 미확인 | 무료 | 2026-12-23 5K 통합 물리엔진 준비 웹 검색에서 찾은 페이지(검색 결과 발췌로 읽음) | 참고(수치 없음) |
 | `asee_12418_tool_simulator` | 저자 미상 (None). 반도체 공정 장비 운용 시뮬레이터 (ASEE 12418). ASEE Peer. — 서지 미확인 | 무료 | 2026-12-22 5J 최종 제안을 위한 시뮬레이터 구성 조사에서 웹 검색으로 찾은 페이지(제품·교육 자료의 기능 설명만 확인) | 참고(수치 없음) |
+| `automation_high_performance_hmi` | 저자 미상 (연도 미상). The High Performance HMI (Automation.com). Automation.com. — 서지 미확인 | 무료 | 2026-12-24 5L 조작 화면 준비 웹 검색에서 찾은 페이지(검색 결과 발췌로 읽음) | 참고(수치 없음) |
 | `azzaro_duverneuil_couderc_jes_1992` | Azzaro, Duverneuil, Couderc (1992). Two-Dimensional Modeling of Low Pressure Chemical Vapor Deposition Hot Wall Tubular Reactors II. Systematic Analysis of Pure and Phosphorus In Situ Doped Polycrystalline Silicon Depositions. J. Electrochem. Soc. 139(1), 305-. `doi:10.1149/1.2069190` — 서지 미확인 | 유료 | 2026-12-13 사용자가 PDF 를 줌(8쪽). 서지는 PDF 쪽머리글과 일치하나 DOI·끝 쪽은 PDF 에서 확인하지 못했다. PDF 는 저장소에 넣지 않는다 | 참고(수치 없음) |
 | `azzaro_duverneuil_couderc_mmp_1992` | Azzaro, Duverneuil, Couderc (1992). Polycrystalline Silicon Deposition in LPCVD Reactors. Materials and Manufacturing Processes 7(1), 71-100. `doi:10.1080/10426919208947399` | 유료 | 2026-12-13 사용자가 PDF 를 줌(31쪽). 표지에 서지와 DOI 가 인쇄되어 있다. PDF 는 저장소에 넣지 않는다 | 참고(수치 없음) |
 | `badgwell_acc_1991` | Badgwell, Edgar, Trachtenberg, Elliott (1991). Development of an Improved Fundamental Model for the Multiwafer LPCVD Reactor. Proceedings of the 1991 American Control Conference, 2858-2865. | 유료 | IEEE Xplore (American Control Conference 학회지는 IEEE Xplore 수록). 건국대 IEL 로 받을 가능성 높음 | 검증 |
@@ -1801,6 +1802,7 @@ Wray, Connolly (1959). Thermal Conductivity of Clear Fused Silica at High Temper
 | `coltrin_kee_evans_1989` | Coltrin, Kee, Evans (1989). A Mathematical Model of the Fluid Mechanics and Gas-Phase Chemistry in a Rotating Disk Chemical Vapor Deposition Reactor. Journal of the Electrochemical Society 136, 819-829. — 서지 미확인 | 유료 | IOPscience(ECS) 유료. 건국대 도서관 → 전자저널에서 'Journal of the Electrochemical Society' 제공 연도에 출판 연도가 들어가는지 확인. 없으면 RISS 해외학술논문 → 원문복사 신청 또는 도서관 상호대차 | 엔진 입력 |
 | `coltrin_kee_miller_1984` | Coltrin, Kee, Miller (1984). (제목 확인 필요). Journal of the Electrochemical Society 131, 425. — 서지 미확인 | 유료 | IOPscience(ECS) 유료. 건국대 도서관 → 전자저널에서 'Journal of the Electrochemical Society' 제공 연도에 출판 연도가 들어가는지 확인. 없으면 RISS 해외학술논문 → 원문복사 신청 또는 도서관 상호대차 | 엔진 입력 |
 | `coltrin_kee_miller_1986` | Coltrin, Kee, Miller (1986). (제목 확인 필요). Journal of the Electrochemical Society 133, 1206. — 서지 미확인 | 유료 | IOPscience(ECS) 유료. 건국대 도서관 → 전자저널에서 'Journal of the Electrochemical Society' 제공 연도에 출판 연도가 들어가는지 확인. 없으면 RISS 해외학술논문 → 원문복사 신청 또는 도서관 상호대차 | 엔진 입력 |
+| `controlcom_going_gray` | 저자 미상 (연도 미상). Going Gray (HMI 배색 해설). Control.com. — 서지 미확인 | 무료 | 2026-12-24 5L 조작 화면 준비 웹 검색에서 찾은 페이지(검색 결과 발췌로 읽음) | 참고(수치 없음) |
 | `controleng_how_to_design_hmi` | 저자 미상 (연도 미상). How to best design an HMI system(Control Engineering). — 서지 미확인 | 무료 | 웹 검색·요약에서 읽음. 주소는 확인 전이라 비워 둠 | 참고(수치 없음) |
 | `coronell_jensen_1992` | Coronell, Jensen (1992). Analysis of Transition Regime Flows in Low Pressure Chemical Vapor Deposition Reactors Using the Direct Simulation Monte Carlo Method. Journal of the Electrochemical Society 139(8), 2264-2273. `doi:10.1149/1.2221213` | 유료 | IOPscience(ECS) 유료. 건국대 도서관 → 전자저널에서 'Journal of the Electrochemical Society' 제공 연도에 출판 연도가 들어가는지 확인. 없으면 RISS 해외학술논문 → 원문복사 신청 또는 도서관 상호대차 | 문헌 맞춤값(비교용) |
 | `coronell_jensen_1994` | Coronell, Jensen (1994). Monte Carlo Study of Radiation Heat Transfer in the Multiwafer LPCVD Reactor. Journal of the Electrochemical Society 141(2). — 서지 미확인 | 유료 | IOPscience(ECS) 유료. 건국대 도서관 → 전자저널에서 'Journal of the Electrochemical Society' 제공 연도에 출판 연도가 들어가는지 확인. 없으면 RISS 해외학술논문 → 원문복사 신청 또는 도서관 상호대차 | 문헌 맞춤값(비교용) |
@@ -1827,6 +1829,8 @@ Wray, Connolly (1959). Thermal Conductivity of Clear Fused Silica at High Temper
 | `houf_grcar_breiland_1993` | Houf, Grcar, Breiland (1993). A Model for Low Pressure Chemical Vapor Deposition in a Hot-Wall Tubular Reactor. Materials Science and Engineering B 17, 163-171. `doi:10.1016/0921-5107(93)90100-2` | 유료 | 사용자가 2026-12-14 PDF(9쪽 전문)를 보냄. 저장소에 넣지 않는다 | 문헌 맞춤값(비교용) |
 | `howell_view_factor_catalog` | Howell (연도 미상). A Catalog of Radiation Heat Transfer Configuration Factors (web edition). University of Texas at Austin. | 무료 | 무료: thermalradiation.net | 엔진 입력 |
 | `iastate_lpcvd_polysilicon_characterization` | 저자 미상 (None). Characterization of polycrystalline silicon films grown by LPCVD of silane. Iowa State University Digital Repository. `hdl:20.500.12876/73400` — 서지 미확인 | 무료 | 2026-12-22 5J 기획 탐색에서 웹 검색으로 찾은 서지 정보(전문은 읽지 않음) | 참고(수치 없음) |
+| `ibm_plex_sans_kr` | 저자 미상 (연도 미상). IBM Plex Sans KR (글꼴). IBM. | 무료 | 2026-12-24 npm 꾸러미에서 받아 쓰는 글자만 남겨 web/vendor/plex/ 에 넣음. 라이선스 OFL-1.1(같은 폴더 LICENSE) | 참고(수치 없음) |
+| `isa_high_performance_hmi` | 저자 미상 (연도 미상). The High Performance HMI (ISA). ISA. — 서지 미확인 | 무료 | 2026-12-24 5L 조작 화면 준비 웹 검색에서 찾은 페이지(검색 결과 발췌로 읽음) | 참고(수치 없음) |
 | `jang_reif_apl_1992` | Jang, Reif (1992). Effects of hydrogen and deposition pressure on Si1-xGex growth rate. Applied Physics Letters 60(6), 707-709. `doi:10.1063/1.106544` | 유료 | 2026-12-13 사용자가 PDF 를 줌(원문 대조 완료). PDF 는 저장소에 넣지 않는다 | 참고(수치 없음) |
 | `jcg_1981_low_pressure_poly` | 저자 미상 (1981). Low pressure deposition of polycrystalline silicon from silane. Journal of Crystal Growth 54(2), 310-322. `doi:10.1016/0022-0248(81)90475-9` — 서지 미확인 | 유료 | 저자 미확인(scilit 기록에 없음). Elsevier 유료, 건국대 전자저널 또는 RISS 원문복사 | 참고(수치 없음) |
 | `jensen_graves_1983` | Jensen, Graves (1983). Modeling and Analysis of Low Pressure CVD Reactors. Journal of the Electrochemical Society 130(9), 1950-1957. | 유료 | IOPscience(ECS) 유료. 건국대 도서관 → 전자저널에서 'Journal of the Electrochemical Society' 제공 연도에 출판 연도가 들어가는지 확인. 없으면 RISS 해외학술논문 → 원문복사 신청 또는 도서관 상호대차 | 엔진 입력 |
