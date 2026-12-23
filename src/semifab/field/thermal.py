@@ -1,4 +1,4 @@
-"""정밀 엔진의 열: 히터 요소 5 · 관 벽 60칸 · 원판(단열 받침 8 + 웨이퍼 120) × 고리 10 · 관 천장 · 보트 기둥.
+"""정밀 엔진의 열: 히터 요소 5 · 관 벽 60칸 · 원판(단열 받침 8 + 웨이퍼 120) × 고리 12 · 관 천장 · 보트 기둥.
 
 semifab.furnace.plant.Thermal 과 같은 겉모습(E, T, W, spike, profile, advance, energy_in, energy_loss, stored)을 가져
 제어기·인터록·열전대 코드가 그대로 돌아간다. 온도 단위 K, 열량 W. 가정은 docs/phase5k_preregistration.md 1-1절.
@@ -12,7 +12,7 @@ import numpy as np
 
 from semifab import deposition as dp
 from semifab.field import materials as mt
-from semifab.field.enclosure import exchange_matrix
+from semifab.field.enclosure import exchange_matrix, ring_edges
 from semifab.furnace.config import SIGMA, Config
 from semifab.furnace.plant import Thermal
 
@@ -34,7 +34,7 @@ def disc_layout(cfg: Config) -> tuple[np.ndarray, np.ndarray]:
 
 
 class FieldThermal:
-    def __init__(self, cfg: Config, T0_K: float, nr: int = 10, nz: int = 60, constant_props: dict | None = None) -> None:
+    def __init__(self, cfg: Config, T0_K: float, nr: int = 12, nz: int = 60, constant_props: dict | None = None) -> None:
         self.cfg, self.nr, self.nz = cfg, nr, nz
         base = Thermal(cfg, T0_K)
         self.base = base
@@ -49,11 +49,11 @@ class FieldThermal:
         self.gas = {"P": 101325.0, "y": {"SiH4": 0.0, "H2": 0.0, "N2": 1.0}}  # plant 가 매 틱 갱신
 
         # ---- 고정 형상
-        e = np.linspace(0.0, self.R, nr + 1)
+        e = ring_edges(self.R, nr)
         self.r_edges, self.r_c = e, 0.5 * (e[1:] + e[:-1])
         self.A_ring = math.pi * (e[1:] ** 2 - e[:-1] ** 2)
         self.w_ring = self.A_ring / self.A_ring.sum()
-        self.face = 2.0 * math.pi * e[1:-1] / (self.R / nr)  # ×t×k → W/K
+        self.face = 2.0 * math.pi * e[1:-1] / np.diff(self.r_c)  # ×t×k → W/K
         self.z_disc, self.t_disc = disc_layout(cfg)
         self.quartz = np.arange(N_PED + N_WAFERS) < N_PED
         self.dz = self.L / nz
@@ -142,8 +142,9 @@ class FieldThermal:
         self.inv_A = 1.0 / self.A
         J = np.full((n, m), SIGMA * float(np.mean(self.Tw)) ** 4)
         self.J = J if self.J is None or len(self.J) != n else self.J
+        self.dD_last = np.zeros((n - 1, self.nr))  # 앞 틱의 온도 변화(비열을 가운데 온도에서 읽는 데 씀)
         self.q_is = self.quartz[idx]
-        self.vol = self.A_ring[None, :] * t[:, None]
+        self.rho_vol = np.where(self.q_is, self.cfg.quartz_density, mt.RHO_SI)[:, None] * self.A_ring[None, :] * t[:, None]
         self.Gk = self.face[None, :] * t[:, None]
         self.A_rim = 2.0 * math.pi * self.R * t
         self._place()
@@ -220,6 +221,32 @@ class FieldThermal:
             eps[q] = self.cfg.eps_tube
         return k, cp, eps
 
+    def _cp(self, D):
+        tb = mt.tables()
+        cp = mt.lookup(tb["cp_si"], D)
+        q = self.q_is
+        if q.any():
+            cp[q] = mt.lookup(tb["cp_q"], D[q])
+        return cp
+
+    @staticmethod
+    def _implicit(C, q, G, D, dt):
+        """고리 삼중대각: C (D1 − D)/dt = q + Σ G (이웃 D1 − D1). (원판, 고리) 배열."""
+        a = np.ascontiguousarray(G.T) * dt
+        d = np.ascontiguousarray((C).T).copy()
+        r = d * D.T + q.T * dt
+        d[:-1] += a
+        d[1:] += a
+        n = len(d)
+        for j in range(1, n):
+            f = a[j - 1] / d[j - 1]
+            d[j] -= f * a[j - 1]
+            r[j] += f * r[j - 1]
+        r[-1] /= d[-1]
+        for j in range(n - 2, -1, -1):
+            r[j] = (r[j] + a[j] * r[j + 1]) / d[j]
+        return r.T
+
     def _gas_h(self, D):
         """틈마다 고리 사이 기체 전도 계수 [W/(m² K)] (틈 수, 1)."""
         tb = mt.tables()
@@ -234,6 +261,7 @@ class FieldThermal:
         Ta = cfg.T_room
         Ea = SIGMA * Ta**4
         k, cp, eps = self._props(D)
+        self.cp_mid = cp if self.const is not None else self._cp(D + 0.5 * self.dD_last)
         ED = SIGMA * D * D * D * D
         Ew = SIGMA * Tw**4
         Ed = SIGMA * Td**4
@@ -275,13 +303,7 @@ class FieldThermal:
             loss += float(qc.sum())
         if self.no_radiation:
             qD = np.zeros_like(qD)
-        # 반경 전도
-        kf = 0.5 * (k[:, 1:] + k[:, :-1])
-        fl = self.Gk * kf * (D[:, 1:] - D[:, :-1])
-        qD[:, :-1] += fl
-        qD[:, 1:] -= fl
-        rho = np.where(self.q_is, cfg.quartz_density, mt.RHO_SI)[:, None]
-        dD = qD / (rho * self.vol * cp)
+        G = self.Gk * 0.5 * (k[:, 1:] + k[:, :-1])  # 반경 전도 [W/K], advance 에서 암시적으로 푼다
         # 보트 기둥
         cpb = mt.lookup(mt.tables()["cp_q"], Tb)
         qb = 0.5 * cfg.eps_tube * self.A_rod * (self.W_rod @ Ew + self.amb_rod * Ea - SIGMA * Tb**4)
@@ -314,7 +336,7 @@ class FieldThermal:
         qw[-1] -= d_ann
         qd = d_ann - float(q[-1, nr:2 * nr].sum()) + float(qg[-1].sum()) - dome
         loss += float(ins.sum()) + bottom + dome
-        return dD, qw / self.C_wall, qe / cfg.C_elem, qd / (self.C_dome * float(mt.lookup(mt.tables()["cp_q"], Td))), dTb, loss
+        return qD, G, qw / self.C_wall, qe / cfg.C_elem, qd / (self.C_dome * float(mt.lookup(mt.tables()["cp_q"], Td))), dTb, loss
 
     # ------------------------------------------------------------------ 한 걸음
     def advance(self, dt: float, power, inserted: float) -> None:
@@ -326,16 +348,16 @@ class FieldThermal:
         P = np.asarray(power, dtype=float)
         D = self.D[self.idx]
         h = self._gas_h(D)
-        a = self.rates(D, self.Tw, self.Te, self.Td, self.Tb, P, h, 1)
-        b = self.rates(D + dt * a[0], self.Tw + dt * a[1], self.Te + dt * a[2], self.Td + dt * a[3], self.Tb + dt * a[4], P, h, 0)
-        hd = 0.5 * dt
-        self.D[self.idx] = D + hd * (a[0] + b[0])
-        self.Tw = self.Tw + hd * (a[1] + b[1])
-        self.Te = self.Te + hd * (a[2] + b[2])
-        self.Td += hd * (a[3] + b[3])
-        self.Tb = self.Tb + hd * (a[4] + b[4])
+        qD, G, dTw, dTe, dTd, dTb, loss = self.rates(D, self.Tw, self.Te, self.Td, self.Tb, P, h, 2)
+        new = self._implicit(self.rho_vol * self.cp_mid, qD, G, D, dt)
+        self.dD_last = new - D
+        self.D[self.idx] = new
+        self.Tw = self.Tw + dt * dTw
+        self.Te = self.Te + dt * dTe
+        self.Td += dt * dTd
+        self.Tb = self.Tb + dt * dTb
         self.energy_in += float(P.sum()) * dt
-        self.energy_loss += hd * (a[5] + b[5])
+        self.energy_loss += dt * loss
         ks, kp = math.exp(-dt / cfg.spike_tau), math.exp(-dt / cfg.profile_tau)
         tc = np.interp(self.zone_mid, self.z_wall, self.Tw)
         for i in range(cfg.zones):

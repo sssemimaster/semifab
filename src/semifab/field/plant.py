@@ -22,7 +22,7 @@ PM_WARN_M, PM_LIMIT_M = 5.0e-6, 25.0e-6  # 관 벽 막 두께 (US 4657616, US 67
 class FieldPlant:
     """Furnace 가 부르는 창구. chamber 로도 쓰인다(P, gauge)."""
 
-    def __init__(self, cfg: Config, T0_K: float, nr: int = 10, nz_wall: int = 60, nz_gas: int = 40) -> None:
+    def __init__(self, cfg: Config, T0_K: float, nr: int = 12, nz_wall: int = 60, nz_gas: int = 40) -> None:
         self.cfg = cfg
         self.thermal = FieldThermal(cfg, T0_K, nr=nr, nz=nz_wall)
         self.gas = FieldGas(cfg, nr=nr, nz=nz_gas)

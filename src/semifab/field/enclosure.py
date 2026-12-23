@@ -17,9 +17,14 @@ def disk_exchange(ra, rb, h: float) -> np.ndarray:
     return 2.0 * np.pi * (ra * rb) ** 2 / (s + np.sqrt(np.maximum(s * s - 4.0 * (ra * rb) ** 2, 0.0)))
 
 
+def ring_edges(R: float, nr: int) -> np.ndarray:
+    """고리 경계. 관 벽 복사는 가장자리에서 틈 높이(6 mm 안팎)만큼만 들어오므로 가장자리로 갈수록 촘촘하게 나눈다(12개면 바깥 고리 1.9 mm)."""
+    return R * (1.0 - (1.0 - np.arange(nr + 1) / nr) ** 1.75)
+
+
 def exchange_matrix(R: float, h: float, nr: int) -> tuple[np.ndarray, np.ndarray]:
     """(S, A)."""
-    e = np.linspace(0.0, R, nr + 1)
+    e = ring_edges(R, nr)
     G = disk_exchange(e[:, None], e[None, :], h)
     ring = G[1:, 1:] - G[:-1, 1:] - G[1:, :-1] + G[:-1, :-1]
     ring = 0.5 * (ring + ring.T)

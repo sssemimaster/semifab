@@ -25,7 +25,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 from semifab import deposition as dp  # noqa: E402
 from semifab import gas_kinetics as gk  # noqa: E402
 from semifab.field import materials as mt  # noqa: E402
-from semifab.field.enclosure import exchange_matrix  # noqa: E402
+from semifab.field.enclosure import exchange_matrix, ring_edges  # noqa: E402
 from semifab.field.gas import HA, SI, FieldGas  # noqa: E402
 from semifab.field.plant import PM_LIMIT_M, PM_WARN_M, FieldPlant  # noqa: E402
 from semifab.field.thermal import N_PED, FieldThermal  # noqa: E402
@@ -155,7 +155,7 @@ def P3():
     return out([] if rel <= 0.02 else [f"감쇠율 {got:.5f} /s, 해석해 {want:.5f} /s, 상대 {rel:.3%} > 2 %"], got=got, want=want, rel=rel)
 
 
-def _steady_and_peak(nr=10, nz=60, dt=0.5):
+def _steady_and_peak(nr=12, nz=60, dt=0.5):
     """장입 뒤 10분의 가장자리-중심 최대차와, 고정 전력에서 충분히 식은 뒤의 제품 슬롯 온도."""
     f = Furnace(plant="field")
     P = list(f.power)
@@ -180,7 +180,7 @@ def _steady_and_peak(nr=10, nz=60, dt=0.5):
 def P4():
     base = _steady_and_peak()
     f, rows = [], []
-    for name, kw in (("고리 20", {"nr": 20, "dt": 0.125}), ("벽 120", {"nz": 120}), ("시간 간격 절반", {"dt": 0.25})):
+    for name, kw in (("고리 두 배(24)", {"nr": 24}), ("벽 120", {"nz": 120}), ("시간 간격 절반", {"dt": 0.25})):
         T, pk = _steady_and_peak(**kw)
         dT, dp_ = float(np.abs(T - base[0]).max()), abs(pk / base[1] - 1)
         rows.append({"case": name, "dT_K": dT, "peak_K": pk, "peak_rel": dp_})
@@ -188,15 +188,15 @@ def P4():
             f.append(f"{name}: 정상 상태 변화 {dT:.3f} K > 0.2")
         if dp_ > 0.05:
             f.append(f"{name}: 가장자리-중심 최댓값 변화 {dp_:.1%} > 5 %")
-    return out(f, base_peak_K=base[1], rows=rows, note="고리 20 은 안정 조건 때문에 시간 간격도 0.125 s 로 줄여 돌림(간격 효과는 따로 시험)")
+    return out(f, base_peak_K=base[1], rows=rows, note="고정 전력에서 비교")
 
 
 @guard
 def P5():
-    R, nr = 0.15, 10
+    R, nr = 0.15, 12
     f, rows = [], []
     rng = np.random.default_rng(20261223)
-    e = np.linspace(0, R, nr + 1)
+    e = ring_edges(R, nr)
     for h in (0.006085, 0.03, 0.2):
         S, A = exchange_matrix(R, h, nr)
         F = S / A[:, None]
@@ -204,7 +204,7 @@ def P5():
         rec = float(np.abs(S - S.T).max() / S.max())
         # 몬테카를로: 아래 면 고리에서 확산 방사한 광선이 위 면의 어느 고리에 닿나
         worst = 0.0
-        for i in (0, 4, 8, 9):
+        for i in (0, 4, 8, 11):
             n = 1_000_000
             r = np.sqrt(rng.uniform(e[i] ** 2, e[i + 1] ** 2, n))
             u, ph = rng.uniform(0, 1, n), rng.uniform(0, 2 * np.pi, n)

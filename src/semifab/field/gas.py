@@ -1,4 +1,4 @@
-"""정밀 엔진의 가스와 막: 축 방향 40칸 + 웨이퍼 사이 틈마다 반경 10고리의 비정상 물질 수지.
+"""정밀 엔진의 가스와 막: 축 방향 40칸 + 웨이퍼 사이 틈마다 반경 12고리의 비정상 물질 수지.
 
 - 화학종 SiH4, H2, N2, Si2H6 는 칸마다 몰수로 옮긴다. SiH2 는 그 자리 정상 상태. 속도 상수는 semifab.gas_kinetics.weerts_full 그대로.
 - 틈은 반경 방향 삼중대각(가장자리 값의 1차식으로 소거), 관은 축 방향 연립식으로 푼다. 모두 암시적이라 시간 간격에 안정하고,
@@ -16,6 +16,7 @@ import numpy as np
 from semifab import deposition as dp
 from semifab import gas_kinetics as gk
 from semifab.field import materials as mt
+from semifab.field.enclosure import ring_edges
 from semifab.furnace.config import P_ATM, T_GAS, Config
 from semifab.reactor1d import ZERO_C_1ATM
 
@@ -63,7 +64,7 @@ def _bern(x):
 
 
 class FieldGas:
-    def __init__(self, cfg: Config, nr: int = 10, nz: int = 40, react_outside: bool = True) -> None:
+    def __init__(self, cfg: Config, nr: int = 12, nz: int = 40, react_outside: bool = True) -> None:
         self.cfg, self.nr, self.nz = cfg, nr, nz
         g = dp.geometry()
         self.g = g
@@ -71,10 +72,11 @@ class FieldGas:
         self.L = cfg.height * cfg.zones
         self.dz = self.L / nz
         self.zc = (np.arange(nz) + 0.5) * self.dz
-        e = np.linspace(0.0, self.Rw, nr + 1)
+        e = ring_edges(self.Rw, nr)
         self.A_ring = math.pi * (e[1:] ** 2 - e[:-1] ** 2)
         self.w_ring = self.A_ring / self.A_ring.sum()
-        self.r_f, self.dr = e, self.Rw / nr
+        rc = 0.5 * (e[1:] + e[:-1])
+        self.g_face, self.g_edge = 2.0 * math.pi * e[1:-1] / np.diff(rc), 2.0 * math.pi * self.Rw / (self.Rw - rc[-1])
         self.react_outside = react_outside  # 시험용: 받침·상하 여백의 반응
         self.V_cold = cfg.volume - math.pi * self.Rt**2 * self.L
         if self.V_cold <= 0:
@@ -320,6 +322,7 @@ class FieldGas:
                 np.stack([kap[i][0] for i in k]), np.stack([kap[i][1] for i in k]),
                 np.stack([srcs[i][0] for i in k]), np.stack([srcs[i][1] for i in k]), feed_all[k], out_total, old_gap[k], old_ax[k], self.n_tank[k])
 
+        self.growing = bool(active)
         if active:
             solve(S6)
             srf = self._top_surface(T_top, T_ax, ca, ya)
@@ -364,6 +367,8 @@ class FieldGas:
         self._start(T_gap, T_ax)
 
     growth_dome = 0.0
+    film_moles = 0.0
+    growing = False
 
     def _chem(self, T, c, y, th, sv, on, sweeps):
         """칸별 1차 속도 상수 [1/s]. sv: 표면적/부피. on: 반응하는 비율(보통 1, 시험에서 여백은 0)."""
@@ -418,8 +423,8 @@ class FieldGas:
         c = np.ascontiguousarray(cdg.transpose(0, 2, 1))  # (종, 고리, 틈)
         Q = np.ascontiguousarray(Qg.T)  # (고리, 틈)
         N = np.ascontiguousarray(Ng.T)
-        G = 0.5 * (c[:, 1:] + c[:, :-1]) * (2.0 * math.pi * self.r_f[1:-1] / self.dr)[:, None] * h
-        Ge = c[:, -1] * (2.0 * math.pi * self.Rw / (0.5 * self.dr)) * h
+        G = 0.5 * (c[:, 1:] + c[:, :-1]) * self.g_face[:, None] * h
+        Ge = c[:, -1] * self.g_edge * h
         # 면 유량 = up·y_안쪽 − dn·y_바깥쪽 (지수 맞춤)
         dn = G * _bern(Q[:-1] / G)
         up = dn + Q[:-1]

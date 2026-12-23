@@ -10,6 +10,7 @@ from semifab.confidence import Confidence
 from semifab.equipment.config import BOAT_SLOTS, MONITOR_SLOTS, slot_kind
 from semifab.furnace.config import NOTICE
 from semifab.ui import texts as T
+from semifab.ui.labview import Lab
 from semifab.ui.session import controls, ctl, kv, row, table
 
 # 모니터 웨이퍼 9점 배치 [가정]: 중심 1점, 반지름 절반 4점, 가장자리(끝에서 3 mm 안) 4점. 반지름 mm, 각도 도.
@@ -41,6 +42,7 @@ class DepositSession:
         self.version = -1
         self.slot = 61
         self.mslot = MONITOR_SLOTS[len(MONITOR_SLOTS) // 2]
+        self.lab = Lab(self.calcs[False])  # 5K: 공정 실험실·공정 관리(같은 계산기를 써서 같은 조건은 한 번만)
 
     @property
     def calc(self):
@@ -66,7 +68,7 @@ class DepositSession:
     def progress(self) -> dict:
         keys = self.keys()
         done = sum(c in self.calc.cache for c in keys)
-        return {"done": done, "total": len(keys), "version": self.version}
+        return {"done": done, "total": len(keys), "version": self.version, "lab": self.lab.pending()}
 
     def work(self) -> dict:
         """아직 안 한 묶음 하나를 계산한다."""
@@ -74,6 +76,8 @@ class DepositSession:
             if c not in self.calc.cache:
                 self.calc.row(c)
                 break
+        else:
+            self.lab.work()
         return self.progress()
 
     # ------------------------------------------------------------------ 결과
@@ -113,7 +117,7 @@ class DepositSession:
                     self.mslot = int(slot)
             else:
                 self.slot = max(1, min(BOAT_SLOTS, int(slot)))
-        return {"result": self._result, "analysis": self._analysis, "monitor": self._monitor}[screen]()
+        return {"result": self._result, "analysis": self._analysis, "monitor": self._monitor, "lab": self.lab.view, "spc": self.lab.view_spc}[screen]()
 
     def _result(self) -> dict:
         kind, text = self.status()

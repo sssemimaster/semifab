@@ -9,12 +9,13 @@ from semifab.ui.depositview import DepositSession
 from semifab.ui.session import Session
 
 _state: dict = {"engine": None, "deposit": None}
+PLANT = {"name": "lumped"}  # 5K: 화면이 configure 로 고른다. 새 세션을 만들 때마다 쓴다
 _locks = {"engine": threading.Lock(), "deposit": threading.Lock()}
 
 
 def _engine() -> Session:
     if _state["engine"] is None:
-        _state["engine"] = Session()
+        _state["engine"] = Session(PLANT["name"])
     return _state["engine"]
 
 
@@ -33,8 +34,17 @@ def call(worker: str, method: str, args: dict | None = None):
     with _locks[worker]:
         if worker == "engine":
             if method == "reset":
+                PLANT["name"] = "lumped"
                 _state["engine"] = Session()
                 return {"ok": True}
+            if method == "configure":  # 5K: 장비 모형 고르기. 이미 그 모형이면 아무것도 하지 않는다
+                want = args.get("plant", "field")
+                if want not in ("lumped", "field"):
+                    raise ValueError(want)
+                PLANT["name"] = want
+                if _state["engine"] is None or _state["engine"].plant != want:
+                    _state["engine"] = Session(want)
+                return {"plant": want}
             s = _engine()
             if method == "advance":
                 adv = s.advance(args.get("n", 0), args.get("stop_at"), args.get("stop"))
@@ -59,6 +69,12 @@ def call(worker: str, method: str, args: dict | None = None):
             if method == "ops_parts":  # 5F: 지금 조작할 수 있는 부품 목록(포인터 표시용)
                 from semifab.ui import scenespec
                 return {"ids": scenespec.ops_part_ids(s)}
+            if method == "draft":  # 5K: 공정 실험실이 쓸 편집 중인 레시피
+                return s.draft
+            if method == "library_export":
+                return s.library.export()
+            if method == "library_restore":
+                return {"ok": s.library.restore(args["data"])}
             if method == "payload":
                 return s.deposit_payload()
             if method == "internals":
@@ -68,12 +84,12 @@ def call(worker: str, method: str, args: dict | None = None):
                 op = args["op"]
                 if op == "goto":
                     level = s.level
-                    _state["engine"] = s = Session()
+                    _state["engine"] = s = Session(PLANT["name"])
                     s.level = level
                     return {"state": testing.goto(s, args["state"]), "view": s.view(args.get("screen", "main"))}
                 if op == "violate":
                     level = s.level
-                    _state["engine"] = s = Session()
+                    _state["engine"] = s = Session(PLANT["name"])
                     s.level = level
                     return {"name": testing.violate(s, int(args["index"])), "view": s.view(args.get("screen", "main"))}
                 if op == "set_level":
@@ -91,6 +107,8 @@ def call(worker: str, method: str, args: dict | None = None):
                 return d.update(args)
             if method == "work":
                 return d.work()
+            if method == "act":  # 5K: 공정 실험실·공정 관리 조작
+                return {**d.lab.act(args["control"], args.get("arg"), args["draft"]), **d.progress()}
             if method == "progress":
                 return d.progress()
             if method == "view":
